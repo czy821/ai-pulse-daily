@@ -1,349 +1,348 @@
 {
-  "editionDate": "2026-11-30",
+  "editionDate": "2026-12-01",
   "editorialTakeaways": [
     {
-      "label": "物理AI进入兑现期",
-      "text": "自动驾驶卡车用三年二十倍增长证明货运物理AI可形成运营复利，Manifold AI登顶RoboDojo则说明机器人竞争开始用标准化评测说话。今日信号显示，物理AI的关键不再是单点Demo，而是数据闭环、仿真评测与单位经济模型的共同验证。"
+      "label": "主线一：AI 从“会回答”走向“会发现”",
+      "text": "OpenAI 模型破解历史谜案、Google 与 Molecule.one 用 AI 发现可商用化学反应，说明前沿模型正从文本生成进入证据链推理与实验假设生成；AI for Science 的瓶颈开始从模型能力转向实验验证与数据闭环。"
     },
     {
-      "label": "Agent工程化与治理并行",
-      "text": "腾讯WorkBuddy、Hermes Agent与Dify分别从大厂赛马、开源框架和低代码平台推进Agent落地，AI基础设施周报和代码数据市场提供底层供给。与此同时，黄仁勋赴国会作证提醒算力政策与安全治理风险上升，Agent与基础设施的合规成本将成为下一阶段变量。"
+      "label": "主线二：Agent 工程与基础设施同时“下沉”",
+      "text": "hermes-agent、Dify、AI CLI 周报和 vLLM/SGLang/Ollama 基础设施更新表明，Agent 正从演示走向可部署的终端与工作流；同时 OpenAI/Anthropic 呼吁给超级智能设限，能力扩张与治理节奏的张力同步上升。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "3年20倍，自动驾驶卡车开始收「复利」",
-      "source": "机器之心/量子位",
-      "category": "自动驾驶/物理AI",
+      "title": "OpenAI 呼应 Anthropic：呼吁给超级智能“踩刹车”，但未给出执行细节",
+      "source": "AI News / The Batch",
+      "category": "AI治理",
       "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
       "publishedAt": "2026-11-30",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/11/513789.html",
-      "summary": "自动驾驶卡车公司以原生货运物理AI路线实现三年二十倍增长，开始进入复利阶段。与乘用车不同，货运场景路线相对固定、单位经济模型清晰，运营里程与安全数据可反哺模型迭代。行业关注点从演示转向车队规模、接管率与毛利兑现，物理AI在干线物流的商业闭环正在形成。",
-      "englishSummary": "An autonomous trucking company has grown 20x in three years with a native freight physical-AI approach and is now compounding operations. Fixed routes and clear unit economics let mileage and safety data feed back into model iteration. The focus is shifting from demos to fleet scale, intervention rates, and gross-margin realization.",
-      "problemSolved": "解决干线物流司机短缺、长途运输成本高与安全一致性难题。",
-      "beginnerAnalogy": "像老司机跑固定线路，跑得越多越熟，油耗和事故率一起降。",
+      "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+      "summary": "11月30日，在 Anthropic 的 Dario Amodei 提出用法律为AI提速设限数小时后，OpenAI 的 Sam Altman 与 Greg Brockman 也呼吁限制超级智能，但未明确政府角色或强制执行机制。头部实验室在“放慢”上形成话语共识，治理路径仍留白。",
+      "englishSummary": "Hours after Anthropic’s Dario Amodei proposed legal limits on the pace of AI, OpenAI’s Sam Altman and Greg Brockman also called for constraining superintelligence. However, they offered no government role or enforcement mechanism, leaving the governance path unclear.",
+      "problemSolved": "帮助读者理解头部 AI 公司治理立场变化，以及政策执行层面的不确定性。",
+      "beginnerAnalogy": "像两家赛车厂商同时呼吁限速，却没说要谁来装测速仪、谁来开罚单。",
       "beginnerSteps": [
-        "打开原文，记录其三年二十倍增长的关键指标（车队规模、接管率、毛利）。",
-        "用一张表对比传统货运与自动驾驶货运的单公里成本结构。",
-        "关注其运营区域和合作物流方，判断可复制场景。"
+        "打开原文，分别摘出 Anthropic 与 OpenAI 的核心主张。",
+        "对比两段表态：哪些词一致，哪些关键执行细节缺失。",
+        "列出你所在行业最可能被纳入监管的 3 个 AI 使用场景。"
       ],
-      "industryImpact": "推动干线物流、线控底盘、车规传感器与仿真评测产业链放量，物流公司从买车转向买运力服务。"
+      "industryImpact": "AI 治理将从原则声明进入立法与行业标准博弈，模型厂商、企业客户和合规服务商都会受到影响。"
     },
     {
       "id": "n2",
-      "title": "无需Agent！Manifold AI流形空间登顶RoboDojo主榜",
-      "source": "机器之心/量子位",
-      "category": "机器人/物理AI",
-      "readMinutes": 3,
+      "title": "OpenAI 新模型破解 1808 年匿名画册作者之谜",
+      "source": "AI News / The Batch",
+      "category": "AI推理/人文",
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-11-29",
+      "publishedAt": "2026-11-30",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/11/513753.html",
-      "summary": "Manifold AI 的流形空间方案在 RoboDojo 主榜登顶，且强调无需额外 Agent 架构。RoboDojo 作为机器人/物理AI评测环境，主榜成绩意味着其在复杂操作与泛化任务上获得可比较优势。物理AI的竞争正从单点Demo转向标准化评测与生产力指标，仿真到现实的迁移效率成为关键。",
-      "englishSummary": "Manifold AI’s manifold-space approach topped the RoboDojo leaderboard without an extra agent layer. RoboDojo provides a comparable robotic and physical-AI evaluation environment, so the result signals advantages in complex manipulation and generalization. Competition is moving from demos to standardized benchmarks and productivity metrics.",
-      "problemSolved": "解决机器人策略在复杂任务中泛化差、评测不可比的问题。",
-      "beginnerAnalogy": "像驾考统一考场，谁能在同一套复杂路况里稳定过关，谁就更接近上路。",
+      "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+      "summary": "OpenAI 最新模型通过跨文献比对，识别出 1808 年匿名素描册背后的法国贵族，TechCrunch 称这既是能力展示，也是预警：模型能在海量史料中建立人物关系链，但结论仍需专家复核，AI 正进入“证据链推理”场景。",
+      "englishSummary": "OpenAI’s latest model identified the obscure French nobleman behind an anonymous 1808 sketchbook by cross-referencing historical sources. TechCrunch frames the result as both a capability demo and a warning: AI can build evidence chains at scale, but expert verification remains essential.",
+      "problemSolved": "解决历史研究中档案碎片化、人物关系难追踪、人工比对耗时的问题。",
+      "beginnerAnalogy": "像给历史学家配了一个过目不忘、还能把人物关系画成图的档案管理员。",
       "beginnerSteps": [
-        "阅读原文，弄清 RoboDojo 主榜评测的任务类型与指标。",
-        "记录 Manifold AI 与传统 Agent 方案在架构上的差异。",
-        "用相同任务清单检查你关注的机器人Demo是否可复现。"
+        "选一个公开的历史小谜题，收集 3 到 5 份可引用资料。",
+        "让模型列出候选答案、证据链和反证，而不是直接给结论。",
+        "用原始档案逐条核验，标记“已证实/存疑/需查证”。"
       ],
-      "industryImpact": "利好机器人基础模型、仿真评测、工业操作与柔性产线，推动物理AI从展示走向可验收的生产力工具。"
+      "industryImpact": "档案数字化、法律取证、尽职调查和知识管理会加速采用“AI 证据链推理 + 人工复核”的工作流。"
     },
     {
       "id": "n3",
-      "title": "腾讯AI赛马：WorkBuddy已立",
-      "source": "机器之心/量子位",
-      "category": "办公Agent",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-11-29",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/11/513721.html",
-      "summary": "腾讯内部AI产品赛马出现新进展，WorkBuddy 已立住阵脚。报道显示大厂正以多团队并行方式争夺AI办公/助手入口，WorkBuddy 的定位更偏向工作场景协作。赛马机制能加速产品迭代，但也带来资源分散与内部重复建设。对行业而言，办公Agent的入口竞争进一步升温。",
-      "englishSummary": "Tencent’s internal AI product race has a new milestone: WorkBuddy has established its position. The report suggests the company is running parallel teams to compete for AI workplace and assistant entry points. The race can speed iteration but also risks duplicated resources and fragmented efforts.",
-      "problemSolved": "解决大厂在AI办公入口上方向不确定、单团队迭代慢的问题。",
-      "beginnerAnalogy": "像公司内部同时开几支球队打联赛，谁赢谁拿主力位置。",
+      "title": "Google 与 Molecule.one 用 AI 发现可商用化学反应，迈向“异星科学”",
+      "source": "AI News / The Batch",
+      "category": "AI for Science",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-11-30",
+      "quickPick": true,
+      "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+      "summary": "Google 与 Molecule.one 利用 AI 发现了一条具有商业相关性的化学反应，TechCrunch 将其称为通向“异星科学”的信号。该成果显示自动化实验室正从文献总结走向假设生成与实验闭环，可能加速药物、材料等领域的发现周期。",
+      "englishSummary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, which TechCrunch describes as a step toward “alien science.” The result shows automated laboratories moving from literature synthesis to hypothesis generation and closed-loop experimentation.",
+      "problemSolved": "化学空间巨大、实验试错成本高，传统方法难以高效找到可商用反应路径。",
+      "beginnerAnalogy": "像给化学家一张能自动导航的反应地图，先标出最可能藏着新路线的区域。",
       "beginnerSteps": [
-        "阅读原文，梳理 WorkBuddy 的目标用户与核心场景。",
-        "列出你所在团队最耗时的三个协作环节，判断是否适合Agent接管。",
-        "用免费工具做一个最小工作流原型并收集反馈。"
+        "阅读原文，确认发现的是反应类型、目标分子还是工艺条件。",
+        "用公开化学数据库检索相关反应，记录 3 个关键变量。",
+        "让大模型生成 3 条可验证假设，并为每条设计对照实验。"
       ],
-      "industryImpact": "加剧办公Agent与协作软件竞争，推动企业软件从功能订阅转向AI工作流订阅。"
+      "industryImpact": "自动化实验室、化学信息学、药物发现和先进材料研发将形成“AI 提假设—机器人做实验—数据再训练”的闭环。"
     },
     {
       "id": "n4",
-      "title": "黄仁勋本周将赴美国国会作证",
+      "title": "Canva 推出 Craft 与 Brush 模型，用 MCP 连接 AI 设计工作流",
       "source": "AI News / The Batch",
-      "category": "AI政策/供应链",
+      "category": "AI设计/应用",
       "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-11-29",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-11-30",
       "quickPick": false,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
-      "summary": "英伟达CEO黄仁勋本周将赴美国国会作证，众议院情报、外交等多个委员会将参与问询，总法律顾问还将出席闭门会议。议题预计涉及AI芯片出口、国家安全与供应链。顶级芯片公司CEO直接面对立法者，意味着AI算力政策不确定性上升，全球AI基础设施布局可能受地缘政治影响。",
-      "englishSummary": "Nvidia CEO Jensen Huang is scheduled to testify before Congress this week, with multiple House committees including intelligence and foreign affairs set to question him. Nvidia’s general counsel will also face a closed-door session. The hearings are likely to touch on AI chip exports, national security, and supply chains, raising policy uncertainty for global AI infrastructure.",
-      "problemSolved": "解决立法者对AI芯片出口与国家安全的信息缺口，但增加企业合规不确定性。",
-      "beginnerAnalogy": "像高速公路上最显眼的卡车被交警叫去问路线，后面所有车都得跟着看信号。",
+      "url": "https://latent.space/p/canva/",
+      "summary": "Canva AI 研究负责人介绍新模型 Craft 与 Brush：前者负责规划并生成图像，后者用于编辑设计；Canva 同时通过 MCP 接入外部模型与工具。竞争重点从功能堆叠转向模型、评测与工作流协议，设计软件正在变成 AI 原生创作平台。",
+      "englishSummary": "Canva’s head of AI research introduced Craft, a model that plans and generates images, and Brush, which edits designs. Canva is also using MCP to connect external models and tools, shifting competition from feature lists to models, evals, and workflow protocols.",
+      "problemSolved": "解决设计工具中生成与编辑割裂、AI 能力难以嵌入既有工作流的问题。",
+      "beginnerAnalogy": "像把只会画图的助手升级成会先出草图、再按你的意见改稿的设计搭档。",
       "beginnerSteps": [
-        "阅读原文，记录作证时间、委员会与核心议题。",
-        "关注英伟达出口管制相关产品线，评估对云算力价格的影响。",
-        "为团队准备算力采购的备选供应商与地区方案。"
+        "打开原文，记录 Craft 与 Brush 各自负责的环节。",
+        "用 Canva 或同类工具走一遍“生成初稿—局部编辑—导出”流程。",
+        "把重复动作写成 3 步提示词模板，观察哪一步最需要人工判断。"
       ],
-      "industryImpact": "影响AI芯片出口、云算力价格与全球数据中心选址，合规与供应链多元化服务受益。"
+      "industryImpact": "创意软件将从“工具+AI 按钮”转向“模型+评测+MCP 协议”的平台竞争，品牌设计、营销物料和电商内容生产最先受益。"
     },
     {
       "id": "n5",
-      "title": "Coding Data Market爆发：前沿实验室如何购买训练数据",
-      "source": "AI News / The Batch",
-      "category": "训练数据/模型经济",
+      "title": "AI 基础设施周报：vLLM、SGLang、llama.cpp、Ollama 等六项目更新",
+      "source": "RadarAI",
+      "category": "AI Infra",
       "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-11-28",
-      "quickPick": true,
-      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
-      "summary": "Latent Space 文章揭示 coding data market 正在爆发，前沿实验室高价购买高质量代码与开发过程数据用于训练。代码数据不仅用于补全，还用于Agent工具调用、测试与修复能力。数据来源、授权与质量分层成为交易核心，数据供应商和评测方获得新议价权。训练数据的竞争正从爬取公开网页转向购买专业轨迹。",
-      "englishSummary": "Latent Space reports an exploding coding-data market, with frontier labs paying for high-quality code and developer-process data. Such data supports not only code completion but also agent tool use, testing, and repair. Sourcing, licensing, and quality tiers are becoming central to transactions, giving data vendors and evaluators new bargaining power.",
-      "problemSolved": "解决前沿模型缺少高质量、可授权代码与开发轨迹数据的问题。",
-      "beginnerAnalogy": "像餐厅不再去菜市场捡剩菜，而是直接向农场订购分级食材。",
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-11-30",
+      "quickPick": false,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4552",
+      "summary": "RadarAI 11月30日基础设施摘要覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目，横向比较推理服务、本地部署、模型网关与微调工具的最新进展。信号明确：多模型、低成本、可自托管正成为企业 AI 栈的默认配置。",
+      "englishSummary": "RadarAI’s November 30 infrastructure digest covers vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth, comparing inference serving, local deployment, model gateways, and fine-tuning tooling. The signal is clear: multi-model, low-cost, self-hostable stacks are becoming the default.",
+      "problemSolved": "企业选型碎片化，难以持续跟踪推理、部署、网关与微调工具的最新变化。",
+      "beginnerAnalogy": "像给 AI 机房做一次“水电煤”巡检，告诉你哪条管线更省、更稳、更好接。",
       "beginnerSteps": [
-        "阅读原文，列出被购买的数据类型（代码、提交记录、测试、对话）。",
-        "检查你或团队可合法授权的数据资产与许可边界。",
-        "用一个小型代码评测集验证数据质量，而不是只看数量。"
+        "打开周报，先只关注与你场景最接近的 2 个项目。",
+        "用 Ollama 本地跑一个 8B 模型，记录显存、速度和回答质量。",
+        "再查 vLLM 或 SGLang 的部署文档，比较云端吞吐与成本。"
       ],
-      "industryImpact": "催生代码数据交易、数据清洗标注、版权合规与模型评测服务，开发者数据资产价值上升。"
+      "industryImpact": "推理引擎、模型网关、GPU 云和 MLOps 将持续整合，企业 AI 成本结构会从“买大模型 API”转向“混合路由+自托管”。"
     },
     {
       "id": "n6",
-      "title": "AI基础设施周报：vLLM、SGLang、Ollama等六项目进展",
+      "title": "AI CLI 工具社区周报：Claude Code、Codex、Gemini CLI 等七款工具竞速",
       "source": "RadarAI",
-      "category": "AI基础设施",
-      "readMinutes": 3,
+      "category": "AI编程",
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-11-29",
+      "publishedAt": "2026-11-30",
       "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4534",
-      "summary": "RadarAI 的 AI Infrastructure Digest 汇总 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目最新进展，并做跨项目对比。重点围绕推理性能、模型服务、本地部署与微调效率。基础设施层竞争从“能跑”转向“跑得省、管得住、易集成”，企业自托管与多模型路由需求增强。该周报是观察推理栈演化的高密度信号。",
-      "englishSummary": "RadarAI’s AI Infrastructure Digest covers the latest progress across vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth, with a cross-project comparison. The focus spans inference performance, model serving, local deployment, and fine-tuning efficiency. Infrastructure competition is shifting from “it runs” to cheaper, governable, and integrable serving, strengthening demand for self-hosting and multi-model routing.",
-      "problemSolved": "解决团队在众多推理/部署工具中选型困难、版本变化快的问题。",
-      "beginnerAnalogy": "像一张六大件工具的最新跑分和口碑表，帮你决定家里装修买哪把电钻。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4550",
+      "summary": "RadarAI 11月30日汇总 Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi、Qwen Code 七款命令行 AI 工具的动态。竞争焦点从代码补全转向“能读仓库、能执行命令、能多步修改”的终端代理，开发者入口正在被重新定义。",
+      "englishSummary": "RadarAI’s November 30 digest tracks seven AI CLI tools, including Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi, and Qwen Code. Competition is shifting from code completion to terminal agents that can read repositories, execute commands, and make multi-step edits.",
+      "problemSolved": "IDE 之外的自动化工作流缺少可审计、可回滚的 AI 编程代理。",
+      "beginnerAnalogy": "像把编程助手从副驾请到终端里，让它先巡检工地再动手施工。",
       "beginnerSteps": [
-        "打开周报，先看跨项目对比表，标记与你场景最相关的两项指标。",
-        "选一个项目按官方文档做最小推理测试，记录吞吐与延迟。",
-        "把测试结果和云API价格对比，判断是否需要自托管。"
+        "选一个干净的小仓库，先让 CLI 工具只读分析，不改代码。",
+        "要求它输出“问题清单+最小修改方案+测试命令”。",
+        "确认后再让它改一个文件，并用 git diff 逐行审查。"
       ],
-      "industryImpact": "推动推理芯片、模型压缩、私有化部署与MLOps服务增长，降低企业采用开源模型的门槛。"
+      "industryImpact": "终端将成为 AI 编程代理的主入口，代码审查、测试生成、仓库运维和 DevOps 自动化会率先被重构。"
     },
     {
       "id": "n7",
-      "title": "Hermes Agent登顶GitHub Trending：会成长的Agent",
+      "title": "NousResearch/hermes-agent 登顶 GitHub Trending：主打“与你一起成长”的代理",
       "source": "GitHub Trending",
       "category": "Agent框架",
-      "readMinutes": 3,
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-11-30",
-      "quickPick": true,
+      "publishedAt": "2026-12-01",
+      "quickPick": false,
       "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "NousResearch 的 hermes-agent 登上 GitHub Trending，标星约26.7万，口号是“与你一起成长的Agent”。项目强调可持续扩展的Agent能力与工具生态，而非一次性脚本。高关注度说明开发者对可自托管、可成长的个人/团队Agent需求强烈。Agent框架竞争正从演示效果转向长期记忆、工具接入与可维护性。",
-      "englishSummary": "NousResearch’s hermes-agent is trending on GitHub with about 267k stars and the tagline “the agent that grows with you.” It emphasizes extensible agent capabilities and a tool ecosystem rather than one-off scripts. The traction shows strong demand for self-hostable, growing personal and team agents, shifting competition toward memory, integrations, and maintainability.",
-      "problemSolved": "解决通用聊天机器人无法长期积累能力、工具接入碎片化的问题。",
-      "beginnerAnalogy": "像招一个会记笔记的助理，干得越久越懂你的习惯，而不是每天重新培训。",
+      "summary": "NousResearch 的 hermes-agent 以 26.7 万星登上 GitHub Trending，定位为可随用户成长的 AI Agent。其热度反映开源社区对“长期记忆+工具调用+个性化”代理的强烈需求，也意味着 Agent 框架竞争正从功能清单转向可持续学习与生态黏性。",
+      "englishSummary": "NousResearch’s hermes-agent topped GitHub Trending with 267k stars, positioning itself as an agent that grows with its user. The traction reflects strong demand for long-term memory, tool use, and personalization, shifting agent competition toward continual learning and ecosystem stickiness.",
+      "problemSolved": "通用 Agent 缺乏长期适应能力，难以随着用户习惯和任务变化持续变好。",
+      "beginnerAnalogy": "像养一个越用越懂你的数字学徒，而不是每次都要重新交代背景的临时工。",
       "beginnerSteps": [
-        "打开仓库，先读README的能力边界与安装前置条件。",
-        "按文档完成最小安装，给它一个只读任务（如整理一周新闻）。",
-        "记录它的记忆/工具配置，第二周复用它做同类任务并对比效率。"
+        "打开仓库 README，确认安装方式与最低配置。",
+        "用官方示例跑一个“记住偏好—下次复用”的小任务。",
+        "记录它在第 1 次和第 3 次执行同类任务时的差异。"
       ],
-      "industryImpact": "促进Agent框架、工具市场、长期记忆与个人自动化生态，企业内Agent平台需求上升。"
+      "industryImpact": "Agent 框架将围绕记忆、个性化、工具生态和持续学习形成平台化竞争，个人助理与企业自动化是首批落地场景。"
     },
     {
       "id": "n8",
-      "title": "Dify：Agentic工作流与RAG一体化平台",
+      "title": "Dify 热度持续：开源 Agentic 工作流与 RAG 平台受关注",
       "source": "GitHub Trending",
-      "category": "低代码Agent",
-      "readMinutes": 2,
+      "category": "Agent/RAG",
+      "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-11-30",
-      "quickPick": false,
+      "publishedAt": "2026-12-01",
+      "quickPick": true,
       "url": "https://github.com/langgenius/dify",
-      "summary": "Dify 在 GitHub Trending 维持高热度，标星约16.2万，定位是Agentic工作流与RAG一体化协作平台。它支持多种模型与工具，可在云、VPC或自托管部署，强调从原型到生产不换栈。对企业的吸引力在于可视化编排、知识库与权限治理的组合。低代码Agent平台正成为AI应用落地的基础设施。",
-      "englishSummary": "Dify remains hot on GitHub Trending with about 162k stars, positioning itself as a collaborative platform for agentic workflows and RAG. It supports multiple models and tools and can run on cloud, VPC, or self-hosted environments, aiming to move from prototype to production without rebuilding the stack. Its appeal lies in visual orchestration, knowledge bases, and governance.",
-      "problemSolved": "解决AI应用从原型到生产需要反复重搭、模型与工具集成复杂的问题。",
-      "beginnerAnalogy": "像乐高工作台，把模型、知识库和工具当积木拼成业务流程，不用每次从削木头开始。",
+      "summary": "langgenius/dify 以 16.2 万星位列 GitHub Trending，主打在统一工作台构建 Agentic 工作流与 RAG 管线，支持多云、VPC 与自托管部署。它把原型到生产的中间层打包，降低企业把大模型接入业务系统的工程门槛，是本周最值得实操的开源项目之一。",
+      "englishSummary": "langgenius/dify ranks on GitHub Trending with 162k stars, offering a unified workspace for Agentic workflows and RAG pipelines with cloud, VPC, and self-hosted deployment. It packages the prototype-to-production middle layer, lowering the engineering barrier for enterprise LLM adoption.",
+      "problemSolved": "从原型到生产的 Agent/RAG 工程栈重复建设，模型、工具、部署和权限难以统一管理。",
+      "beginnerAnalogy": "像给 AI 应用搭一套乐高底板和说明书，你只需往上拼业务积木。",
       "beginnerSteps": [
-        "打开仓库，按README用Docker Compose启动社区版。",
-        "导入一份公开PDF建知识库，搭一个问答工作流。",
-        "加一个工具节点（如搜索）并设置权限，观察回答变化。"
+        "安装 Docker，复制官方命令启动 Dify 服务。",
+        "创建管理员账号，配置一个模型供应商并上传一份 PDF 知识库。",
+        "搭一个“先检索、再回答、附引用”的工作流并测试 5 个问题。"
       ],
-      "industryImpact": "推动低代码Agent、RAG知识库与企业AI中台普及，系统集成商与垂直模板服务受益。"
+      "industryImpact": "Agent/RAG 平台将成为企业 AI 的中台层，咨询、客服、知识管理和内部工具开发会率先采用自托管方案。"
     },
     {
       "id": "n9",
-      "title": "LongWM-Bench：长时交互世界模型评测基准",
+      "title": "HF 论文：用“前沿对齐自蒸馏”让长程 Agent 自我改进",
       "source": "Hugging Face",
-      "category": "世界模型/评测",
-      "readMinutes": 2,
+      "category": "Agent训练",
+      "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-11-25",
+      "publishedAt": "2026-11-29",
       "quickPick": false,
-      "url": "https://huggingface.co/papers/2611.36088",
-      "summary": "Hugging Face 论文 LongWM-Bench 提出长时交互世界模型评测基准，含300个任务，目标 rollout 时长60至180秒。它通过持续控制、重复访问记忆和六类轨迹，检验世界模型在长时间使用中是否仍可靠。现有短期视觉质量与动作跟随不足以证明长期稳定性，该基准补上了持久性与可导航性的评测缺口。",
-      "englishSummary": "LongWM-Bench introduces a benchmark for long-horizon interactive world models, with 300 tasks and target rollouts of 60 to 180 seconds. It tests sustained control and revisit memory across six trajectory families, checking reliability during extended use. Short-term visual quality and action following are insufficient, so the benchmark fills a gap in persistence and navigability evaluation.",
-      "problemSolved": "解决世界模型只看短期画面质量、无法衡量长时可靠性的问题。",
-      "beginnerAnalogy": "像试驾不只看起步帅不帅，而是连开三小时看会不会迷路、记忆会不会乱。",
+      "url": "https://huggingface.co/papers/2611.40408",
+      "summary": "Hugging Face 论文提出面向长程 Agent 的递归自我改进方法：针对 GRPO 反馈稀疏、on-policy 蒸馏缺乏教学起止点的问题，用前沿对齐自蒸馏定位瓶颈步骤并提供密集反馈。实验指向让网页购物、浏览器导航等长任务在后期步骤少卡壳。",
+      "englishSummary": "A Hugging Face paper proposes recursive self-improvement for long-horizon agents, addressing sparse GRPO feedback and the lack of clear teaching boundaries in on-policy distillation. Frontier-aligned self-distillation targets bottleneck steps with dense feedback, aiming to reduce late-stage failures in tasks like web shopping and browser navigation.",
+      "problemSolved": "长程 Agent 往往前期表现好、后期卡壳，且结果型奖励无法指出具体失败步骤。",
+      "beginnerAnalogy": "像给马拉松选手配一个教练，不只看终点成绩，还能指出第几公里开始掉速。",
       "beginnerSteps": [
-        "打开论文页，阅读任务套件与评测指标定义。",
-        "选一个你关注的视频/世界模型Demo，按清单设计3个长时测试。",
-        "记录重复访问同一地点时的画面与动作一致性，形成对比表。"
+        "先用一个 Agent 跑 10 步以上的长任务，记录失败发生在第几步。",
+        "把任务拆成“步骤轨迹”，标出每步的目标和判定标准。",
+        "用论文思路为失败步骤补充密集反馈，再对比改进前后成功率。"
       ],
-      "industryImpact": "推动世界模型、仿真环境与具身智能评测标准化，长时可靠性成为产品选型硬指标。"
+      "industryImpact": "Agent 训练将从“结果奖励”转向“过程诊断+自蒸馏”，网页操作、企业流程自动化和多步工具调用最先受益。"
     },
     {
       "id": "n10",
-      "title": "TAPD：用可控TTS蒸馏提升语音副语言生成",
+      "title": "arXiv U-JEPA：不靠对比学习，也能做多模态对齐预训练",
       "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "语音合成/情感计算",
+      "category": "多模态预训练",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-11-26",
+      "publishedAt": "2026-11-30",
       "quickPick": false,
-      "url": "https://arxiv.org/abs/2611.36091v1",
-      "summary": "arXiv 论文 TAPD 提出用可控TTS模型做声学策略蒸馏，提升语音语言模型的副语言生成。传统用TTS合成语音做SFT只是离线教师，无法纠正学生在线生成中的情绪扁平、语速不稳和音量不当。TAPD在生成过程中提供反馈，让语音模型学会更自然的韵律与情感表达。语音交互的自然度竞争正转向在线策略优化。",
-      "englishSummary": "TAPD proposes TTS-guided acoustic policy distillation to improve paralinguistic generation in speech language models. Conventional TTS-synthetic SFT treats TTS only as an offline teacher and cannot correct on-policy errors such as flattened emotion, unstable rate, and inappropriate loudness. TAPD provides feedback during generation, pushing speech models toward more natural prosody and emotion.",
-      "problemSolved": "解决语音模型合成训练后情绪扁平、语速与音量不自然的问题。",
-      "beginnerAnalogy": "像学唱歌不能只反复听录音，还要有教练在你唱的时候纠正气息和节奏。",
+      "url": "https://arxiv.org/abs/2611.41048v1",
+      "summary": "arXiv 论文提出 U-JEPA，一种端到端联合嵌入预测架构，在不使用对比目标与负样本的情况下学习对齐的多模态表示。它用 EMA 教师-学生框架与成对预测目标，让对齐在模态内部自然涌现，为更省算力的多模态预训练提供了新路线。",
+      "englishSummary": "An arXiv paper introduces U-JEPA, an end-to-end joint-embedding predictive architecture that learns aligned multimodal representations without contrastive objectives or negative samples. Using an EMA teacher-student framework and pair-specific prediction targets, it offers a more compute-efficient route to multimodal pretraining.",
+      "problemSolved": "对比学习依赖大 batch、负样本和额外算力，多模态对齐预训练成本高。",
+      "beginnerAnalogy": "像不靠反复看反例来学看图说话，而是靠“预测下一步”自然学会图文对应。",
       "beginnerSteps": [
-        "阅读摘要，理解离线TTS蒸馏与在线策略蒸馏的区别。",
-        "用一段带情绪的文本测试现有语音模型，记录语速与情感问题。",
-        "关注论文是否开源代码/音频样例，按样例设计自己的对比测试。"
+        "先读摘要与架构图，弄清教师-学生和预测目标各做什么。",
+        "找一个开源 JEPA 实现，用小型图文数据跑通训练脚本。",
+        "对比同规模 CLIP 类模型的显存占用与检索效果，记录差异。"
       ],
-      "industryImpact": "提升语音助手、有声内容与陪伴式AI的自然度，推动可控TTS、语音评测与情感计算服务。"
+      "industryImpact": "多模态预训练可能从“更大 batch 的对比学习”转向“预测式联合嵌入”，降低视频、图文和世界模型的门槛。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 物理AI与自动驾驶货运",
+      "title": "01. AI for Science：从文献助手到自动化实验室",
       "horizon": "6–18 个月",
-      "heatScore": 94,
+      "heatScore": 95,
       "relatedNews": [
-        "自动驾驶卡车收「复利」",
-        "Manifold AI登顶RoboDojo主榜"
+        "Google 与 Molecule.one 用 AI 发现可商用化学反应",
+        "OpenAI 新模型破解 1808 年匿名画册作者之谜"
       ],
-      "coreLogic": "物理AI正从单点Demo转向可验收的生产力：自动驾驶卡车用固定线路和运营里程形成数据复利，机器人则用RoboDojo等标准化评测证明泛化能力。未来竞争点是仿真到现实迁移、接管率与单位经济模型。",
-      "beneficiaries": "自动驾驶卡车、线控底盘、激光雷达、车规芯片、仿真评测、物流运营与保险服务。",
-      "beginnerOpportunity": "学习ROS/Isaac仿真与场景测试，先从数据标注、评测清单、垂直场景数据服务切入，不必一开始就造车。"
+      "coreLogic": "前沿模型正从总结文献走向提出可验证假设，并与自动化实验设备形成闭环；历史谜案与化学发现共同证明，AI 的价值从“生成文本”升级为“组织证据链、缩小搜索空间”。",
+      "beneficiaries": "实验室自动化与机器人、化学信息学、药物发现、材料研发、科学数据库与科研云服务。",
+      "beginnerOpportunity": "不必先造模型：可学习用 LLM 做领域知识图谱、假设清单和实验对照设计，再结合公开数据库做验证，成为“AI+领域”的复合型人才。"
     },
     {
-      "title": "02. Agent工程化与工作流平台",
+      "title": "02. 长程 Agent 与自我改进工程",
       "horizon": "3–12 个月",
-      "heatScore": 92,
+      "heatScore": 93,
       "relatedNews": [
-        "腾讯WorkBuddy已立",
-        "Hermes Agent登顶GitHub Trending",
-        "Dify领跑Agentic工作流"
+        "HF 论文：前沿对齐自蒸馏让长程 Agent 自我改进",
+        "hermes-agent 登顶 GitHub Trending",
+        "AI CLI 工具社区周报"
       ],
-      "coreLogic": "Agent从聊天机器人转向可执行、可维护、可治理的工作流。大厂内部赛马验证办公入口，开源框架降低个人与团队构建门槛，低代码平台把模型、知识库和工具编排成生产应用。",
-      "beneficiaries": "企业软件、RAG与向量数据库、API网关、低代码平台、IT咨询与垂直模板服务。",
-      "beginnerOpportunity": "用Dify或Hermes Agent搭一个垂直工作流（如行业问答、周报整理），掌握提示词、工具调用、记忆与评测四件套。"
+      "coreLogic": "Agent 竞争从“能演示”转向“能稳定完成多步任务”；瓶颈在后期步骤的失败诊断与持续学习，过程反馈、自蒸馏、长期记忆和终端工具调用成为关键工程能力。",
+      "beneficiaries": "Agent 框架、评测与可观测性工具、CLI/IDE 工具链、RAG 平台、企业流程自动化。",
+      "beginnerOpportunity": "先用 Dify 搭一个可审计的 RAG 工作流，再用 AI CLI 做只读代码审查，重点练习“任务拆解—步骤记录—失败归因”三项能力。"
     },
     {
-      "title": "03. AI推理基础设施与本地化部署",
+      "title": "03. AI 推理基础设施与多模型路由",
+      "horizon": "3–12 个月",
+      "heatScore": 89,
+      "relatedNews": [
+        "AI 基础设施周报：vLLM、SGLang、Ollama 等更新",
+        "Canva 推出 Craft 与 Brush 模型并接入 MCP"
+      ],
+      "coreLogic": "企业不再押注单一模型，而是按成本、延迟、隐私和任务类型做多模型路由；推理引擎、本地部署、模型网关和微调工具正在整合成默认 AI 栈。",
+      "beneficiaries": "vLLM/SGLang 等推理引擎、Ollama 等本地运行时、LiteLLM 等网关、GPU 云、MLOps 与私有化部署服务。",
+      "beginnerOpportunity": "从 Ollama 本地跑模型开始，学会看显存、吞吐和延迟；再比较 vLLM/SGLang 的部署方式，能快速成为企业 AI 落地的“最后一公里”工程人员。"
+    },
+    {
+      "title": "04. 多模态表示与 AI 原生设计",
       "horizon": "6–18 个月",
-      "heatScore": 88,
+      "heatScore": 84,
       "relatedNews": [
-        "AI Infrastructure Digest六项目进展",
-        "Dify支持云/VPC/自托管"
+        "arXiv U-JEPA：不靠对比学习做多模态对齐",
+        "Canva 推出 Craft 与 Brush 模型"
       ],
-      "coreLogic": "推理成本、数据主权与多模型路由推动vLLM、SGLang、llama.cpp、Ollama等工具快速演化。企业不再只问“能不能跑”，而是问“跑得省不省、管不管得住、能不能集成”。",
-      "beneficiaries": "推理芯片、云服务、模型压缩与量化、私有化部署、MLOps与运维服务。",
-      "beginnerOpportunity": "用Ollama或llama.cpp本地跑7B小模型，比较量化前后内存与延迟，学会做一张自托管vs云API成本表。"
-    },
-    {
-      "title": "04. AI数据市场与评测安全治理",
-      "horizon": "3–12 个月",
-      "heatScore": 86,
-      "relatedNews": [
-        "Coding Data Market爆发",
-        "LongWM-Bench发布",
-        "黄仁勋赴国会作证"
-      ],
-      "coreLogic": "高质量代码与交互轨迹成为稀缺训练资产，评测基准决定模型可信度，监管问询与安全争议推高合规成本。数据交易、评测、审计与版权管理正在形成新产业链。",
-      "beneficiaries": "数据标注与交易、模型评测平台、安全审计、版权合规、红队测试与政策咨询。",
-      "beginnerOpportunity": "从垂直领域高质量评测集或数据包做起，学习数据卡、许可边界与红队测试，为中小模型团队提供第三方评测服务。"
+      "coreLogic": "多模态预训练正在探索更省算力的预测式对齐路线，同时设计软件把生成、编辑和外部工具协议整合为原生工作流；表示学习与产品体验开始同频演进。",
+      "beneficiaries": "创意设计软件、电商内容生产、视频与图像生成工具、多模态检索、自动驾驶与世界模型。",
+      "beginnerOpportunity": "先用 Canva 等工具跑通“生成—编辑—导出”的 AI 设计流程，再学习 CLIP/JEPA 的基本概念，理解模型如何把图文映射到同一空间。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "toolName": "Hermes Agent",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "想有一个能长期记住你偏好、逐步接手重复任务的个人AI助理。",
-      "analogy": "像招一个会记笔记的助理，越用越懂你。",
-      "promptLabel": "一键复制 · 个人助理初始化模板",
-      "copyText": "你是我的个人成长型助理。请先问我3个问题，了解我的工作目标、常用工具和重复任务；然后为我设计一个本周可执行的自动化清单，并说明你下次如何记住这些偏好。",
-      "steps": [
-        "打开 Hermes Agent 的 GitHub 仓库，按 README 完成最小安装或在线体验。",
-        "把上面的 Prompt 粘贴给 Agent，回答它的3个问题。",
-        "让它执行清单里最简单的一项（如整理3条行业新闻），并检查记忆是否保留。"
-      ],
-      "link": "https://github.com/NousResearch/hermes-agent"
-    },
-    {
-      "id": "w2",
       "toolName": "Dify",
-      "tag": "零门槛 · 10分钟上手",
-      "problem": "想把一份资料变成能问答、能查依据的AI应用，但不会写后端。",
-      "analogy": "像乐高工作台，把模型、知识库和工具当积木拼成业务流程。",
-      "promptLabel": "一键复制 · 知识库问答工作流模板",
-      "copyText": "请为一家社区咖啡店设计一个售后知识库问答工作流：用户问营业时间、会员积分、过敏原和退款政策。要求先检索知识库再回答，找不到依据时明确说不知道，并给出下一步建议。",
+      "tag": "零门槛 · 10分钟搭一个 RAG 问答",
+      "problem": "想让大模型回答自己文档里的问题，但不想从零写检索、权限和部署代码。",
+      "analogy": "像给 AI 应用搭一套乐高底板，你只管把文档和业务积木放上去。",
+      "promptLabel": "一键复制 · Docker 启动命令",
+      "copyText": "git clone https://github.com/langgenius/dify.git && cd dify/docker && cp .env.example .env && docker compose up -d",
       "steps": [
-        "按 Dify README 用 Docker 启动社区版。",
-        "上传一份咖啡店公开FAQ，建知识库并创建问答应用。",
-        "粘贴模板作为系统提示，测试4个问题并调整检索阈值。"
+        "安装 Docker Desktop，并确认终端里 `docker compose version` 可用。",
+        "复制命令到终端执行，等待 Dify 容器启动完成。",
+        "打开 http://localhost/install 创建管理员，配置模型并上传一份 PDF 试问。"
       ],
       "link": "https://github.com/langgenius/dify"
     },
     {
-      "id": "w3",
-      "toolName": "Ollama本地模型",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "想不依赖云API，在本地电脑上先跑一个小模型做隐私测试。",
-      "analogy": "像把外面的中央厨房搬回家，食材不出门也能做一顿饭。",
-      "promptLabel": "一键复制 · 本地模型试跑命令",
-      "copyText": "ollama run qwen2.5:7b\n请用三句话解释什么是RAG，并给我一个今天就能做的练习。",
+      "id": "w2",
+      "toolName": "Ollama",
+      "tag": "零门槛 · 5分钟跑本地模型",
+      "problem": "担心数据外传、想离线使用大模型，或想低成本的本地测试环境。",
+      "analogy": "像把一台小型 AI 发动机装进自己的电脑，断网也能转。",
+      "promptLabel": "一键复制 · 本地模型命令",
+      "copyText": "ollama run qwen3:8b",
       "steps": [
-        "从 Ollama 官网安装对应系统版本。",
-        "打开终端，粘贴上面命令下载并运行7B模型。",
-        "观察首字延迟与回答质量，再换一个小模型对比内存占用。"
+        "从 ollama.com 下载并安装 Ollama。",
+        "在终端执行复制命令，首次会自动下载模型。",
+        "输入“用三句话解释 RAG，并举一个客服例子”测试，再断网重试一次。"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4534"
+      "link": "https://github.com/duanyytop/agents-radar/issues/4552"
+    },
+    {
+      "id": "w3",
+      "toolName": "Claude Code / AI CLI",
+      "tag": "零门槛 · 5分钟让终端变编程搭档",
+      "problem": "想让 AI 读整个仓库、给出修改建议，又怕它一上来乱改代码。",
+      "analogy": "像请一位施工队长先进场巡检，只出报告不动锤子。",
+      "promptLabel": "一键复制 · 安全只读提示词",
+      "copyText": "cd 你的项目 && claude '请先阅读 README、目录结构和 git status，列出3个可改进点；不要修改任何文件，等我确认。'",
+      "steps": [
+        "在项目根目录打开终端，先执行 `git status` 确认工作区干净。",
+        "复制命令运行，让 AI 只读分析并输出改进清单。",
+        "从建议中选 1 条，要求它给出最小 diff 和测试命令，再人工确认。"
+      ],
+      "link": "https://github.com/duanyytop/agents-radar/issues/4550"
     },
     {
       "id": "w4",
-      "toolName": "LongWM-Bench评测法",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "想判断一个视频/世界模型Demo是否只是短时好看、长时间会崩。",
-      "analogy": "像试驾连开三小时，看会不会迷路和记忆错乱。",
-      "promptLabel": "一键复制 · 长时世界模型测试清单",
-      "copyText": "你是世界模型评测员。请根据 LongWM-Bench 的思路，为一个“可探索房间”的Demo设计3个60-180秒测试任务：持续控制、重复访问记忆、延迟回忆。每个任务给出操作步骤、观察指标和失败判定。",
+      "toolName": "AI 科学假设生成器（通用 LLM）",
+      "tag": "零门槛 · 5分钟把新闻变实验清单",
+      "problem": "看到 AI for Science 新闻很兴奋，但不知道怎么把它转成可验证的小问题。",
+      "analogy": "像给科学家配一个不知疲倦的跨学科实习生，先帮你列假设和对照实验。",
+      "promptLabel": "一键复制 · 化学假设生成模板",
+      "copyText": "你是一名化学发现顾问。请围绕以下新闻主题工作：AI 发现可商用化学反应。\n请输出：\n1) 该反应可能所属的反应类型与3个关键变量；\n2) 3条可验证假设，每条附对照实验设计；\n3) 需要哪些公开数据库/工具验证；\n4) 风险与安全注意事项。\n不要编造具体产率或文献，未知处标注“需查证”。",
       "steps": [
-        "打开 LongWM-Bench 论文页，浏览任务套件和指标。",
-        "把模板粘贴给任意LLM，生成3个测试任务。",
-        "在Demo中逐条执行，记录画面一致性、动作跟随和记忆错误。"
+        "打开化学发现新闻，摘出发现类型与关键变量。",
+        "粘贴 Prompt，让模型输出假设、对照实验和验证工具。",
+        "用公开数据库逐条查证，标出“需查证”项，整理成一页实验清单。"
       ],
-      "link": "https://huggingface.co/papers/2611.36088"
+      "link": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/"
     }
   ]
 }
