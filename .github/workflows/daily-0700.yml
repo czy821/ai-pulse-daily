@@ -2,13 +2,22 @@ name: AI Pulse Daily 07:00 Update
 
 on:
   schedule:
-    # 默认：UTC 23:00 = 北京时间 (UTC+8) 每天早上 07:00
-    # 如需美西时间 (PST, UTC-8) 早上 07:00，请改为: '0 15 * * *'
-    - cron: '43 22 * * *'
-  workflow_dispatch: # 支持在 GitHub Actions 页面随时手动点击测试运行
+    # 纯 GitHub 内部三档避峰定时 + 当日幂等防重（北京时间 UTC+8）：
+    # 1) 04:17（提前量抵消 GitHub 免费队列 1-3 小时延迟，确保 07:00 前上线）
+    - cron: '17 20 * * *'
+    # 2) 05:37（早间二次兜底）
+    - cron: '37 21 * * *'
+    # 3) 07:13（最终防漏跑兜底）
+    - cron: '13 23 * * *'
+  workflow_dispatch: # 手动触发时始终强制立即更新
 
 permissions:
   contents: write
+
+# 防止多个延迟队列同时触发导致并发推送冲突
+concurrency:
+  group: ai-pulse-daily-update
+  cancel-in-progress: false
 
 jobs:
   update-briefing:
@@ -17,26 +26,65 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if today's briefing already updated (Idempotency Guard)
+        id: check_today
+        shell: python
+        run: |
+          import json, os
+          from datetime import datetime, timedelta, timezone
+
+          event_name = os.getenv("GITHUB_EVENT_NAME", "")
+          # 手动触发 workflow_dispatch 始终强制刷新
+          if event_name == "workflow_dispatch":
+              print("[INFO] Manual dispatch detected, force running.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("should_run=true\n")
+              raise SystemExit(0)
+
+          today_cn = datetime.now(timezone(timedelta(hours=8))).strftime("%Y年%m月%d日")
+          already_done = False
+          if os.path.exists("data/daily_briefing.json"):
+              try:
+                  data = json.load(open("data/daily_briefing.json", encoding="utf-8"))
+                  if today_cn in str(data.get("editionDate", "")):
+                      already_done = True
+              except Exception:
+                  pass
+
+          if already_done:
+              print(f"[INFO] {today_cn} briefing already exists. Skipping duplicate scheduled run (0 API cost).")
+              should_run = "false"
+          else:
+              print(f"[INFO] {today_cn} briefing not generated yet. Proceeding.")
+              should_run = "true"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"should_run={should_run}\n")
+
       - name: Setup Python 3.11
+        if: steps.check_today.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install dependencies
+        if: steps.check_today.outputs.should_run == 'true'
         run: pip install -r requirements.txt
 
       - name: Fetch 6 AI sources & generate 20-30 min briefing
+        if: steps.check_today.outputs.should_run == 'true'
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          # 可选：自定义兼容 OpenAI 协议的接口地址与模型（如 DeepSeek / Gemini OpenAI 兼容端点 / OpenAI）
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'https://api.openai.com/v1' }}
           LLM_MODEL: ${{ secrets.LLM_MODEL || 'gpt-4o-mini' }}
         run: python scripts/fetch_and_summarize.py
 
       - name: Commit and push updated daily_briefing.json
+        if: steps.check_today.outputs.should_run == 'true'
         run: |
           git config user.name "AI Pulse Bot"
           git config user.email "bot@aipulse.local"
+          git pull --rebase origin main || true
           git add data/daily_briefing.json
           git diff --staged --quiet || git commit -m "chore: daily 07:00 AI briefing update ($(date -u +'%Y-%m-%d'))"
           git push
