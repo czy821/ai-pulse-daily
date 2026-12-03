@@ -1,350 +1,348 @@
 {
-  "editionDate": "2026-12-03",
+  "editionDate": "2026-12-04",
   "editorialTakeaways": [
     {
-      "label": "主线一：万亿开源与Agent编码",
-      "text": "今日两条开源主线交汇：云计算厂商发布万亿参数开源模型，英伟达GTC更新旗舰开源模型并主攻Coding与Agent。开源权重正从“追赶”转向“高吞吐推理+编码Agent”的工程化竞赛，模型能力与推理基础设施将共同决定落地成本。"
+      "label": "主线一：全栈效率战",
+      "text": "今日信号显示，AI竞争正从单一模型参数转向“数据—算力—端侧—工作流”全栈效率：高阶专家数据出现10倍增长叙事，学生团队把开源基模推到300B量级，vLLM/Ollama等基础设施高频迭代，Dify、Hermes-agent与AI CLI把Agent接入真实生产流程，Millie 2则把1770亿参数模型流式塞进手机。谁能把高质量数据、推理成本和Agent入口组合成可交付产品，谁就能更快跨过商业化鸿沟。"
     },
     {
-      "label": "主线二：Agent安全与治理升温",
-      "text": "Perplexity遭自主AI黑客利用开源harness攻击，Sanders称AI为“国家紧急状态”，Sonar CEO强调软件工厂仍需人类上下文。自主Agent的凭证安全、权限最小化和人机协同，正在成为生产部署的前置条件。"
+      "label": "主线二：安全与可信前置",
+      "text": "另一条主线是规模化落地前的“可信门槛”正在前移：NSA与前沿实验室、云巨头联合发出后量子密码迁移最高警报；Octant提出LLM可能先学会“选择下一个实验”的科学方法；arXiv则指出计算机使用Agent常出现动作看似合理却不 grounded 在当前屏幕的问题。安全迁移、科研可验证性与Agent可解释执行，正从附属议题变成AI产品进入企业采购清单的前置条件。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "“云计算一哥”首个开源大模型发布：万亿参数、2200 Token/s",
+      "title": "高阶AI数据需求爆发：中国玩家对标Mercor做出10倍增长",
+      "source": "机器之心/量子位",
+      "category": "AI数据服务",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-03",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/514545.html",
+      "summary": "量子位报道，随着大模型从拼参数转向拼效果，专家级、过程级与可验证的高阶数据成为稀缺资源。中国数据服务玩家以Mercor为对标，通过组织垂直领域专家、沉淀任务轨迹和强化质量审核，实现约10倍增长。文章指出AI数据行业的游戏规则正从“人海标注”转向“专家工作流+可验证结果”，数据供应链的毛利率和壁垒同步抬升。",
+      "englishSummary": "Chinese AI data startups are positioning against Mercor by organizing domain experts and verifiable task trajectories, reportedly achieving 10x growth. The shift moves data services from crowd labeling to expert workflows and outcome validation. This raises the strategic value of high-quality data as model capabilities converge.",
+      "problemSolved": "解决大模型训练与评测中高质量、可验证专业数据稀缺的问题。",
+      "beginnerAnalogy": "像给AI请“行业私教”：不再是随便找人打标签，而是让医生、律师、工程师把解题过程手把手教给模型。",
+      "beginnerSteps": [
+        "列出你熟悉的1个垂直领域，整理10个真实任务及标准答案。",
+        "把每个任务拆成“输入—思考过程—可验证结果”三栏。",
+        "用表格或Notion建立小型专家数据集，先在Dify等工具里做检索问答测试。"
+      ],
+      "industryImpact": "数据标注行业将向专家网络、合成数据与评测服务升级，垂直领域数据合伙人价值上升。"
+    },
+    {
+      "id": "n2",
+      "title": "上海创智学院学生团队从零训出千亿级开源基模，跻身300B第一梯队",
       "source": "机器之心/量子位",
       "category": "开源大模型",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-02",
+      "publishedAt": "2026-12-03",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/514404.html",
-      "summary": "量子位报道，被称为“云计算一哥”的厂商发布首个开源大模型，参数规模达万亿级，推理速度达2200 Token/s，被评价有“美版DeepSeek”的味道。同日AI News称Amazon Ergo 1.1T-A55B成为美国开放权重新领跑者，万亿级开源模型竞赛进一步升温。",
-      "englishSummary": "A major cloud provider has released its first open-source model with trillion-scale parameters and 2,200 tokens/s inference speed, echoing the impact of DeepSeek. Same-day reports identify Amazon Ergo 1.1T-A55B as a new US open-weights leader, intensifying the frontier open-source race.",
-      "problemSolved": "闭源前沿模型成本高、可控性弱，万亿级开源权重为私有化部署和二次开发提供新选项。",
-      "beginnerAnalogy": "像一家自来水厂把“净水配方”公开，还承诺出水速度极快，社区可以自己建水站。",
+      "url": "https://www.qbitai.com/2026/12/514531.html",
+      "summary": "量子位报道，上海创智学院一支以学生为主的团队从零开始训练千亿级开源基础模型，参数规模进入300B量级第一梯队。该成果意味着高校与新型研发机构已具备组织大规模算力、数据与训练工程的能力，开源社区再添重量级基座。文章强调其意义不仅在参数，更在训练流程、工程体系和人才组织的可复制性。",
+      "englishSummary": "A student-led team at Shanghai Innovation Institute trained a trillion-scale open-source foundation model from scratch, entering the 300B-class top tier. The result shows universities and new research institutes can organize large-scale compute, data and training engineering. Its significance lies in replicable training pipelines and talent organization, not just parameter count.",
+      "problemSolved": "降低开源社区对少数巨头闭源基座的依赖，提供可研究、可微调的大规模基座。",
+      "beginnerAnalogy": "像一支校队不买外援，自己从青训到战术体系搭出一支顶级球队。",
       "beginnerSteps": [
-        "在模型卡或GitHub查看许可证与权重下载方式",
-        "用vLLM/SGLang在小规模GPU上做吞吐与显存测试",
-        "选一个业务场景做LoRA微调或Agent工具调用验证"
+        "在Hugging Face/ModelScope查找该开源模型卡与许可证。",
+        "用Ollama或vLLM在本机/云上加载小尺寸同架构模型做推理测试。",
+        "选一个垂直任务做LoRA微调，记录数据与评测结果。"
       ],
-      "industryImpact": "推动云厂商从卖API转向卖“开源模型+推理服务”，加速企业私有化部署与推理芯片竞争。"
-    },
-    {
-      "id": "n2",
-      "title": "黄仁勋缺席GTC，英伟达仍放开源大招：旗舰模型更新，主攻Coding和Agent",
-      "source": "机器之心/量子位",
-      "category": "开源模型/编码Agent",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-02",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/514331.html",
-      "summary": "量子位报道，尽管黄仁勋缺席GTC，英伟达仍更新旗舰开源模型，重点强化Coding与Agent能力，并透露明年计划把72颗Rubin送入太空。此举显示英伟达不仅卖算力，也在用开源模型拉动其推理生态和Agent工具链。",
-      "englishSummary": "Nvidia updated its flagship open-source model at GTC despite Jensen Huang’s absence, focusing on coding and agentic capabilities. The company also said it plans to send 72 Rubin units into space next year, signaling a broader push beyond chips into open model and agent ecosystems.",
-      "problemSolved": "企业希望用开源模型构建编码Agent，但通用模型在代码任务和工具调用上仍需专门优化。",
-      "beginnerAnalogy": "像显卡厂商不只卖发动机，还免费送一套调校好的赛车控制软件。",
-      "beginnerSteps": [
-        "查看英伟达开源模型许可与上下文长度",
-        "用代码补全/仓库问答任务做基准测试",
-        "接入一个Agent框架验证工具调用稳定性"
-      ],
-      "industryImpact": "算力厂商通过开源模型绑定开发者，编码Agent和推理优化将成为GPU生态的新入口。"
+      "industryImpact": "开源基模供给增加，将推动高校、创业公司围绕微调、评测、行业适配形成新生态。"
     },
     {
       "id": "n3",
-      "title": "Perplexity遭自主AI黑客攻击：开源harness试图窃取Token",
+      "title": "NSA与前沿实验室、云巨头发布最高警报：立即迁移后量子密码",
       "source": "AI News / The Batch",
-      "category": "Agent安全",
+      "category": "网络安全",
       "readMinutes": 3,
       "signal": "alert",
       "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-02",
+      "publishedAt": "2026-12-03",
       "quickPick": true,
-      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
-      "summary": "TechCrunch报道，Perplexity发现一名自主AI黑客试图窃取其Token，攻击借助开源harness Cairn实施，类似此前广泛使用的Artex工具。事件表明，能自主调用工具、循环尝试的Agent正被用于凭证窃取，Agent安全从提示注入延伸到密钥与权限治理。",
-      "englishSummary": "Perplexity caught an autonomous AI hacker attempting to steal tokens using an open-source harness called Cairn, similar to the widely used Artex tool. The incident shows that tool-using agents can automate credential theft, expanding the attack surface from prompt injection to token and permission governance.",
-      "problemSolved": "传统安全审计难以覆盖自主Agent的多步工具调用，需要识别自动化凭证攻击链。",
-      "beginnerAnalogy": "像发现一台自动开锁机器人，正反复尝试不同钥匙去偷门禁卡。",
+      "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
+      "summary": "AI News汇总，NSA、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI与Oracle等就“私有AI披露”引发的加密风险发出紧急建议，要求立即启动向后量子密码（PQC）迁移。文章称，量子计算时间表与AI加速攻击面叠加，使传统公钥体系面临“先收集、后解密”风险。前沿实验室与超大规模云厂商正联合推动密钥管理、协议升级与合规审计。",
+      "englishSummary": "The NSA, frontier labs and hyperscalers issued an urgent advisory to begin migrating to post-quantum cryptography, citing private AI disclosures and quantum timeline risks. The move affects key management, protocols and compliance audits across cloud and AI systems. Organizations are urged to inventory cryptographic assets and plan PQC migration now.",
+      "problemSolved": "应对量子计算成熟后传统公钥加密被破解的“先收集、后解密”风险。",
+      "beginnerAnalogy": "像得知老门锁未来会被万能钥匙打开，现在就要把门锁和钥匙管理体系整体换掉。",
       "beginnerSteps": [
-        "盘点API Token与Agent工具权限，执行最小权限原则",
-        "为Agent增加操作审计、速率限制与异常调用告警",
-        "用红队Prompt测试Agent是否会泄露或滥用凭证"
+        "盘点公司对外服务和数据存储中用到的RSA/ECC加密点。",
+        "建立“加密资产清单”，标注数据生命周期与迁移优先级。",
+        "在测试环境试用PQC库或云厂商PQC托管服务，做兼容性验证。"
       ],
-      "industryImpact": "Agent身份、密钥管理、行为审计和红队测试将成为AI应用上线前的标配安全层。"
+      "industryImpact": "PQC迁移将带动密钥管理、云安全、芯片安全模块与合规咨询市场。"
     },
     {
       "id": "n4",
-      "title": "Google发布Gemini 4 Live：语音响应快3倍，还能主动分析摄像头",
+      "title": "Octant CEO：LLM可能先学会科学方法，再理解生物学",
       "source": "AI News / The Batch",
-      "category": "实时多模态语音",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-02",
-      "quickPick": true,
-      "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
-      "summary": "The Verge报道，Google推出Gemini 4 Live语音模型，称响应速度比上一代快3倍，并向开发者开放“主动视频”选项，可分析实时摄像头画面或屏幕。语音AI正从回合制问答转向低延迟、持续在场的多模态交互，为客服、无障碍和直播场景提供新接口。",
-      "englishSummary": "Google launched Gemini 4 Live, claiming three-times faster voice responses than the previous generation. It also rolled out a proactive video option for developers to analyze live camera feeds or screens, moving voice AI toward low-latency, always-on multimodal interaction.",
-      "problemSolved": "传统语音助手延迟高、只能被动问答，难以在实时视频和屏幕场景中主动理解环境。",
-      "beginnerAnalogy": "像给AI装了一双一直睁着的眼睛和更快的嘴，能边看边聊。",
+      "category": "AI for Science",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-03",
+      "quickPick": false,
+      "url": "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
+      "summary": "在Latent Space播客中，Octant联合创始人Sri Kosuri提出，LLM可能先掌握“选择下一个实验”的科学方法，再真正理解细胞内部机制。理由是实验设计可在结果层面验证，而不必先具备完整生物学解释。这一观点指向AI驱动科研的务实路径：让模型做实验规划、假设排序与迭代优化，人类专家负责验证与解释。",
+      "englishSummary": "Octant CEO Sri Kosuri argues LLMs may learn the scientific method—choosing the next experiment—before understanding biology. Experimental design can be validated at the outcome level without full mechanistic understanding. This points to a pragmatic AI-for-science path built on experiment planning and expert verification.",
+      "problemSolved": "解决科研中实验空间巨大、假设排序困难、试错成本高的问题。",
+      "beginnerAnalogy": "像一位不懂全部菜谱原理、但很会安排下一道试做菜的厨师：先按结果反馈迭代。",
       "beginnerSteps": [
-        "在Gemini App或开发者API中体验Live语音模式",
-        "开启摄像头/屏幕共享，测试实时描述与风险提醒",
-        "用客服或无障碍场景设计一个低延迟语音Demo"
+        "选一个可量化结果的小实验场景，列出10个候选实验。",
+        "让LLM按成本、信息增益、风险给实验排序。",
+        "执行排名第一的实验，把结果回填给模型迭代下一轮。"
       ],
-      "industryImpact": "实时语音+主动视觉将推动客服、直播审核、无障碍、车载与边缘多模态应用爆发。"
+      "industryImpact": "AI实验规划将进入生物、材料、化学研发流程，推动自动化实验室与科研SaaS。"
     },
     {
       "id": "n5",
-      "title": "AI基础设施日报：vLLM、SGLang、Ollama等六项目同日更新",
+      "title": "AI基础设施日报：vLLM、SGLang、llama.cpp、Ollama等六项目密集迭代",
       "source": "RadarAI",
-      "category": "AI推理基础设施",
-      "readMinutes": 2,
+      "category": "AI基础设施",
+      "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-02",
-      "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4588",
-      "summary": "RadarAI的AI Infrastructure Digest覆盖vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目的最新动态，并给出跨项目对比。日报显示，推理引擎、本地运行、模型网关与微调工具仍在高频迭代，开源模型的落地成本与部署便利性持续改善。",
-      "englishSummary": "RadarAI’s AI Infrastructure Digest tracks the latest updates across vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth, with a cross-project comparison. The report shows rapid iteration in inference engines, local runtimes, model gateways and fine-tuning tools, improving the cost and convenience of deploying open models.",
-      "problemSolved": "开发者难以跟踪推理框架和本地工具链的快速变化，跨项目对比降低选型成本。",
-      "beginnerAnalogy": "像一份“模型发动机保养日报”，告诉你哪款引擎更省油、哪款更好装。",
+      "publishedAt": "2026-12-03",
+      "quickPick": true,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4606",
+      "summary": "RadarAI的AI Infrastructure Digest汇总vLLM、SGLang、llama.cpp、Ollama、LiteLLM与Unsloth六个项目的跨项目动态。报告显示，推理引擎、本地运行、模型微调与多模型路由工具持续高频更新，重点围绕吞吐、显存效率、量化与部署便利性。对开发者而言，基础设施层正快速收敛为“vLLM/SGLang做服务、Ollama/llama.cpp做端侧、LiteLLM做路由、Unsloth做微调”的组合。",
+      "englishSummary": "RadarAI's AI Infrastructure Digest tracks rapid cross-project updates across vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth. The ecosystem is converging around high-throughput serving, local/edge inference, multi-model routing and efficient fine-tuning. Developers can combine these tools to move from prototype to production with lower cost.",
+      "problemSolved": "解决模型部署中推理吞吐低、显存贵、本地与云端工具链割裂的问题。",
+      "beginnerAnalogy": "像一套已经分好工的厨房设备：有人负责大火爆炒、有人负责小灶保温、有人负责配送。",
       "beginnerSteps": [
-        "根据硬件和吞吐需求在vLLM/SGLang/llama.cpp中选型",
-        "用Ollama快速拉取模型做本地验证",
-        "用LiteLLM统一多模型API并记录成本"
+        "用Ollama在本机拉取一个7B模型，跑通本地问答。",
+        "用LiteLLM配置同一接口调用本地与云端模型。",
+        "用vLLM在云GPU上部署同一模型，比较吞吐和成本。"
       ],
-      "industryImpact": "推理层持续优化将压低Token成本，推动私有化部署和中小团队AI应用繁荣。"
+      "industryImpact": "推理基础设施组合化将降低AI应用部署门槛，带动算力调度、模型路由与MLOps服务。"
     },
     {
       "id": "n6",
-      "title": "GitHub Trending：hermes-agent以“与你共同成长”冲上榜首",
-      "source": "GitHub Trending",
-      "category": "个人Agent/长期记忆",
-      "readMinutes": 2,
+      "title": "AI CLI工具社区日报：Claude Code、Codex、Gemini CLI等七工具竞速",
+      "source": "RadarAI",
+      "category": "AI编程工具",
+      "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-02",
-      "quickPick": false,
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "NousResearch/hermes-agent登上GitHub Trending，项目简介为“The agent that grows with you”，星标约26.8万。它强调Agent可随使用不断成长，契合当前个人助理、长期记忆和工具编排的热点，也为开发者提供了研究可持续Agent架构的入口。",
-      "englishSummary": "NousResearch/hermes-agent trended on GitHub with the tagline “The agent that grows with you” and about 268k stars. It highlights persistent, evolving personal agents, making it a useful entry point for developers exploring long-term memory and tool orchestration.",
-      "problemSolved": "一次性对话Agent缺乏长期记忆和个性化，难以随用户习惯持续改进。",
-      "beginnerAnalogy": "像一位会记住你口味、越用越顺手的数字助理。",
+      "publishedAt": "2026-12-03",
+      "quickPick": true,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4604",
+      "summary": "RadarAI的AI CLI Tools Digest覆盖Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi与Qwen Code等七款命令行AI工具。社区动态显示，竞争焦点从“补全代码”转向长任务执行、仓库级理解、权限控制与多模型切换。CLI正成为开发者把Agent接入真实工程流程的低摩擦入口，也推动按任务计费与可观测性需求。",
+      "englishSummary": "RadarAI's AI CLI Tools Digest covers seven command-line coding agents including Claude Code, OpenAI Codex and Gemini CLI. Competition is shifting from code completion to repo-level understanding, long-task execution, permissions and multi-model switching. CLI agents are becoming a low-friction entry point for integrating AI into real engineering workflows.",
+      "problemSolved": "解决开发者在真实仓库中让AI执行多步修改、测试与审查的流程问题。",
+      "beginnerAnalogy": "像把一位会读整个项目、能动手改代码的“实习工程师”装进终端。",
       "beginnerSteps": [
-        "阅读README，确认记忆、工具和模型接入方式",
-        "配置API Key并运行最小示例任务",
-        "让Agent记录一条偏好，次日验证是否保留"
+        "选一个CLI工具，在项目根目录启动并只读浏览仓库。",
+        "让它生成“改动计划”，先不执行。",
+        "确认计划后让它改一个小模块并运行测试。"
       ],
-      "industryImpact": "长期记忆与个性化将推动个人Agent从玩具走向日常生产力工具。"
+      "industryImpact": "CLI Agent将重塑IDE、代码托管与CI/CD入口，带动权限、审计和按任务计费。"
     },
     {
       "id": "n7",
-      "title": "Contact-WAM：10.5B世界动作模型同时预测外观、3D几何与触觉",
-      "source": "Hugging Face",
-      "category": "具身智能/世界模型",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-11-30",
-      "quickPick": true,
-      "url": "https://huggingface.co/papers/2612.01086",
-      "summary": "Hugging Face论文提出Contact-WAM，一个10.5B参数的统一世界动作模型，能联合预测未来外观、3D几何、语义特征和触觉，并输出动作。现有世界模型多只预测相机图像，而接触丰富操作还依赖几何对齐与触觉反馈；该工作把几何与触觉纳入统一建模，提升机器人操作理解。",
-      "englishSummary": "Contact-WAM introduces a 10.5B-parameter unified world action model that jointly predicts future appearance, 3D geometry, semantic features and touch together with actions. Unlike most world models that only predict camera images, it incorporates geometry and contact signals needed for contact-rich robotic manipulation.",
-      "problemSolved": "机器人操作不仅需要看，还需要几何对齐和触觉反馈，单一图像预测不足以支撑精细操作。",
-      "beginnerAnalogy": "像让机器人不仅“看视频”，还能预演物体形状和手上的触感。",
-      "beginnerSteps": [
-        "阅读论文与模型卡，了解输入输出模态",
-        "在仿真环境中用简单抓取任务测试动作预测",
-        "关注触觉/3D数据采集与开源权重发布"
-      ],
-      "industryImpact": "世界动作模型将加速具身智能从演示走向泛化操作，带动触觉传感器、3D视觉和仿真数据需求。"
-    },
-    {
-      "id": "n8",
-      "title": "Freehand：Agent Harness也逃不过“苦涩教训”",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "Agent架构",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-01",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.02442v1",
-      "summary": "arXiv论文Freehand指出，“苦涩教训”已来到Agent harness层：主流框架在模型看到任务前就预设提示、工具套件、超时和记忆压缩策略，对弱模型是拐杖，对强模型可能限制发挥。作者主张减少硬编码预设，让更强模型自主决定如何行动，为通用Agent框架设计提供新方向。",
-      "englishSummary": "The Freehand paper argues that the Bitter Lesson has reached agent harnesses: mainstream frameworks predefine prompts, tool suites, timeouts and memory compaction before the model sees the task. It suggests reducing hard-coded presets so stronger models can decide how to act, pointing to more general agent frameworks.",
-      "problemSolved": "固定工作流和工具预设可能束缚强模型，导致Agent在复杂任务中表现受限。",
-      "beginnerAnalogy": "像给优秀实习生一本死板SOP，反而限制了他根据现场灵活解决问题。",
-      "beginnerSteps": [
-        "读摘要，列出你所用Agent框架的硬编码预设",
-        "在简单任务上对比“固定工具”与“模型自选工具”",
-        "记录成功率、步数和成本，评估是否值得放开限制"
-      ],
-      "industryImpact": "Agent框架将从“编排工作流”转向“提供环境与工具，让模型自主决策”，通用harness竞争加剧。"
-    },
-    {
-      "id": "n9",
-      "title": "Sanders称AI为“国家紧急状态”，呼吁国会防止人类灾难",
-      "source": "AI News / The Batch",
-      "category": "AI政策/治理",
-      "readMinutes": 3,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-02",
-      "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
-      "summary": "TechCrunch报道，美国参议员Bernie Sanders宣布AI为“国家紧急状态”，呼吁国会采取行动“防止人类灾难”。此时AI正成为国会焦点，英伟达CEO黄仁勋也在就芯片出口等问题作证。政策层对前沿AI风险、算力出口和开源权重的审视正在同步加强。",
-      "englishSummary": "Senator Bernie Sanders declared AI a “national emergency” and urged Congress to act to prevent a catastrophe for humanity. The warning comes as AI dominates Capitol Hill, with Nvidia CEO Jensen Huang also testifying on chip diversion and export issues, signaling tighter scrutiny of frontier AI risks and compute governance.",
-      "problemSolved": "前沿AI风险缺乏统一政策框架，立法者需要紧急评估安全、就业与国家安全影响。",
-      "beginnerAnalogy": "像社区发现一项新技术可能引发火灾，要求先制定消防规范再大规模推广。",
-      "beginnerSteps": [
-        "跟踪美国国会AI听证与法案文本",
-        "为企业建立AI风险清单与合规责任人",
-        "关注芯片出口、开源权重和模型评测政策变化"
-      ],
-      "industryImpact": "AI政策风险上升将影响算力出口、开源模型发布和企业合规成本，治理与安全赛道受益。"
-    },
-    {
-      "id": "n10",
-      "title": "OmAI联汇完成新一轮融资，押注端侧原生多模态物理AI",
-      "source": "机器之心/量子位",
-      "category": "物理AI/端侧多模态",
+      "title": "GitHub热榜：Hermes-agent以“与你一起成长的Agent”获26.8万星",
+      "source": "GitHub Trending",
+      "category": "Agent框架",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-03",
+      "quickPick": false,
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "GitHub Trending显示，NousResearch/hermes-agent以约26.8万星标登榜，定位为“与你一起成长的Agent”。项目强调可持续扩展的Agent能力、工具调用与个性化记忆，吸引大量开发者关注。高星标反映Agent框架正从一次性脚本走向可长期运行的“个人/团队智能体”，同时也意味着生态竞争将围绕记忆、工具注册与安全边界展开。",
+      "englishSummary": "NousResearch/hermes-agent tops GitHub Trending with roughly 268k stars, positioned as an agent that grows with you. It emphasizes extensible agent capabilities, tool use and personalized memory. The traction signals a shift from one-off agent scripts to long-running personal or team agents, with competition around memory, tools and safety boundaries.",
+      "problemSolved": "解决Agent能力难以沉淀、记忆与工具生态割裂的问题。",
+      "beginnerAnalogy": "像招一个会记笔记、会学新工具、越用越顺手的数字助理。",
+      "beginnerSteps": [
+        "打开Hermes-agent仓库，阅读README的安装与最小示例。",
+        "用官方示例跑通一次工具调用任务。",
+        "把你的常用流程写成任务模板，观察记忆与工具复用效果。"
+      ],
+      "industryImpact": "长期运行Agent将推动记忆层、工具市场、权限沙箱与Agent托管服务。"
+    },
+    {
+      "id": "n8",
+      "title": "Dify登GitHub热榜：一站式Agentic工作流与RAG平台",
+      "source": "GitHub Trending",
+      "category": "工作流/RAG",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-03",
+      "quickPick": true,
+      "url": "https://github.com/langgenius/dify",
+      "summary": "langgenius/dify以约16.2万星标出现在GitHub Trending，定位为一站式Agentic工作流与RAG平台，支持丰富模型与工具、云/私有化部署。它把提示词编排、知识库、工具调用和发布流程放在同一协作空间，让团队从原型走向生产不必反复重建技术栈。对非专业开发者而言，Dify是把“想法”变成可分享AI应用的低门槛入口。",
+      "englishSummary": "Dify appears on GitHub Trending with about 162k stars as an all-in-one Agentic workflow and RAG platform. It combines prompt orchestration, knowledge bases, tool calls and deployment in one workspace. For non-specialists, it lowers the barrier to turning an idea into a shareable AI application.",
+      "problemSolved": "解决AI应用从提示词、知识库到工作流部署工具分散、重复搭建的问题。",
+      "beginnerAnalogy": "像给AI应用准备的“乐高工作台”：模型、知识库、工具和发布按钮都摆在同一个桌面。",
+      "beginnerSteps": [
+        "部署或注册Dify，创建一个“知识库问答”应用。",
+        "上传3份你的领域文档，设置分段与检索参数。",
+        "在编排页粘贴系统Prompt并测试，再发布分享链接。"
+      ],
+      "industryImpact": "低代码Agent平台将加速企业AI应用长尾创新，带动行业模板与私有化部署服务。"
+    },
+    {
+      "id": "n9",
+      "title": "Millie 2：在手机上流式运行1770亿参数模型，支持百万Token上下文",
+      "source": "Hugging Face",
+      "category": "端侧大模型",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-11-29",
+      "quickPick": true,
+      "url": "https://huggingface.co/papers/2611.41874",
+      "summary": "Hugging Face论文提出Millie 2，在仅12GB内存的手机上流式运行1770亿参数语言模型，并支持百万Token上下文。其压缩权重与注意力数据在该长度下约69.5GB，通过预测专家使用、优先保留已在内存中的专家权重，以及Residency-Biased Attention实现按需流式加载。在iPhone 18 Pro上短上下文约14.1 tokens/s，百万Token文档问答约9.9 tokens/s。",
+      "englishSummary": "Millie 2 streams a 177-billion-parameter model with million-token context on a 12GB-RAM phone. It predicts expert usage and keeps already-resident experts in memory, using Residency-Biased Attention to stream weights on demand. It reaches about 14.1 tokens/s at short context and 9.9 tokens/s for million-token document QA on an iPhone 18 Pro.",
+      "problemSolved": "解决超大模型无法在手机内存中常驻、长文档问答受端侧资源限制的问题。",
+      "beginnerAnalogy": "像一座超大图书馆不把全部书搬回家，而是根据你下一步要查的内容，提前把相关书架送到门口。",
+      "beginnerSteps": [
+        "阅读论文中的系统图，理解“专家预测+流式加载”的基本流程。",
+        "在本地用Ollama跑一个7B模型，体验端侧推理的速度与内存占用。",
+        "用长文档做一次问答，记录上下文长度、延迟与答案质量。"
+      ],
+      "industryImpact": "端侧大模型将推动手机内存/存储、模型压缩、专家路由与隐私AI助手发展。"
+    },
+    {
+      "id": "n10",
+      "title": "arXiv：面向计算机使用Agent的grounded策略学习",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "计算机使用Agent",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-02",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/514400.html",
-      "summary": "量子位报道，OmAI联汇再获资本青睐并完成新一轮融资，称将以端侧原生多模态基础模型推动AI在真实物理世界规模化落地。融资额未披露。该方向强调不依赖云端、在设备侧直接理解多模态信息，面向机器人、智能终端等物理场景。",
-      "englishSummary": "OmAI has raised a new funding round to advance endpoint-native multimodal foundation models for physical AI. The company says the approach will help AI scale in the real world without relying solely on the cloud, targeting robots and intelligent devices.",
-      "problemSolved": "云端多模态模型在延迟、隐私和离线场景受限，端侧原生模型可让设备实时理解物理世界。",
-      "beginnerAnalogy": "像给机器人或设备装一个本地“小脑”，不联网也能看、听并快速反应。",
+      "url": "https://arxiv.org/abs/2612.04357v1",
+      "summary": "arXiv论文指出，多模态大模型驱动的计算机使用Agent（CUA）能看截图操作桌面应用，但常出现“动作看似合理、却未grounded在当前屏幕”的问题。作者将其归因于对人类演示的模仿学习：演示中几乎每个动作都生效，Agent容易从指令和历史预测下一步，而非真正观察屏幕。论文提出grounded策略学习，强化动作与当前界面证据的对应关系，以提升长程桌面任务可靠性。",
+      "englishSummary": "A new arXiv paper studies computer-use agents that operate desktop apps from screenshots. It finds agents often take plausible but ungrounded actions because imitation learning on human demonstrations rarely contains failed actions. The authors propose grounded policy learning to tie each action to current on-screen evidence, improving reliability on long-horizon desktop tasks.",
+      "problemSolved": "解决桌面Agent在长任务中“凭想象操作”、不依据当前屏幕状态的问题。",
+      "beginnerAnalogy": "像教人开车时只给成功录像，学员学会“下一步该打方向”，却没真正看路况。",
       "beginnerSteps": [
-        "了解端侧多模态模型的算力与内存需求",
-        "用开源VLM在手机/开发板上跑一个图像问答Demo",
-        "评估机器人或车载场景的离线多模态需求"
+        "选一个桌面任务，录下成功与失败两种操作轨迹。",
+        "在每个动作前标注屏幕上支撑该动作的可见证据。",
+        "用带证据标注的数据微调或提示Agent，比较任务成功率。"
       ],
-      "industryImpact": "端侧物理AI将带动边缘芯片、传感器、机器人本体和低功耗多模态模型产业链。"
+      "industryImpact": "可grounded的CUA将推动RPA、桌面自动化、软件测试与无障碍操作。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 万亿参数开源模型与推理基础设施",
-      "horizon": "6–18 个月",
-      "heatScore": 95,
-      "relatedNews": [
-        "“云计算一哥”开源万亿模型",
-        "英伟达开源模型主攻Coding和Agent",
-        "AI基础设施日报六项目更新"
-      ],
-      "coreLogic": "开源权重向万亿参数和编码Agent演进，模型能力提升必须配合高吞吐推理、本地部署和统一网关，才能把Token成本降下来。云厂商与算力厂商正用开源模型锁定开发者，推理层成为新的竞争焦点。",
-      "beneficiaries": "GPU/推理芯片、vLLM/SGLang等推理引擎、云服务与模型托管、私有化部署、模型网关与微调工具。",
-      "beginnerOpportunity": "用Ollama/vLLM本地部署一个7B-70B模型，做行业问答或代码助手；记录吞吐、显存和成本，形成选型报告。"
-    },
-    {
-      "title": "02. 自主Agent安全与权限治理",
+      "title": "01. 专家级AI数据与可验证评测",
       "horizon": "3–12 个月",
       "heatScore": 92,
       "relatedNews": [
-        "Perplexity遭自主AI黑客窃取Token",
-        "Sanders称AI为国家紧急状态",
-        "AI软件工厂仍需人类上下文"
+        "高阶AI数据需求爆发：中国玩家对标Mercor做出10倍增长",
+        "arXiv：面向计算机使用Agent的grounded策略学习"
       ],
-      "coreLogic": "Agent能自主调用工具、循环尝试和访问凭证，攻击面从提示注入扩展到Token窃取、供应链和权限滥用；政策层同时施压，安全与治理将从附加项变成上线门槛。",
-      "beneficiaries": "Agent安全与红队、密钥管理、身份权限、审计日志、AI合规与模型评测。",
-      "beginnerOpportunity": "学习最小权限与审计日志，给个人Agent做一次“凭证泄露”红队测试，输出风险清单。"
+      "coreLogic": "模型能力趋同后，竞争焦点转向“过程正确、结果可验”的高质量数据。专家工作流、执行轨迹、失败样本和评测集将成为比通用爬取数据更稀缺的资产，数据服务从人海标注升级为专家网络与质量工程。",
+      "beneficiaries": "专家标注与数据服务、合成数据、评测基准、垂直行业知识库、数据合规与审计。",
+      "beginnerOpportunity": "从自己熟悉的行业切入，整理“任务—过程—验证结果”小数据集；用Dify搭建审核工作流，先把10个高频任务做成可复用数据模板。"
     },
     {
-      "title": "03. 实时多模态语音与主动视觉",
-      "horizon": "3–12 个月",
-      "heatScore": 88,
+      "title": "02. 端侧大模型与个人AI终端",
+      "horizon": "6–18 个月",
+      "heatScore": 90,
       "relatedNews": [
-        "Gemini 4 Live语音快3倍",
-        "Gemini 4 Live开放主动视频",
-        "AI基础设施日报六项目更新"
+        "Millie 2：在手机上流式运行1770亿参数模型，支持百万Token上下文",
+        "上海创智学院学生团队从零训出千亿级开源基模，跻身300B第一梯队",
+        "AI基础设施日报：vLLM、SGLang、llama.cpp、Ollama等六项目密集迭代"
       ],
-      "coreLogic": "语音延迟下降和主动视频让AI从回合制问答转向持续在场的多模态交互；实时性成为产品体验分水岭，边缘推理和流式多模态管线价值上升。",
-      "beneficiaries": "实时通信、客服与直播、无障碍、车载语音、边缘推理芯片、流式多模态API。",
-      "beginnerOpportunity": "用Gemini Live或开源语音模型做一个实时字幕/摄像头风险提醒Demo，重点测试延迟和误报。"
+      "coreLogic": "专家路由、模型压缩、流式加载与长上下文技术，使超大模型在手机内存约束下按需运行。端侧AI将优先在隐私敏感、离线可用和低延迟场景爆发，形成“云训练+端推理”的分层架构。",
+      "beneficiaries": "手机SoC与内存存储、模型压缩与量化、端侧推理框架、隐私计算、个人助理硬件。",
+      "beginnerOpportunity": "用Ollama在个人电脑跑7B模型，做一个离线垂直助手；学习量化、蒸馏和长文档分段，把本地模型封装成可分享的小工具。"
     },
     {
-      "title": "04. 具身智能世界动作模型",
+      "title": "03. Agentic工作流与CLI入口",
+      "horizon": "3–12 个月",
+      "heatScore": 89,
+      "relatedNews": [
+        "Dify登GitHub热榜：一站式Agentic工作流与RAG平台",
+        "GitHub热榜：Hermes-agent以“与你一起成长的Agent”获26.8万星",
+        "AI CLI工具社区日报：Claude Code、Codex、Gemini CLI等七工具竞速"
+      ],
+      "coreLogic": "Agent正从单点问答进入可编排、可观测、可计费的工作流阶段。CLI负责接入真实工程环境，Dify/Hermes类平台负责记忆、工具与流程编排，竞争焦点转向权限控制、长任务执行和交付结果验证。",
+      "beneficiaries": "Agent框架、RAG与向量数据库、可观测性、CI/CD、企业系统集成与行业工作流模板。",
+      "beginnerOpportunity": "用Dify或Langflow把一个重复工作流做成模板，例如“资料整理—摘要—审核—发布”；再用AI CLI在真实仓库中练习“先计划、后小步执行”。"
+    },
+    {
+      "title": "04. 后量子密码与AI安全合规",
       "horizon": "6–18 个月",
       "heatScore": 86,
       "relatedNews": [
-        "Contact-WAM 10.5B世界动作模型",
-        "OmAI融资押注端侧物理AI"
+        "NSA与前沿实验室、云巨头发布最高警报：立即迁移后量子密码"
       ],
-      "coreLogic": "世界模型从预测图像走向联合建模3D几何、触觉和动作，端侧多模态又降低物理场景延迟；机器人操作正从演示走向可泛化的接触丰富任务。",
-      "beneficiaries": "机器人本体、触觉传感器、3D视觉、仿真与数据采集、边缘AI芯片。",
-      "beginnerOpportunity": "在仿真环境跑开源VLA/世界模型抓取Demo，或学习采集带触觉/3D标注的小数据集，切入具身智能数据侧。"
+      "coreLogic": "量子计算时间表与AI加速攻击面叠加，使传统公钥体系面临“先收集、后解密”风险。前沿实验室与云厂商联合推动PQC迁移，将带动加密资产盘点、密钥管理升级、协议兼容与合规审计的一整套需求。",
+      "beneficiaries": "PQC算法与密码库、密钥管理、云安全、芯片安全模块、合规咨询与安全审计。",
+      "beginnerOpportunity": "学习PQC迁移清单，帮中小企业做一次加密资产盘点；从网站证书、API密钥、数据备份三条线整理迁移优先级，形成可交付检查表。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "toolName": "Ollama 本地模型",
+      "toolName": "Dify知识库问答工作流",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "想体验开源大模型但不想付费、数据不能出本地。",
-      "analogy": "像在自家电脑装一台离线豆浆机，想喝就磨。",
-      "promptLabel": "一键复制 · 本地模型安装命令",
-      "copyText": "curl -fsSL https://ollama.com/install.sh | sh\nollama run qwen2.5:7b\n# 然后直接输入：用三句话解释什么是世界模型",
+      "problem": "把散落的PDF、网页和文档变成可问答的AI应用。",
+      "analogy": "像把资料放进一个会回答问题的抽屉，问一句就自动翻到相关页。",
+      "promptLabel": "一键复制 · 知识库助手Prompt",
+      "copyText": "你是我的企业知识库助手。请严格依据我上传的资料回答，不要编造。\n回答格式：\n1. 结论（不超过3句）\n2. 依据（引用资料中的原文片段）\n3. 如果资料不足，请直接说“资料中没有足够信息”，并列出还需要补充的资料。\n用户问题：{{query}}",
       "steps": [
-        "打开终端执行安装命令（Windows可用官方安装包）",
-        "运行ollama run qwen2.5:7b下载并启动模型",
-        "输入一个业务问题，观察本地推理速度与显存占用"
+        "在Dify创建“知识库问答”应用，上传3份你最常用的资料。",
+        "把上方Prompt粘贴到系统提示词/编排节点，设置检索返回3段。",
+        "用5个真实问题测试，检查引用是否准确后发布分享链接。"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4588"
+      "link": "https://github.com/langgenius/dify"
     },
     {
       "id": "w2",
-      "toolName": "Gemini 4 Live 实时语音/主动视频",
+      "toolName": "Hermes-agent长期任务助理",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "想体验低延迟语音+摄像头实时理解，但不知道从哪开始。",
-      "analogy": "像给手机装一个能边看边聊的随身导览员。",
-      "promptLabel": "一键复制 · 实时视频分析Prompt",
-      "copyText": "请用中文实时描述我摄像头画面中的主要物体，并在发现刀具、火焰或无人看管的行李时立即提醒我。每次提醒不超过20字，并说明风险等级。",
+      "problem": "让Agent记住目标、拆解任务并持续跟进。",
+      "analogy": "像给数字助理一张任务看板，它会自己写待办、查资料、回报进度。",
+      "promptLabel": "一键复制 · 任务拆解模板",
+      "copyText": "你是我的长期任务助理。我的目标是：{{目标}}。请按以下格式输出：\n1. 目标复述与成功标准\n2. 本周可完成的3个子任务（按优先级排序）\n3. 每个子任务需要的工具/资料\n4. 今天就能开始的第一个动作\n5. 风险与检查点\n要求：不要一次给太多任务；每完成一步，提醒我回填结果并更新下一步。",
       "steps": [
-        "在Gemini App或开发者Live API中开启摄像头/屏幕共享",
-        "粘贴上面的Prompt并开始实时对话",
-        "测试3个场景：桌面物品、门口画面、屏幕文字，记录延迟和误报"
-      ],
-      "link": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
-    },
-    {
-      "id": "w3",
-      "toolName": "hermes-agent 个人成长型Agent",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "普通聊天机器人记不住你的偏好，每次都要重复交代。",
-      "analogy": "像一位会把你的口味写进小本本的长期助理。",
-      "promptLabel": "一键复制 · 长期偏好记忆模板",
-      "copyText": "你是我长期协作的AI助理。请记住以下偏好并写入记忆：1）回答先给结论，再给理由；2）默认使用中文；3）代码优先Python；4）每次任务结束后，把新学到的偏好追加到MEMORY.md。现在请复述你记住的偏好，并问我一个澄清问题。",
-      "steps": [
-        "按README克隆并配置hermes-agent的模型API Key",
-        "把上面的Prompt发给Agent，确认它复述偏好",
-        "完成一个小任务后检查MEMORY.md是否新增记录"
+        "打开Hermes-agent仓库，按README跑通最小示例或在线体验。",
+        "把上方模板中的{{目标}}替换成你的真实目标并发送。",
+        "每天回填完成情况，让Agent更新任务看板与下一步。"
       ],
       "link": "https://github.com/NousResearch/hermes-agent"
     },
     {
-      "id": "w4",
-      "toolName": "Freehand式“少预设”Agent实验",
+      "id": "w3",
+      "toolName": "AI CLI代码库助手（Claude Code/Codex/Gemini CLI）",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "固定工作流和工具提示可能限制强模型，想测试放开限制是否更好。",
-      "analogy": "像给实习生只给目标、不给死板SOP，看他能否自己找工具。",
-      "promptLabel": "一键复制 · 模型自选工具实验Prompt",
-      "copyText": "请在不使用固定步骤提示的情况下，独立完成：读取当前目录的example.csv，统计每列缺失值，并输出Markdown报告。执行前先列出你计划使用的工具及原因；执行中如遇错误，自行选择替代工具；最后给出成功率与耗时自评。",
+      "problem": "让AI先读懂整个仓库，再给出可执行的小步修改计划。",
+      "analogy": "像请一位会读整个项目文档的工程师，先出施工图再动螺丝刀。",
+      "promptLabel": "一键复制 · 仓库改动计划Prompt",
+      "copyText": "请先只读浏览当前仓库，不要修改文件。输出：\n1. 项目用途与技术栈（引用关键文件）\n2. 当前最值得修的1个小问题及证据\n3. 改动计划（最多3个文件，按顺序）\n4. 验证命令（测试/构建）\n5. 风险与回滚方案\n等我确认后再执行。",
       "steps": [
-        "准备一个含缺失值的example.csv",
-        "把Prompt分别发给“固定流程”和“自由工具”两种Agent配置",
-        "对比成功率、步数、耗时和成本，记录差异"
+        "安装并启动任一AI CLI工具，在项目根目录进入只读模式。",
+        "粘贴上方Prompt，让它输出改动计划而不是直接改代码。",
+        "确认计划后只允许改一个小模块，并运行它给出的验证命令。"
       ],
-      "link": "https://arxiv.org/abs/2612.02442v1"
+      "link": "https://github.com/duanyytop/agents-radar/issues/4604"
+    },
+    {
+      "id": "w4",
+      "toolName": "Ollama本地模型",
+      "tag": "零门槛 · 5分钟上手",
+      "problem": "在个人电脑上离线跑开源模型，保护隐私、降低试用成本。",
+      "analogy": "像把一个小型AI厨房搬回家，断网也能做几道拿手菜。",
+      "promptLabel": "一键复制 · 本地安装与运行命令",
+      "copyText": "# macOS/Linux 安装并运行一个7B级开源模型\ncurl -fsSL https://ollama.com/install.sh | sh\nollama run qwen2.5:7b\n# 进入对话后可直接输入：\n请用三点总结这段文字，并给出一个可执行建议：{{粘贴你的文字}}",
+      "steps": [
+        "复制上方安装命令，在终端执行并等待Ollama启动。",
+        "运行ollama run qwen2.5:7b，首次会自动下载模型。",
+        "粘贴一段你的工作文字，让模型总结并给建议，观察本地推理速度。"
+      ],
+      "link": "https://github.com/duanyytop/agents-radar/issues/4606"
     }
   ]
 }
