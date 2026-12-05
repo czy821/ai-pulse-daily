@@ -1,327 +1,349 @@
 {
-  "editionDate": "2026-12-05",
+  "editionDate": "2026-12-06",
   "editorialTakeaways": [
     {
-      "label": "Agent进入组织流程",
-      "text": "今日豆包把AI同事放进通讯录和审批流，Cognition/Baseten估值与hermes-agent热榜同向验证：Agent竞争已从“会不会聊”转向“有没有组织身份、权限、记忆和可审计交付”。企业采购将更看重流程嵌入而非模型参数。"
+      "label": "主线一：效率优先",
+      "text": "今日多条新闻共同指向“用更少算力做更强推理”：DeepSeek 用 4 张 GPU 跑 8 轮循环、MiniCPM5 以 2.5B 激活参数在手机跑奥数、WDDQ 把世界模型训练压到 50 GPU 小时，而 Anthropic 公开的 Claude loss 曲线显示实际算力低于外界预期。算力军备竞赛叙事正在被结构创新与效率优化校准。"
     },
     {
-      "label": "算力与模型生态再分层",
-      "text": "台积电追加1000亿美元扩产、Grok Build重获GPT-6接入、RadarAI开源推理栈对比共同说明：上层多模型互操作与下层算力供给正在同时重构。开发者的机会在模型路由、成本优化和垂直Agent，而非重复造基础模型。"
+      "label": "主线二：Agent 操作系统化与科学发现",
+      "text": "一边是 OpenClaw 生态单日 500 Issue/500 PR、hermes-agent 登顶 Trending，Agent 正从工具变为可积累经验、带权限与插件的运行时层；另一边是 OpenAI 宣称证伪四维光滑庞加莱猜想、IPE 从视频反推物理参数，AI 正从“辅助计算”走向“提出反例与理解物理世界”。能力边界扩张与安全治理必须同步。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "豆包工作AI同事来了：进通讯录、走审批，团队共用",
+      "title": "DeepSeek 把循环结构塞进 Transformer 编码器：4 张 GPU 循环 8 轮",
       "source": "机器之心/量子位",
-      "category": "企业Agent/协同办公",
+      "category": "模型架构",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-04",
+      "publishedAt": "2026-12-05",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/514978.html",
-      "summary": "量子位报道，豆包推出可进入团队通讯录、参与审批流的“工作AI同事”，强调全组共用一个AI同事的协同形态。与个人聊天机器人不同，它被放进组织身份和业务流程中，能承接跨成员任务与审批协作。这显示企业Agent正从单点问答走向可管理、可审计的团队级数字同事。",
-      "englishSummary": "Doubao launched a team-level 'AI colleague' that can join corporate directories and participate in approval workflows. The move signals a shift from personal chatbots to managed enterprise agents with organizational identity and process permissions. It could reshape collaboration suites and workflow automation.",
-      "problemSolved": "团队重复问答、跨成员任务交接和审批流转缺乏统一AI入口",
-      "beginnerAnalogy": "像给团队通讯录加了一位记得所有SOP、还能跑审批的实习生",
+      "url": "https://www.qbitai.com/2026/12/515552.html",
+      "summary": "量子位报道，DeepSeek 团队将循环机制嵌入 Transformer 编码器，在仅 4 张 GPU 的条件下实现 8 轮循环计算，探索“用更深计算换更小参数”的路线。文章追问循环放进编码器是否真的更有用，涉及循环层数、参数效率与推理成本之间的权衡，为低算力条件下的模型扩容提供了新思路。",
+      "englishSummary": "DeepSeek researchers modified a Transformer encoder to support recurrent looping, running eight iterations on just four GPUs. The work probes whether recurrence inside the encoder delivers real gains over simply scaling parameters, offering a low-compute path to deeper reasoning.",
+      "problemSolved": "在算力受限时，如何用循环计算提升模型能力，而不是一味堆参数。",
+      "beginnerAnalogy": "像让一个学生把同一道题反复做八遍、每遍都修正思路，而不是请八个学生各做一遍。",
       "beginnerSteps": [
-        "第1步：在豆包/企业协作平台创建团队AI同事并拉入部门通讯录",
-        "第2步：把报销、请假、采购等SOP导入AI同事的人设或知识库",
-        "第3步：用一个真实审批流程试跑，人工核对后再开放给全组"
+        "打开量子位原文，先看懂循环编码器的结构图和数据流。",
+        "在 GitHub 或 Hugging Face 找同类 recurrent-depth 开源实现，跑通小模型 demo。",
+        "用同一份数据对比“循环 1 轮 vs 8 轮”的 loss 与推理耗时，记录性价比拐点。"
       ],
-      "industryImpact": "企业软件入口重构，协同办公、审批与低代码、Agent权限管理受益"
+      "industryImpact": "若路线成立，将降低大模型训练与推理的 GPU 门槛，利好端侧、边缘计算与中小团队，也会推动“计算深度可调”的新型架构竞争。"
     },
     {
       "id": "n2",
-      "title": "奥特曼马斯克握手言和：Grok Build重获全系GPT-6接入",
+      "title": "Anthropic 公开 Claude 历代预训练 loss 曲线：实际算力低于外界预期",
       "source": "机器之心/量子位",
-      "category": "模型生态/跨厂商互操作",
+      "category": "训练透明度",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-04",
+      "publishedAt": "2026-12-05",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/515018.html",
-      "summary": "量子位报道，奥特曼与马斯克公开握手言和，xAI的Grok Build重新获得全系GPT-6接入能力。此前双方在模型生态上多有对峙，此次互通意味着开发者可能在同一个构建环境中调用跨厂商模型。头部公司从封闭对抗转向有限互操作，将影响多模型编排与API市场竞争。",
-      "englishSummary": "OpenAI's Sam Altman and Elon Musk publicly reconciled, and xAI's Grok Build regained access to the full GPT-6 family. The interoperability could let developers mix models from rival vendors inside one build environment. It points to a more modular model ecosystem and stronger demand for routing layers.",
-      "problemSolved": "开发者被单一模型生态锁定、跨厂商模型切换成本高",
-      "beginnerAnalogy": "像安卓手机突然能原生装iOS应用，用户不必二选一",
+      "url": "https://www.qbitai.com/2026/12/515539.html",
+      "summary": "Anthropic 首次系统披露 Claude 系列模型的预训练 loss 曲线，显示其实际消耗算力低于外界普遍估算。此举被视为对“算力军备竞赛”叙事的一次校准，也为研究社区提供了难得的工业级 scaling law 参照。结合 OpenAI、MAI 此前的类似披露，头部实验室正形成“有限透明”的竞争新常态。",
+      "englishSummary": "Anthropic has published pretraining loss curves for successive Claude models, indicating its compute spend was lower than many outside estimates. The disclosure, following similar moves by OpenAI and MAI, gives researchers rare industrial-scale scaling-law reference points.",
+      "problemSolved": "外界对头部模型训练成本与 scaling law 的猜测缺乏实证，公开曲线提供了校准基准。",
+      "beginnerAnalogy": "像餐厅第一次公开后厨的用油量和火候曲线，让外面的人知道“米其林”不是全靠猛火。",
       "beginnerSteps": [
-        "第1步：在Grok Build新建项目并检查可用GPT-6模型列表",
-        "第2步：用同一提示词对比Grok与GPT-6的输出差异",
-        "第3步：把稳定任务路由到成本更低的模型，并保留强模型回退"
+        "对照阅读量子位与 AINews 的报道，记下两家对算力口径的差异。",
+        "下载公开曲线图，和自己小模型的 loss 曲线做形状对比。",
+        "用 Chinchilla 类公式粗算自己的算力最优配比，形成一页实验笔记。"
       ],
-      "industryImpact": "多模型路由、模型网关与API聚合层价值上升"
+      "industryImpact": "推动训练透明度成为行业标准，利于监管沟通与投资理性化，也可能压低对“无限算力”的估值溢价。"
     },
     {
       "id": "n3",
-      "title": "Cognition估值780亿美元、Baseten 300亿美元：Bots热潮推高Agent与推理基建",
-      "source": "AI News / The Batch",
-      "category": "Coding Agent/推理基础设施",
-      "readMinutes": 3,
+      "title": "OpenAI 宣称证伪四维光滑庞加莱猜想，数学界等待形式化验证",
+      "source": "机器之心/量子位",
+      "category": "AI for Science",
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-04",
-      "quickPick": true,
-      "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
-      "summary": "Latent Space的AINews称，Cognition在Bots热潮中估值达780亿美元，推理服务商Baseten估值达300亿美元，相关融资/交易规模超过60亿美元。Cognition是Devin背后的公司，Baseten提供模型推理基础设施。资本正同时押注Coding Agent与推理算力，说明Agent落地和低成本推理成为AI商业化的两条主线。",
-      "englishSummary": "AINews reports Cognition, the company behind Devin, reached a $78B valuation while inference provider Baseten hit $30B, with more than $6B involved. The capital is flowing into both coding agents and inference infrastructure. This underscores that agent adoption and cheap inference are now twin commercialization engines.",
-      "problemSolved": "Coding Agent规模化落地受推理成本与部署效率制约",
-      "beginnerAnalogy": "像外卖平台同时被资本看好：既押注送餐机器人，也押注中央厨房",
+      "publishedAt": "2026-12-05",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/515507.html",
+      "summary": "量子位报道，OpenAI 宣布通过两条技术路线寻找四维光滑庞加莱猜想的反例，宣称已证伪该猜想。若经数学界同行验证成立，将是 AI 辅助数学研究的标志性事件。报道强调目前仍属“宣称”阶段，需要形式化验证与专家复核，但已显示大模型在构造反例、搜索证明空间上的潜力。",
+      "englishSummary": "OpenAI claims to have disproved the smooth four-dimensional Poincaré conjecture, using two technical routes to search for counterexamples. The result still awaits peer review and formal verification, but marks a notable step for AI-assisted mathematical discovery.",
+      "problemSolved": "高维拓扑中的反例极难人工构造，AI 可以大规模搜索证明空间。",
+      "beginnerAnalogy": "像用金属探测器在沙滩上扫一遍，找出人类肉眼漏掉的那枚硬币。",
       "beginnerSteps": [
-        "第1步：选一个重复编码任务让Coding Agent试跑并记录耗时",
-        "第2步：统计token成本与人工返工次数，算出真实ROI",
-        "第3步：用Baseten类推理服务做小流量压测，观察延迟与费用"
+        "读原文，先弄清“光滑”“四维”“反例”三个关键词的含义。",
+        "关注 Lean/mathlib 社区是否出现形式化验证版本。",
+        "让 AI 助手复述证明思路，并列出待验证的关键引理清单。"
       ],
-      "industryImpact": "Agent应用层与推理基础设施估值锚上移，云推理需求增强"
+      "industryImpact": "AI for Science 从“辅助计算”走向“提出猜想/反例”，将改变数学、理论物理的研究范式与科研资助逻辑。"
     },
     {
       "id": "n4",
-      "title": "台积电亚利桑那厂再追加1000亿美元：AI芯片需求外溢上游",
-      "source": "AI News / The Batch",
-      "category": "半导体/算力供应链",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-04",
-      "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
-      "summary": "TechCrunch报道，台积电宣布在亚利桑那工厂再追加1000亿美元投资，理由是市场对芯片的需求持续旺盛。此前该厂已承载先进制程扩产计划，此次加码将进一步抬升美国本土晶圆制造与先进封装产能。AI训练和推理需求外溢到上游，设备、材料与HBM供应链同步受益。",
-      "englishSummary": "TSMC is adding another $100B to its Arizona fab, citing surging chip demand. The expansion deepens U.S.-based advanced manufacturing capacity and signals that AI demand is spilling into upstream supply chains. Equipment, materials, and HBM suppliers stand to benefit.",
-      "problemSolved": "AI芯片需求激增与本土先进产能不足的矛盾",
-      "beginnerAnalogy": "像全城突然排队买奶茶，头部品牌直接再建一座中央工厂",
+      "title": "奥数金牌进入 15B 模型时代：MiniCPM5 手机就能跑",
+      "source": "机器之心/量子位",
+      "category": "端侧推理",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-05",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/515458.html",
+      "summary": "量子位报道，国产开源模型 MiniCPM5-15B-A2.5B 在奥数级数学推理上达到金牌水平，且激活参数仅 2.5B，可在手机端运行。该模型采用稀疏激活思路，在保持小体积的同时强化长链条推理，标志着“强推理”正从云端大模型向端侧小模型下沉。",
+      "englishSummary": "The open-source MiniCPM5-15B-A2.5B claims gold-medal-level olympiad math reasoning while activating only 2.5B parameters, small enough to run on a phone. It signals that high-end reasoning is moving from cloud giants to on-device small models.",
+      "problemSolved": "强推理模型体积大、依赖云端，端侧难以部署。",
+      "beginnerAnalogy": "把一位奥数教练装进手机，不用每次都打电话到总部。",
       "beginnerSteps": [
-        "第1步：关注台积电亚利桑那厂投产时间表与产能爬坡节奏",
-        "第2步：梳理半导体设备、材料、先进封装与HBM供应商清单",
-        "第3步：用后续财报和订单新闻验证扩产是否兑现"
+        "在 Hugging Face 或 ModelScope 搜索 MiniCPM5-15B-A2.5B，打开模型卡与在线 Demo。",
+        "用手机或本地电脑跑一道奥数题，观察是否支持分步推理。",
+        "对比开启/关闭思维链时的答题正确率与延迟，记录端侧体验。"
       ],
-      "industryImpact": "半导体设备材料、先进封装、HBM与云算力成本受牵动"
+      "industryImpact": "加速端侧 AI 与隐私计算，利好手机、PC、教育硬件，也会压缩纯云端推理 API 的溢价空间。"
     },
     {
       "id": "n5",
-      "title": "RadarAI开源AI基础设施周报：六大推理项目横向对比",
-      "source": "RadarAI",
-      "category": "开源推理栈/模型网关",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-03",
+      "title": "OpenAI 与 Anthropic 联合表态：新发现的密码学漏洞“并非即刻威胁”",
+      "source": "AI News / The Batch",
+      "category": "AI 安全",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
+      "publishedAt": "2026-12-05",
       "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4606",
-      "summary": "RadarAI发布2026-12-04 AI基础设施摘要，覆盖vLLM、SGLang、llama.cpp、Ollama、LiteLLM与Unsloth六个开源项目，并给出跨项目生态对比。内容涉及推理服务、本地部署、模型网关与微调工具。摘要显示开源推理栈正从单点工具走向可组合的生产级方案，开发者可按场景拼装。",
-      "englishSummary": "RadarAI's 2026-12-04 infrastructure digest compares vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth. It covers inference serving, local deployment, model gateways, and fine-tuning. The takeaway is that open-source inference is becoming a composable production stack rather than isolated tools.",
-      "problemSolved": "开源推理工具分散、选型与组合成本高",
-      "beginnerAnalogy": "像一份“AI后厨设备比价表”，告诉你烤箱、冰箱、料理机怎么搭配",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "summary": "TechCrunch 报道，一项新研究引发美国联邦安全机构警觉，OpenAI 与 Anthropic 发布联合声明，称相关密码学漏洞“并非即刻威胁”。两家公司同时呼吁行业协作评估风险。事件凸显大模型被用于密码分析后，AI 安全与国家安全议题正加速交织。",
+      "englishSummary": "OpenAI and Anthropic issued a joint statement saying newly surfaced cryptographic vulnerabilities are 'not an immediate threat,' after research reportedly alarmed federal security agencies. The episode highlights the growing intersection of AI capability, cryptography, and national security.",
+      "problemSolved": "在 AI 加速密码分析的背景下，需要权威方快速定级风险、避免市场恐慌。",
+      "beginnerAnalogy": "锁匠发现了一种新的开锁技巧，厂家先说“暂时不用换锁”，但已经开始研究新锁芯。",
       "beginnerSteps": [
-        "第1步：打开RadarAI摘要目录，浏览六个项目的定位",
-        "第2步：按本地部署、云端推理、微调三类勾选你需要的工具",
-        "第3步：用最小Demo串起Ollama+LiteLLM，跑通一次模型路由"
+        "阅读联合声明原文与技术报告摘要，区分“理论漏洞”和“可利用攻击”。",
+        "盘点自己业务中依赖的加密协议版本与证书有效期。",
+        "关注 NIST 与厂商补丁公告，制定升级窗口和回滚预案。"
       ],
-      "industryImpact": "开源推理栈标准化，降低企业私有化部署门槛"
+      "industryImpact": "AI 驱动的密码分析将推动后量子加密迁移提速，安全合规支出上升，AI 安全评估或成监管前置环节。"
     },
     {
       "id": "n6",
-      "title": "Hermes Agent登GitHub热榜：主打“与你共同成长”的开源Agent",
-      "source": "GitHub Trending",
-      "category": "开源Agent框架/长期记忆",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-04",
-      "quickPick": true,
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "GitHub Trending显示，NousResearch/hermes-agent以“与你共同成长的Agent”为定位登上热榜，榜单星标约26.8万。项目强调Agent可随使用积累能力，而非一次性工具。结合今日企业AI同事与经验知识论文，开源社区正把长期记忆、技能沉淀和个性化配置作为Agent框架的核心卖点。",
-      "englishSummary": "NousResearch/hermes-agent, positioned as 'the agent that grows with you,' is trending on GitHub with roughly 268k stars. The project highlights accumulating capabilities and long-term memory rather than one-off tool use. It reinforces the open-source agent race around memory and skill growth.",
-      "problemSolved": "通用Agent缺少长期记忆与随使用成长的能力",
-      "beginnerAnalogy": "像一位会把你教过的事记进笔记本、越用越顺手的助理",
+      "title": "YouTube 停止向“完全 AI 生成”音乐支付订阅分成",
+      "source": "AI News / The Batch",
+      "category": "内容生态",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-05",
+      "quickPick": false,
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "summary": "TechCrunch 报道，YouTube 宣布将“完全由 AI 生成”的音轨排除在订阅分成之外，但未采取下架或完全取消变现的措施。平台试图在鼓励 AI 创作与保护人类创作者收益之间划界。此举可能成为流媒体平台治理 AI 内容分成的模板，影响音乐、有声书与短视频配乐生态。",
+      "englishSummary": "YouTube will exclude 'fully AI-generated' tracks from subscription revenue payouts, though it stopped short of removing or fully demonetizing them. The move tries to draw a line between AI-assisted and AI-only creation, and could become a template for platform payout policies.",
+      "problemSolved": "纯 AI 批量生成内容稀释人类创作者分成，平台需要可执行的边界规则。",
+      "beginnerAnalogy": "自助餐厅规定“机器人炒的菜不能算厨师业绩”，但也没有把菜倒掉。",
       "beginnerSteps": [
-        "第1步：打开Hermes Agent仓库阅读README与最小示例",
-        "第2步：本地克隆并按说明跑通一个简单任务",
-        "第3步：建立“经验卡”目录，每周把新任务复盘写进去"
+        "检查自己频道或曲库中是否有纯 AI 生成音轨。",
+        "保留人类创作过程证据，如工程文件、录音和修改记录。",
+        "在 YouTube 工作室查看分成政策更新，并调整发布与署名策略。"
       ],
-      "industryImpact": "开源Agent框架竞争转向记忆、技能生态与个性化"
+      "industryImpact": "平台分成规则将向“人类参与度”倾斜，催生 AI 内容溯源与创作过程存证工具，纯 AI 内容农场的商业模式受到挤压。"
     },
     {
       "id": "n7",
-      "title": "IPE逆向物理引擎：从视频直接反推像素级物理属性",
-      "source": "Hugging Face",
-      "category": "视频世界模型/物理感知",
+      "title": "OpenClaw 生态单日 500 Issue、500 PR：Agent 框架进入“操作系统化”竞争",
+      "source": "RadarAI",
+      "category": "Agent 生态",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-02",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.06280",
-      "summary": "Hugging Face论文提出IPE（逆向物理引擎），一个前馈网络，可直接从真实视频中恢复像素对齐的运动物理属性稠密图，而无需为每个场景拟合模拟器。方法用贝叶斯融合在共享潜空间估计逐像素属性。它将视频理解从“看起来像”推进到“按物理规律动”，可用于仿真、机器人与影视特效。",
-      "englishSummary": "Hugging Face paper IPE introduces a feed-forward inverse physics engine that recovers pixel-aligned physical property maps directly from real videos. It avoids fitting a simulator per scene by using Bayesian fusion in a shared latent space. The work could improve video world models, robotics simulation, and VFX.",
-      "problemSolved": "从视频反推物理参数需逐场景拟合模拟器、成本高",
-      "beginnerAnalogy": "像看一段台球视频就能反推出每颗球的重量、摩擦和弹性",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-05",
+      "quickPick": true,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4623",
+      "summary": "RadarAI 的 OpenClaw 生态日报显示，单日 Issue 与 PR 各达 500 条，覆盖 OpenClaw、Hermes Agent、IronClaw、QwenPaw、ZeroClaw 五个项目。Agent 框架正从单点工具演化为带插件、权限与多 Agent 协作的“操作系统层”。生态活跃度表明开发者正围绕开放 Agent 运行时形成新的协作网络。",
+      "englishSummary": "RadarAI's OpenClaw ecosystem digest logged 500 issues and 500 PRs in a single day across five projects including OpenClaw, Hermes Agent, and QwenPaw. The activity shows agent frameworks evolving from single tools into an operating-system-like layer with plugins, permissions, and multi-agent collaboration.",
+      "problemSolved": "单一 Agent 工具难以管理权限、插件与多 Agent 协作，生态需要统一运行时。",
+      "beginnerAnalogy": "从各自造小家电，到开始制定插座标准与物业规则。",
       "beginnerSteps": [
-        "第1步：阅读论文摘要与演示视频，理解输入输出",
-        "第2步：选一段简单运动视频，整理物体与运动观测",
-        "第3步：关注作者代码发布，用短视频做定性验证并与真实参数对照"
+        "打开 digest，挑一个与自己场景最接近的子项目。",
+        "按 README 跑通最小 Agent 示例，记录安装踩坑点。",
+        "在 Issue 区提一个真实使用问题，观察社区响应速度与维护活跃度。"
       ],
-      "industryImpact": "视频世界模型、具身智能仿真与影视特效获得新工具"
+      "industryImpact": "Agent 运行时可能成为下一个平台级入口，围绕权限、计费、审计的中间件将兴起。"
     },
     {
       "id": "n8",
-      "title": "语言模型如何把任务轨迹变成可复用经验知识",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "Agent记忆/持续学习",
-      "readMinutes": 3,
+      "title": "hermes-agent 登顶 GitHub Trending：主打“会随你成长”的 Agent",
+      "source": "GitHub Trending",
+      "category": "开源 Agent",
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-03",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.06319v1",
-      "summary": "arXiv论文研究“经验知识学习”：让语言模型把先前任务轨迹转化为可复用的自由文本知识，以提升后续任务表现。作者指出，仅有记忆工具或工作流不够，模型常记录任务细节而无法抽象出可迁移规则。该工作为Agent长期记忆、经验沉淀和持续学习提供了可评估的问题框架。",
-      "englishSummary": "An arXiv paper studies experiential knowledge accumulation, converting prior task trajectories into reusable free-form text for later tasks. It finds memory harnesses alone are insufficient because models often record task-specific details instead of abstract rules. The framework matters for agent memory and continual learning.",
-      "problemSolved": "Agent重复踩坑、任务经验无法抽象复用",
-      "beginnerAnalogy": "像把每次做菜失败写成“少放盐、先热锅”的菜谱，而不是只记今天炒了什么",
+      "publishedAt": "2026-12-05",
+      "quickPick": false,
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "NousResearch 的 hermes-agent 以“The agent that grows with you”为口号登上 GitHub Trending，星标数达 26.8 万。项目强调 Agent 可随使用积累经验、扩展能力，而非固定工作流。其热度反映开发者对“可进化个人 Agent”的高度期待，也呼应了学术界关于经验知识积累的研究方向。",
+      "englishSummary": "NousResearch's hermes-agent topped GitHub Trending with 268k stars, pitching an agent that 'grows with you' by accumulating experience rather than following fixed workflows. The traction reflects strong developer appetite for evolvable personal agents.",
+      "problemSolved": "固定工作流 Agent 无法从历史任务中学习，重复劳动多。",
+      "beginnerAnalogy": "不是买一台固定功能的洗衣机，而是请一个越用越懂你习惯的管家。",
       "beginnerSteps": [
-        "第1步：从你的AI对话历史中挑出3条同类任务",
-        "第2步：让模型抽取可复用规则并合并去重",
-        "第3步：在新任务前把经验卡注入提示词，对比效果变化"
+        "克隆仓库并按 README 安装依赖。",
+        "用一件重复性任务（如整理周报）跑第一轮。",
+        "查看它是否生成可复用的经验文件，并手动修订一条规则。"
       ],
-      "industryImpact": "Agent记忆层与经验库成为企业AI新中间件"
+      "industryImpact": "“经验积累型 Agent”将推动个人知识管理与自动化办公，记忆层与技能市场或成新赛道。"
     },
     {
       "id": "n9",
-      "title": "WDDQ：不到50 GPU小时从零训练Minecraft视频世界模型",
+      "title": "IPE 逆物理引擎：从一段视频反推质量、摩擦与弹性",
+      "source": "Hugging Face",
+      "category": "物理仿真",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-02",
+      "quickPick": true,
+      "url": "https://huggingface.co/papers/2612.06280",
+      "summary": "Hugging Face 论文提出 IPE（Inverse Physics Engine），一个前馈网络，可直接从真实视频中恢复像素级对齐的物理属性稠密图，无需为每个场景拟合模拟器。方法通过贝叶斯融合在共享潜空间中估计质量、摩擦等运动控制属性。若成熟，将大幅降低物理仿真与机器人训练的数据门槛。",
+      "englishSummary": "The IPE paper introduces a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos, without fitting a simulator per scene. It uses Bayesian fusion in a shared latent space and could lower the data barrier for physics simulation and robotics.",
+      "problemSolved": "传统物理参数估计需要逐场景拟合模拟器，成本高、不可扩展。",
+      "beginnerAnalogy": "看一遍台球视频，就能猜出每颗球的重量和桌布摩擦力。",
+      "beginnerSteps": [
+        "在 Hugging Face Papers 阅读摘要与示意图。",
+        "找作者发布的 demo 或代码，输入一段手机拍摄的碰撞视频。",
+        "对比预测的摩擦系数与真实材质的常识值，记录偏差。"
+      ],
+      "industryImpact": "为具身智能、数字孪生、影视特效提供低成本物理参数标注，加速 sim-to-real。"
+    },
+    {
+      "id": "n10",
+      "title": "50 GPU 小时从零训练视频扩散世界模型：WDDQ 配方降低研究门槛",
       "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "世界模型/训练效率",
+      "category": "世界模型",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-03",
-      "quickPick": true,
+      "quickPick": false,
       "url": "https://arxiv.org/abs/2612.06312v1",
-      "summary": "arXiv论文提出WDDQ，一种面向Minecraft世界模型的高效训练配方，可从零训练表达力较强的自回归视频扩散世界模型，成本低于50 GPU小时。此前视频扩散世界模型训练昂贵，开源研究多停留在微调或推理技巧。该工作降低了世界模型研究门槛，让中小团队也能做动态环境模拟实验。",
-      "englishSummary": "arXiv paper WDDQ presents a computationally efficient recipe to train an expressive video diffusion world model for Minecraft from scratch in under 50 GPU hours. It lowers the barrier for open research beyond fine-tuning and inference tricks. The work could democratize world-model experiments for games, robotics, and simulation.",
-      "problemSolved": "视频扩散世界模型训练成本高，开源研究难以从零训练",
-      "beginnerAnalogy": "像把“造一台模拟城市”从需要一整支工程队，降到几个人一周就能搭出沙盘",
+      "summary": "arXiv 论文提出 WDDQ，一种面向 Minecraft 的计算高效世界模型训练配方，可在不到 50 GPU 小时内从零训练出表现力较强的自回归视频扩散世界模型。此前此类模型训练成本极高，开源研究多停留在微调。WDDQ 降低了世界模型的研究门槛，为动态环境模拟与 Agent 训练提供可复现基线。",
+      "englishSummary": "The WDDQ paper presents a compute-efficient recipe for training an autoregressive video diffusion world model for Minecraft from scratch in under 50 GPU hours. It lowers the barrier for open-source world-model research, which previously relied on fine-tuning expensive models.",
+      "problemSolved": "视频扩散世界模型训练成本高，开源社区难以从零复现。",
+      "beginnerAnalogy": "原本要盖一整座影视城，现在用 50 小时的预算就能搭出一个可用的沙盘。",
       "beginnerSteps": [
-        "第1步：阅读论文训练配方与算力清单",
-        "第2步：在Minecraft小场景准备最小数据集",
-        "第3步：用单卡或小集群复现基线并记录损失曲线"
+        "读论文的 training recipe 与算力表，记下关键超参。",
+        "在单卡或少卡环境复现小规模 Minecraft 视频预测。",
+        "记录 loss 与生成帧质量，评估能否用于自己的 Agent 环境。"
       ],
-      "industryImpact": "世界模型研究民主化，推动游戏、机器人与仿真创新"
+      "industryImpact": "世界模型研究民主化，利好游戏 AI、具身智能仿真与低成本科研，也可能催生“世界模型即服务”。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 企业AI同事与Agent工作流",
+      "title": "01. 端侧高效推理与循环计算",
       "horizon": "3–12 个月",
       "heatScore": 94,
       "relatedNews": [
-        "豆包工作AI同事进通讯录与审批流",
-        "Hermes Agent开源成长型Agent",
-        "语言模型经验知识学习论文"
+        "DeepSeek 循环 Transformer 4 卡 8 轮",
+        "MiniCPM5 手机跑奥数金牌",
+        "Claude 预训练算力低于预期"
       ],
-      "coreLogic": "企业Agent从聊天窗口进入组织身份、审批权限和团队记忆，价值从“回答问题”转向“承接流程”；谁能管理权限、沉淀经验、审计结果，谁掌握入口。",
-      "beneficiaries": "协同办公/IM、审批与低代码、Agent运行时与记忆库、企业安全权限、RPA/流程自动化",
-      "beginnerOpportunity": "用Dify/Langflow或豆包搭一个部门SOP助手，先把报销、请假、周报三类高频问答跑通，再接入审批回执。"
+      "coreLogic": "参数效率、稀疏激活与循环深度三条路线合流，把“更强推理”从堆算力转向改结构；训练侧算力预期下修，推理侧向手机和 PC 下沉。",
+      "beneficiaries": "端侧芯片 NPU、推理框架 llama.cpp/vLLM、教育硬件、隐私计算与本地知识库。",
+      "beginnerOpportunity": "用 llama.cpp 或 Ollama 在本地部署 2B–15B 小模型，做垂直题库或文档问答，积累端侧量化与调优经验。"
     },
     {
-      "title": "02. 开源推理栈与多模型路由",
+      "title": "02. Agent 运行时与经验进化",
       "horizon": "3–12 个月",
-      "heatScore": 90,
+      "heatScore": 92,
       "relatedNews": [
-        "RadarAI开源推理六项目对比",
-        "Grok Build重获全系GPT-6",
-        "Cognition与Baseten估值飙升"
+        "OpenClaw 生态单日 500 Issue/500 PR",
+        "hermes-agent 登顶 GitHub Trending"
       ],
-      "coreLogic": "多模型长期并存，推理成本与可用性成为产品竞争力；vLLM/SGLang/Ollama负责推理，LiteLLM类网关负责路由、配额与回退，形成生产级组合栈。",
-      "beneficiaries": "推理引擎、模型网关、GPU云、私有化部署服务、AI运维监控",
-      "beginnerOpportunity": "本地装Ollama跑小模型，再用LiteLLM做统一入口；把“便宜模型先答、难问题升级”的路由规则写成配置。"
+      "coreLogic": "Agent 从固定工作流转向可积累经验、带插件与权限的多 Agent 运行时，生态开始出现“操作系统层”竞争。",
+      "beneficiaries": "Agent 框架、记忆层、权限审计、插件市场、企业自动化与个人知识管理。",
+      "beginnerOpportunity": "用 Dify 或 Langflow 搭一个可复用个人 Agent，把重复任务沉淀为技能文件，再尝试接入 hermes-agent 的经验机制。"
     },
     {
-      "title": "03. 低成本视频世界模型与物理感知",
+      "title": "03. AI for Science 与物理世界建模",
       "horizon": "6–18 个月",
-      "heatScore": 86,
+      "heatScore": 87,
       "relatedNews": [
-        "WDDQ不到50 GPU小时训练世界模型",
-        "IPE从视频反推物理属性"
+        "OpenAI 宣称证伪四维光滑庞加莱猜想",
+        "IPE 从视频反推物理参数",
+        "WDDQ 50 GPU 小时世界模型"
       ],
-      "coreLogic": "视频扩散世界模型训练成本下降，叠加从视频反演物理参数的能力，使“可交互、可预测”的仿真从大厂走向中小团队；先落地游戏/影视预演，再进入机器人和自动驾驶。",
-      "beneficiaries": "视频生成与特效、仿真引擎、机器人训练数据、GPU与云渲染",
-      "beginnerOpportunity": "用ComfyUI或开源视频模型做5秒物理场景预测，或用IPE思路整理“物体属性表”，积累世界模型数据感。"
+      "coreLogic": "AI 从“计算辅助”走向“提出反例、反演物理参数、低成本构建世界模型”，科学发现与仿真门槛同步下降。",
+      "beneficiaries": "科研 SaaS、形式化验证 Lean、仿真软件、合成数据、具身智能与游戏 AI。",
+      "beginnerOpportunity": "用多模态模型做“视频物理属性描述”练习，或跟着 WDDQ 配方在 Colab 跑小规模视频预测，理解世界模型训练闭环。"
     },
     {
-      "title": "04. AI算力供应链与先进制造",
+      "title": "04. AI 安全、密码学与内容治理",
       "horizon": "6–18 个月",
-      "heatScore": 88,
+      "heatScore": 83,
       "relatedNews": [
-        "台积电亚利桑那再投1000亿美元",
-        "Cognition与Baseten估值飙升"
+        "OpenAI/Anthropic 称密码学漏洞非即刻威胁",
+        "YouTube 停发纯 AI 音乐订阅分成"
       ],
-      "coreLogic": "Agent与推理需求把算力压力从模型层传到晶圆制造、先进封装和HBM；地缘政治促使产能本土化，资本开支周期被拉长，供应链瓶颈决定AI落地速度。",
-      "beneficiaries": "晶圆代工、半导体设备/材料、先进封装、HBM、云厂商与IDC",
-      "beginnerOpportunity": "关注台积电扩产时间表与设备材料公司订单；开发者学会估算推理成本，把算力预算写进产品模型。"
+      "coreLogic": "AI 能力外溢到密码分析与批量内容生产，监管与平台规则从“事后处置”转向“前置分级”，合规成为产品刚需。",
+      "beneficiaries": "后量子加密、内容溯源与存证、AI 审计、版权管理与平台治理工具。",
+      "beginnerOpportunity": "学习 NIST 后量子迁移清单，给个人项目做一次加密资产盘点；内容创作者保留人类创作过程证据，提前适配平台分成规则。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "toolName": "豆包工作AI同事",
+      "toolName": "MiniCPM5 端侧奥数助手",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "团队重复问答、审批流转和跨成员交接缺少统一AI入口",
-      "analogy": "像给团队通讯录加了一位记得所有SOP、还能跑审批的实习生",
-      "promptLabel": "一键复制 · 团队AI同事配置模板",
-      "copyText": "你是我们部门的AI同事。请基于以下SOP回答同事问题，并在涉及审批时输出：事项、所需材料、审批人、预计时长、风险提示。SOP：1. 报销需发票与事由；2. 请假需提前一天在系统提交；3. 采购超过5000元需两级审批。现在请把这三条整理成一张团队问答卡，并给出3个常见问题的标准回复。",
+      "problem": "想体验强推理模型，但不想买 GPU 或调 API。",
+      "analogy": "把一位奥数家教装进手机，断网也能讲题。",
+      "promptLabel": "一键复制 · 小白实操模板",
+      "copyText": "你是一位奥数教练。请用中文分三步解下面这道题：①翻译成数学语言；②给出关键引理；③写出完整证明并检查每一步。题目：______",
       "steps": [
-        "第1步：在豆包/企业协作平台创建团队AI同事并拉入部门通讯录",
-        "第2步：把上面的SOP模板粘贴到人设或知识库中",
-        "第3步：用“报销需要什么材料”试问，人工核对后再开放给全组"
+        "在 Hugging Face 或 ModelScope 搜索 MiniCPM5-15B-A2.5B，打开模型卡与在线 Demo。",
+        "把上面 Prompt 复制到对话框，填入一道初中或高中奥数题。",
+        "对比“直接问答案”和“按三步推理”的输出，记录耗时与正确率。"
       ],
-      "link": "https://www.qbitai.com/2026/12/514978.html"
+      "link": "https://www.qbitai.com/2026/12/515458.html"
     },
     {
       "id": "w2",
-      "toolName": "Hermes Agent 开源成长型助手",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "个人助手每次从零开始，无法沉淀长期经验",
-      "analogy": "像一位会把你教过的事记进笔记本、越用越顺手的助理",
-      "promptLabel": "一键复制 · Agent经验卡模板",
-      "copyText": "请把下面这段任务对话压缩成3张“经验卡”，每张包含：触发场景、可复用步骤、反例/避坑点、下次使用的提示词。要求去掉具体人名和一次性细节，只保留可迁移规则。任务对话：{{粘贴你的对话}}",
+      "toolName": "hermes-agent 成长型 Agent",
+      "tag": "零门槛 · 10分钟上手",
+      "problem": "重复性任务每次都要重新教 Agent。",
+      "analogy": "请一个越用越懂你习惯的助理，而不是每次重新培训的临时工。",
+      "promptLabel": "一键复制 · 安装命令",
+      "copyText": "git clone https://github.com/NousResearch/hermes-agent.git\ncd hermes-agent\ncat README.md",
       "steps": [
-        "第1步：打开Hermes Agent的GitHub仓库，按README跑通最小示例",
-        "第2步：把一次真实任务对话粘贴到上方模板，生成经验卡",
-        "第3步：新建对话时先注入经验卡，对比是否减少重复解释"
+        "复制命令克隆仓库，并阅读 README 的快速开始部分。",
+        "按文档安装依赖，用“整理本周工作周报”做第一个任务。",
+        "任务结束后检查它是否生成可复用经验文件，并手动修订一条规则。"
       ],
       "link": "https://github.com/NousResearch/hermes-agent"
     },
     {
       "id": "w3",
-      "toolName": "Ollama + LiteLLM 本地模型网关",
+      "toolName": "IPE 视频物理反推",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "多模型切换、API密钥和成本管理混乱",
-      "analogy": "像给家里所有电器装一个智能排插，统一开关和计费",
-      "promptLabel": "一键复制 · 模型路由配置Prompt",
-      "copyText": "你是AI基础设施助手。请为一个小团队设计Ollama+LiteLLM的模型路由方案：1）本地小模型处理摘要/分类；2）云端强模型处理复杂推理；3）给出LiteLLM配置字段示例、回退策略和成本监控指标。用表格输出。",
+      "problem": "看不懂视频里的物理参数，也不知道 AI 能否理解真实世界。",
+      "analogy": "看一遍台球视频，就能猜出球的重量和桌布摩擦力。",
+      "promptLabel": "一键复制 · 小白实操模板",
+      "copyText": "请观看或描述这段视频，列出画面中物体的以下物理属性并给出置信度：质量相对大小、摩擦感（滑/涩）、弹性（高/低）、受力方向。对每个属性说明你依据哪一帧的什么视觉线索。",
       "steps": [
-        "第1步：阅读RadarAI摘要，确认Ollama与LiteLLM的定位",
-        "第2步：本地安装Ollama并拉取一个小模型跑通对话",
-        "第3步：用上方Prompt生成路由配置草案，选一个低风险任务试跑"
+        "打开 Hugging Face Papers 的 IPE 页面，阅读摘要与示意图。",
+        "用手机拍一段 5 秒的物体碰撞或滑动视频。",
+        "把视频和上面 Prompt 发给任意多模态模型，对比它的判断与你的常识。"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4606"
+      "link": "https://huggingface.co/papers/2612.06280"
     },
     {
       "id": "w4",
-      "toolName": "经验知识卡片法（Experiential Knowledge）",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "Agent重复踩坑，任务经验散落在聊天记录里",
-      "analogy": "像把每次做菜失败写成“少放盐、先热锅”的菜谱，而不是只记今天炒了什么",
-      "promptLabel": "一键复制 · 经验蒸馏模板",
-      "copyText": "请阅读以下任务轨迹，抽象出不超过5条可复用经验。每条格式：场景｜规则｜证据｜下次提示词。禁止记录一次性细节（具体日期、人名、临时链接）。任务轨迹：{{粘贴轨迹}}",
+      "toolName": "AI 音乐分成合规自查",
+      "tag": "零门槛 · 3分钟上手",
+      "problem": "担心自己发布的 AI 音乐被平台取消分成。",
+      "analogy": "像寄快递前先看禁运清单，避免到站被拦下。",
+      "promptLabel": "一键复制 · 小白实操模板",
+      "copyText": "请帮我自查以下音乐作品是否符合“人类参与创作”的分成要求。逐项回答：①旋律/歌词是否由我本人创作或修改；②是否保留工程文件、录音或修改记录；③AI 参与的是编曲、混音还是全部生成；④建议我补充哪些创作过程证据。作品说明：______",
       "steps": [
-        "第1步：从你的AI对话历史挑3条同类任务",
-        "第2步：逐条用模板蒸馏成经验卡并合并去重",
-        "第3步：在新任务前把经验卡放入系统提示，记录效果变化"
+        "打开 YouTube 工作室的政策更新页，确认“完全 AI 生成”的定义。",
+        "用上面 Prompt 对自己的曲目做一次自查。",
+        "把工程文件、录音片段和修改记录归档到同一文件夹。"
       ],
-      "link": "https://arxiv.org/abs/2612.06319v1"
+      "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
     }
   ]
 }
