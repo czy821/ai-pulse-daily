@@ -1,348 +1,328 @@
 {
-  "editionDate": "2026-12-08",
+  "editionDate": "2026-12-09",
   "editorialTakeaways": [
     {
-      "label": "主线一 · Agent 从单点工具走向协议层",
-      "text": "英伟达、微软、OpenAI 与 Notion 联手推动「互操作上下文」标准，让不同厂商 Agent 共享技能、插件与指令；同期 Dify、Langflow 等可视化工作流平台持续霸榜 GitHub Trending，Claude Code、Codex、Gemini CLI、Qwen Code 等七款终端 Agent 高频迭代。信号很明确：竞争焦点已从「模型能不能干活」转向「Agent 之间能不能互认、能不能安全地改对整个仓库」。对开发者和企业来说，先把自己的能力封装成一份可迁移的「技能卡」，比绑定某一个平台更重要。"
+      "label": "主线一：模型竞赛转向“可交付任务”",
+      "text": "GPT-6.3/Sonnet 5.6偷跑与87美元3D生成、CoMT多模态推理、ADM电脑操作决策共同说明，竞争焦点正从榜单分数转向3D内容、视觉推理和网页任务交付；能稳定完成多步骤任务的模型与工具链将获得溢价。"
     },
     {
-      "label": "主线二 · 可信与可度量成为新战场",
-      "text": "今天的资讯里，「可验证」被反复提及：蚂蚁链开源单卡即可实时证明的零知识证明虚拟机 zkDTVM，arXiv 出现开箱即用的模型隐私审计库 PANAME，端侧 AI 把评测抬升为与算力、模型并列的「第三种产能」。另一侧，英伟达与监管机构的秘密协议传闻、Suno 重定义 AI 音乐标签、OpenAI 诉讼缠身，都说明合规与责任正在成为硬约束。结论是：AI 的下一波溢价，不在参数规模，而在「能被证明、能被审计、能被度量」。"
+      "label": "主线二：Agent商业闭环进入基础设施期",
+      "text": "Agentic Commerce让Agent自主购买API与数据，Dify与AI CLI降低编排门槛，抗量子固件与智算网络补上安全与算力底座；2027年前后，Agent支付、权限审计、用量计费与私有化部署会成为企业采购清单的必选项。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "AI 升学规划助理跑通全流程：20 万用户、覆盖 29 省招录库",
+      "title": "GPT-6.3与Sonnet 5.6双模型“偷跑”：87美元生成复杂3D",
       "source": "机器之心/量子位",
-      "category": "教育 AI",
+      "category": "前沿模型与多模态生成",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-07",
+      "publishedAt": "2026-12-08",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/515849.html",
-      "summary": "高考志愿填报正被 AI 助理重构：以覆盖 29 个省份的招录数据库为底座，串起分数定位、院校专业匹配、冲稳保梯度与填报校验全流程，官方称已服务 20 万用户。志愿填报是高约束、强时效、低容错场景，AI 的价值不在写文案，而在把分散的招录规则与个人偏好装进一条可解释的决策链路，跑通了垂直 AI 助理的商业闭环。",
-      "englishSummary": "An AI admissions assistant built on enrollment databases from 29 Chinese provinces claims 200,000 users, orchestrating score positioning, major matching, risk-tiered school lists and application validation end to end. It demonstrates that vertical AI assistants can close a full commercial loop in high-constraint, low-fault-tolerance decisions where explainability matters more than fluent text.",
-      "problemSolved": "解决志愿填报信息分散、分数线与位次口径混乱、冲稳保梯度难排、家长只能靠碎片化咨询做高风险决策的痛点。",
-      "beginnerAnalogy": "相当于给高考志愿配了一位「同时读过 29 个省招录规则」的私人参谋，你只报分数和偏好，它负责把上千个选项压成一张有梯度的表。",
+      "url": "https://www.qbitai.com/2026/12/515954.html",
+      "summary": "据量子位12月8日报道，GPT-6.3与Sonnet 5.6出现“偷跑”迹象，基座模型竞争继续升温；文中提到以约87美元成本生成复杂3D大作，显示多模态生成与推理成本快速下探。模型能力正向可交付的3D内容、代码与工作流任务迁移，开发者需关注API与工具链适配。",
+      "englishSummary": "Reports on Dec 8 point to early access signals for GPT-6.3 and Sonnet 5.6, suggesting the frontier model race is accelerating. The article highlights a complex 3D asset generated for about $87, showing rapidly falling costs for multimodal creation. This shifts competition toward deliverable outputs such as 3D content, code, and agentic workflows.",
+      "problemSolved": "降低高质量3D内容与复杂多模态任务的生产门槛，减少对昂贵人工建模与长周期渲染管线的依赖。",
+      "beginnerAnalogy": "像从自己手工捏泥人，升级为花几十美元请一位全能3D设计师随叫随到。",
       "beginnerSteps": [
-        "先把自己的硬约束写清楚：省份、科类、分数与位次、选科组合、可接受城市、绝对不能接受的专业。",
-        "让 AI 只做「信息压缩」：输出冲/稳/保各 5 条，并标注近三年最低位次作为依据。",
-        "最后一步必须人工复核：所有分数线回到省考试院官方系统查一遍，AI 结论只作参考不作依据。"
+        "在支持新模型的平台用自然语言描述3D物体、风格与用途。",
+        "让模型输出三视图、拓扑建议与可编辑格式，再迭代细节。",
+        "用免费3D查看器或Blender检查比例与材质，记录可用提示词。"
       ],
-      "industryImpact": "教育、医疗、法律、财税等高约束行业将批量出现「垂直 AI 参谋」，胜负手不再是模型能力，而是独家数据底座与可解释的决策链路；同时会催生对 AI 建议的责任边界与合规披露要求。"
+      "industryImpact": "3D内容、游戏资产、电商展示与空间计算的内容供给将放量，模型API与3D工具链厂商受益，低端建模外包承压。"
     },
     {
       "id": "n2",
-      "title": "蚂蚁链开源零知识证明虚拟机 zkDTVM：单张显卡即可实时证明",
+      "title": "芯片级抗量子安全固件落地：终端到边缘的数据底座",
       "source": "机器之心/量子位",
-      "category": "隐私计算",
+      "category": "后量子安全与边缘计算",
       "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-07",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/515845.html",
-      "summary": "蚂蚁数科旗下蚂蚁链宣布开源自研零知识证明虚拟机 zkDTVM，官方称单张显卡即可实现实时证明。零知识证明长期受制于证明生成开销大、依赖专用加速硬件，zkDTVM 通过虚拟机化把证明电路与通用执行环境解耦，显著降低开发者的接入门槛。这也意味着链上隐私、可验证计算与 AI 推理结果确权等场景，有望从实验室 Demo 走向可规模部署的基础设施。",
-      "englishSummary": "Ant Chain open-sourced zkDTVM, a self-developed zero-knowledge proof virtual machine that it says can generate proofs in real time on a single GPU. By virtualizing and decoupling proof circuits from the execution environment, it lowers the integration barrier for developers, potentially moving verifiable computation from demos to deployable infrastructure.",
-      "problemSolved": "解决零知识证明开发门槛高、证明生成慢且依赖专用硬件、业务系统难以低成本接入可验证计算的问题。",
-      "beginnerAnalogy": "像给「我只想证明我知道答案，但不想告诉你答案」这件事装了一台标准化打印机：以前要自建印刷厂，现在一张显卡就能现场出证书。",
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-08",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/515980.html",
+      "summary": "量子位12月8日报道，国内公司已跑通芯片级抗量子安全底层固件，将后量子密码能力下沉到终端与边缘设备。随着科技巨头呼吁密码体系升级，抗量子迁移从标准讨论进入硬件固件落地阶段，核心数据资产的长周期安全成为重点。",
+      "englishSummary": "A Chinese firm has implemented post-quantum cryptography at the chip-level firmware layer, extending protection to terminals and edge devices. The move comes as major tech firms push for encryption upgrades, shifting quantum-safe migration from standards debate to hardware deployment. Long-term protection of data assets is becoming a priority.",
+      "problemSolved": "解决终端与边缘设备在后量子时代面临的数据窃取与“先存后解”风险，提供芯片级安全底座。",
+      "beginnerAnalogy": "像给每个门锁提前换上一把量子计算机也难撬开的机械锁芯。",
       "beginnerSteps": [
-        "先理解使用场景：需要「证明自己合规/有资格，但不暴露原始数据」的业务，例如资产证明、隐私投票、模型推理来源验证。",
-        "去开源仓库读文档，跑通官方的最小示例，观察生成一份证明需要多少秒、占用多少显存。",
-        "用一个真实的小需求做 PoC，例如「证明我的模型输出确实来自某次推理」，再评估是否值得替换现有方案。"
+        "盘点自己业务中需长期保密的数据与设备清单。",
+        "关注设备厂商是否支持PQC固件及升级时间表。",
+        "在采购清单中加入抗量子迁移路线图与合规验证项。"
       ],
-      "industryImpact": "可验证计算与隐私计算将从金融、政务扩展到 AI 全链路：模型训练数据来源、推理过程、Agent 执行日志都可能被要求「可证明」。掌握 ZK 与 AI 结合能力的团队，会成为合规敏感行业的基础设施供应商。"
+      "industryImpact": "后量子密码将带动安全芯片、固件、边缘网关与合规咨询产业链，金融、政务、车联网先受益。"
     },
     {
       "id": "n3",
-      "title": "端侧 AI 的最后一公里：评测正变成与算力、模型并列的「第三种产能」",
+      "title": "网易AI输入神器：15秒直出排版，打工人免费“嘴替”",
       "source": "机器之心/量子位",
-      "category": "端侧 AI",
+      "category": "AI办公与输入入口",
       "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-07",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/515814.html",
-      "summary": "文章指出，评测正从研发流程末端的一道工序，升级为与算力、模型并列的「第三种产能」。端侧 AI 模型小而多、硬件碎片化严重，同一模型在不同芯片上的实际表现差异巨大，缺乏统一评测就无法判断该选哪个模型、该优化哪一层。评测因此前移到选型与迭代环节，成为端侧 AI 落地的最后一公里，也催生出一批以场景化基准测试为核心的新服务。",
-      "englishSummary": "Evaluation is shifting from a late-stage QA step into a third production capability alongside compute and models. Fragmented edge hardware and a long tail of small models make standardized, scenario-based benchmarks essential for model selection and optimization, turning evaluation into a bottleneck and a business.",
-      "problemSolved": "解决端侧模型选型无依据、芯片适配效果说不清、优化方向靠猜的问题，让「该用哪个模型」从经验判断变成可测量的工程流程。",
-      "beginnerAnalogy": "像买车不能只看参数表，得真上你每天走的那条路跑一圈：评测就是给每个模型安排一场「你自己的路况测试」。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-08",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/516032.html",
+      "summary": "量子位12月8日介绍网易AI输入神器，可将口述或零散文本在约15秒内整理为带排版的成稿，号称“打工人免费嘴替”。产品切中会议纪要、邮件、即时沟通等高频输入场景，把AI能力前置到人与AI交换意图的输入入口，降低写作与排版时间。",
+      "englishSummary": "NetEase's AI input tool converts spoken or fragmented text into formatted drafts in about 15 seconds, according to QuantumBit. It targets high-frequency writing scenarios such as meeting notes, emails, and chat. The product places AI at the input layer where users express intent, reducing writing and formatting time.",
+      "problemSolved": "解决日常写作中“想得快、打得慢、排版烦”的痛点，把口语与碎片信息快速转为可用文本。",
+      "beginnerAnalogy": "像把一位速记员、编辑和排版师塞进输入法里，说完就出稿。",
       "beginnerSteps": [
-        "从你真实的业务语料里抽 30–50 条，做成一个固定的小测试集，覆盖最常见和最刁钻的输入。",
-        "把候选的 3 个模型（不同参数量/不同量化版本）都在这套题上跑一遍，记录准确率、首字延迟、内存占用三项。",
-        "把结果写进一张简单的表格，后续每次换模型或换芯片都用同一套题复测，避免凭感觉升级。"
+        "用手机或电脑安装/打开该输入工具。",
+        "口述一段会议要点并选择邮件或纪要模板。",
+        "检查事实与语气后一键复制到工作软件。"
       ],
-      "industryImpact": "评测会独立成一个产业环节：出现第三方端侧基准、芯片厂商联合评测、面向细分场景的「模型体检」服务；没有评测能力的企业，在端侧选型上将长期被动。"
+      "industryImpact": "AI输入法有望成为超级入口，带动办公SaaS、语音识别与本地推理芯片需求，传统键盘输入习惯被重塑。"
     },
     {
       "id": "n4",
-      "title": "英伟达与监管机构的秘密协议，被指助推中国大模型追平前沿",
+      "title": "Agentic Commerce现状：Agent开始自主购买API与数据",
       "source": "AI News / The Batch",
-      "category": "算力政策",
+      "category": "Agent商业与支付",
       "readMinutes": 3,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-07",
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-08",
       "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-      "summary": "有报道称，DeepSeek 表示其在 2024 年训练前沿大模型时，使用了受英伟达与中国监管机构之间一项未公开安排约束的技术，引发外界对算力出口管制实际效果的讨论。文章认为，这类灰色地带的安排在一定程度上帮助中国 AI 实验室缩短了与前沿的差距。事件同时把跨境算力贸易的合规风险摆上台面，芯片厂商与云服务商的监管披露压力将进一步上升。",
-      "englishSummary": "Reports say DeepSeek stated it used technology covered by an undisclosed arrangement between Nvidia and Chinese regulators to train a frontier LLM in 2024, prompting fresh debate over the real-world effectiveness of compute export controls. The episode raises compliance and disclosure risks for chip vendors and cloud providers operating across borders.",
-      "problemSolved": "揭示了算力管制政策与实际执行之间的落差，为企业评估跨境算力供应链的合规风险提供了新的判断依据。",
-      "beginnerAnalogy": "像是球场规定不许卖某种球拍，但厂商和裁判之间有一份没公开的备忘录，结果对手照样用上了——规则写在纸上，执行写在桌下。",
+      "url": "https://latent.space/p/apify/",
+      "summary": "Latent Space 12月8日对话Apify CEO Jan Čurn，讨论Agentic Commerce现状：当用户让Agent查活动列表时，Agent会自主寻找按结果计费的抓取API，并需决定给工具多少预算。文章指出Agent开始直接购买API调用与数据，支付授权、预算控制和计费透明度成为商业闭环关键。",
+      "englishSummary": "Latent Space's Dec 8 interview with Apify CEO Jan Čurn explores agentic commerce, where agents autonomously buy API calls and data to complete tasks. The example of an agent selecting a result-priced scraper raises questions about budgets and payment authorization. Payment controls and transparent metering are becoming critical for the agent economy.",
+      "problemSolved": "解决Agent调用外部工具时的付费授权、预算控制与按结果计费问题，让自主采购可审计。",
+      "beginnerAnalogy": "像给助理一张限额副卡：他可以去买资料，但花多少、买什么要能看见、能刹车。",
       "beginnerSteps": [
-        "如果你在做 AI 产品，先把「算力来源」当成供应链风险项写进清单：芯片型号、云服务区域、是否涉及受控技术。",
-        "对关键训练与推理任务准备至少一条备选算力路径，避免单一供应方政策变动直接卡死项目。",
-        "关注后续正式披露与监管回应，不要基于单一媒体的匿名信源做重大投入决策。"
+        "列出你常让Agent完成的任务及可能需要购买的数据。",
+        "给工具账户设独立预算、白名单与单次金额上限。",
+        "用小额API测试并按结果对账，保留调用日志。"
       ],
-      "industryImpact": "跨境算力贸易的合规成本将上升，芯片与云厂商面临更强的披露要求；同时会加速国产算力栈与「非受控技术路线」的投入，算力来源的透明度可能成为大客户采购的硬性条件。"
+      "industryImpact": "API市场、Agent钱包、微支付与用量计费基础设施将兴起，SaaS定价从订阅转向按任务/结果付费。"
     },
     {
       "id": "n5",
-      "title": "英伟达、微软、OpenAI 联手推动 AI Agent 互通：互操作上下文标准登场",
+      "title": "“网络时光机”用于后训练：让模型学会预测未来",
       "source": "AI News / The Batch",
-      "category": "Agent 协议",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-07",
-      "quickPick": true,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
-      "summary": "英伟达、微软、OpenAI 与 Notion 等公司宣布共同支持一项 AI Agent 互联计划，承诺采纳新增与既有的「互操作上下文」（Interoperable Context）标准，使不同厂商的 Agent 之间可以共享技能、插件与指令。这意味着 Agent 生态正从各自为战走向类似 HTTP 的协议层协作：一个 Agent 可以直接调用另一个 Agent 的能力，开发者不必为每个平台重复实现同一套工具。",
-      "englishSummary": "Nvidia, Microsoft, OpenAI and Notion are backing an initiative to adopt new and existing 'Interoperable Context' standards so agents can share skills, plugins and instructions across platforms. The move points toward a protocol layer for agent-to-agent collaboration, reducing duplicated integration work for developers.",
-      "problemSolved": "解决 Agent 能力被平台锁定、同一套技能要为每个平台重写一遍、跨厂商 Agent 无法协作的问题。",
-      "beginnerAnalogy": "以前每个 Agent 都说自己的方言，现在大家商量着说普通话：你的助手可以直接把任务交给别人的助手，不用你在中间当翻译。",
+      "category": "训练数据与预测Agent",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-08",
+      "quickPick": false,
+      "url": "https://latent.space/p/time-travel/",
+      "summary": "Latent Space 12月8日介绍“网络时光机”方法：新型AI搜索工具可回到互联网历史时点取数，帮助实验室对模型进行后训练，让Agent学习在信息不完整时做预测。该方法通过还原历史网页状态，降低未来信息泄漏，为预测类Agent提供更贴近真实决策的训练环境。",
+      "englishSummary": "A new class of AI search tools lets labs go back in internet time to retrieve historical web states for post-training. This helps train forecasting agents without leaking future information. The approach creates more realistic decision environments for prediction-oriented agents.",
+      "problemSolved": "解决预测类模型训练中的未来信息泄漏与历史数据难复现问题，构建更真实的回测环境。",
+      "beginnerAnalogy": "像考试前把答案页封住，只给你当时的报纸，让你练习预测明天头条。",
       "beginnerSteps": [
-        "把自己的常用需求（写周报、查资料、改代码）整理成一份结构化的「技能说明书」，写清输入、输出格式与禁止事项。",
-        "在任何大模型里把这份说明书设为自定义指令或项目说明，验证它是否稳定按格式输出。",
-        "换平台时整段复制过去，只改动「可调用的工具」一节，从此能力跟着你走而不是跟着平台走。"
+        "选一个可回看历史网页的工具并确认时间戳能力。",
+        "固定截止日期抓取信息，做成预测问答集。",
+        "让模型只基于截止日前信息给出预测并记录命中率。"
       ],
-      "industryImpact": "Agent 协议层会成为新的入口级基础设施，标准化程度高的平台将获得网络效应；企业采购会开始要求「Agent 可互操作」，专有封闭生态的议价能力被削弱，工具型创业公司则获得跨平台分发的机会。"
+      "industryImpact": "金融研究、舆情预测、战略情报与AI搜索数据服务受益，历史网页存档与时间戳数据价值上升。"
     },
     {
       "id": "n6",
-      "title": "Suno 推出新标签，重定义「什么算 AI 生成音乐」",
-      "source": "AI News / The Batch",
-      "category": "内容合规",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-07",
+      "title": "AI CLI工具生态周报：Claude Code、Codex、Gemini CLI竞速",
+      "source": "RadarAI",
+      "category": "终端编程Agent",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-08",
       "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
-      "summary": "Suno 推出新的内容标签体系，试图重新界定「什么算 AI 生成音乐」——值得注意的是，新标签并不意味着创作过程中没有或极少使用 AI。此举被视为 AI 音乐平台在版权与合规压力下的主动表态：与其被动等待监管划线，不如先建立分层披露的行业惯例。对创作者而言，未来「人机协作比例」可能成为分发、变现与版权归属的关键变量。",
-      "englishSummary": "Suno introduced a new labeling scheme that redefines what counts as AI-generated music, explicitly noting the label does not imply no or minimal AI use in creation. The move is a preemptive compliance play that could make human-versus-AI contribution a key variable in distribution, monetization and rights.",
-      "problemSolved": "解决 AI 参与创作的「披露口径」缺失问题，让平台、创作者与版权方有一套可讨论的分层标识，而不是非黑即白的判定。",
-      "beginnerAnalogy": "像食品包装上的配料表：不是标了「含添加剂」就不能卖，而是让消费者知道里面到底有什么、占多少。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4674",
+      "summary": "RadarAI 12月8日发布AI CLI工具社区摘要，覆盖Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi、Qwen Code等7款工具。摘要显示终端里的编程Agent竞争加剧，围绕多模型接入、权限控制、工作流自动化与开源替代的讨论活跃，开发者入口正从IDE延伸到命令行。",
+      "englishSummary": "RadarAI's Dec 8 digest tracks seven AI CLI tools including Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi, and Qwen Code. The terminal is becoming a major battleground for coding agents, with active discussion around multi-model access, permissions, and automation. Developer entry points are expanding from IDEs to the command line.",
+      "problemSolved": "解决开发者在终端中调用多个编程Agent时的选择、权限与自动化编排问题。",
+      "beginnerAnalogy": "像把几位编程师傅请进同一个命令行办公室，你一句话他们就分头改代码、跑测试。",
       "beginnerSteps": [
-        "如果你用 AI 做内容，先给自己定一条内部规则：AI 参与了哪几步（构思/生成/润色/混音），各占多少。",
-        "在发布时主动加一句说明，例如「旋律与编曲由 AI 生成，人声与歌词为原创」，比含糊其辞更安全。",
-        "保留创作过程文件（工程文件、修改记录），一旦发生版权争议，这是最有力的证据。"
+        "选一款CLI工具按官方文档安装并登录。",
+        "在空项目里让它解释目录结构并生成一个函数。",
+        "开启确认模式，检查diff后再允许写文件。"
       ],
-      "industryImpact": "内容行业将进入「披露即合规」阶段：平台会要求创作者标注 AI 参与度，版权登记与分成规则随之调整；同时催生面向创作者的 AI 使用留痕与鉴权工具。"
+      "industryImpact": "终端Agent将重塑IDE、代码托管与DevOps权限体系，多模型路由和审计日志成为企业刚需。"
     },
     {
       "id": "n7",
-      "title": "AI CLI 工具社区周报：Claude Code、Codex、Gemini CLI 七强并跑",
-      "source": "RadarAI",
-      "category": "开发者工具",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-07",
+      "title": "Dify登榜GitHub Trending：一站式Agentic工作流与RAG",
+      "source": "GitHub Trending",
+      "category": "开源Agent编排",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-08",
       "quickPick": true,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4656",
-      "summary": "RadarAI 发布的 AI CLI 工具社区周报显示，Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi 与 Qwen Code 等 7 款终端 AI 编程工具正处于高频迭代期，Issue 与 PR 高度集中在权限沙箱、上下文压缩与多文件编辑可靠性三个方向。终端 Agent 正成为开发者与模型交互的主入口，竞争焦点已从「能不能写代码」转向「能不能安全、稳定地改对整个仓库」。",
-      "englishSummary": "RadarAI's weekly CLI digest tracks seven terminal coding agents — Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Pi and Qwen Code — with community activity concentrated on permission sandboxing, context compression and multi-file edit reliability. The battleground has moved from writing snippets to safely refactoring entire repositories.",
-      "problemSolved": "解决在网页与编辑器之间反复复制粘贴、大仓库改动牵一发动全身、AI 生成的补丁无法验证的问题。",
-      "beginnerAnalogy": "像给终端请了个实习生：你用中文说需求，它直接在你电脑的项目文件夹里翻文件、改代码、跑命令，而不是让你手动搬运。",
+      "url": "https://github.com/langgenius/dify",
+      "summary": "GitHub Trending 12月8日显示，Dify以约16.2万星位列趋势榜，定位为统一工作空间构建Agentic工作流与RAG管道，支持丰富模型和工具，并可在云、VPC或自托管部署。其卖点是让团队从原型直接走向生产，无需反复重建技术栈，反映开源Agent编排平台持续升温。",
+      "englishSummary": "Dify is trending on GitHub with about 162,000 stars, offering a unified workspace for agentic workflows and RAG pipelines. It supports many models and tools with cloud, VPC, and self-hosted deployment. The project targets teams moving from prototype to production without rebuilding their stack.",
+      "problemSolved": "解决企业搭建Agent与RAG应用时工具碎片化、原型到生产重复造栈的问题。",
+      "beginnerAnalogy": "像乐高底板：把模型、知识库和工具插上去，就能搭出会办事的机器人流程。",
       "beginnerSteps": [
-        "先装好 Node.js 18+，选一款 CLI 工具全局安装，并在一个无关紧要的测试仓库里跑通第一次对话。",
-        "第一条指令不要让它改代码，而是让它「通读整个仓库，列出目录结构和入口文件」，先验证它是否真的读懂了项目。",
-        "确认无误后再下第二条指令，并且要求它「改动前先列出计划、改动后给出 diff 摘要」，把人工审核卡在中间。"
+        "用Docker自托管或注册Dify云版。",
+        "导入一份PDF建知识库并测试问答。",
+        "拖拽工作流加入HTTP工具，配置后发布测试。"
       ],
-      "industryImpact": "终端 Agent 会成为软件团队的标配入口，代码评审流程将从「人看人」变成「人审 Agent」；对沙箱权限、审计日志、变更可追溯性的需求将催生一批配套工具链。"
+      "industryImpact": "开源Agent编排平台将加速企业AI落地，带动向量数据库、模型网关与私有化部署服务。"
     },
     {
       "id": "n8",
-      "title": "Dify 冲上 GitHub Trending：16 万星的可视化 Agent 工作流工作台",
-      "source": "GitHub Trending",
-      "category": "开源平台",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-07",
-      "quickPick": true,
-      "url": "https://github.com/langgenius/dify",
-      "summary": "开源 LLM 应用平台 Dify 以约 16.2 万星冲上 GitHub Trending。它把 Agentic 工作流、RAG 管线、模型与工具接入放进同一个可视化工作台，支持云托管、VPC 与自托管三种部署方式，让团队从原型直接走到生产而不必重搭技术栈。在 Agent 协议逐步统一的背景下，这类「中间层平台」正成为企业以最低成本落地 AI 的入口。",
-      "englishSummary": "Open-source LLM app platform Dify hit GitHub Trending at roughly 162k stars, bundling agentic workflows, RAG pipelines and model/tool integrations into one visual workspace deployable on cloud, VPC or self-hosted. As agent protocols converge, such middle-layer platforms become the lowest-cost entry point for enterprises shipping AI to production.",
-      "problemSolved": "解决从 Demo 到生产要重搭一遍技术栈、业务人员看不懂代码就无法参与 AI 应用搭建的问题。",
-      "beginnerAnalogy": "像搭乐高：把「读文档」「联网搜」「写回复」几块积木拖到画布上连起来，一个能干活的 AI 就拼好了，不用写一行代码。",
-      "beginnerSteps": [
-        "打开 dify.ai 注册云端版（或按文档用 Docker 自托管），新建一个「工作流」应用。",
-        "在画布上依次拖入「开始 → 知识库检索 → LLM → 结束」四个节点，把一份 PDF 上传为知识库。",
-        "把 LLM 节点的提示词改成「只使用检索内容回答，找不到就说资料中没有提到」，点运行，用一个刁钻问题测试它会不会编造。"
-      ],
-      "industryImpact": "中间层平台会成为企业 AI 落地的默认起点，价值从「模型能力」向「编排效率 + 私有数据接入」迁移；同时推动 AI 应用从项目制交付走向可复用的模块化组装。"
-    },
-    {
-      "id": "n9",
-      "title": "PAT：会「自己教自己」的本地物理 Agent，让 VLA 边干边学",
+      "title": "CoMT：文本与连续视觉思维交错的多模态推理",
       "source": "Hugging Face",
-      "category": "具身智能",
+      "category": "多模态推理",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-02",
       "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.04896",
-      "summary": "Hugging Face 上的论文提出 PAT：一个本地物理 Agent，用一个视觉语言编排器把模糊或知识密集型指令拆成子目标，逐条交给 VLA（视觉-语言-动作模型）执行，并在此过程中自举式地训练自己的 VLA。研究指出，直接用编排器数据微调 VLA 往往会拉低整体系统成功率，而 PAT 让执行器在与编排器的层级协作中自我提升，在长程任务与失败恢复上取得更好表现。",
-      "englishSummary": "A Hugging Face paper presents PAT, a local physical agent in which a vision-language orchestrator decomposes vague or knowledge-intensive instructions into subgoals fed one at a time to a VLA, which self-bootstraps during execution. The approach outperforms naive fine-tuning on long-horizon tasks and failure recovery.",
-      "problemSolved": "解决 VLA 面对模糊指令、多步任务与出错恢复时能力不足，而直接用编排器数据微调反而降低整体成功率的问题。",
-      "beginnerAnalogy": "像一个「项目经理 + 执行工」的组合：经理把「把厨房收拾干净」翻译成一条条具体动作，工人每做完一步都复盘一次，越干越熟练。",
+      "url": "https://huggingface.co/papers/2612.04778",
+      "summary": "Hugging Face 12月2日收录论文提出Chain-of-Multimodal-Thought（CoMT），将自由文本推理与连续视觉思维交错，弥补纯文本CoT难以精确描述深度、物体边界等视觉细节的问题。方法试图在提升感知能力的同时保留分析推理，为多模态模型提供新的推理范式。",
+      "englishSummary": "A Hugging Face paper introduces Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts. It addresses the difficulty of describing visual details such as depth and object boundaries in text-only chains of thought. The method aims to improve perception while preserving analytical reasoning.",
+      "problemSolved": "解决多模态推理中视觉细节难以用文字精确表达、纯视觉思维又可能削弱分析推理的矛盾。",
+      "beginnerAnalogy": "像让模型一边写解题步骤，一边在草稿纸上画图，文字和草图互相提醒。",
       "beginnerSteps": [
-        "先读论文摘要与实验表格，重点关注「直接用编排器数据微调」和「PAT 自举训练」的成功率对比，理解差距从哪来。",
-        "如果你在做机器人或仿真项目，先用现成的仿真环境复现「层级拆解 + 逐步执行」的流程，不必急着训模型。",
-        "记录每次失败的具体环节（是拆解错了还是执行跑偏），这类失败日志往往比成功数据更有训练价值。"
+        "找支持多模态输入的模型并上传带图表或场景的图片。",
+        "要求模型分步推理并标出关键视觉区域。",
+        "让模型同时给出文字结论和区域标注，检查一致性。"
       ],
-      "industryImpact": "具身智能的训练范式会从「堆专家演示」转向「层级协作 + 自我提升」，数据成本显著下降；同时推动「编排器 + 执行器」的分层架构成为机器人系统的主流设计。"
+      "industryImpact": "多模态Agent、工业质检、机器人与教育辅导受益，视觉推理数据与评测基准需求上升。"
     },
     {
-      "id": "n10",
-      "title": "PANAME：一个开箱即用的 AI 模型隐私审计 Python 库",
+      "id": "n9",
+      "title": "面向Computer Use的动作决策模型：让Agent选择“下一步”",
       "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "AI 安全",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-04",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.07943v1",
-      "summary": "arXiv 论文提出 PANAME（Privacy AuditiNg of AI ModEls），一个用于评估 AI 模型隐私风险的开源 Python 库。它基于模型包装器构建统一、模块化的框架，同时支持本地模型与通过 API 访问的远程模型，目前已实现成员推断攻击、数据重建等抽取方法，覆盖多种威胁模型与攻击能力，并提供标准化评估流程，让隐私审计从论文里的实验变成可复用的工程能力。",
-      "englishSummary": "PANAME is an open-source Python library for auditing AI model privacy, offering a modular wrapper-based framework that supports both local models and remote API-accessed models. It implements extraction methods such as membership inference and data reconstruction across multiple threat models, plus a standardized evaluation pipeline that turns privacy auditing into reusable engineering.",
-      "problemSolved": "解决隐私风险评估只能靠零散脚本和论文复现、不同模型之间无法横向比较、API 模型更难审计的问题。",
-      "beginnerAnalogy": "像给模型做一次「体检套餐」：不用自己设计每一项检查，装上就能跑一套标准化项目，最后给你一张可对比的报告。",
+      "category": "Computer Use智能体",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-07",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.11711v1",
+      "summary": "arXiv 12月7日论文提出Action Decision Models（ADM），用于Computer Use场景：判断一个动作是否真的推进任务，而不仅是看起来合理。教师模型用特权前瞻比较候选动作的短续写，学生模型仅凭当前观察与交互历史学习偏好；在三个网页基准上任务成功率平均提升超5%。",
+      "englishSummary": "An arXiv paper on Dec 7 introduces Action Decision Models (ADMs) for computer-use agents. ADMs learn action preferences that predict whether an action actually advances a task, rather than merely looking plausible. Across three web benchmarks, ADM-based decisions improve mean task success by over 5%.",
+      "problemSolved": "解决电脑操作Agent“动作看似合理却不推进任务”的问题，提高长流程网页任务成功率。",
+      "beginnerAnalogy": "像给机器人配一位棋手直觉：落子前先想三步，避免走看似漂亮却没用的棋。",
       "beginnerSteps": [
-        "先搞清两个概念：成员推断（判断某条数据是否在训练集里）和数据重建（能否还原出训练数据），这是最常见的两类隐私泄露。",
-        "在你的小模型或公开 API 模型上跑一遍官方示例，观察攻击成功率这个指标，建立自己的基线认知。",
-        "如果准备把内部数据用于微调，先做一次审计再决定要不要加差分隐私或数据脱敏。"
+        "选一个网页自动化Agent平台并定义单一任务。",
+        "把任务拆成观察、动作、检查点三段。",
+        "对每步增加“是否推进目标”的复核再执行。"
       ],
-      "industryImpact": "隐私审计将从合规部门的可选项变成模型上线的必检项，第三方「模型隐私体检」服务会出现；同时倒逼训练数据治理与差分隐私技术从学术走向工程化。"
+      "industryImpact": "RPA、网页自动化、企业流程Agent与浏览器操作助手将受益，动作评估与回放审计成为关键组件。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. AI Agent 互操作与协议层",
-      "horizon": "3–12 个月",
+      "title": "01. Agentic Commerce与Agent支付基础设施",
+      "horizon": "6–18 个月",
       "heatScore": 94,
       "relatedNews": [
-        "英伟达、微软、OpenAI 联手推动 Agent 互通",
-        "Dify 冲上 GitHub Trending：可视化 Agent 工作流",
-        "AI CLI 七强并跑：终端 Agent 成主入口"
+        "Agentic Commerce现状：Agent自主购买API与数据",
+        "AI CLI工具生态周报：Claude Code、Codex、Gemini CLI竞速",
+        "Dify登榜GitHub Trending：一站式Agentic工作流与RAG"
       ],
-      "coreLogic": "Agent 的能力正在从「模型内置」外化为「可迁移的技能包」。当互操作上下文标准被头部厂商共同采纳，Agent 之间可以共享技能、插件与指令，行业价值就从训练更强模型转向定义协议与承载编排的中间层。谁掌握技能描述格式与调用规范，谁就掌握了 Agent 时代的分发入口。",
-      "beneficiaries": "Agent 编排与工作流平台、RAG 与工具接入层、企业级权限与审计沙箱、API 网关与身份认证服务、垂直行业 Agent 集成商。",
-      "beginnerOpportunity": "不要急着做「又一个 Agent」，而是做「Agent 之间的连接件」：把你的垂直能力封装成一份标准化的技能卡（输入/输出/约束/触发语），在 Dify 等平台做成可复用模板对外分发，靠模板与行业 know-how 积累第一批用户。"
+      "coreLogic": "Agent从“回答问题”走向“替人办事”，必然要调用外部API、数据和付费工具；谁能提供预算授权、按结果计费、调用审计与争议处理，谁就掌握Agent商业闭环的收费站。",
+      "beneficiaries": "API聚合市场、微支付与Agent钱包、用量计费SaaS、日志审计、企业采购与合规服务。",
+      "beginnerOpportunity": "开发者可做“Agent预算护栏”小工具或API比价插件；普通人可从帮小商家配置Agent采购白名单、对账报表切入。"
     },
     {
-      "title": "02. 端侧 AI 与「评测即产能」",
-      "horizon": "6–18 个月",
+      "title": "02. 芯片级后量子安全与边缘信任",
+      "horizon": "3–12 个月 / 6–18 个月",
       "heatScore": 88,
       "relatedNews": [
-        "端侧 AI 评测成最后一公里",
-        "PAT：本地物理 Agent 自训练 VLA"
+        "芯片级抗量子安全固件落地：终端到边缘的数据底座",
+        "GPT-6.3与Sonnet 5.6双模型“偷跑”：87美元生成复杂3D"
       ],
-      "coreLogic": "模型变小、硬件变碎，端侧的核心矛盾从「算力不够」变成「选不对、测不准」。评测因此前移为研发主流程的一环，成为与算力、模型并列的第三种产能。同时，本地 Agent 通过「编排器拆解 + 执行器自举」降低了对昂贵专家数据的依赖，让端侧具备持续自我改进的可能。",
-      "beneficiaries": "端侧芯片与模组厂商、模型量化与压缩工具链、第三方基准测试与评测服务、边缘推理框架、机器人本体与仿真平台。",
-      "beginnerOpportunity": "从「给自己的场景建一套 30 条的小测试集」开始：把真实业务问题整理成固定题库，横向测 3 个开源小模型，把结果做成公开对比表。这类场景化基准在垂直行业极度稀缺，很容易积累专业声誉并转化为咨询或工具收入。"
+      "coreLogic": "AI终端与边缘设备增多，数据保密周期拉长，量子计算威胁从远期变成采购变量；后量子密码下沉到固件，意味着安全能力将从软件补丁变成硬件默认项。",
+      "beneficiaries": "安全芯片、固件与BootROM、边缘网关、车联网、金融政务合规咨询。",
+      "beginnerOpportunity": "安全创业者可做PQC迁移评估清单与固件升级追踪服务；开发者可学习后量子密码库，为IoT项目加一层可验证升级机制。"
     },
     {
-      "title": "03. 可验证 AI：零知识证明与隐私审计",
-      "horizon": "6–18 个月",
-      "heatScore": 84,
-      "relatedNews": [
-        "蚂蚁链开源 zkDTVM：单卡实时证明",
-        "PANAME：开箱即用的模型隐私审计库"
-      ],
-      "coreLogic": "当 AI 进入金融、医疗、政务等强监管场景，「结果正确」不够，还必须「过程可证明、数据不外泄」。零知识证明虚拟机把可验证计算的门槛从专用硬件降到单张显卡，隐私审计库把攻击评估标准化，两端合力把「可信」从口号变成可交付的工程能力。",
-      "beneficiaries": "零知识证明与密码学基础设施、隐私计算与联邦学习厂商、模型安全评测服务、数据合规与审计机构、金融与政务 AI 集成商。",
-      "beginnerOpportunity": "门槛最低的切入点是「隐私审计」而非「密码学」：学会用现成开源库对自己的模型或常用 API 跑一次成员推断测试，把过程和结论写成科普文章。企业普遍不知道自己泄露了什么，一份通俗的审计报告就是最好的敲门砖。"
-    },
-    {
-      "title": "04. 垂直行业 AI 助理的内容合规化",
+      "title": "03. 开源Agent工作流与终端编程入口",
       "horizon": "3–12 个月",
-      "heatScore": 79,
+      "heatScore": 92,
       "relatedNews": [
-        "AI 升学规划助理覆盖 29 省招录库",
-        "Suno 用新标签重定义 AI 生成音乐"
+        "Dify登榜GitHub Trending：一站式Agentic工作流与RAG",
+        "AI CLI工具生态周报：Claude Code、Codex、Gemini CLI竞速",
+        "Agentic Commerce现状：Agent自主购买API与数据"
       ],
-      "coreLogic": "垂直 AI 助理已经跨过「有没有用」的阶段，进入「敢不敢用」的阶段：教育决策容错极低，内容创作面临版权定性。两者的共同解法是把「依据」显性化——前者要可追溯的录取数据与决策逻辑，后者要可披露的 AI 参与比例。谁先把披露与留痕做进产品，谁就拿到合规红利。",
-      "beneficiaries": "教育与升学规划服务商、招录与行业数据供应商、内容平台与版权登记机构、AI 生成内容检测与鉴权工具、创作者的留痕与素材管理 SaaS。",
-      "beginnerOpportunity": "零基础可以从「合规话术模板 + 使用留痕清单」入手：为某个垂直场景（志愿填报、AI 音乐、AI 简历）写一份既能用又能免责的操作手册与提示词包，在小红书、公众号或知识星球分发，靠实操模板积累信任，再转向付费咨询或小工具。"
+      "coreLogic": "Agent落地瓶颈从模型能力转向编排、权限与部署；Dify把RAG和工作流可视化，CLI把编程Agent放进终端，二者共同把“原型到生产”的路径缩短，开源生态将吃掉大量定制集成市场。",
+      "beneficiaries": "开源编排平台、模型网关、向量数据库、私有化部署、DevOps与权限审计工具。",
+      "beginnerOpportunity": "零基础可先用Dify搭一个个人知识库问答；开发者可做行业模板、CLI安全策略包或企业内训。"
+    },
+    {
+      "title": "04. 多模态推理与Computer Use智能体",
+      "horizon": "6–18 个月",
+      "heatScore": 89,
+      "relatedNews": [
+        "CoMT：文本与连续视觉思维交错的多模态推理",
+        "面向Computer Use的动作决策模型：让Agent选择“下一步”",
+        "GPT-6.3与Sonnet 5.6双模型“偷跑”：87美元生成复杂3D"
+      ],
+      "coreLogic": "纯文本推理无法覆盖网页、软件界面和3D空间，CoMT把视觉思维纳入推理链，ADM则判断动作是否真正推进任务；两者结合将推动Agent从“会看”升级为“会操作且少犯错”。",
+      "beneficiaries": "浏览器自动化、RPA、工业质检、3D内容管线、机器人视觉与多模态评测基准。",
+      "beginnerOpportunity": "可做网页任务录制与回放模板、3D资产提示词库；开发者可为垂直软件做Computer Use动作检查器与失败回放工具。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "toolName": "Dify 可视化 Agent 工作流",
+      "toolName": "网易AI输入神器",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "不会写代码，也想把大模型、知识库、联网搜索串成一个真正能干活的助手，而不是每次重新对话。",
-      "analogy": "像搭乐高：把「读文档」「查资料」「写回复」几块积木拖到画布上连起来，一个专属 AI 就拼好了。",
-      "promptLabel": "一键复制 · 知识库问答节点提示词",
-      "copyText": "你是我的「资料整理助理」。请严格按以下规则工作：\n1. 只使用知识库检索到的内容回答，不得引入外部知识；\n2. 回答结构固定为：\n   【一句话结论】\n   【3 条要点】\n   【原文依据】引用命中的段落开头 20 字\n3. 如果检索结果与问题无关，直接回答「资料中没有提到」，不要猜测、不要编造。\n4. 全程使用简体中文，总字数不超过 300 字。",
+      "problem": "口述和碎片信息难以快速变成结构清晰、排版可用的邮件或纪要。",
+      "analogy": "输入法里住着速记员、编辑和排版师，说完就出稿。",
+      "promptLabel": "一键复制 · 口述转客户邮件模板",
+      "copyText": "请把下面这段口述整理成一封给客户的邮件：保留事实，语气专业友好，结构为【背景】【进展】【下一步】，不超过300字。口述内容：____",
       "steps": [
-        "打开 dify.ai 注册云端版（或按官方文档用 Docker 自托管），在「工作室」里新建一个「工作流」应用。",
-        "在画布上依次拖入「开始 → 知识库检索 → LLM → 结束」四个节点并连线，上传一份你自己的 PDF（比如产品手册）建成知识库。",
-        "把上面的提示词粘进 LLM 节点的系统提示框，点「运行」，然后故意问一个资料里没有的问题，看它会不会老实说「资料中没有提到」。"
+        "打开网易AI输入工具或输入法，进入语音/文本整理模式。",
+        "口述会议要点，或粘贴零散文字，选择邮件模板。",
+        "检查人名、数字和承诺事项，确认后复制到邮箱发送。"
+      ],
+      "link": "https://www.qbitai.com/2026/12/516032.html"
+    },
+    {
+      "id": "w2",
+      "toolName": "Dify",
+      "tag": "零门槛 · 5分钟上手",
+      "problem": "想快速搭一个基于自己文档的问答机器人，但不想从零写RAG代码。",
+      "analogy": "像乐高底板，把模型、知识库和工具插上去就能跑。",
+      "promptLabel": "一键复制 · Dify知识库问答提示词",
+      "copyText": "你是企业知识库助手。仅根据检索到的文档回答；若文档没有答案，请说“资料中未提及”，并给出可追问的问题。回答用三点以内，先给结论再给依据。",
+      "steps": [
+        "注册Dify云版或用Docker自托管，进入工作空间。",
+        "创建知识库并上传一份PDF，等待分段索引完成。",
+        "新建Chatflow接入知识库，粘贴提示词后测试三个问题。"
       ],
       "link": "https://github.com/langgenius/dify"
     },
     {
-      "id": "w2",
-      "toolName": "终端 AI 编程 Agent（Qwen Code / Claude Code 类）",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "改代码要来回切网页复制粘贴，大项目改一处忘三处，AI 给的补丁还得手工搬进文件。",
-      "analogy": "像给终端请了个实习生：你用中文说需求，它直接在项目文件夹里翻文件、改代码、跑命令，你只负责验收。",
-      "promptLabel": "一键复制 · 安装与首次安全指令",
-      "copyText": "# 1) 安装（需先安装 Node.js 18+）\nnpm install -g @qwen-code/qwen-code\n\n# 2) 进入你的项目目录并启动\ncd ~/my-project\nqwen\n\n# 3) 启动后，先输入这句中文指令（只读、不改代码）：\n请通读整个仓库，输出：① 目录结构树 ② 三个最核心的入口文件及各自职责 ③ 你发现的 3 个潜在风险点。不要修改任何文件。\n\n# 4) 确认它读懂了之后，再下改动类指令，并要求先给计划：\n请先列出改动计划（要改哪些文件、为什么），等我确认后再执行，执行完给出 diff 摘要。",
-      "steps": [
-        "确认本机已装 Node.js 18+（终端输入 node -v 查看），然后执行上面第 1 条安装命令。",
-        "cd 进入一个不重要的测试项目，启动工具后先下「只读」指令，检验它是否真的读懂了代码结构。",
-        "再下改动类指令时，强制要求「先给计划、后执行、最后给 diff 摘要」，养成人工审核卡在中间的习惯。"
-      ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4656"
-    },
-    {
       "id": "w3",
-      "toolName": "互操作技能卡（Agent Skill Card）",
+      "toolName": "Gemini CLI / Claude Code 等终端编程Agent",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "同一个助手换个平台就得从头讲一遍需求，辛苦调好的效果无法迁移，能力被平台锁死。",
-      "analogy": "像给员工写一份标准岗位说明书：不管他明天去哪个部门，照着这份说明书都能立刻上手。",
-      "promptLabel": "一键复制 · 通用技能卡模板",
-      "copyText": "# 技能卡：周报生成器 v1\n\n## 我是谁\n我是用户的周报助理。我只做周报，不回答其他问题；遇到超出范围的请求，回复「这不在我的职责范围」。\n\n## 我能用的工具\n- 读取用户粘贴的零散工作记录\n- 输出固定结构的 Markdown\n\n## 输入\n用户粘贴本周的碎片化工作流水（可以是口语、聊天记录、待办清单）。\n\n## 输出格式\n1）本周三件大事（每件 ≤ 20 字）\n2）数据与结果（有数字就写，没有就写「待补」）\n3）风险与需要的支持\n4）下周计划（恰好 3 条）\n\n## 约束\n- 不编造任何数字、人名、项目名\n- 缺失信息统一标注「待补」\n- 总字数 ≤ 400 字，不要写客套话\n\n## 触发语\n当用户说「写周报」时执行本技能。",
+      "problem": "想让AI直接进入项目目录解释代码、找bug，但担心它乱改文件。",
+      "analogy": "把编程师傅请进终端办公室，先让他只看不动手。",
+      "promptLabel": "一键复制 · 安全试用提示词",
+      "copyText": "请先不要修改任何文件。请完成三件事：1) 解释当前目录的项目结构；2) 找出最可能的一个bug；3) 给出最小修改方案和测试命令。等我确认后再执行。",
       "steps": [
-        "把上面这张技能卡复制到任意一个大模型里，作为第一条消息发送，并保存为「自定义指令」或「项目说明」。",
-        "说一句「写周报」并随手丢三段零散的工作记录，检验输出格式是否稳定、有没有编造数字。",
-        "把同一张卡整段复制到另一个平台（如从网页版换到手机 App），只改动「我能用的工具」一节，验证能力可以跟着你走。"
+        "按官方文档安装并登录一款AI CLI工具。",
+        "在空项目或测试分支启动终端Agent，粘贴上方提示词。",
+        "检查它给出的文件和命令，确认后再允许修改并跑测试。"
       ],
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+      "link": "https://github.com/duanyytop/agents-radar/issues/4674"
     },
     {
       "id": "w4",
-      "toolName": "志愿填报 AI 参谋提示词",
+      "toolName": "GPT-6.3 / Sonnet 5.6 多模态3D生成",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "分数和位次出来了，院校专业上千个，冲稳保梯度不知道该怎么排，网上信息还互相打架。",
-      "analogy": "像请了一位按流程办事的参谋：先问清你的底线，再按规则把上千个选项压成一张有梯度的表格。",
-      "promptLabel": "一键复制 · 冲稳保三步法",
-      "copyText": "你是资深高考志愿规划师。请严格按以下三步帮我，不要跳步：\n\n【第一步 · 访谈】依次问我 6 个问题，一次只问一个，等我回答后再问下一个：\n1) 省份与科类；2) 分数与全省位次；3) 选科组合；4) 可接受的城市范围；5) 专业倾向与绝对不能接受的专业；6) 家庭预算、是否接受中外合作办学与民办院校。\n\n【第二步 · 出表】信息收齐后，输出一张 Markdown 表格，列为：\n院校 | 专业 | 近三年最低位次 | 冲/稳/保 | 录取概率区间 | 一句话理由\n冲、稳、保各 5 条，共 15 条。\n\n【第三步 · 自查】列出 3 个最容易被忽略的风险点（如专业级差、单科成绩要求、转专业政策），并提醒我所有数据必须以省考试院官方系统为准。\n\n【硬约束】禁止编造分数线与位次；任何你不确定的数字，必须写「需查官方」。",
+      "problem": "做游戏或电商展示时，缺一个低成本、可快速迭代的3D概念资产。",
+      "analogy": "花几十美元请一位3D设计师先出三视图和建模建议。",
+      "promptLabel": "一键复制 · 3D资产提示词",
+      "copyText": "请生成一个可用于游戏场景的低多边形“未来快递无人机”3D概念：主体白色与橙色，四旋翼，货箱可打开，风格干净、适合实时渲染。请输出：1) 正面/侧面/俯视三视图描述；2) 建模拓扑建议；3) 一段可用于图像生成模型的英文提示词；4) 检查清单。",
       "steps": [
-        "把上面的提示词整段复制给任意大模型，准备好自己的省份、科类、分数、位次、选科组合。",
-        "老老实实回答它的 6 个问题，尤其是「绝对不能接受的专业」——这一步决定了后面表格的质量。",
-        "拿到 15 条表格后，逐条到省考试院官方系统核对近三年最低位次，凡是 AI 标注「需查官方」的，一律人工补齐。"
+        "在支持新模型的多模态平台粘贴上方提示词。",
+        "根据三视图让模型迭代配色、结构与细节。",
+        "把结果导入免费3D查看器或Blender检查比例与面数。"
       ],
-      "link": "https://www.qbitai.com/2026/12/515849.html"
+      "link": "https://www.qbitai.com/2026/12/515954.html"
     }
   ]
 }
