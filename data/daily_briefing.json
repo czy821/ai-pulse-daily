@@ -1,328 +1,347 @@
 {
-  "editionDate": "2026-12-09",
+  "editionDate": "2026-12-10",
   "editorialTakeaways": [
     {
-      "label": "主线一：模型竞赛转向“可交付任务”",
-      "text": "GPT-6.3/Sonnet 5.6偷跑与87美元3D生成、CoMT多模态推理、ADM电脑操作决策共同说明，竞争焦点正从榜单分数转向3D内容、视觉推理和网页任务交付；能稳定完成多步骤任务的模型与工具链将获得溢价。"
+      "label": "主线一：从模型竞赛转向落地竞赛",
+      "text": "今日灵巧手、秘塔低价视频与Nano Banana 3共同显示：AI价值不在参数大小，而在物理执行与内容生产管线。能压低单位成本、稳定交付并嵌入真实工作流的团队，会先拿到订单。"
     },
     {
-      "label": "主线二：Agent商业闭环进入基础设施期",
-      "text": "Agentic Commerce让Agent自主购买API与数据，Dify与AI CLI降低编排门槛，抗量子固件与智算网络补上安全与算力底座；2027年前后，Agent支付、权限审计、用量计费与私有化部署会成为企业采购清单的必选项。"
+      "label": "主线二：Agent规模化先补信任与效率课",
+      "text": "Foil、hermes-agent、RadarAI与自动量化研究说明，Agent要替人操作，必须先解决身份权限、记忆治理和推理成本。基础设施层可能比应用层更早出现确定性收入。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "GPT-6.3与Sonnet 5.6双模型“偷跑”：87美元生成复杂3D",
+      "title": "国产灵巧手黑马成立半年在迪拜爆火，物理AI硬件短板被摆上台面",
       "source": "机器之心/量子位",
-      "category": "前沿模型与多模态生成",
+      "category": "具身智能/硬件",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-08",
+      "publishedAt": "2026-12-09",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/515954.html",
-      "summary": "据量子位12月8日报道，GPT-6.3与Sonnet 5.6出现“偷跑”迹象，基座模型竞争继续升温；文中提到以约87美元成本生成复杂3D大作，显示多模态生成与推理成本快速下探。模型能力正向可交付的3D内容、代码与工作流任务迁移，开发者需关注API与工具链适配。",
-      "englishSummary": "Reports on Dec 8 point to early access signals for GPT-6.3 and Sonnet 5.6, suggesting the frontier model race is accelerating. The article highlights a complex 3D asset generated for about $87, showing rapidly falling costs for multimodal creation. This shifts competition toward deliverable outputs such as 3D content, code, and agentic workflows.",
-      "problemSolved": "降低高质量3D内容与复杂多模态任务的生产门槛，减少对昂贵人工建模与长周期渲染管线的依赖。",
-      "beginnerAnalogy": "像从自己手工捏泥人，升级为花几十美元请一位全能3D设计师随叫随到。",
+      "url": "https://www.qbitai.com/2026/12/516225.html",
+      "summary": "量子位报道，一家成立仅半年的国产灵巧手公司凭借高端腱绳驱动方案在迪拜走红。灵巧手仍是少数玩家能做的硬生意，说明物理AI竞争不只在算法，还在精密传动、可靠性、成本与量产。其爆火为具身智能供应链提供新样本，也提示机器人落地必须补齐硬件功课。",
+      "englishSummary": "A Chinese dexterous-hand startup founded six months ago has gained attention in Dubai with a high-end tendon-driven design. The report argues that physical AI competition depends as much on precision hardware, reliability and mass production as on algorithms. It offers a fresh signal for the embodied-AI supply chain.",
+      "problemSolved": "高端机器人末端执行器难做、难量产",
+      "beginnerAnalogy": "算法是大脑，灵巧手是手指；手指不灵活，大脑再聪明也拧不了螺丝。",
       "beginnerSteps": [
-        "在支持新模型的平台用自然语言描述3D物体、风格与用途。",
-        "让模型输出三视图、拓扑建议与可编辑格式，再迭代细节。",
-        "用免费3D查看器或Blender检查比例与材质，记录可用提示词。"
+        "看demo：记录它抓、捏、转等动作的成功率",
+        "拆成本：问清腱绳、电机、传感器和良率",
+        "找场景：选一个分拣或装配小任务做7天试用"
       ],
-      "industryImpact": "3D内容、游戏资产、电商展示与空间计算的内容供给将放量，模型API与3D工具链厂商受益，低端建模外包承压。"
+      "industryImpact": "灵巧手将成具身智能BOM中的价值高地，带动精密传动、微电机、触觉传感与机器人代工产业链。"
     },
     {
       "id": "n2",
-      "title": "芯片级抗量子安全固件落地：终端到边缘的数据底座",
+      "title": "秘塔把AI视频打到1分钱/秒：15秒2K大片成本约2毛",
       "source": "机器之心/量子位",
-      "category": "后量子安全与边缘计算",
+      "category": "AIGC视频",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-08",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/515980.html",
-      "summary": "量子位12月8日报道，国内公司已跑通芯片级抗量子安全底层固件，将后量子密码能力下沉到终端与边缘设备。随着科技巨头呼吁密码体系升级，抗量子迁移从标准讨论进入硬件固件落地阶段，核心数据资产的长周期安全成为重点。",
-      "englishSummary": "A Chinese firm has implemented post-quantum cryptography at the chip-level firmware layer, extending protection to terminals and edge devices. The move comes as major tech firms push for encryption upgrades, shifting quantum-safe migration from standards debate to hardware deployment. Long-term protection of data assets is becoming a priority.",
-      "problemSolved": "解决终端与边缘设备在后量子时代面临的数据窃取与“先存后解”风险，提供芯片级安全底座。",
-      "beginnerAnalogy": "像给每个门锁提前换上一把量子计算机也难撬开的机械锁芯。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-09",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/516214.html",
+      "summary": "量子位称秘塔以白菜价提供满血MiniMax H3视频生成，15秒2K视频约2毛，折合1分钱/秒。价格下探会改变短视频、电商素材与广告测试的成本结构，让批量抽卡和A/B测试变得可行，同时把竞争推向画质一致性、可控性与工作流集成。",
+      "englishSummary": "Metaso has pushed AI video generation to roughly RMB 0.01 per second, with a 15-second 2K clip costing about RMB 0.2 using MiniMax H3. The price collapse makes batch generation and A/B testing viable for e-commerce, short video and ads. Competition now shifts to consistency, controllability and workflow integration.",
+      "problemSolved": "视频生成试错成本高、批量素材贵",
+      "beginnerAnalogy": "以前拍视频像租摄影棚，现在像打印传单，先打100张再挑最好。",
       "beginnerSteps": [
-        "盘点自己业务中需长期保密的数据与设备清单。",
-        "关注设备厂商是否支持PQC固件及升级时间表。",
-        "在采购清单中加入抗量子迁移路线图与合规验证项。"
+        "定场景：选一个15秒商品展示脚本",
+        "批量抽卡：同脚本生成5版不同镜头",
+        "做A/B：投3版看点击率再迭代"
       ],
-      "industryImpact": "后量子密码将带动安全芯片、固件、边缘网关与合规咨询产业链，金融、政务、车联网先受益。"
+      "industryImpact": "视频生成将按厘秒计价，广告、电商、短剧进入高频试错时代，压缩外包与拍摄预算。"
     },
     {
       "id": "n3",
-      "title": "网易AI输入神器：15秒直出排版，打工人免费“嘴替”",
+      "title": "微软CEO长文回击堆数据中心：前沿经济体不能只靠塞天才",
       "source": "机器之心/量子位",
-      "category": "AI办公与输入入口",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-08",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/516032.html",
-      "summary": "量子位12月8日介绍网易AI输入神器，可将口述或零散文本在约15秒内整理为带排版的成稿，号称“打工人免费嘴替”。产品切中会议纪要、邮件、即时沟通等高频输入场景，把AI能力前置到人与AI交换意图的输入入口，降低写作与排版时间。",
-      "englishSummary": "NetEase's AI input tool converts spoken or fragmented text into formatted drafts in about 15 seconds, according to QuantumBit. It targets high-frequency writing scenarios such as meeting notes, emails, and chat. The product places AI at the input layer where users express intent, reducing writing and formatting time.",
-      "problemSolved": "解决日常写作中“想得快、打得慢、排版烦”的痛点，把口语与碎片信息快速转为可用文本。",
-      "beginnerAnalogy": "像把一位速记员、编辑和排版师塞进输入法里，说完就出稿。",
+      "category": "AI基础设施/产业政策",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-09",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/516185.html",
+      "summary": "量子位报道微软CEO最新长文，暗讽只往数据中心塞天才的思路，强调构建智能的前沿与用智能构建的前沿要结合。文章把AI基础设施从单纯算力军备竞赛拉回业务场景、组织能力与产业扩散，提示企业评估AI投资时应看应用闭环与单位经济性，而非只看GPU规模。",
+      "englishSummary": "Microsoft CEO published a long essay warning that simply packing data centers with geniuses cannot build a frontier economy. He argues that building intelligence and using intelligence to rebuild industries must go together. The piece shifts the AI infrastructure debate from raw compute to business scenarios and unit economics.",
+      "problemSolved": "AI投资只看算力规模、忽视应用闭环",
+      "beginnerAnalogy": "不是买更多厨房和厨师就能开好餐厅，还得有菜单、客流和出餐流程。",
       "beginnerSteps": [
-        "用手机或电脑安装/打开该输入工具。",
-        "口述一段会议要点并选择邮件或纪要模板。",
-        "检查事实与语气后一键复制到工作软件。"
+        "列场景：写下3个能算清ROI的AI业务",
+        "算闭环：算数据、模型、人工与收入的单位账",
+        "小步跑：选1个场景做4周对照实验"
       ],
-      "industryImpact": "AI输入法有望成为超级入口，带动办公SaaS、语音识别与本地推理芯片需求，传统键盘输入习惯被重塑。"
+      "industryImpact": "AI资本开支将更受应用回报约束，云厂商、行业解决方案商与AI评测会计服务受益。"
     },
     {
       "id": "n4",
-      "title": "Agentic Commerce现状：Agent开始自主购买API与数据",
+      "title": "Nano Banana 3发布：图像生成进入可编辑性竞赛",
       "source": "AI News / The Batch",
-      "category": "Agent商业与支付",
+      "category": "图像生成/创意工具",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-08",
-      "quickPick": false,
-      "url": "https://latent.space/p/apify/",
-      "summary": "Latent Space 12月8日对话Apify CEO Jan Čurn，讨论Agentic Commerce现状：当用户让Agent查活动列表时，Agent会自主寻找按结果计费的抓取API，并需决定给工具多少预算。文章指出Agent开始直接购买API调用与数据，支付授权、预算控制和计费透明度成为商业闭环关键。",
-      "englishSummary": "Latent Space's Dec 8 interview with Apify CEO Jan Čurn explores agentic commerce, where agents autonomously buy API calls and data to complete tasks. The example of an agent selecting a result-priced scraper raises questions about budgets and payment authorization. Payment controls and transparent metering are becoming critical for the agent economy.",
-      "problemSolved": "解决Agent调用外部工具时的付费授权、预算控制与按结果计费问题，让自主采购可审计。",
-      "beginnerAnalogy": "像给助理一张限额副卡：他可以去买资料，但花多少、买什么要能看见、能刹车。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-09",
+      "quickPick": true,
+      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+      "summary": "AINews称Google SOTA图像生成模型Nano Banana 3完成年度更新，主打可编辑性，离替代Photoshop式工作流更近一步。相比单次出图，连续局部修改、保持角色与版式一致更贴近商业设计需求。这将把竞争焦点从好看推向可改、可控、可交付，并影响广告、电商与内容团队。",
+      "englishSummary": "Google Nano Banana 3 image model has received its annual refresh, with editability as the headline capability. The update moves image generation closer to replacing parts of Photoshop-style workflows. The competitive focus shifts from one-shot aesthetics to controllable, consistent and deliverable editing.",
+      "problemSolved": "AI出图好看但难连续修改、难保持一致",
+      "beginnerAnalogy": "以前是自动售货机掉一张图，现在是能反复擦改的电子画板。",
       "beginnerSteps": [
-        "列出你常让Agent完成的任务及可能需要购买的数据。",
-        "给工具账户设独立预算、白名单与单次金额上限。",
-        "用小额API测试并按结果对账，保留调用日志。"
+        "上传原图：选一张商品图或海报",
+        "局部改：只改背景、文字或光影，不动主体",
+        "保一致：连续改3轮并检查角色与版式"
       ],
-      "industryImpact": "API市场、Agent钱包、微支付与用量计费基础设施将兴起，SaaS定价从订阅转向按任务/结果付费。"
+      "industryImpact": "设计工具链将被重写，品牌资产管理、版权溯源与AI修图师岗位需求上升。"
     },
     {
       "id": "n5",
-      "title": "“网络时光机”用于后训练：让模型学会预测未来",
+      "title": "X前产品负责人创办Foil：给AI Agent立好人坏人信任层",
       "source": "AI News / The Batch",
-      "category": "训练数据与预测Agent",
+      "category": "Agent安全/信任基础设施",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-08",
+      "publishedAt": "2026-12-09",
       "quickPick": false,
-      "url": "https://latent.space/p/time-travel/",
-      "summary": "Latent Space 12月8日介绍“网络时光机”方法：新型AI搜索工具可回到互联网历史时点取数，帮助实验室对模型进行后训练，让Agent学习在信息不完整时做预测。该方法通过还原历史网页状态，降低未来信息泄漏，为预测类Agent提供更贴近真实决策的训练环境。",
-      "englishSummary": "A new class of AI search tools lets labs go back in internet time to retrieve historical web states for post-training. This helps train forecasting agents without leaking future information. The approach creates more realistic decision environments for prediction-oriented agents.",
-      "problemSolved": "解决预测类模型训练中的未来信息泄漏与历史数据难复现问题，构建更真实的回测环境。",
-      "beginnerAnalogy": "像考试前把答案页封住，只给你当时的报纸，让你练习预测明天头条。",
+      "url": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
+      "summary": "TechCrunch报道，X前产品负责人推出信任基础设施创业公司Foil，帮助企业在Agent深度融入数字生活时分清好机器人和坏机器人。随着自动浏览、下单、发帖的Agent增多，身份验证、权限边界与行为审计成为刚需。Foil切中Agent规模化落地的信任缺口，也预示Agent身份层将独立成赛道。",
+      "englishSummary": "Former X product chief has launched Foil, a trust-infrastructure startup that helps companies distinguish good bots from bad ones. As agents increasingly browse, buy and post on behalf of users, identity, permission boundaries and behavior audits become essential. Foil targets the trust gap that could slow agent adoption.",
+      "problemSolved": "企业难辨别合法Agent与恶意自动化",
+      "beginnerAnalogy": "给机器人发工作证和门禁卡，没有证的不能进仓库。",
       "beginnerSteps": [
-        "选一个可回看历史网页的工具并确认时间戳能力。",
-        "固定截止日期抓取信息，做成预测问答集。",
-        "让模型只基于截止日前信息给出预测并记录命中率。"
+        "列Agent：盘点会自动访问你系统的机器人",
+        "设权限：给读、写、支付分级授权",
+        "留审计：记录每次调用与异常行为"
       ],
-      "industryImpact": "金融研究、舆情预测、战略情报与AI搜索数据服务受益，历史网页存档与时间戳数据价值上升。"
+      "industryImpact": "Agent身份、授权、审计与反欺诈将形成新安全层，带动IAM、风控与合规服务。"
     },
     {
       "id": "n6",
-      "title": "AI CLI工具生态周报：Claude Code、Codex、Gemini CLI竞速",
-      "source": "RadarAI",
-      "category": "终端编程Agent",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-08",
+      "title": "AI制药公司Valkai估值15亿美元：29岁创始人拿下B轮",
+      "source": "AI News / The Batch",
+      "category": "AI4S/药物发现",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-09",
       "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4674",
-      "summary": "RadarAI 12月8日发布AI CLI工具社区摘要，覆盖Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi、Qwen Code等7款工具。摘要显示终端里的编程Agent竞争加剧，围绕多模型接入、权限控制、工作流自动化与开源替代的讨论活跃，开发者入口正从IDE延伸到命令行。",
-      "englishSummary": "RadarAI's Dec 8 digest tracks seven AI CLI tools including Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi, and Qwen Code. The terminal is becoming a major battleground for coding agents, with active discussion around multi-model access, permissions, and automation. Developer entry points are expanding from IDEs to the command line.",
-      "problemSolved": "解决开发者在终端中调用多个编程Agent时的选择、权限与自动化编排问题。",
-      "beginnerAnalogy": "像把几位编程师傅请进同一个命令行办公室，你一句话他们就分头改代码、跑测试。",
+      "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
+      "summary": "TechCrunch称AI药物发现初创Valkai获Sequoia、Index、a16z等投资的B轮，估值达15亿美元，公司由29岁的Vignesh Rajendran创办、成立近两年。高估值显示资本继续押注AI缩短药物发现周期，但临床验证、数据质量与监管仍是硬约束，行业将更关注管线进展而非仅看模型故事。",
+      "englishSummary": "AI drug discovery startup Valkai has raised a Series B from Sequoia, Index and a16z at a $1.5 billion valuation. Founded nearly two years ago by 29-year-old Vignesh Rajendran, the company reflects continued investor appetite for AI-driven drug discovery. Clinical validation, data quality and regulation remain the key constraints.",
+      "problemSolved": "药物发现周期长、试错成本高",
+      "beginnerAnalogy": "像用导航提前筛掉死胡同，少走几年弯路，但最后还得实地开车。",
       "beginnerSteps": [
-        "选一款CLI工具按官方文档安装并登录。",
-        "在空项目里让它解释目录结构并生成一个函数。",
-        "开启确认模式，检查diff后再允许写文件。"
+        "看管线：查它推进到临床哪一期",
+        "看数据：问训练数据来源与实验验证",
+        "看合作：找药企背书与里程碑付款"
       ],
-      "industryImpact": "终端Agent将重塑IDE、代码托管与DevOps权限体系，多模型路由和审计日志成为企业刚需。"
+      "industryImpact": "AI4S从叙事进入管线验证期，生物计算、实验室自动化与专病数据资产更值钱。"
     },
     {
       "id": "n7",
-      "title": "Dify登榜GitHub Trending：一站式Agentic工作流与RAG",
-      "source": "GitHub Trending",
-      "category": "开源Agent编排",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-08",
-      "quickPick": true,
-      "url": "https://github.com/langgenius/dify",
-      "summary": "GitHub Trending 12月8日显示，Dify以约16.2万星位列趋势榜，定位为统一工作空间构建Agentic工作流与RAG管道，支持丰富模型和工具，并可在云、VPC或自托管部署。其卖点是让团队从原型直接走向生产，无需反复重建技术栈，反映开源Agent编排平台持续升温。",
-      "englishSummary": "Dify is trending on GitHub with about 162,000 stars, offering a unified workspace for agentic workflows and RAG pipelines. It supports many models and tools with cloud, VPC, and self-hosted deployment. The project targets teams moving from prototype to production without rebuilding their stack.",
-      "problemSolved": "解决企业搭建Agent与RAG应用时工具碎片化、原型到生产重复造栈的问题。",
-      "beginnerAnalogy": "像乐高底板：把模型、知识库和工具插上去，就能搭出会办事的机器人流程。",
+      "title": "RadarAI基础设施周报：vLLM、SGLang、llama.cpp等六项目进入性能肉搏",
+      "source": "RadarAI",
+      "category": "AI推理基础设施",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-09",
+      "quickPick": false,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4695",
+      "summary": "RadarAI聚合vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目的跨项目对比，覆盖部署、吞吐、量化与工具链进展。信号在于推理栈竞争已从能不能跑转向每美元多少token，项目间的兼容与性能差距会直接影响企业选型。对开发者而言，跟踪这些issue比追模型发布更能省成本。",
+      "englishSummary": "RadarAI compares vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth across deployment, throughput, quantization and tooling. The signal is that inference competition has moved from can it run to tokens per dollar. These project-level differences directly affect enterprise stack choices.",
+      "problemSolved": "推理框架选型碎片化、性能信息难比较",
+      "beginnerAnalogy": "像买车不只看马力，还要看百公里油耗和维修网点。",
       "beginnerSteps": [
-        "用Docker自托管或注册Dify云版。",
-        "导入一份PDF建知识库并测试问答。",
-        "拖拽工作流加入HTTP工具，配置后发布测试。"
+        "定指标：列出吞吐、延迟、显存、成本",
+        "跑同模：用同一模型测2至3个框架",
+        "看维护：查issue响应与版本节奏"
       ],
-      "industryImpact": "开源Agent编排平台将加速企业AI落地，带动向量数据库、模型网关与私有化部署服务。"
+      "industryImpact": "推理优化成为AI毛利关键，带动量化、编译、调度与MaaS成本战。"
     },
     {
       "id": "n8",
-      "title": "CoMT：文本与连续视觉思维交错的多模态推理",
-      "source": "Hugging Face",
-      "category": "多模态推理",
+      "title": "NousResearch开源hermes-agent登顶Trending：会成长的Agent框架",
+      "source": "GitHub Trending",
+      "category": "Agent框架/开源",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-02",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.04778",
-      "summary": "Hugging Face 12月2日收录论文提出Chain-of-Multimodal-Thought（CoMT），将自由文本推理与连续视觉思维交错，弥补纯文本CoT难以精确描述深度、物体边界等视觉细节的问题。方法试图在提升感知能力的同时保留分析推理，为多模态模型提供新的推理范式。",
-      "englishSummary": "A Hugging Face paper introduces Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts. It addresses the difficulty of describing visual details such as depth and object boundaries in text-only chains of thought. The method aims to improve perception while preserving analytical reasoning.",
-      "problemSolved": "解决多模态推理中视觉细节难以用文字精确表达、纯视觉思维又可能削弱分析推理的矛盾。",
-      "beginnerAnalogy": "像让模型一边写解题步骤，一边在草稿纸上画图，文字和草图互相提醒。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-09",
+      "quickPick": true,
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "GitHub Trending显示NousResearch/hermes-agent以The agent that grows with you为定位走红，项目热度高。它代表Agent从一次性对话转向可持续记忆、技能积累与个性化协作。对开发者，这意味着可复用Agent底座和插件生态的机会；对企业，则要提前考虑记忆治理、权限与成本控制。",
+      "englishSummary": "NousResearch/hermes-agent is trending on GitHub with the tagline The agent that grows with you. It reflects a shift from one-off chat to persistent memory, accumulating skills and personalized collaboration. The project signals opportunities in reusable agent foundations and plugin ecosystems, along with memory governance and cost-control challenges.",
+      "problemSolved": "Agent每次从零开始、无法积累经验",
+      "beginnerAnalogy": "像带一个会记笔记的实习生，越用越懂你的习惯。",
       "beginnerSteps": [
-        "找支持多模态输入的模型并上传带图表或场景的图片。",
-        "要求模型分步推理并标出关键视觉区域。",
-        "让模型同时给出文字结论和区域标注，检查一致性。"
+        "克隆项目：先读README和示例",
+        "跑demo：用一个小任务测试记忆",
+        "加护栏：设定可记忆与不可记忆清单"
       ],
-      "industryImpact": "多模态Agent、工业质检、机器人与教育辅导受益，视觉推理数据与评测基准需求上升。"
+      "industryImpact": "Agent底座与记忆层将成新入口，带动插件市场、评测与Agent运维。"
     },
     {
       "id": "n9",
-      "title": "面向Computer Use的动作决策模型：让Agent选择“下一步”",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "Computer Use智能体",
+      "title": "Quantization Scientist：让Agent自动寻找LLM量化最佳配方",
+      "source": "Hugging Face",
+      "category": "推理优化/量化",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-07",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.11711v1",
-      "summary": "arXiv 12月7日论文提出Action Decision Models（ADM），用于Computer Use场景：判断一个动作是否真的推进任务，而不仅是看起来合理。教师模型用特权前瞻比较候选动作的短续写，学生模型仅凭当前观察与交互历史学习偏好；在三个网页基准上任务成功率平均提升超5%。",
-      "englishSummary": "An arXiv paper on Dec 7 introduces Action Decision Models (ADMs) for computer-use agents. ADMs learn action preferences that predict whether an action actually advances a task, rather than merely looking plausible. Across three web benchmarks, ADM-based decisions improve mean task success by over 5%.",
-      "problemSolved": "解决电脑操作Agent“动作看似合理却不推进任务”的问题，提高长流程网页任务成功率。",
-      "beginnerAnalogy": "像给机器人配一位棋手直觉：落子前先想三步，避免走看似漂亮却没用的棋。",
+      "quickPick": false,
+      "url": "https://huggingface.co/papers/2612.12957",
+      "summary": "Hugging Face论文提出QScientist，一个全自动Agent框架，针对具体模型与硬件组合发现专用量化方案。传统做法由专家提出单一量化法并宣称通用优越，忽略部署差异；QScientist把量化配方搜索交给Agent，有望降低显存与推理成本。它提示部署感知的自动优化正成为LLM服务的新效率杠杆。",
+      "englishSummary": "A Hugging Face paper introduces QScientist, a fully automated agent framework that discovers deployment-specific quantization recipes for LLM serving. Rather than assuming one quantization method fits all model-hardware combinations, it searches for specialized schemes. The work points to deployment-aware auto-optimization as a new efficiency lever.",
+      "problemSolved": "通用量化方案在特定硬件上效果不佳",
+      "beginnerAnalogy": "不是买均码衣服，而是让裁缝按你的身材改。",
       "beginnerSteps": [
-        "选一个网页自动化Agent平台并定义单一任务。",
-        "把任务拆成观察、动作、检查点三段。",
-        "对每步增加“是否推进目标”的复核再执行。"
+        "定组合：选一个模型和一张显卡",
+        "让Agent搜：比较2至3种量化配方",
+        "验效果：测精度、显存、吞吐三指标"
       ],
-      "industryImpact": "RPA、网页自动化、企业流程Agent与浏览器操作助手将受益，动作评估与回放审计成为关键组件。"
+      "industryImpact": "量化与自动调优结合，将降低推理门槛，利好边缘部署、私有化与MaaS降本。"
+    },
+    {
+      "id": "n10",
+      "title": "AmphionLive开源全双工语音Agent：能打断、能边做边汇报",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "语音交互/Agent",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-08",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.13684v1",
+      "summary": "arXiv论文发布AmphionLive，一个开源全双工语音交互Agent，开放数据、模型与实时harness。它把常在线语音前端与异步后端LLM Agent结合，支持直接对话、工具调用，并让用户听到进度、随时打断或改方向。相比轮流说话的语音助手，全双工更接近真人协作，为客服、车载与桌面助手提供新范式。",
+      "englishSummary": "AmphionLive is an open-source full-duplex voice interaction agent released with data, models and a live harness. It pairs an always-on speech frontend with an asynchronous backend LLM agent, supporting tool calls, progress updates and interruptions. The design moves voice assistants closer to natural human collaboration.",
+      "problemSolved": "语音助手不能打断、长任务过程不透明",
+      "beginnerAnalogy": "像和同事边打电话边改方案，而不是发完语音等回复。",
+      "beginnerSteps": [
+        "读论文：看harness和demo配置",
+        "跑示例：用查询加工具调用测试打断",
+        "设场景：选客服或日程助手做3轮对话"
+      ],
+      "industryImpact": "全双工语音将重塑客服、车载、陪伴与办公入口，带动实时语音模型与工具调用中间件。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. Agentic Commerce与Agent支付基础设施",
+      "title": "01. 物理AI与灵巧手供应链",
       "horizon": "6–18 个月",
-      "heatScore": 94,
+      "heatScore": 93,
       "relatedNews": [
-        "Agentic Commerce现状：Agent自主购买API与数据",
-        "AI CLI工具生态周报：Claude Code、Codex、Gemini CLI竞速",
-        "Dify登榜GitHub Trending：一站式Agentic工作流与RAG"
+        "国产灵巧手黑马成立半年在迪拜爆火"
       ],
-      "coreLogic": "Agent从“回答问题”走向“替人办事”，必然要调用外部API、数据和付费工具；谁能提供预算授权、按结果计费、调用审计与争议处理，谁就掌握Agent商业闭环的收费站。",
-      "beneficiaries": "API聚合市场、微支付与Agent钱包、用量计费SaaS、日志审计、企业采购与合规服务。",
-      "beginnerOpportunity": "开发者可做“Agent预算护栏”小工具或API比价插件；普通人可从帮小商家配置Agent采购白名单、对账报表切入。"
+      "coreLogic": "物理AI正从视频演示进入硬件量产阶段，灵巧手、触觉与精密传动是机器人能否进入真实场景的瓶颈。资本开始奖励能解决可靠性、良率与成本曲线的团队，而非只讲模型故事。",
+      "beneficiaries": "精密减速器、微电机、腱绳与传动、触觉传感器、机器人代工、具身数据采集与评测服务。",
+      "beginnerOpportunity": "做细分场景评测、硬件选型对比、数据标注与内容测评；开发者可从机器人仿真环境和末端执行器控制入门。"
     },
     {
-      "title": "02. 芯片级后量子安全与边缘信任",
-      "horizon": "3–12 个月 / 6–18 个月",
-      "heatScore": 88,
-      "relatedNews": [
-        "芯片级抗量子安全固件落地：终端到边缘的数据底座",
-        "GPT-6.3与Sonnet 5.6双模型“偷跑”：87美元生成复杂3D"
-      ],
-      "coreLogic": "AI终端与边缘设备增多，数据保密周期拉长，量子计算威胁从远期变成采购变量；后量子密码下沉到固件，意味着安全能力将从软件补丁变成硬件默认项。",
-      "beneficiaries": "安全芯片、固件与BootROM、边缘网关、车联网、金融政务合规咨询。",
-      "beginnerOpportunity": "安全创业者可做PQC迁移评估清单与固件升级追踪服务；开发者可学习后量子密码库，为IoT项目加一层可验证升级机制。"
-    },
-    {
-      "title": "03. 开源Agent工作流与终端编程入口",
+      "title": "02. AIGC视频与图像工业化",
       "horizon": "3–12 个月",
       "heatScore": 92,
       "relatedNews": [
-        "Dify登榜GitHub Trending：一站式Agentic工作流与RAG",
-        "AI CLI工具生态周报：Claude Code、Codex、Gemini CLI竞速",
-        "Agentic Commerce现状：Agent自主购买API与数据"
+        "秘塔把AI视频打到1分钱/秒",
+        "Nano Banana 3主打可编辑性"
       ],
-      "coreLogic": "Agent落地瓶颈从模型能力转向编排、权限与部署；Dify把RAG和工作流可视化，CLI把编程Agent放进终端，二者共同把“原型到生产”的路径缩短，开源生态将吃掉大量定制集成市场。",
-      "beneficiaries": "开源编排平台、模型网关、向量数据库、私有化部署、DevOps与权限审计工具。",
-      "beginnerOpportunity": "零基础可先用Dify搭一个个人知识库问答；开发者可做行业模板、CLI安全策略包或企业内训。"
+      "coreLogic": "视频生成成本坍塌叠加图像可编辑性提升，使批量抽卡、A/B测试和连续局部修改成为日常。竞争从单次生成效果转向素材管线、品牌一致性与交付效率。",
+      "beneficiaries": "广告与电商内容、短剧工具、设计软件、版权溯源、素材管理与MaaS平台。",
+      "beginnerOpportunity": "做行业脚本模板、批量抽卡服务、AI修图与剪辑工作流；用低价视频生成帮本地商家做素材测试。"
     },
     {
-      "title": "04. 多模态推理与Computer Use智能体",
+      "title": "03. AI Agent信任层与推理优化基础设施",
       "horizon": "6–18 个月",
-      "heatScore": 89,
+      "heatScore": 87,
       "relatedNews": [
-        "CoMT：文本与连续视觉思维交错的多模态推理",
-        "面向Computer Use的动作决策模型：让Agent选择“下一步”",
-        "GPT-6.3与Sonnet 5.6双模型“偷跑”：87美元生成复杂3D"
+        "Foil给AI Agent立信任层",
+        "hermes-agent登顶GitHub Trending",
+        "RadarAI推理框架周报",
+        "Quantization Scientist自动量化"
       ],
-      "coreLogic": "纯文本推理无法覆盖网页、软件界面和3D空间，CoMT把视觉思维纳入推理链，ADM则判断动作是否真正推进任务；两者结合将推动Agent从“会看”升级为“会操作且少犯错”。",
-      "beneficiaries": "浏览器自动化、RPA、工业质检、3D内容管线、机器人视觉与多模态评测基准。",
-      "beginnerOpportunity": "可做网页任务录制与回放模板、3D资产提示词库；开发者可为垂直软件做Computer Use动作检查器与失败回放工具。"
+      "coreLogic": "Agent要替人浏览、下单与发帖，必须先回答你是谁、能做什么、花了多少钱。身份权限与行为审计决定能否被信任，部署感知的量化与推理优化决定单位任务成本。",
+      "beneficiaries": "IAM与风控、Agent可观测性、插件与记忆治理、推理框架、量化工具与企业MaaS。",
+      "beginnerOpportunity": "做Agent权限清单模板、成本仪表盘、垂直行业Agent托管与评测服务；开发者可从开源Agent框架和推理框架切入。"
+    },
+    {
+      "title": "04. AI4S与药物发现管线",
+      "horizon": "6–18 个月",
+      "heatScore": 84,
+      "relatedNews": [
+        "Valkai估值15亿美元"
+      ],
+      "coreLogic": "AI制药从模型叙事进入管线验证期，资本继续押注AI缩短药物发现周期，但临床数据、实验验证与监管决定最终成败。估值会逐步让位于管线里程碑。",
+      "beneficiaries": "生物计算平台、实验室自动化、专病数据资产、CRO与AI科研工具。",
+      "beginnerOpportunity": "学习AI4S基础，做科研文献Agent、数据清洗与实验记录工具；有生物背景者可切入AI辅助假设生成。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "toolName": "网易AI输入神器",
+      "toolName": "秘塔AI视频 / MiniMax H3 低价生成",
       "tag": "零门槛 · 5分钟上手",
-      "problem": "口述和碎片信息难以快速变成结构清晰、排版可用的邮件或纪要。",
-      "analogy": "输入法里住着速记员、编辑和排版师，说完就出稿。",
-      "promptLabel": "一键复制 · 口述转客户邮件模板",
-      "copyText": "请把下面这段口述整理成一封给客户的邮件：保留事实，语气专业友好，结构为【背景】【进展】【下一步】，不超过300字。口述内容：____",
+      "problem": "不会拍摄剪辑，也能批量生成商品短视频",
+      "analogy": "像用打印机批量打海报，先打多版再挑。",
+      "promptLabel": "一键复制 · 15秒商品片模板",
+      "copyText": "请生成一条15秒、2K横屏商品展示视频：产品为【白色无线耳机】，卖点【降噪、轻量、30小时续航】。镜头1：纯白背景产品旋转3秒；镜头2：地铁通勤佩戴特写4秒；镜头3：手指轻触降噪开关3秒；镜头4：续航数字字幕加产品全家福5秒。风格：干净、科技感、冷白光，无夸张特效。",
       "steps": [
-        "打开网易AI输入工具或输入法，进入语音/文本整理模式。",
-        "口述会议要点，或粘贴零散文字，选择邮件模板。",
-        "检查人名、数字和承诺事项，确认后复制到邮箱发送。"
+        "打开秘塔视频生成入口，粘贴模板并替换产品信息",
+        "选择15秒、2K、横屏，连续生成5个版本",
+        "按点击率目标挑1版，再用同一脚本改3个开头做A/B"
       ],
-      "link": "https://www.qbitai.com/2026/12/516032.html"
+      "link": "https://www.qbitai.com/2026/12/516214.html"
     },
     {
       "id": "w2",
-      "toolName": "Dify",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "想快速搭一个基于自己文档的问答机器人，但不想从零写RAG代码。",
-      "analogy": "像乐高底板，把模型、知识库和工具插上去就能跑。",
-      "promptLabel": "一键复制 · Dify知识库问答提示词",
-      "copyText": "你是企业知识库助手。仅根据检索到的文档回答；若文档没有答案，请说“资料中未提及”，并给出可追问的问题。回答用三点以内，先给结论再给依据。",
+      "toolName": "Nano Banana 3 可编辑图像",
+      "tag": "零门槛 · 3分钟上手",
+      "problem": "AI图好看但一改就崩，难做商业级局部修改",
+      "analogy": "像电子画板，只擦背景不碰人脸。",
+      "promptLabel": "一键复制 · 局部精修模板",
+      "copyText": "请基于我上传的图片做局部编辑：保持主体【产品/人物】的脸、姿势、logo和构图完全不变；只把背景替换为【浅灰摄影棚背景】，光线改为【柔和顶光】，并去掉画面中的【杂乱电线】。输出2K，风格真实商业摄影，不要改变文字和品牌标识。",
       "steps": [
-        "注册Dify云版或用Docker自托管，进入工作空间。",
-        "创建知识库并上传一份PDF，等待分段索引完成。",
-        "新建Chatflow接入知识库，粘贴提示词后测试三个问题。"
+        "上传原图并先让模型只做描述，确认它理解主体",
+        "用模板只改背景、光影或杂物，连续修3轮",
+        "导出前检查主体、文字、logo是否一致"
       ],
-      "link": "https://github.com/langgenius/dify"
+      "link": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/"
     },
     {
       "id": "w3",
-      "toolName": "Gemini CLI / Claude Code 等终端编程Agent",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "想让AI直接进入项目目录解释代码、找bug，但担心它乱改文件。",
-      "analogy": "把编程师傅请进终端办公室，先让他只看不动手。",
-      "promptLabel": "一键复制 · 安全试用提示词",
-      "copyText": "请先不要修改任何文件。请完成三件事：1) 解释当前目录的项目结构；2) 找出最可能的一个bug；3) 给出最小修改方案和测试命令。等我确认后再执行。",
+      "toolName": "hermes-agent 会成长的Agent",
+      "tag": "零门槛 · 10分钟体验",
+      "problem": "Agent没有记忆，每次都要重新教",
+      "analogy": "像给实习生一本会自己更新的工作手册。",
+      "promptLabel": "一键复制 · 安装与初体验命令",
+      "copyText": "git clone https://github.com/NousResearch/hermes-agent.git\ncd hermes-agent\n# 先让AI助手阅读README和examples，然后帮我列出本机启动命令、依赖和最小demo\n请阅读当前仓库的README，输出：1）安装步骤；2）最小可运行示例；3）如何开启记忆；4）安全注意事项。",
       "steps": [
-        "按官方文档安装并登录一款AI CLI工具。",
-        "在空项目或测试分支启动终端Agent，粘贴上方提示词。",
-        "检查它给出的文件和命令，确认后再允许修改并跑测试。"
+        "复制命令克隆仓库并进入目录",
+        "把README丢给AI助手生成本机启动清单",
+        "用记住我的写作偏好做一次跨会话测试"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4674"
+      "link": "https://github.com/NousResearch/hermes-agent"
     },
     {
       "id": "w4",
-      "toolName": "GPT-6.3 / Sonnet 5.6 多模态3D生成",
-      "tag": "零门槛 · 5分钟上手",
-      "problem": "做游戏或电商展示时，缺一个低成本、可快速迭代的3D概念资产。",
-      "analogy": "花几十美元请一位3D设计师先出三视图和建模建议。",
-      "promptLabel": "一键复制 · 3D资产提示词",
-      "copyText": "请生成一个可用于游戏场景的低多边形“未来快递无人机”3D概念：主体白色与橙色，四旋翼，货箱可打开，风格干净、适合实时渲染。请输出：1) 正面/侧面/俯视三视图描述；2) 建模拓扑建议；3) 一段可用于图像生成模型的英文提示词；4) 检查清单。",
+      "toolName": "AmphionLive 全双工语音Agent方法",
+      "tag": "零门槛 · 先读后跑",
+      "problem": "语音助手不能打断，长任务过程像黑箱",
+      "analogy": "像打电话时能随时插话，对方边做边汇报。",
+      "promptLabel": "一键复制 · 论文拆解与体验计划",
+      "copyText": "请阅读 https://arxiv.org/abs/2612.13684v1 ，用小白能懂的话解释AmphionLive的全双工语音架构。然后给我一份3步体验计划：1）需要准备什么环境和数据；2）如何跑最小demo；3）如何测试打断和工具调用；并列出可能踩坑。",
       "steps": [
-        "在支持新模型的多模态平台粘贴上方提示词。",
-        "根据三视图让模型迭代配色、结构与细节。",
-        "把结果导入免费3D查看器或Blender检查比例与面数。"
+        "先让AI把论文拆成架构图和数据流",
+        "按计划准备麦克风、模型权重和示例工具",
+        "做一次查天气加中途打断改城市的测试"
       ],
-      "link": "https://www.qbitai.com/2026/12/515954.html"
+      "link": "https://arxiv.org/abs/2612.13684v1"
     }
   ]
 }
