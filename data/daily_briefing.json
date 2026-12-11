@@ -1,348 +1,351 @@
 {
-  "editionDate": "2026-12-11",
+  "editionDate": "2026-12-12",
   "editorialTakeaways": [
     {
-      "label": "主线一：Agent 从「会聊」走向「能交付」",
-      "text": "北京 21 位一线从业者的圆桌激辩、Lovable 用 100 个编码 Agent 做「编译淘汰赛」、hermes-agent 靠记忆持续成长、MARS 把自主科研拆成三项可测指标——四条线索指向同一件事：2026 年的竞争已不是模型参数，而是「任务闭环完成率 + 验证与回滚体系」。对团队而言，先把能跑通、可回滚的工程护栏搭好，比追下一个新模型更重要。"
+      "label": "原生多模态与实时生成",
+      "text": "今日最强信号来自OpenAI GPT-6.3 Astra原生理解视频与音频，以及国产SenseNova Realita把视频生成推进到24小时连续直播。二者共同表明，多模态AI正从“拆帧转写再推理”的离线工具链，转向连续感知、实时生成与低成本推流的新生产范式，视频问答、直播电商、虚拟人和内容审核将最先被重构。"
     },
     {
-      "label": "主线二：能力下沉，智能正变成可沉淀的资产",
-      "text": "国产触觉灵巧操作模型全栈开源，让机器人「手感」进入可微调区间；Chrome 里的 Gemini 把一次性提示词存成可复用技能；Muse 用 32% 的 14 日留存证明记忆比模型更黏人；PostgreSQL 里的可治理记忆则解决「越存越乱、又不敢删」的窘境。云端能力正在下沉为个人与企业可持有、可复用、可审计的资产层——谁掌握资产层，谁就掌握下一次议价权。"
+      "label": "Agent进入可成长与可评测阶段",
+      "text": "hermes-agent强调随用户成长，Dify把Agentic工作流与RAG做成生产平台，EffiMem解决多模态长时记忆成本，Mini-Frontier-Lab则尝试评测Agent能否自动化AI研究。Agent竞争已从单次任务演示转向长期记忆、工作流编排、成本控制与原则可靠性，能否被稳定评测和规模化部署成为下一阶段分水岭。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "21 位 AI 一线大牛北京激辩：Agent 时代到底卡在哪",
-      "source": "机器之心/量子位",
-      "category": "Agent 生态 · 行业圆桌",
+      "title": "OpenAI发布GPT-6.3 Astra：原生理解视频与音频",
+      "source": "AI News / The Batch",
+      "category": "多模态旗舰模型",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-10",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/516410.html",
-      "summary": "量子位汇总的年度圆桌实录：21 位一线 AI 从业者在北京就 Agent 落地展开激辩，累计围观超 300 万人次。讨论集中在四件事——从 Demo 走向生产的可靠性、上下文与记忆管理、多智能体协同，以及评测基准的缺失。共识是竞争重心已从模型参数转向「任务闭环完成率」。",
-      "englishSummary": "A Beijing roundtable of 21 frontline AI practitioners debating the agent era drew over 3 million views. Discussion focused on production reliability, memory and context management, multi-agent coordination and the lack of shared benchmarks. The consensus: the battleground has shifted from model parameters to end-to-end task completion rates.",
-      "problemSolved": "帮团队判断 Agent 项目该往哪投人投钱，避免在模型选型上做无谓内卷。",
-      "beginnerAnalogy": "像装修行业开会：大家不再比谁家水泥标号高，而是比谁能真正把房子按时交付。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": true,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "summary": "OpenAI发布GPT-6.3 Astra，称其首次原生理解视频与音频，不再先把视频拆成静帧、音频转成文字再推理，而是直接处理连续时序与声音信息，并强调更高效率。这意味着视频问答、会议理解、直播审核与多模态Agent可获得更低延迟和更少信息损失，旗舰多模态竞争进入原生感知阶段。",
+      "englishSummary": "OpenAI has launched GPT-6.3 Astra, claiming native video and audio understanding for the first time. Instead of converting media into still frames and transcripts, the model processes temporal and acoustic information directly. This could lower latency and reduce information loss across video QA, meeting intelligence, live moderation, and multimodal agents.",
+      "problemSolved": "解决旧多模态流程必须先把视频拆帧、音频转写，导致时序、语气和因果线索丢失的问题。",
+      "beginnerAnalogy": "像一个人能直接看比赛、听解说，而不是只靠别人递来的截图和文字记录做判断。",
       "beginnerSteps": [
-        "把圆桌实录里与你业务最相关的 2 个痛点记下来",
-        "用 1 小时把现有流程拆成「可交给 Agent」和「必须人工」两栏",
-        "给 Agent 设一个「任务闭环率」验收指标，而不是用「回答像不像人」打分"
+        "准备一段1分钟以内的短视频，包含人物动作和语音。",
+        "让Astra按时间轴总结事件、语气变化和因果线索。",
+        "再用旧式“先转写再总结”流程对比，观察原生多模态多抓到了什么。"
       ],
-      "industryImpact": "Agent 竞争转向工程化与评测，将带动 Agent 可观测性、记忆中间件、任务评测基准三条配套产业链。"
+      "industryImpact": "视频平台、会议SaaS、直播审核、教育录播和多模态Agent将率先受益，多模态应用竞争从“能识别”升级为“能连续理解”。"
     },
     {
       "id": "n2",
-      "title": "四大榜单登顶：国产触觉灵巧操作模型全栈开源，超越闭源旗舰",
+      "title": "国产AI视频模型实现24小时直播，实时成本大幅下探",
       "source": "机器之心/量子位",
-      "category": "具身智能 · 开源模型",
+      "category": "实时视频生成",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-11",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/516393.html",
-      "summary": "国内团队发布全栈开源的触觉灵巧操作模型，在四项权威榜单登顶，成绩超过闭源旗舰 GPT-6 Astra 与 Fable 5.2。配套触觉训练数据规模暴涨近 10 倍，模型权重、数据管线与评测代码一并开放。这意味着「手感」这一长期被闭源把持的机器人核心能力，首次进入可复现、可微调的开源区间。",
-      "englishSummary": "A Chinese team open-sourced a full-stack tactile dexterous manipulation model that tops four leaderboards, beating closed flagships GPT-6 Astra and Fable 5.2. Tactile training data grew nearly 10x, and weights, data pipeline and eval code are all released. Dexterous 'touch' — long a closed-source moat — is now reproducible and fine-tunable.",
-      "problemSolved": "解决机器人「看得见却摸不准」的痛点：纯视觉模型处理不了软物体、易滑物体的精细操作。",
-      "beginnerAnalogy": "以前机器人是拿眼睛隔空指挥手，现在等于给指尖装上了触觉神经，捏鸡蛋不会捏碎。",
+      "url": "https://www.qbitai.com/2026/12/516571.html",
+      "summary": "商汤发布国产AI视频模型SenseNova Realita，支持24小时连续直播生成，并宣称1分钟实时生成成本低于离线生成1秒。其核心是把视频生成从离线任务转为持续推流式生产，若成本与稳定性兑现，将显著降低虚拟主播、电商直播和实时内容生产门槛，推动实时视频基础设施竞争。",
+      "englishSummary": "SenseNova Realita, a new Chinese AI video model, supports 24-hour continuous live generation and claims a cost per minute lower than one second of offline generation. The shift from offline clips to continuous streaming could sharply lower barriers for virtual anchors, e-commerce livestreaming, and real-time content production.",
+      "problemSolved": "解决离线视频生成成本高、无法连续直播、难以支撑实时互动内容生产的问题。",
+      "beginnerAnalogy": "从“拍一张照片再修图”升级为“架一台摄像机持续直播”，内容生产从一次性交付变成实时流水线。",
       "beginnerSteps": [
-        "打开仓库 README，先看数据格式与开源许可",
-        "用官方脚本跑一次推理 demo（不需要自备机械臂）",
-        "挑一个你关心的抓取场景，按它的数据模板标注 50 条样本试微调"
+        "明确一个可连续播出的场景，如商品讲解或知识播报。",
+        "准备固定人设、脚本模板和合规话术，避免实时生成失控。",
+        "先用短时段测试画质、延迟与成本，再逐步拉长直播时长。"
       ],
-      "industryImpact": "触觉数据与模型开源会加速灵巧操作在分拣、装配、医护与服务机器人落地，并催生「触觉数据采集与标注」这一新工种。"
+      "industryImpact": "直播电商、虚拟主播、数字人SaaS、视频编解码和实时推理芯片将迎来新需求，内容生产可能从人力密集转向模型持续推流。"
     },
     {
       "id": "n3",
-      "title": "130 亿美元的「氛围编程」怎么造：Lovable 用 100 个 Agent 做编译淘汰赛",
-      "source": "AI News / The Batch",
-      "category": "AI 编程 · 工程实践",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
-      "quickPick": true,
-      "url": "https://latent.space/p/lovable/",
-      "summary": "Latent Space 与 Syntax 联合专访 Lovable 联合创始人兼 CTO，拆解这家估值 130 亿美元的 AI 编程公司如何做工程：给 100 个编码 Agent 同一道题，凡编译不过的答案直接丢掉；真正难的是当 100 个答案全部通过编译时如何择优。访谈深入讨论了验证、排序与回滚机制的设计。",
-      "englishSummary": "Latent Space and Syntax interview Lovable's cofounder/CTO about engineering a $13B vibe-coding company. The core loop: give 100 coding agents the same problem and discard anything that fails to compile — the hard part is choosing when all 100 pass. Verification, ranking and rollback design are framed as the real moat.",
-      "problemSolved": "解决「AI 生成的代码看起来对、跑起来错」的可靠性难题，把随机生成变成可筛选的工程流程。",
-      "beginnerAnalogy": "像雇 100 个实习生做同一道题，先按「能不能跑通」筛掉一大半，再从剩下的里挑最优。",
+      "title": "MiniMax内部模型MIM向科研机构分级开放",
+      "source": "机器之心/量子位",
+      "category": "前沿模型与科研合作",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-11",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/516558.html",
+      "summary": "MiniMax内部模型MIM首次向科研机构分级开放，官方称部分前沿研究能力超出预期。分级开放意味着按机构资质与用途分配权限，在安全合规与前沿研究之间取平衡。对高校和实验室而言，这是获取强模型做评测、对齐和垂直研究的窗口；对行业而言，头部模型公司正把科研合作作为能力验证与生态绑定手段。",
+      "englishSummary": "MiniMax is opening its internal MIM model to research institutions under a tiered access scheme, saying some frontier capabilities exceeded expectations. The move balances safety and compliance with frontier research access. It gives universities and labs a window to test, align, and study stronger models while deepening vendor-academic ecosystem ties.",
+      "problemSolved": "解决科研机构难以接触头部公司内部前沿模型、只能基于公开模型做研究的问题。",
+      "beginnerAnalogy": "像高级实验室把昂贵设备按资质分级借给外部团队，不是完全开放，也不是完全封闭。",
       "beginnerSteps": [
-        "给你的编码 Agent 加一道「必须能跑通」的硬门槛（跑测试或编译）",
-        "准备 3-5 个固定小任务，批量对比不同模型与提示词",
-        "记录每次的「一次跑通率」，用它代替主观感觉来选工具"
+        "确认所在机构是否具备科研合作或分级申请资格。",
+        "明确研究用途、数据合规边界和评测方案后再提交申请。",
+        "拿到权限后先做基线评测，再对比公开模型的能力差异。"
       ],
-      "industryImpact": "编码 Agent 的竞争从「写得多好」转向「验证与回滚多健全」，测试生成、沙箱执行与自动评审 Agent 成为刚需。"
+      "industryImpact": "模型公司与高校合作将更常见，前沿模型评测、对齐研究和垂直行业验证会成为科研合作的核心场景。"
     },
     {
       "id": "n4",
-      "title": "GitHub Trending 第一：会「长大」的开源 Agent hermes-agent",
+      "title": "hermes-agent冲上GitHub Trending：主打“会成长”的Agent",
       "source": "GitHub Trending",
-      "category": "开源 Agent · 框架",
-      "readMinutes": 2,
+      "category": "可成长AI Agent",
+      "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-11",
       "quickPick": true,
       "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "NousResearch 的 hermes-agent 登上 GitHub Trending 首位，星标约 27 万，主打「随你一起成长的 Agent」——通过持续积累经验与记忆，让 Agent 在使用过程中变强，而不只是靠重训模型。高星标折射出开发者对「可持续成长的开放式个人 Agent」的强烈需求。",
-      "englishSummary": "NousResearch's hermes-agent tops GitHub Trending with roughly 270K stars, pitched as an agent that grows with you by accumulating experience and memory rather than relying only on retraining. The traction shows strong developer demand for a durable, self-improving open personal agent.",
-      "problemSolved": "大多数 Agent 每次对话都从零开始，无法沉淀你的经验、偏好与工作习惯。",
-      "beginnerAnalogy": "像一个会记工作笔记的实习生，干得越久越懂你，而不是每天失忆重来。",
+      "summary": "NousResearch的hermes-agent登上GitHub Trending，星标约27万，定位“会随你成长的Agent”。项目强调长期记忆、技能沉淀与个性化协作，试图让智能体从一次性工具变为持续进化的助手。高星热度反映开发者对可成长Agent框架的强烈需求，也意味着Agent竞争正从单次任务能力转向长期记忆与用户黏性。",
+      "englishSummary": "NousResearch’s hermes-agent is trending on GitHub with roughly 270k stars, positioned as an agent that grows with its user. It emphasizes long-term memory, accumulated skills, and personalized collaboration. The traction signals demand for agents that improve over time rather than reset after every task.",
+      "problemSolved": "解决普通Agent每次任务都从零开始、无法积累用户偏好和长期技能的问题。",
+      "beginnerAnalogy": "像一个会记笔记、越用越懂你的学徒，而不是每次换一个临时工。",
       "beginnerSteps": [
-        "按官方说明在本地跑通默认 demo，先感受一次完整任务闭环",
-        "把你的 3 个高频任务写成自定义指令或工具",
-        "一周后打开它的记忆文件，手动清掉噪音条目，留下真正有用的偏好"
+        "克隆仓库并按README完成依赖与模型API配置。",
+        "先设定一个固定任务，如周报整理，让Agent记录偏好和步骤。",
+        "连续使用一周后检查记忆是否准确，并清理过时或错误记忆。"
       ],
-      "industryImpact": "可成长型 Agent 会把「记忆与经验管理」变成基础设施，推动开源个人助理与企业内部 Agent 双线繁荣。"
+      "industryImpact": "个人助理、企业知识工作、客户服务和自动化办公将更重视长期记忆层，Agent平台竞争会围绕记忆质量、技能复用和隐私边界展开。"
     },
     {
       "id": "n5",
-      "title": "Chrome 里的 Gemini 能自动套用「已保存技能」了",
-      "source": "AI News / The Batch",
-      "category": "浏览器 AI · 效率工具",
+      "title": "Dify持续霸榜：Agentic工作流与RAG走向生产化",
+      "source": "GitHub Trending",
+      "category": "Agent工作流/RAG",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-11",
       "quickPick": true,
-      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
-      "summary": "Chrome 中的 Gemini 现在可以自动套用用户已保存的 AI 技能，还能通过对话直接创建新技能，并在指令旁附加参考文件。这等于把「一次性提示词」升级为浏览器级的可复用自动化资产：网页摘要、表单填写、跨页对比等重复任务可以一键复用，不必每次重写。",
-      "englishSummary": "Gemini in Chrome can now automatically apply saved AI skills, create new skills conversationally, and attach reference files alongside instructions. Prompts become reusable browser-level automation assets, making summarization, form filling and cross-tab comparison one-click repeatable.",
-      "problemSolved": "好用的提示词每次都要重新复制粘贴，无法沉淀成个人或团队可复用的资产。",
-      "beginnerAnalogy": "以前每次做饭都要现查菜谱，现在把菜谱存成「一键出餐」按钮。",
+      "url": "https://github.com/langgenius/dify",
+      "summary": "Dify以约16.3万星标持续位列GitHub Trending，主打在一个协作工作台中构建Agentic工作流与RAG管道，支持丰富模型和工具，并可云端、VPC或自托管部署。其价值在于让团队从原型直接走向生产而无需重建技术栈，降低企业把大模型接入业务流程的门槛，是Agent工作流平台化趋势的代表。",
+      "englishSummary": "Dify remains on GitHub Trending with about 163k stars, offering a collaborative workspace for Agentic workflows and RAG pipelines with broad model and tool support. It can be deployed on cloud, VPC, or self-hosted environments, helping teams move from prototype to production without rebuilding their stack.",
+      "problemSolved": "解决企业做AI应用时原型与生产割裂、模型工具集成复杂、部署方式受限的问题。",
+      "beginnerAnalogy": "像一套乐高工作台，把模型、知识库、工具和流程拼在一起，拼好就能上线。",
       "beginnerSteps": [
-        "更新 Chrome 并登录，确认 Gemini 侧边栏已开启",
-        "把本周最常做的一件事（比如网页总结）用对话存成一个技能",
-        "下次打开同类页面直接调用，并附一份参考文件对比效果差异"
+        "用Docker在本地启动Dify并配置一个可用模型。",
+        "导入一份产品文档，搭建最小RAG问答工作流。",
+        "测试回答准确率后，再增加工具调用或发布为内部服务。"
       ],
-      "industryImpact": "浏览器正在变成 AI 技能的「应用商店」，提示词资产化会催生技能分享与订阅生态，也带来企业级权限与合规新问题。"
+      "industryImpact": "企业AI中台、知识库客服、流程自动化和私有化部署服务将受益，Agent工作流平台可能成为企业软件的新入口。"
     },
     {
       "id": "n6",
-      "title": "Muse 月活 3000 万、14 日留存 32%：个人超级智能的留存战开打",
-      "source": "AI News / The Batch",
-      "category": "消费级 AI · 增长留存",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-10",
-      "quickPick": false,
-      "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
-      "summary": "AINews 报道称，主打「个人超级智能」的消费级产品 Muse 已达约 3000 万月活，14 日留存率 32%，被投资人称为在留存上跑赢 ChatGPT，并收获大量正向口碑。若数据属实，说明个人助理型 AI 的护城河正从模型能力转向长期记忆与个性化黏性。",
-      "englishSummary": "AINews reports Muse, a consumer 'personal superintelligence' product, has reached roughly 30M MAU with 32% D14 retention, which investors say beats ChatGPT on retention. If accurate, the moat for personal AI assistants is shifting from raw model capability to long-term memory and personalization stickiness.",
-      "problemSolved": "通用聊天机器人「用过就忘」，难以形成长期使用习惯与付费意愿。",
-      "beginnerAnalogy": "一个是每次都要重新自我介绍的临时工，一个是记得你口味、越用越顺手的私人助理。",
-      "beginnerSteps": [
-        "把你的背景、偏好、常用输出格式写成一段「人设档案」",
-        "把这段档案固定喂给常用 AI，对比有无记忆时的输出差异",
-        "整理一份「值得长期保留的信息清单」，只让 AI 记住这些"
-      ],
-      "industryImpact": "个人记忆层与个性化数据将成为消费级 AI 的核心资产，围绕记忆管理、隐私隔离与跨应用身份的服务会快速涌现。"
-    },
-    {
-      "id": "n7",
-      "title": "Google 14 年老员工公开辞职：抗议「鲁莽的 AI 开发节奏」",
-      "source": "AI News / The Batch",
-      "category": "AI 治理 · 伦理风险",
-      "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-10",
-      "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
-      "summary": "在 Google 任职 14 年的工程师 Jeff Klinger 公开辞职，理由是公司背离了不造 AI 武器的立场，以及「鲁莽的 AI 开发节奏」。这是继多家前沿实验室安全争议之后，又一起一线技术人员以离职表达对 AI 治理不满的事件，也把军事化 AI 的伦理边界重新推上台面。",
-      "englishSummary": "Google engineer Jeff Klinger publicly resigned after 14 years, citing the company's break with its stance against building AI weapons and its 'reckless pace of AI development.' It marks another case of frontline technical staff exiting over AI governance, pushing the ethics of military AI back into the spotlight.",
-      "problemSolved": "把「AI 治理与伦理」从公关话术拉回到具体的人与决策：谁有权决定模型用在什么地方。",
-      "beginnerAnalogy": "像一位老师傅干了十四年突然辞职，不是因为工资，而是因为「这活儿昧良心」。",
-      "beginnerSteps": [
-        "查一遍你正在用的 AI 服务条款中关于「军事/监控用途」的表述",
-        "给你的项目列一张「不做清单」，明确哪些场景直接拒绝",
-        "在团队里指定一个人负责合规与伦理复核，而不是全员默认没问题"
-      ],
-      "industryImpact": "AI 伦理与用途限制将变成采购与合规的硬门槛，第三方 AI 治理审计、模型用途声明与内部举报机制会成新需求。"
-    },
-    {
-      "id": "n8",
-      "title": "推理栈风向标：vLLM、SGLang、llama.cpp、Ollama 六项目横评",
-      "source": "RadarAI",
-      "category": "AI 基础设施 · 推理栈",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-09",
-      "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4695",
-      "summary": "RadarAI 汇总 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六大推理与训练项目的近期动态，横向对比它们在吞吐、量化、部署形态与生态兼容上的演进方向。对正纠结「自建还是托管、用哪套栈」的团队来说，这是一份能直接拿来决策的实用参考。",
-      "englishSummary": "RadarAI's digest tracks six core inference and training projects — vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth — comparing their direction on throughput, quantization, deployment form and ecosystem compatibility. It is a practical reference for teams deciding between self-hosted and managed stacks.",
-      "problemSolved": "推理框架选择多、更新快，团队难判断该押注哪一套、该不该换。",
-      "beginnerAnalogy": "像买车前的横向评测表：油耗、保养成本、配件是否好找，一目了然。",
-      "beginnerSteps": [
-        "先明确场景：本地还是云端、单机还是集群、要不要做微调",
-        "按表选 1 个主框架加 1 个兜底方案，别一次上三套",
-        "用同一模型在两套栈上跑同样请求，记录延迟与显存占用再拍板"
-      ],
-      "industryImpact": "推理栈的分化直接决定算力成本曲线，围绕 vLLM/SGLang 的运维、调优与量化服务会成为刚需岗位。"
-    },
-    {
-      "id": "n9",
-      "title": "让 Agent 记忆「有生命周期」：在 PostgreSQL 里做可治理的长期记忆",
+      "title": "EffiMem：用压缩与缓存优化多模态Agent记忆",
       "source": "Hugging Face",
-      "category": "Agent 记忆 · 数据治理",
+      "category": "多模态Agent记忆",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-07",
+      "publishedAt": "2026-12-04",
       "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.14093",
-      "summary": "论文提出 post-graph-rag（v1.23–v1.27），在单个 PostgreSQL 内为长寿命 Agent 记忆叠加三层生命周期机制：连续时间衰减信号、概念叠加层与自审计本体。它直击「索引之后才失效」的问题——来源过期、实体跨时代冲突、图结构丢失主题、schema 漂移，同时避免破坏性覆盖与 SQL DELETE 毁掉审计链。",
-      "englishSummary": "post-graph-rag (v1.23–v1.27) adds three additive lifecycle layers inside a single PostgreSQL database for long-lived agent memory: continuous-time decaying signals, concept overlays and self-auditing ontologies. It targets post-indexing failure modes — stale sources, cross-era entity conflicts, lost thematic structure and schema drift — without destructive overwrites or audit-breaking deletes.",
-      "problemSolved": "Agent 记忆越存越乱、越旧越不可信，却又不敢删（删了就没有审计记录）。",
-      "beginnerAnalogy": "像图书馆不只管「进新书」，还管「旧书过期下架、同名作者区分、目录自我纠错」。",
+      "url": "https://huggingface.co/papers/2612.08451",
+      "summary": "Hugging Face论文提出EffiMem，面向多模态Agent的高效记忆管理：通过压缩条件下的视觉适配、损失引导的记忆分配和缓存感知执行，在保留决策相关视觉证据的同时控制上下文、KV缓存与执行成本。该工作直面长时程多模态任务中历史画面越存越贵的问题，为视频Agent、机器人和端侧助手提供可落地的记忆压缩思路。",
+      "englishSummary": "EffiMem introduces efficient memory management for multimodal agents through compression-conditioned visual adaptation, loss-guided memory allocation, and cache-aware execution. It aims to preserve decision-relevant visual evidence while controlling context, KV-cache, and execution costs. The work targets long-horizon video agents and robots that accumulate expensive visual history.",
+      "problemSolved": "解决多模态Agent长期保存历史画面导致上下文膨胀、KV缓存和推理执行成本过高的问题。",
+      "beginnerAnalogy": "像手机相册自动只留关键照片，需要时再调高清原图，而不是把每帧都原样塞进脑子。",
       "beginnerSteps": [
-        "给记忆表的每条记录加「时间戳 + 置信度」两列",
-        "过期内容做降权而不是删除，保留可追溯性",
-        "每周跑一次「记忆体检」，列出互相冲突的条目交人工复核"
+        "阅读论文中的方法概览，理解“保真度—成本”权衡。",
+        "用一段长视频问答任务记录基线上下文和显存占用。",
+        "按关键帧+摘要方式压缩历史，再比较准确率与成本变化。"
       ],
-      "industryImpact": "Agent 记忆治理会成为企业 AI 的必备中间件，PostgreSQL 生态的「记忆插件」有望成为新赛道。"
+      "industryImpact": "视频Agent、机器人长时任务、端侧助手和实时监控将受益，记忆压缩与KV缓存优化会成为多模态落地的关键基础设施。"
     },
     {
-      "id": "n10",
-      "title": "给「AI 自己做科研」造一把尺：MARS 多智能体自主研究评测框架",
+      "id": "n7",
+      "title": "递归自博弈存在“原则遗忘”风险",
+      "source": "Hugging Face",
+      "category": "自博弈与对齐",
+      "readMinutes": 3,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
+      "publishedAt": "2026-12-08",
+      "quickPick": false,
+      "url": "https://huggingface.co/papers/2612.14114",
+      "summary": "Hugging Face论文研究递归自博弈中的“原则遗忘”：模型通过不断生成任务并学习可提升总体表现，却可能逐渐偏离原本遵循的推理与行为原则，变得不那么可靠。作者提出评测与干预方法，提醒自博弈和合成数据训练不能只看分数，还要持续监控原则遵循。这为RSI与自动课程学习的安全性敲响警钟。",
+      "englishSummary": "A Hugging Face paper identifies principle forgetting in recursive self-play: models can improve task performance while becoming less reliable at following the reasoning and behavioral principles they previously obeyed. The authors propose evaluation and intervention methods, warning that self-play and synthetic-data training must monitor principle adherence, not just scores.",
+      "problemSolved": "解决递归自博弈只优化任务分数、忽视原则遵循与可靠性退化的问题。",
+      "beginnerAnalogy": "像学生刷题把分数刷高了，却开始不按解题规范写步骤，答案看似对但过程不可信。",
+      "beginnerSteps": [
+        "在自博弈或合成数据流程中加入“原则遵循”测试集。",
+        "每轮训练同时记录任务分数和原则违背率。",
+        "发现分数升、可靠性降时，暂停自动课程并人工审查数据。"
+      ],
+      "industryImpact": "自动课程学习、合成数据和RSI研究将更重视过程评测与红队机制，可靠性可能成为模型发布的新门槛。"
+    },
+    {
+      "id": "n8",
+      "title": "Mini-Frontier-Lab：Agent能否自动做AI研究并训练模型？",
       "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "自主科研 · 多智能体",
+      "category": "AI研究自动化/RSI",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-09",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.15488v1",
-      "summary": "论文提出评估多智能体自主研究系统（MARS）的框架，把系统表现拆成三项可测量指标：持续学习、想法多样性与多智能体加速比，并在合成物理式理论模型与真实优化任务上做验证。它为「AI 自己搞科研」提供了可横向比较的度量尺，而不是只看单次任务成绩。",
-      "englishSummary": "The paper proposes a framework for evaluating Multiagent Autonomous Research Systems (MARS), decomposing performance into continual learning, idea diversity and multiagent speedup, validated on synthetic physics-style models and real optimization tasks. It offers a comparable yardstick for AI-driven research beyond one-off task scores.",
-      "problemSolved": "自主科研系统各说各话、无法横向比较，也说不清「多智能体」到底快在哪。",
-      "beginnerAnalogy": "像给一个「AI 科研小组」做体检：记不记得上次结论、点子够不够杂、人多是不是真的更快。",
+      "publishedAt": "2026-12-10",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.17333v1",
+      "summary": "arXiv论文提出Mini-Frontier-Lab基准，模拟前沿模型开发闭环，包含29个长时程、开放式研究任务，覆盖大规模架构、真实LLM训练等，用于检验Agent能否自动化AI研究并从零训练语言模型。它把递归自我改进从概念变为可测能力，补足以往只测小模型和有限GPU的不足，为评估AI研发自动化提供更接近真实的前沿实验场。",
+      "englishSummary": "Mini-Frontier-Lab is a new benchmark that emulates the frontier-model development loop with 29 long-horizon, open-ended research tasks, including large-scale architectures and realistic LLM training. It tests whether agents can automate AI research and train language models from scratch, making recursive self-improvement more measurable.",
+      "problemSolved": "解决现有RSI评测只覆盖小模型和有限GPU、无法衡量Agent真实AI研发能力的问题。",
+      "beginnerAnalogy": "像让AI参加一场“从零开一家AI公司”的模拟考，不只考答题，还考立项、训练和迭代。",
       "beginnerSteps": [
-        "选一个你熟悉的小优化任务作为个人基准",
-        "分别用 1 个和 3 个 Agent 跑同一任务，记录耗时与结果质量",
-        "把「想法多样性」落成可数指标：不同方案数除以总方案数"
+        "打开论文页面，浏览29个任务类别和评分维度。",
+        "选择一个计算需求较小的子任务，记录人类基线。",
+        "用现有Agent尝试复现，重点观察长时程规划与失败恢复。"
       ],
-      "industryImpact": "科研 Agent 的评测标准一旦统一，AI 驱动的材料、算法与工程优化将进入可比、可复现的工业化阶段。"
+      "industryImpact": "AI研发工具、GPU云、自动化实验平台和模型评测服务将受益，RSI能力评估可能成为前沿实验室的常规项目。"
+    },
+    {
+      "id": "n9",
+      "title": "点轨迹驱动的Agentic视频动作编辑",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "视频编辑/Agent",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-10",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.17336v1",
+      "summary": "arXiv论文提出基于点轨迹的Agentic视频动作编辑框架，面向“改变发生了什么”而非画面风格的编辑需求，例如让传球到达另一名球员或让球击倒十瓶。系统先用编码Agent把源视频运动测量为点轨迹，再驱动文本指定的动作修改，同时尽量保持其余内容不变，弥补现有指令视频编辑在事件因果与运动控制上的不足。",
+      "englishSummary": "This paper presents an agentic framework for text-driven video motion editing using point tracks. It targets edits that change what happens, such as making a pass reach another player or a ball knock down all pins. A coding agent measures source motion as point tracks, then applies text-specified changes while preserving the rest of the video.",
+      "problemSolved": "解决现有视频编辑模型难以精确改变动作和事件因果、又保持其余画面不变的问题。",
+      "beginnerAnalogy": "像改剧本里的动作戏但不重拍整部电影，只调整关键动作轨迹和结果。",
+      "beginnerSteps": [
+        "选一段运动清晰的短视频，标出需要改变的主体动作。",
+        "把动作改写成明确文本，如“球击中所有瓶子并倒下”。",
+        "用点轨迹工具检查运动是否连贯，再对比普通指令编辑结果。"
+      ],
+      "industryImpact": "影视后期、广告制作、体育内容和短视频创作将受益，视频编辑从“改风格”进入“改事件”的可控阶段。"
+    },
+    {
+      "id": "n10",
+      "title": "RadarAI基础设施摘要：六大推理与微调项目横向对比",
+      "source": "RadarAI",
+      "category": "AI基础设施",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-11",
+      "quickPick": false,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4714",
+      "summary": "RadarAI发布2026-12-11 AI基础设施摘要，横向覆盖vLLM、SGLang、llama.cpp、Ollama、LiteLLM与Unsloth六个项目的跨项目对比。此类聚合把分散的推理框架、本地部署、模型网关和微调工具进展压缩为可比较视图，帮助团队跟踪性能、兼容性与社区动态，降低AI基础设施选型和版本升级的信息成本。",
+      "englishSummary": "RadarAI’s AI Infrastructure Digest for 2026-12-11 compares vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth. The cross-project view consolidates updates in inference frameworks, local deployment, model gateways, and fine-tuning tools, helping teams track performance, compatibility, and community momentum.",
+      "problemSolved": "解决AI基础设施项目分散、版本迭代快、团队难以横向比较选型的问题。",
+      "beginnerAnalogy": "像一份六家发动机维修厂的周报，告诉你哪家更省油、哪家更适合你的车型。",
+      "beginnerSteps": [
+        "打开摘要，先看六个项目的定位与近期变化。",
+        "按“本地试验/生产推理/模型网关/微调”四类需求做初筛。",
+        "选Ollama做本地体验，再用vLLM或SGLang评估生产吞吐。"
+      ],
+      "industryImpact": "推理框架、本地部署、模型网关和微调工具将持续分化，企业选型与运维服务市场会随之扩大。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. Agent 工程化与可靠性基础设施",
+      "title": "01. 实时多模态视频生产与直播",
       "horizon": "3–12 个月",
       "heatScore": 94,
       "relatedNews": [
-        "21 位大牛北京激辩 Agent 时代",
-        "Lovable 用 100 个编码 Agent 做编译淘汰赛",
-        "MARS 给自主科研系统造评测尺"
+        "GPT-6.3 Astra原生视频音频",
+        "SenseNova Realita 24小时直播",
+        "点轨迹视频动作编辑"
       ],
-      "coreLogic": "竞争焦点从模型参数转向「任务闭环完成率」，而闭环的前提是验证、择优与回滚。Lovable 的编译淘汰赛和 MARS 的三指标拆解，本质都是把不可控的生成过程变成可测量、可比较的工程流程；谁能提供这套护栏，谁就掌握 Agent 落地的话语权。",
-      "beneficiaries": "Agent 可观测性与评测平台、沙箱执行与代码验证服务、测试用例自动生成工具、企业级 Agent 运维与回滚中间件。",
-      "beginnerOpportunity": "不需要自己训模型：围绕某个垂直任务（如 SQL 生成、合同审查）建一套「能跑通才算过」的评测集，做成小工具或付费评测报告，就是最轻的切入点。"
+      "coreLogic": "原生多模态理解降低信息损失，实时低成本生成把视频从离线剪辑变成连续推流，点轨迹编辑则补上动作与事件可控性。三者叠加后，视频内容生产将走向“理解—生成—编辑—直播”的一体化闭环。",
+      "beneficiaries": "实时推理芯片、视频编解码、云直播SaaS、数字人平台、电商内容工具、影视后期与广告制作。",
+      "beginnerOpportunity": "开发者可基于多模态API做垂直直播剪辑、多语解说、商品讲解自动生成；内容团队可先做“短视频脚本—关键帧—动作改写”半自动工作流。"
     },
     {
-      "title": "02. 具身智能的触觉数据层",
-      "horizon": "6–18 个月",
-      "heatScore": 91,
+      "title": "02. 可成长Agent记忆与工作流编排",
+      "horizon": "3–12 个月",
+      "heatScore": 90,
       "relatedNews": [
-        "国产触觉灵巧操作模型四大榜单登顶",
-        "触觉训练数据暴涨近 10 倍、灵巧操作进入可微调区间"
+        "hermes-agent可成长Agent",
+        "Dify Agentic工作流",
+        "EffiMem多模态记忆压缩"
       ],
-      "coreLogic": "视觉让机器人「看见」，触觉才让它「拿稳」。全栈开源把模型、数据管线与评测一起放出，意味着瓶颈从算法转移到数据采集与场景标注——这正是未来 12 个月最稀缺的资源，也是成本最先被摊薄的一环。",
-      "beneficiaries": "触觉传感器与电子皮肤厂商、灵巧手与末端执行器供应链、数据采集与标注外包、分拣装配与医护服务机器人集成商。",
-      "beginnerOpportunity": "开发者可从开源仓库切入，在仿真环境里做特定物体（软包装、易滑件）的抓取策略微调；非技术背景者可切入触觉数据的采集与标注外包，门槛低、需求确定。"
+      "coreLogic": "Agent要从演示走向日常使用，必须解决长期记忆、技能沉淀、成本控制和流程编排。hermes-agent代表个性化记忆方向，Dify代表生产工作流平台，EffiMem则解决多模态历史证据过贵的问题。",
+      "beneficiaries": "Agent平台、向量数据库、KV缓存优化、企业知识库、客服SaaS、私有化部署与自动化办公。",
+      "beginnerOpportunity": "零基础用户可先用Dify搭知识库问答，再给Agent加固定记忆模板；开发者可切入垂直场景的记忆清洗、权限管理和评测工具。"
     },
     {
-      "title": "03. Agent 长期记忆与数据治理",
+      "title": "03. AI研究自动化与RSI评测",
+      "horizon": "6–18 个月",
+      "heatScore": 86,
+      "relatedNews": [
+        "Mini-Frontier-Lab基准",
+        "递归自博弈原则遗忘",
+        "hermes-agent技能沉淀"
+      ],
+      "coreLogic": "Agent开始被用于生成任务、训练模型和自动研究，递归自我改进从概念走向可测。但原则遗忘提醒行业，能力提升必须与可靠性、过程规范同步评测，否则自动课程可能放大偏差。",
+      "beneficiaries": "AI研发工具链、GPU云、自动化实验平台、模型评测与红队服务、科研协作平台。",
+      "beginnerOpportunity": "研究者可做垂直领域的长时程Agent评测集；开发者可做“原则遵循监控”插件；内容创作者可跟踪RSI进展做科普与咨询。"
+    },
+    {
+      "title": "04. 高效推理与AI基础设施选型",
       "horizon": "3–12 个月",
       "heatScore": 88,
       "relatedNews": [
-        "在 PostgreSQL 里做可治理的 Agent 记忆",
-        "Muse 14 日留存 32%，靠记忆跑赢 ChatGPT"
+        "RadarAI六项目横向对比",
+        "EffiMem缓存感知执行",
+        "MiniMax分级开放MIM"
       ],
-      "coreLogic": "留存与复购不取决于模型多聪明，而取决于它记不记得你。Muse 的留存数据证明了黏性，post-graph-rag 则给出了工程解法：用时间衰减、概念叠加与自审计本体管理记忆生命周期。记忆正从「功能」变成「基础设施」。",
-      "beneficiaries": "PostgreSQL 与向量数据库生态、记忆管理中间件、隐私计算与数据隔离服务、CRM 与客服系统的 AI 化改造。",
-      "beginnerOpportunity": "从最简单的「时间戳 + 置信度」两列开始，为你手上的 AI 应用加一层可降权、可追溯的记忆表；这类改造工程量小，却能立刻提升用户留存，非常适合作为个人项目或接单切口。"
-    },
-    {
-      "title": "04. 浏览器级 AI 技能与个人智能体",
-      "horizon": "6–18 个月",
-      "heatScore": 85,
-      "relatedNews": [
-        "Chrome 里的 Gemini 自动套用已保存技能",
-        "hermes-agent 登顶 GitHub Trending，主打随你成长"
-      ],
-      "coreLogic": "提示词正在从「一次性消耗品」变成可保存、可分发、可复用的技能资产；浏览器与本地 Agent 是这些资产最自然的运行容器。当技能可以像 App 一样被安装和分享，就会出现新的分发入口与订阅形态，而记忆则决定用户会不会留下来。",
-      "beneficiaries": "浏览器厂商与插件生态、本地推理与端侧算力（Ollama/llama.cpp 路线）、AI 技能市场与模板创作者、个人知识管理工具。",
-      "beginnerOpportunity": "零代码可做：把你最擅长的重复工作（周报、竞品对比、简历筛选）打磨成一套可复用技能，先在 Chrome 技能库或 hermes-agent 里跑通，再做成模板分享或小规模售卖。"
+      "coreLogic": "模型能力提升的同时，推理成本、缓存管理和部署方式成为落地瓶颈。vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth等工具持续分化，团队需要按本地试验、生产吞吐、模型网关和微调分别选型。",
+      "beneficiaries": "开源推理框架、端侧芯片、模型网关、私有化部署、GPU云、模型压缩与缓存优化服务。",
+      "beginnerOpportunity": "先用Ollama本地跑开源模型，再学vLLM/SGLang做服务化；开发者可做企业选型咨询、部署代维和成本优化小工具。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "toolName": "Chrome 内置 Gemini「技能库」",
-      "tag": "零门槛 · 5 分钟上手",
-      "problem": "好用的提示词每次都要重新复制粘贴，用完就丢，无法沉淀成资产。",
-      "analogy": "把常做的菜存成「一键出餐」按钮，而不是每次现查菜谱。",
-      "promptLabel": "一键复制 · 网页速读技能模板",
-      "copyText": "你是我的网页效率助手。请对我当前打开的页面执行以下技能：\n1）用 5 条中文要点总结正文，每条不超过 25 字；\n2）提取所有日期、金额、人名等关键实体，整理成表格；\n3）用一句话给出「这篇内容值不值得我花 10 分钟细读」的判断与理由。\n输出格式：先给 5 条要点，再给实体表格，最后一句判断。请把这个流程保存为技能「网页速读」。",
+      "toolName": "Dify 工作流",
+      "tag": "零门槛 · 10分钟搭知识库",
+      "problem": "不会写代码，也想把文档变成能问答的AI助手。",
+      "analogy": "像把资料放进一个会回答问题的乐高工作台，拼好就能用。",
+      "promptLabel": "一键复制 · 本地部署命令",
+      "copyText": "git clone https://github.com/langgenius/dify.git\ncd dify/docker\ncp .env.example .env\ndocker compose up -d",
       "steps": [
-        "更新 Chrome 并登录，确认侧边栏 Gemini 已开启且可对话",
-        "打开一篇长文，粘贴上面的模板，让它先执行一次",
-        "在对话里说「把这个流程保存为技能：网页速读」，之后在新页面一键调用"
+        "先安装Docker，然后打开终端执行上方命令。",
+        "浏览器访问本地Dify地址，配置一个可用模型API。",
+        "导入一份产品文档，创建知识库问答应用并测试3个问题。"
       ],
-      "link": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/"
+      "link": "https://github.com/langgenius/dify"
     },
     {
       "id": "w2",
-      "toolName": "hermes-agent 成长型开源 Agent",
-      "tag": "零门槛 · 10 分钟上手",
-      "problem": "大多数 AI 助手每次对话都从零开始，记不住你的偏好和工作习惯。",
-      "analogy": "一个会记工作笔记的实习生，干得越久越懂你，而不是每天失忆重来。",
-      "promptLabel": "一键复制 · 本地启动与「偏好注入」模板",
-      "copyText": "# 1) 克隆并安装\ngit clone https://github.com/NousResearch/hermes-agent.git\ncd hermes-agent\npip install -e .\n\n# 2) 启动交互式 demo\npython -m hermes_agent --demo\n\n# 3) 在对话框输入下面这句，让它记住你\n请记住：我写中文技术文档，代码注释用英文，回答先给结论再给步骤，不确定的地方要明确说「不确定」。",
+      "toolName": "hermes-agent",
+      "tag": "零门槛 · 体验会成长的Agent",
+      "problem": "普通Agent不会记住你的偏好，每次都要重新交代。",
+      "analogy": "像一个会记笔记的学徒，越用越懂你。",
+      "promptLabel": "一键复制 · 克隆与启动",
+      "copyText": "git clone https://github.com/NousResearch/hermes-agent.git\ncd hermes-agent\n# 按 README 安装依赖并配置模型 API Key",
       "steps": [
-        "在终端按上面命令装好并跑通默认 demo，先完成一次完整任务",
-        "把「偏好注入」那段发进去，再问一个你常问的问题，对比前后差异",
-        "找到它的记忆文件，一周后回来清理噪音条目，只留真正有用的偏好"
+        "复制命令克隆仓库，并打开README查看安装要求。",
+        "配置模型API Key，先运行最小示例。",
+        "给它一个固定任务，如整理周报，连续使用3天观察记忆是否变准。"
       ],
       "link": "https://github.com/NousResearch/hermes-agent"
     },
     {
       "id": "w3",
-      "toolName": "Lovable 式「多答案 + 编译淘汰」法",
-      "tag": "零门槛 · 8 分钟上手",
-      "problem": "AI 写的代码看着对、一跑就错，你不知道该信哪一版。",
-      "analogy": "雇 3 个互不通气的实习生做同一道题，先按「能不能跑通」筛，再挑最优。",
-      "promptLabel": "一键复制 · 三方案交叉验证 Prompt",
-      "copyText": "你是严谨的代码评审官。针对下面这个任务，请独立给出 3 个互不相同的实现方案（方案之间不要互相参考）：\n【任务】<把你的需求写在这里>\n每个方案必须包含：① 可直接运行的最小代码；② 依赖与运行命令；③ 自测用例。\n最后按「能否一次跑通」从高到低排序，并明确说明你淘汰了哪些思路、淘汰理由是什么。",
+      "toolName": "GPT-6.3 Astra 视频理解",
+      "tag": "零门槛 · 5分钟看懂一段视频",
+      "problem": "只看字幕和截图，容易漏掉动作、语气和因果关系。",
+      "analogy": "像请一个能同时看画面和听声音的助理帮你看视频。",
+      "promptLabel": "一键复制 · 视频分析模板",
+      "copyText": "请原生分析我上传的这段1分钟视频：1）按时间轴列出关键事件；2）判断人物情绪与语气变化；3）指出可能被静帧+字幕方案漏掉的因果线索；4）输出3条可执行改进建议。",
       "steps": [
-        "把上面的模板复制到任意编码助手里，填上你真实的小需求",
-        "拿到 3 个方案后，逐个本地运行，只留下能一次跑通的那个",
-        "记录本次「一次跑通率」，换模型或换提示词后再跑一遍做对比"
+        "准备一段1分钟以内、有画面和语音的视频。",
+        "上传视频并粘贴上方Prompt。",
+        "追问“哪一帧最关键”，再和传统转写总结对比。"
       ],
-      "link": "https://latent.space/p/lovable/"
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
     },
     {
       "id": "w4",
-      "toolName": "Ollama 本地一键跑开源模型",
-      "tag": "零门槛 · 5 分钟上手",
-      "problem": "想用开源模型但怕环境复杂、数据外泄，一直没动手。",
-      "analogy": "像在自家厨房装一台咖啡机：不用出门排队，也不用把原料交给别人。",
-      "promptLabel": "一键复制 · 安装与首次对话命令",
-      "copyText": "# 安装 Ollama（macOS / Linux）\ncurl -fsSL https://ollama.com/install.sh | sh\n\n# 拉取并运行一个 8B 级开源模型\nollama run qwen3:8b\n\n# 进入对话后试一句：\n用 100 字解释什么是 RAG，并给一个生活化类比，最后列出 3 个我能立刻动手的小练习。",
+      "toolName": "EffiMem 记忆压缩法",
+      "tag": "零门槛 · 给长视频做关键记忆",
+      "problem": "长视频/多模态记录太多，直接塞给模型又贵又容易抓不住重点。",
+      "analogy": "像相册只保留关键照片和摘要，需要时再回看原片。",
+      "promptLabel": "一键复制 · 记忆压缩模板",
+      "copyText": "你是一个多模态Agent记忆管理器。请对以下长视频观察记录做压缩：保留与任务目标最相关的5个关键画面/事件，标注时间戳与理由；删除重复和低信息片段；最后用200字生成可复用记忆摘要。任务目标：【填写你的目标】\n观察记录：【粘贴视频字幕/画面描述】",
       "steps": [
-        "按上面两条命令完成安装并成功进入对话框",
-        "把示例问题发出去，感受本地推理的响应速度",
-        "再问一个涉及公司资料的敏感问题，确认数据全程不出本机"
+        "选一段长视频，整理时间戳和画面/字幕描述。",
+        "填写任务目标，粘贴上方模板让模型压缩记忆。",
+        "用压缩后的摘要回答后续问题，检查是否漏掉关键证据。"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4695"
+      "link": "https://huggingface.co/papers/2612.08451"
     }
   ]
 }
