@@ -296,13 +296,20 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
   "workshops": [
     {{
       "id": "w1",
-      "toolName": "今日工具/方法名称",
-      "tag": "零门槛 · 10分钟上手",
-      "problem": "解决什么问题",
-      "analogy": "小白一句话听懂",
-      "promptLabel": "一键复制 · 实操模板",
-      "copyText": "可直接复制使用的 Prompt 或安装命令",
-      "steps": ["第1步具体操作", "第2步具体操作", "第3步具体操作"],
+      "domainId": "domain-1 | domain-2 | domain-3 | domain-4",
+      "toolName": "微实验 01 · 可运行的硬核工程实验名称（拒绝空洞聊天提示词）",
+      "tag": "域I/II/III/IV · 8分钟跑出直觉",
+      "problem": "解决什么真实工程痛点",
+      "analogy": "核心机制一句话说明",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "10-18行可直接运行的 Python 测算/仿真代码、命令或标准 Markdown 工程资产模板（禁止生成泛泛的聊天问答题）",
+      "quiz": {{
+        "question": "【15秒盲点快测】针对该技术底层原理的 1 道工程直觉单选题",
+        "options": ["A. 选项1", "B. 选项2", "C. 选项3"],
+        "answerIndex": 0,
+        "explanation": "一句话硬核解析为什么选这一项"
+      }},
+      "steps": ["产出验证步骤1（改参数/运行验证）", "产出验证步骤2", "产出验证步骤3"],
       "link": "对应今日资讯的原始URL"
     }}
   ]
