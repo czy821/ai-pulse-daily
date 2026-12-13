@@ -1,436 +1,383 @@
 {
-  "editionDate": "2026年12月13日 · 早间 07:00 已完成6源聚合",
-  "dailyFocusNote": "今天 10 条动态里，只需选 1 条你最感兴趣路径的「15分钟微动作」（或去工坊跑通 1 个工具），其余当背景信号即可，拒绝信息焦虑。",
+  "editionDate": "2026-12-13",
+  "dailyFocusNote": "今天只做 n10：画“观测轨迹→接触力→关节命令”三层图并标缺失量，其余当背景信号。",
   "editorialTakeaways": [
     {
-      "label": "主线一（物理AI走出实验室 + 端侧小脑重构）",
-      "text": "量子位《2026年度AI十大趋势》与 12 月最新突破共振：GPT-6.2 Astra 具身任务成功率翻倍、国产视触觉灵巧手全栈开源、OmAI VLX-X1 端侧模组落地，自动化与控制工程背景正迎来十年级红利窗口。"
+      "label": "主线一 · 推理经济性",
+      "text": "今日多条信号（GPT-6.3 任务成本降3倍、实时视频直播降本、端侧听懂瓶颈、vLLM/SGLang 日报）共同指向：竞争从“模型能不能做”转向“单位任务多便宜、端侧多快”。域 I 的 HBM/KV Cache/推理调度不再是后台细节，而是 Agent 与实时视频商业化的生死线。工科生应把延迟、吞吐、显存三指标当作共同语言。"
     },
     {
-      "label": "主线二（AI内存墙成最大瓶颈 + Agent进入Harness工程时代）",
-      "text": "Deloitte 预测存储市场 2026 年翻四倍至 9250 亿美元，MiniMax 开源 MFlashKV、arXiv 提出 LoD Attention 均直指 KV Cache 内存墙；同时吴恩达与 S-Code 论文表明，Agent 竞争已转向 Harness 工程与可验证经验沉淀。"
+      "label": "主线二 · Harness与物理数据分叉",
+      "text": "域 III 的 ECC、Qwen-SVG 与持久模式说明 Agent 竞争进入 Harness 工程层：技能、记忆、权限和可验证渲染比换模型更关键。域 II 的酷哇、SoPhy、关节命令合成则显示物理AI卡在接触数据与物理一致性。域 IV 的 OmniDiMM 用 3D 原生多模态为数字孪生补底座，四域正通过“可验证的闭环”汇合。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "量子位智库发布《2026年度AI十大趋势报告》：步入“组织智能”深水区，物理AI全面走出实验室",
+      "title": "Qwen-SVG：用纯代码生成带声视频，多模态Coding进入“渲染级”",
       "source": "机器之心/量子位",
-      "category": "年度产业总纲",
+      "category": "多模态编程",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-13",
-      "quickPick": true,
-      "url": "https://hub.baai.ac.cn/view/60632",
-      "summary": "量子位智库在 MEET2027 大会发布年度十大趋势报告，指出 2026 年 AI 核心主线已从单点对话升级为“组织智能与持续交付价值”。报告重点点名六大产业拐点：国产算力规模化、AI 自我进化（Claude 已主导 Anthropic 26% 研发）、世界模型拓展训练边界、物理 AI 走出实验室、Harness 开放重塑 Agent 分工以及智能硬件全面 Agent 化。",
-      "englishSummary": "QbitAI Think Tank released its 2026 Top 10 AI Trends report at MEET2027, marking a decisive shift toward organizational intelligence and continuous value delivery. Key inflection points include scaled domestic compute, self-evolving AI workflows, world models expanding training boundaries, physical AI exiting labs, and open Agent Harnesses reshaping engineering.",
-      "problemSolved": "帮学生与从业者穿透每天碎片化的模型刷榜噪音，看清 2026 年底至 2027 年真正有资金和产业共识的 6 条长期主航道。",
-      "anxietyFilter": "定心丸：不必追逐每天发布的新聊天模型，未来 3 年真正值钱的是「物理AI + Agent Harness + 算力存储底层」三大工程能力。",
-      "actionMicroTask": "花 10 分钟通读报告核心结论，在「发展路径」页签里标记出与你当前专业最契合的 1 条主路径。",
-      "beginnerAnalogy": "就像 2010 年移动互联网刚起飞时的行业白皮书，告诉你别再去卷功能机外壳，而是直接看准操作系统和生态应用。",
+      "publishedAt": "2026-12-12",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/516721.html",
+      "summary": "量子位报道 Qwen-SVG 展示“纯代码 Coding 出有声视频”能力，开发者用代码描述画面与声音，模型直接生成带音轨视频。它把视频、音频与代码生成串成一条可执行管线，降低多模态内容制作门槛，也为编程 Agent 提供“生成—渲染—验证”的闭环样例。",
+      "englishSummary": "Qwen-SVG demonstrated code-only generation of videos with synchronized audio, combining visual, audio and code pipelines. The result lowers the barrier to multimodal content production and offers a concrete loop for coding agents that generate, render and verify artifacts.",
+      "problemSolved": "多模态内容生产需要在视频、音频和代码工具间手工拼接，流程割裂。",
+      "anxietyFilter": "核心信号是“代码成为多模态编排接口”，不必慌模型替代创作者；掌握 API 编排与结果校验即可。",
+      "actionMicroTask": "用 10 分钟把一段 5 秒无声视频需求拆成画面/音效/字幕三个代码参数，并记下可验证输出。",
+      "beginnerAnalogy": "像用一份“菜谱代码”同时指挥画面、声音和剪辑三个厨师。",
       "beginnerSteps": [
-        "打开报告原文，跳过宏观客套话，直接定位「世界模型」「物理AI」「Agent Harness」三个章节。",
-        "对照自己当前的自动化/控制/编程基础，圈出 1 个最想深挖的交叉点。",
-        "把该方向设为本学期的主透镜，以后看早报只精读该路径的高信号条目。"
+        "打开项目说明，确认输入是代码还是提示词。",
+        "选一个最小场景，列出画面、声音、时长三组参数。",
+        "生成后检查音画同步与可复现性。"
       ],
-      "industryImpact": "印证了本网页四大产业域（算力内存、物理AI、多智能体Harness、认知数字孪生）全部踩在 2026–2027 主流趋势线上，给自动化工科生极强的方向确定性。"
+      "industryImpact": "视频生成从“抽卡”走向可编程资产管线，编程 Agent 将承担多模态渲染编排，利好内容工具链和端侧推理。"
     },
     {
       "id": "n2",
-      "title": "Deloitte 2027 TMT 预测预警“AI内存芯片紧缺潮”：存储市场 2026 翻四倍至 9250 亿美元",
-      "source": "AI News / The Batch",
-      "category": "AI内存与算力墙",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
-      "signal": "alert",
-      "signalLabel": "🔴 格局/瓶颈预警",
-      "publishedAt": "2026-12-03",
-      "quickPick": true,
-      "url": "https://www.deloitte.com/global/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/ai-memory-chip-crunch.html",
-      "summary": "德勤最新 2027 TMT 预测指出，随着 Agentic AI 长程推理普及，全球存储市场在 2026 年翻四倍至 9250 亿美元，2027 年将冲向 1.25 万亿美元。2025Q1 至 2026Q4 AI 服务器 DRAM 合约价飙升 6 倍、企业级 eSSD 涨 4.5 倍，HBM + Server DRAM + eSSD 分层卸载 KV Cache 已成为全行业刚需。",
-      "englishSummary": "Deloitte's 2027 TMT Predictions warn of an intensifying AI memory crunch as the global memory market quadruples to $925B in 2026 and targets $1.25T in 2027. With server DRAM prices up 6x and agentic reasoning exploding KV cache footprints, tiered HBM-DRAM-eSSD offloading has become essential.",
-      "problemSolved": "用权威宏观数据揭示了为什么算力瓶颈已经从“GPU 算得不够快”彻底转移为“内存容量与带宽跟不上（Memory Wall）”。",
-      "anxietyFilter": "定心丸：不懂晶圆制造完全没关系！软件侧的 KV Cache 管理、C++/CUDA 显存优化与推理存储栈（域I）同样享受这一波高薪红利。",
-      "actionMicroTask": "记住 1 组核心行业数字：LLM 解码阶段 70% 时间卡在内存带宽，数据搬运耗掉 90% 能量——这是面试 Infra 岗的黄金开场白。",
-      "beginnerAnalogy": "厨师（GPU）切菜速度已经快到飞起，但传菜通道（内存带宽）太窄、案板（显存）太小，导致厨师 70% 时间都在干等食材送过来。",
-      "beginnerSteps": [
-        "理解大模型推理的两阶段差异：Prefill（计算密集）vs Decode（内存带宽密集）。",
-        "画一张极简三级存储金字塔：HBM（极快极贵）→ 主机 DRAM → 企业级 NVMe SSD（便宜大容量）。",
-        "配合今日第 3 条 MiniMax MFlashKV 一起看，立刻明白产业界如何用软件绕过硬件涨价。"
-      ],
-      "industryImpact": "将原本白皮书估算的 AI 内存底座需求进一步向上修正，直接拉高 HBM4、CXL 内存池化、KV Cache 卸载框架与存算一体架构的人才溢价。"
-    },
-    {
-      "id": "n3",
-      "title": "MiniMax 开源 MFlashKV（MIT协议）：把 KV Cache 从高价 HBM 卸载到低成本 SSD，兼容昇腾 950",
-      "source": "GitHub Trending",
-      "category": "推理存储开源",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-08",
-      "quickPick": true,
-      "url": "https://pasqualepillitteri.it/en/news/40352/minimax-mflashkv-ssd-kv-cache-ai",
-      "summary": "MiniMax 以 MIT 协议开源高性能推理存储引擎 MFlashKV（两天突破 990 Stars），通过异步预取与直接 SSD 卸载，将原本占据昂贵 HBM（约 $220/GB）的海量 KV Cache 转移至低成本 SSD，同时支持 Nvidia Hopper+ (RoCEv2) 与华为昇腾 950，支撑 3 万亿参数 MiniMax-M4 超长上下文对话。",
-      "englishSummary": "MiniMax open-sourced MFlashKV under the MIT license, an SSD-offloaded KV cache engine supporting both Nvidia Hopper+ (RoCEv2) and Huawei Ascend 950. It alleviates costly HBM bottlenecks to serve trillion-parameter long-context inference at drastically lower infrastructure cost.",
-      "problemSolved": "解决了超长上下文与多轮 Agent 对话中“显存爆掉、推理成本飙升”的痛点，打破了高端推理系统对单一硬件生态的绑定。",
-      "anxietyFilter": "定心丸：不需要从零手写 C++ 存储引擎，先看懂它的架构图和异步预取思想，你就已经超过 90% 只会调 API 的同龄人。",
-      "actionMicroTask": "用 10 分钟浏览 MFlashKV 报道与核心架构思路，记下「KV Cache 异步卸载 + 跨芯片兼容」两个关键设计点。",
-      "beginnerAnalogy": "把常用笔记本（热 KV Cache）放书桌（HBM），把暂时不翻的厚资料（冷 KV Cache）整齐归档到旁边的书柜（SSD），需要时提前一秒抽出来。",
-      "beginnerSteps": [
-        "对比常规推理（全塞显存容易 OOM）与 MFlashKV 分层卸载的成本差异。",
-        "关注其同时适配 Nvidia RoCEv2 与华为昇腾 950 的工程设计，理解国产算力软硬协同趋势。",
-        "在小白上手工坊里运行一段极简 KV 显存估算公式，直观感受百万 Token 的显存开销。"
-      ],
-      "industryImpact": "标志着推理存储栈（如 Mooncake、3FS、LMCache、MFlashKV）正式进入开源爆发期，是域 I（算力与 AI 内存系统）最容易切入的开源贡献入口。"
-    },
-    {
-      "id": "n4",
-      "title": "具身与物理AI双突破：GPT-6.2 Astra 具身任务翻倍，国产视触觉灵巧手模型全栈开源登顶",
+      "title": "酷哇科技：通用大模型不够，机器人必须“养成”物理直觉",
       "source": "机器之心/量子位",
-      "category": "具身与视触觉",
+      "category": "具身智能",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-12",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/",
-      "summary": "物理 AI 迎来密集里程碑：一方面 GPT-6.2 Astra 在 16 项具身操作任务上的成功率较前代直接翻倍；另一方面，哈工大与破晓智能联合全栈开源国产触觉灵巧操作模型，触觉训练数据规模暴涨近 10 倍，在四大权威榜单登顶，展现出视触觉融合在精密装配与柔性物体抓取上的决定性优势。",
-      "englishSummary": "Embodied AI hit twin milestones as GPT-6.2 Astra doubled success rates across 16 manipulation tasks while a fully open-source Chinese visuo-tactile dexterous manipulation model topped four major benchmarks with a 10x expansion in tactile training data.",
-      "problemSolved": "攻克了纯视觉机械臂“看得见但抓不准、一捏就碎或打滑”的物理操作最后一公里难题。",
-      "anxietyFilter": "定心丸：纯视觉大模型虽强，但工业现场必须靠「力控 + 触觉反馈 + 闭环控制」——这正是自动化专业的天然护城河，完全不必担心被纯计算机背景碾压。",
-      "actionMicroTask": "收藏这条新闻，并在笔记里写下「为什么纯视觉无法替代 1kHz 力/触觉闭环」的 3 句话总结。",
-      "beginnerAnalogy": "蒙着眼睛也能摸黑扣上衬衫纽扣，靠的就是指尖触觉反馈；以前机器人只有眼睛没有“指尖神经”，现在终于补齐了。",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/516713.html",
+      "summary": "量子位 MEET2027 报道，酷哇科技指出机器人不能只靠通用大模型，必须在真实场景中“养成”对摩擦、惯性、接触等物理直觉，才能及时应对环境变化。这强调数据闭环与在线适应，而非单纯堆参数，物理AI竞争转向场景数据与执行反馈。",
+      "englishSummary": "Kuwowa argued at MEET2027 that general large models alone are insufficient for robots; physical intuition must be cultivated through real-world interaction. The emphasis shifts competition toward closed-loop scene data, online adaptation and execution feedback rather than parameter scale alone.",
+      "problemSolved": "通用模型在真实接触、摩擦和动态变化中容易失效，缺少可执行的物理常识。",
+      "anxietyFilter": "核心信号是“物理直觉来自闭环数据”，不必慌没有大算力；先弄懂一个接触任务的数据采集与反馈即可。",
+      "actionMicroTask": "选一个桌面抓取动作，用 10 分钟写下 3 个会失败的物理因素（摩擦/重心/速度）及对应传感信号。",
+      "beginnerAnalogy": "像学骑自行车，看视频懂原理不等于会平衡，必须上车摔几次形成体感。",
       "beginnerSteps": [
-        "区分「上层 VLA 大脑（决定抓什么）」与「底层视触觉小脑（控制多大力度不打滑）」。",
-        "了解常见低成本开源硬件入口（如 LeRobot SO-ARM101 机械臂 + 视触觉传感器）。",
-        "在「发展路径」页查看域 II 路径 2B（工业与特种物理AI闭环）的核心能力栈。"
+        "选一个日常抓取任务。",
+        "列出三个物理扰动与可用传感器。",
+        "设计一次“失败—记录—调整”的闭环。"
       ],
-      "industryImpact": "加速人形与工业灵巧手从“演示表演”迈向半导体、汽车线束、3C 精密装配的真实产线闭环，国产开源触觉生态正在快速反超。"
+      "industryImpact": "具身智能将从模型竞赛转向场景数据与在线学习，工业机器人、物流和服务机器人更看重闭环部署能力。"
     },
     {
-      "id": "n5",
-      "title": "AllenAI 发布 Molmo 3：为开源视觉语言模型注入 3D 空间理解与精准物理定位能力",
-      "source": "Hugging Face",
-      "category": "3D空间感知",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-03",
-      "quickPick": true,
-      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-      "summary": "AllenAI 在 Hugging Face 与 Google Cloud 联合技术博客中发布 Molmo 3 开源多模态模型及 NeurIPS 2026 TPU 开源训练方案。Molmo 3 打破了传统 VLM 只能“平面看图说话”的局限，原生具备 3D 空间深度推断、物体相对坐标指向与物理空间定位能力，可直接赋能机器人视觉导航与抓取点预测。",
-      "englishSummary": "AllenAI unveiled Molmo 3 alongside open TPU training recipes on Hugging Face, bringing native 3D spatial understanding and precise physical pointing to open-weight vision-language models for robotics and embodied navigation.",
-      "problemSolved": "解决了传统多模态模型只懂 2D 像素语义、无法输出机器人能直接执行的 3D 空间坐标与遮挡关系的痛点。",
-      "anxietyFilter": "定心丸：不需要自己从零训多模态大模型！学会把开源 3D VLM 当作感知模块接入 ROS 2 / 仿真环境，就是极具竞争力的工程项目。",
-      "actionMicroTask": "打开 Hugging Face 博客快速浏览 Molmo 3 的 3D 空间定位示例，感受 2D 识别到 3D 指向的跨越。",
-      "beginnerAnalogy": "以前的模型只会说“桌上有一只杯子”，Molmo 3 能直接告诉你“杯把手在相机前方 42 厘米、偏右 15 度、没有被遮挡”。",
-      "beginnerSteps": [
-        "访问 Hugging Face 上的 AllenAI 博客，查看 Molmo 3 的空间指向（Pointing）演示案例。",
-        "思考如何将模型输出的 3D 坐标点转换为机械臂逆运动学（IK）的目标位姿。",
-        "将 Molmo 3 加入你的开源模型工具箱，作为后续仿真或课程设计的视觉感知备选。"
-      ],
-      "industryImpact": "开源 3D 空间感知能力的普及，大幅降低了高校实验室与中小机器人团队搭建端到端视觉抓取系统的门槛。"
-    },
-    {
-      "id": "n6",
-      "title": "arXiv:2612.06330 提出 LoD Attention：免训练实现 128K 长上下文 6 倍加速并压缩 KV 至 INT4",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "长上下文算法",
+      "id": "n3",
+      "title": "端侧智能的“最后一米”：听懂为何成为第一瓶颈",
+      "source": "机器之心/量子位",
+      "category": "端侧推理",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-04",
+      "publishedAt": "2026-12-12",
       "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.06330",
-      "summary": "最新论文提出 Level of Detail (LoD) Attention，借鉴图形学“细节层次”思想，对注意力权重较低的远端 KV 不做粗暴丢弃，而是自适应降低分辨率并压缩至 INT4。在 Qwen3.8 128K 实测中免训练实现 Prefill 与 Decode 双阶段超 6 倍加速，且几乎不损失长文推理精度。",
-      "englishSummary": "arXiv:2612.06330 introduces Level of Detail (LoD) Attention, a training-free method that lowers resolution for low-importance KV entries instead of evicting them, achieving >6x prefill/decode speedup and INT4 KV compression at 128K context.",
-      "problemSolved": "解决了传统 KV Cache 裁剪容易“忘掉前文关键细节”、而全量保留又算不动/存不下的两难困境。",
-      "anxietyFilter": "定心丸：大二阶段不必啃完论文里的每一行数学证明，听懂「远粗近细（LoD）」的核心直觉，就已掌握顶会思想的精髓。",
-      "actionMicroTask": "用 5 分钟读完 arXiv 摘要页，把「降分辨率而非直接丢弃」记为你的长程记忆设计灵感。",
-      "beginnerAnalogy": "打 3D 游戏时，远处的山峰用低精度贴图渲染、眼前的角色用高清建模，画面丝滑不卡顿，且不会让远山凭空消失。",
+      "url": "https://www.qbitai.com/2026/12/516705.html",
+      "summary": "量子位指出，家庭 AI 从 Token 生产走向 Token 应用，端侧“听懂”成为第一瓶颈：远场噪声、多人对话、方言和低延迟都考验语音前端与本地推理。谁能在有限算力下稳定识别意图并保护隐私，谁就握住家庭 AI 入口。",
+      "englishSummary": "QbitAI reports that on-device understanding, not token generation, is becoming the bottleneck for home AI. Far-field noise, multi-speaker dialogue, dialects and low latency stress the speech front-end and local inference, making privacy-preserving intent recognition the key entry point.",
+      "problemSolved": "家庭场景语音识别在噪声、多人、方言和延迟下不稳定，导致 Agent 无法可靠执行。",
+      "anxietyFilter": "核心信号是“端侧语音前端+小模型推理”值得学，不必慌大模型吞掉一切；弄懂延迟分解就够。",
+      "actionMicroTask": "用手机录 3 条带噪声的 5 秒指令，标出“唤醒—识别—意图”各耗时，找最慢一环。",
+      "beginnerAnalogy": "像门卫先听清访客名字，再决定叫谁来接；听不清，后面流程再强也没用。",
       "beginnerSteps": [
-        "打开 arXiv 摘要页，重点看 Figure 1 和实验加速比（>6x）数据。",
-        "对比「直接丢弃（Eviction）」与「降分辨率（LoD）」在长对话中的信息保留差异。",
-        "理解它与 MFlashKV 的互补关系：一个从算法压缩 KV，一个从存储介质卸载 KV。"
+        "记录三条真实家庭噪声语音。",
+        "拆出唤醒、ASR、意图三段耗时。",
+        "只优化最慢一段的前端参数。"
       ],
-      "industryImpact": "算法侧的免训练 KV 压缩与系统侧的 SSD/CXL 分层卸载形成组合拳，将推动端侧设备与普通显卡流畅运行百万级上下文 Agent。"
+      "industryImpact": "端侧语音与低功耗推理将带动麦克风阵列、NPU 和家庭 Agent 入口，隐私与延迟成为产品分水岭。"
     },
     {
-      "id": "n7",
-      "title": "吴恩达推出 Agent Harness Engineering 实战课与 Practice Build，The Batch 聚焦 Agentic Memory",
+      "id": "n4",
+      "title": "国产AI视频模型24小时直播：实时生成成本低于离线1秒",
+      "source": "机器之心/量子位",
+      "category": "实时视频推理",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/516571.html",
+      "summary": "量子位报道 SenseNova Realita 实现国产 AI 视频模型 24 小时直播，官方称 1 分钟实时生成成本比离线生成 1 秒还低。关键不只是画质，而是持续推理的调度、缓存与算力利用率，为实时数字人和互动视频提供成本可行的基础设施。",
+      "englishSummary": "SenseNova Realita demonstrated 24/7 live AI video generation, claiming one minute of real-time generation costs less than one second of offline generation. The breakthrough is scheduling, caching and utilization for sustained inference, enabling cost-effective real-time avatars and interactive video.",
+      "problemSolved": "实时视频生成成本高、长时推理不稳定，难以支撑直播和互动场景。",
+      "anxietyFilter": "核心信号是“实时推理靠调度和缓存降本”，不必慌算力垄断；掌握延迟/吞吐/缓存三指标即可。",
+      "actionMicroTask": "用 10 分钟画一张“采集—编码—推理—推流”链路图，标出可缓存复用的一帧。",
+      "beginnerAnalogy": "像便利店现做快餐，靠备料和排班把等待时间压下去，而不是每单从头种菜。",
+      "beginnerSteps": [
+        "画出实时视频四段链路。",
+        "标出可复用帧与缓存位置。",
+        "估算缓存命中后节省的推理次数。"
+      ],
+      "industryImpact": "实时视频推理将推动推理调度、KV/帧缓存和边缘算力，数字人、直播电商与互动娱乐最先受益。"
+    },
+    {
+      "id": "n5",
+      "title": "GPT-6.3 Astra：任务成本降3倍，原生音视频与持久模式",
       "source": "AI News / The Batch",
-      "category": "Agent工程与记忆",
+      "category": "Agent持久化",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-11",
-      "quickPick": true,
-      "url": "https://www.deeplearning.ai/the-batch",
-      "summary": "DeepLearning.AI 连续两期《The Batch》（12月4日与12月11日）聚焦两大工程焦点：吴恩达发布 1 小时短课《Agent Harness Engineering》及动手练习平台 Practice Build（直击“只靠聊天机器人学不会真本事”的痛点），同时最新一期重点深度解析 Agentic Memory（智能体长期记忆）研究进展。",
-      "englishSummary": "Andrew Ng's latest issues of The Batch highlight two defining engineering shifts: a hands-on Agent Harness Engineering course paired with Practice Build to overcome passive chatbot learning, and new research into persistent Agentic Memory architectures.",
-      "problemSolved": "解决学生“天天看 AI 新闻、天天问大模型，但一关掉对话框自己什么都不会做”以及 Agent 跨任务失忆的痛点。",
-      "anxietyFilter": "定心丸：吴恩达亲口证实「被动聊天学不会真技能」——每天只花 15 分钟动手做一个小实验，比刷 3 小时 AI 资讯有效 10 倍。",
-      "actionMicroTask": "去本页「小白上手工坊」任选 1 个工具模板，亲手跑完 3 步实操，践行今天的知行合一。",
-      "beginnerAnalogy": "大模型是发动机，Harness 是方向盘、刹车和仪表盘，Memory 是行车记录仪；三者合在一起才是一辆能安全上路的车。",
+      "publishedAt": "2026-12-12",
+      "quickPick": false,
+      "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+      "summary": "AI News 汇总称 OpenAI 在 11 周年发布 GPT-6.3 Astra，单任务成本约为前代三分之一，原生支持音频/视频，并强化持久模式与 3D 渲染能力。信号在于模型从“单次问答”转向长时多模态任务执行，推理经济性和会话持久化成为 Agent 落地的关键变量。",
+      "englishSummary": "AINews summarizes GPT-6.3 Astra as OpenAI's 11th-birthday release, with roughly 3x lower cost per task, native audio/video, persistent mode and stronger 3D rendering. The signal is a shift from single-turn Q&A toward long-running multimodal task execution, making inference economics and persistence critical for agents.",
+      "problemSolved": "长时多模态 Agent 成本高、上下文易断，音视频需外挂拼接。",
+      "anxietyFilter": "核心信号是“单位任务成本与持久上下文”在改善，不必慌版本号；先会算每任务成本就够。",
+      "actionMicroTask": "用 10 分钟把上周一个多步任务拆成 5 次调用，粗算若成本降 3 倍能省多少。",
+      "beginnerAnalogy": "像手机从“打一次电话计费”变成“包月长在线”，用法和成本结构都变了。",
       "beginnerSteps": [
-        "阅读 The Batch 最新一期关于 Agentic Memory 与 Agent Harness 的主编导读。",
-        "用「先自己拆解 3 步，再让 AI 审查纠错」的方式替代直接要现成答案。",
-        "体验一个带工具调用和外部记忆的极简 Agent 工作流。"
+        "选一个多步任务记录调用次数。",
+        "填入单次成本估算总价。",
+        "按三分之一成本重算并判断是否值得长时运行。"
       ],
-      "industryImpact": "确认了「Agent Harness（控制框架）+ Agentic Memory（记忆底座）」是 2027 年应用层与系统层最核心的工程分水岭。"
+      "industryImpact": "长时多模态 Agent 将更可行，推动持久会话存储、原生音视频接口和按任务计费的商业模式。"
+    },
+    {
+      "id": "n6",
+      "title": "AI Infra 日报：vLLM、SGLang 等推理栈进入密集优化期",
+      "source": "RadarAI",
+      "category": "推理基础设施",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-13",
+      "quickPick": true,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4742",
+      "summary": "RadarAI 汇总 2026-12-13 的 AI 基础设施动态，覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目。重点集中在推理吞吐、量化、批处理与部署兼容性，说明开源推理栈正从“能跑”转向“低成本高吞吐”的工程竞争。",
+      "englishSummary": "RadarAI's AI Infrastructure Digest for 2026-12-13 tracks vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth. The focus is shifting from basic serving to throughput, quantization, batching and deployment compatibility, signaling an engineering race for low-cost high-throughput inference.",
+      "problemSolved": "模型部署面临吞吐低、显存贵、工具链碎片化，难在真实业务中稳定运行。",
+      "anxietyFilter": "核心信号是“推理栈工程优化”持续加速，不必慌追每个 PR；会看吞吐、延迟和显存三指标就够。",
+      "actionMicroTask": "用 10 分钟在 vLLM 或 SGLang 文档里找到 batched throughput 参数，记录默认值与调大后的取舍。",
+      "beginnerAnalogy": "像物流仓库从人工拣货升级为自动分拣，货没变，吞吐和成本变了。",
+      "beginnerSteps": [
+        "打开日报定位一个推理项目。",
+        "找一个吞吐或量化相关参数。",
+        "写下调参后的延迟/显存风险。"
+      ],
+      "industryImpact": "推理栈成熟将降低 Agent 与端侧应用成本，利好算力调度、模型压缩和私有化部署服务。"
+    },
+    {
+      "id": "n7",
+      "title": "ECC：给编程 Agent 加装 Harness 性能优化层",
+      "source": "GitHub Trending",
+      "category": "Agent Harness",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-10",
+      "quickPick": true,
+      "url": "https://github.com/affaan-m/ECC",
+      "summary": "GitHub Trending 项目 ECC 定位为 Agent Harness 性能优化系统，为 Claude Code、Codex、OpenCode、Cursor 等提供技能、直觉、记忆、安全与研究优先开发能力。它把“提示词技巧”沉淀为可复用运行时层，反映编程 Agent 竞争正从模型转向 Harness 工程。",
+      "englishSummary": "ECC on GitHub Trending is an agent-harness performance optimization system for Claude Code, Codex, OpenCode and Cursor, adding skills, instincts, memory, security and research-first workflows. It turns prompt tricks into a reusable runtime layer, showing coding-agent competition moving from models to harness engineering.",
+      "problemSolved": "编程 Agent 行为不稳定、缺记忆和安全边界，提示词难以跨工具复用。",
+      "anxietyFilter": "核心信号是“Harness 层决定 Agent 稳定性”，不必慌工具天天换；弄懂技能/记忆/权限三件套即可。",
+      "actionMicroTask": "用 10 分钟给一个常用编程 Agent 列出 3 条必须固化的技能与 1 条权限边界。",
+      "beginnerAnalogy": "像给赛车手配一套可调悬挂和刹车，车手不变，赛道表现由底盘决定。",
+      "beginnerSteps": [
+        "打开项目 README 看技能与记忆机制。",
+        "选一个重复任务写成技能卡。",
+        "加一条危险命令拦截规则。"
+      ],
+      "industryImpact": "Agent Harness 将成为独立工程层，技能市场、记忆中间件和权限网关迎来机会，编程 Agent 更易进入企业。"
     },
     {
       "id": "n8",
-      "title": "arXiv:2612.07455 提出 Verified Experience（S-Code）：不改权重让编程 Agent 成功率涨 12%",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "自我进化Agent",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
+      "title": "OmniDiMM：打通1D/2D/3D的任意模态基础模型",
+      "source": "Hugging Face",
+      "category": "3D数字孪生",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-04",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.07455",
-      "summary": "论文提出将编程 Agent 在真实测试中验证通过的修复方案沉淀为结构化“Verified Experience”，经双重评审后提炼为团队共享 Skill。实验显示，在完全不微调模型权重的前提下，Agent 任务成功率提升 10.6–12.0 个百分点，同时模型调用次数减少 22–23%。",
-      "englishSummary": "arXiv:2612.07455 (S-Code) distills test-verified debugging fixes into reusable shared skills, boosting coding agent success rates by 10.6–12.0 percentage points while cutting LLM calls by 22–23% without updating model weights.",
-      "problemSolved": "解决了 AI 编程助手每次遇到相似报错都要从头试错、浪费 Token 且无法积累团队工程经验的问题。",
-      "anxietyFilter": "定心丸：模型权重训练是大厂的烧钱游戏，而把你的调试经验沉淀成「可复用 Skill / 知识库」，是个人开发者零算力就能做到的护城河。",
-      "actionMicroTask": "把你本周调试成功过的一次报错或脚本经验，按「症状→根因→验证命令」写成 1 条 Markdown 卡片存进个人库。",
-      "beginnerAnalogy": "就像资深工程师把每次修好产线故障的排错手册贴在工位上，下次新人遇到同样故障 1 分钟就能解决，不用重新猜一遍。",
+      "quickPick": false,
+      "url": "https://huggingface.co/papers/2612.09231",
+      "summary": "Hugging Face 论文提出 OmniDiMM，一个可在文本、图像、网格、高斯泼溅、体素和 NeRF 等 1D/2D/3D 模态间任意转换的基础模型。它试图让多模态模型原生理解三维物理世界，为数字孪生、场景生成和具身仿真提供统一表征底座。",
+      "englishSummary": "OmniDiMM on Hugging Face proposes an any-to-any foundation model across 1D, 2D and 3D modalities including text, images, meshes, Gaussian splats, voxels and NeRFs. It aims for native 3D understanding and generation, providing a unified representation base for digital twins, scene generation and embodied simulation.",
+      "problemSolved": "多模态模型多停留在文本和图像，三维场景需多工具拼接，难以原生生成与理解。",
+      "anxietyFilter": "核心信号是“3D原生多模态表征”在推进，不必慌立刻学 NeRF；先分清网格/体素/高斯三种表示即可。",
+      "actionMicroTask": "用 10 分钟查清 mesh、voxel、Gaussian splat 各存什么数据，并各写一个工业场景例子。",
+      "beginnerAnalogy": "像同一套语言同时能描述平面图、立体模型和点云扫描，不用每次换翻译。",
       "beginnerSteps": [
-        "明确“未验证的猜测”与“通过测试的 Verified Experience”的区别。",
-        "在日常写代码/做课程实验时，让 AI 在修好 Bug 后自动总结 1 段可复用 Skill 规则。",
-        "将高频 Skill 放入你的个人提示词或代码仓库 README 中持续复利。"
+        "列出三种3D表示的数据结构。",
+        "各配一个数字孪生场景。",
+        "判断哪种最适合实时仿真。"
       ],
-      "industryImpact": "为企业级“组织智能”和个人 AI 工作流提供了低成本持续进化范式——外置技能记忆正成为比单纯换大模型更划算的提效手段。"
+      "industryImpact": "3D原生多模态将加速数字孪生内容生产与具身仿真，利好工业建模、仿真引擎和3D资产管线。"
     },
     {
       "id": "n9",
-      "title": "Agentic AI Radar 聚焦控制平面与物理规划：自托管审计平面 agentgeex_core 与《Coarse Intent, Fine Physics》",
-      "source": "RadarAI",
-      "category": "系统工程与物理规划",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 2,
+      "title": "SoPhy：用自蒸馏让视频生成更符合物理规律",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "世界模型",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-01",
-      "quickPick": true,
-      "url": "https://ramishaheen.cloud/knowledge-village/agentic-ai/2026-12-01/",
-      "summary": "最新 Agentic AI Radar 重点追踪了两项高信号工程动向：一是开源自托管控制平面 agentgeex_core（为多智能体执行提供完整审计链与权限护栏），二是探讨高层意图与底层物理约束衔接的前沿论文《Coarse Intent, Fine Physics》，直指认知数字孪生与物理系统安全执行的融合。",
-      "englishSummary": "The latest Agentic AI Radar highlights self-hosted control plane agentgeex_core for auditable multi-agent execution alongside 'Coarse Intent, Fine Physics', bridging high-level symbolic planning with fine-grained physical constraints.",
-      "problemSolved": "解决 AI 从“给出粗略意图”到“满足真实物理规律与工业安全审计约束”之间的断层问题。",
-      "anxietyFilter": "定心丸：域 IV（认知数字孪生与系统工程）虽然媒体热度不如聊天机器人，却是护城河最高（93.5分）、最不内卷的工业架构师蓝海。",
-      "actionMicroTask": "理解「Coarse Intent（大模型高层意图）× Fine Physics（底层物理方程/数字孪生校验）」双层架构，记住这是自动化人最吃香的架构范式。",
-      "beginnerAnalogy": "总设计师（大模型）画草图说“把机械臂移到 B 点”，安全总工（物理数字孪生/控制平面）立刻核算碰撞、力矩与权限，全部通过才放行执行。",
+      "publishedAt": "2026-12-10",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.17344v1",
+      "summary": "arXiv 论文 SoPhy 研究物理合理的视频生成，提出从生成模型自身获取物理指导的自蒸馏方法，而非依赖外部分理解模型。其观察是稀疏关键帧条件能提升物理合理性，为世界模型学习物体运动、碰撞和因果提供更便宜的训练路径。",
+      "englishSummary": "SoPhy on arXiv proposes self-distillation to improve physically plausible video generation without relying on separate pretrained understanding models. It observes that sparse keyframe conditioning improves physical plausibility, offering a cheaper training path for world models to learn motion, collision and causality.",
+      "problemSolved": "视频扩散模型画面逼真但运动、碰撞常违反物理，世界模型难以可信。",
+      "anxietyFilter": "核心信号是“物理合理性可用自蒸馏改进”，不必慌重学物理引擎；先会看关键帧条件与碰撞一致性即可。",
+      "actionMicroTask": "用 10 分钟找一段AI生成视频，标出1处违反重力或碰撞的帧，并写一句修正条件。",
+      "beginnerAnalogy": "像让演员先看几个关键动作定格，再补间动画，动作更不容易飘。",
       "beginnerSteps": [
-        "思考为什么工业/航空/产线场景绝不允许大模型直接控制电机，必须经过物理约束与审计层。",
-        "浏览 Radar 报告中关于控制平面（Control Plane）与物理规划的要点。",
-        "在「产业前瞻」中查看交叉衍生产业 Alpha（具身认知数字孪生）的长期空间。"
+        "选一段生成视频逐帧看。",
+        "标出物理异常帧。",
+        "写下应加入的稀疏关键帧条件。"
       ],
-      "industryImpact": "推动多智能体控制平面与 AI4MBSE/认知数字孪生合流，成为低空 eVTOL、半导体洁净室与智能工厂落地 AI 的必经安全关口。"
+      "industryImpact": "物理合理视频生成将支撑世界模型和仿真数据合成，利好机器人训练、自动驾驶场景生成和工业仿真。"
     },
     {
       "id": "n10",
-      "title": "OmAI 联汇发布端侧多模态智算模组 VLX-X1：物理AI加速转向“端侧毫秒级小脑响应”",
-      "source": "机器之心/量子位",
-      "category": "端侧物理AI芯片",
+      "title": "Generative Action Synthesis：从运动学演示反推机器人关节命令",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "灵巧手数据合成",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-11",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/",
-      "summary": "OmAI 联汇正式发布面向具身与工业终端的端侧多模态智算模组 VLX-X1，聚焦物理 AI 落地中的“延迟与断网死穴”。行业共识正在加速形成：物理 AI 必须打破纯云端大脑架构，转向“云端慢思考（System 2）+ 端侧低功耗毫秒级小脑（System 1）”的异构协同。",
-      "englishSummary": "OmAI launched its VLX-X1 edge multimodal compute module, underscoring a major architectural shift in physical AI from cloud-only reasoning toward low-latency, edge-native System-1 cerebellar control.",
-      "problemSolved": "解决了机器人、无人机与工业巡检设备依赖云端推理导致的网络延迟高、断网即瘫痪与功耗过高问题。",
-      "anxietyFilter": "定心丸：端侧嵌入式、RTOS、C++ 实时控制与模型量化部署的结合（交叉衍生 Beta 赛道），对自动化和电类学生极其友好，门槛高且岗位稳。",
-      "actionMicroTask": "在脑海里记住「System 2（慢思考规划）+ System 1（端侧毫秒级实时控制）」的分层模型，用来归类以后看到的所有机器人新闻。",
-      "beginnerAnalogy": "手碰到烫水壶时脊髓 10 毫秒内就让你缩手（端侧小脑），不用等信号传到大脑皮层写完一篇分析报告再缩手（云端大脑）。",
+      "publishedAt": "2026-12-10",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.17334v1",
+      "summary": "arXiv 论文提出从运动捕捉手套、DexUMI 外骨骼等运动学演示中推断机器人关节命令，解决接触时“手的位置可见、关节力矩不可见”的缺口。方法把动作合成转化为生成问题，为灵巧手利用低成本演示数据学习接触操作提供新路径。",
+      "englishSummary": "Generative Action Synthesis on arXiv infers robot joint commands from kinematic demonstrations such as motion-capture gloves and DexUMI exoskeletons. It addresses the missing joint commands during contact, turning action synthesis into a generative problem and enabling low-cost demonstration data for dexterous manipulation.",
+      "problemSolved": "运动学演示只记录手部位置，缺少接触时所需关节命令，机器人难以复现力控操作。",
+      "anxietyFilter": "核心信号是“低成本演示可补关节命令”，不必慌没有昂贵遥操作；弄懂观测位置与关节命令的差异就够。",
+      "actionMicroTask": "用 10 分钟画一个“观测轨迹→接触力→关节命令”的三层小图，标出缺失量。",
+      "beginnerAnalogy": "像只看别人手的位置学不会用多大力气捏鸡蛋，必须补上“用劲”的信息。",
       "beginnerSteps": [
-        "明确物理世界对控制频率的硬要求：视觉规划 5–10Hz，底层力控/运动控制需达 500Hz–1kHz。",
-        "了解端侧部署常见的轻量化手段（INT4/INT8 量化、ONNX/TensorRT、端侧模组）。",
-        "结合「产业前瞻」中的衍生赛道 Beta（端侧存算与1kHz具身小脑芯片）理解软硬协同大势。"
+        "选一个接触任务写出观测轨迹。",
+        "标出接触时刻缺失的力/关节命令。",
+        "设计一个生成模型输入输出对。"
       ],
-      "industryImpact": "直接催生“端侧存算 + 实时具身小脑”交叉蓝海，让嵌入式控制与边缘 AI 推理工程师成为下一阶段具身量产的稀缺角色。"
+      "industryImpact": "灵巧手数据瓶颈有望被低成本运动学演示缓解，推动具身数据合成、外骨骼采集和力控操作。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. AI 内存墙与分级推理存储栈（域 I）",
-      "horizon": "3–18 个月 · 爆发加速",
-      "heatScore": 96,
+      "title": "01. 推理成本工程与端侧记忆",
+      "horizon": "3–12 个月",
+      "heatScore": 94,
       "relatedNews": [
-        "Deloitte预警存储$925B紧缺",
-        "MiniMax开源MFlashKV",
-        "arXiv LoD Attention 6x加速"
+        "GPT-6.3 Astra 任务成本降3倍",
+        "端侧“听懂”第一瓶颈",
+        "AI Infra 日报：vLLM/SGLang 密集优化",
+        "24小时AI视频直播降本"
       ],
-      "coreLogic": "Agentic AI 长程推理让 KV Cache 呈指数级膨胀，DRAM 合约价暴涨 6 倍。行业正通过「硬件 HBM4/CXL + 软件 SSD 卸载（MFlashKV）+ 算法免训练压缩（LoD）」三管齐下突破内存墙。",
-      "beneficiaries": "HBM4/CXL 互连芯片、企业级 NVMe eSSD、推理存储开源框架（Mooncake/LMCache/MFlashKV）、存算一体芯片。",
-      "beginnerOpportunity": "工科生无需造芯片，从理解 Prefill/Decode 内存瓶颈、阅读开源 KV Cache 引擎源码与 CUDA/C++ 显存优化切入，起薪与护城河双高。"
+      "coreLogic": "单位任务成本下降与端侧低延迟需求同时爆发，推动 KV Cache、批处理、量化和推理调度成为独立工程层；实时视频和长时 Agent 把内存带宽与缓存命中率推到前台。",
+      "beneficiaries": "推理芯片/NPU、HBM与存储、推理框架、端侧语音前端、私有化部署",
+      "beginnerOpportunity": "用 vLLM/SGLang 跑一次小模型吞吐对比，记录 tokens/s、首字延迟和显存，形成一页 benchmark 即可切入。"
     },
     {
-      "title": "02. 视触觉具身闭环与端侧小脑模组（域 II）",
-      "horizon": "6–24 个月 · 量产拐点",
-      "heatScore": 95,
+      "title": "02. Agent Harness 与持久化编程 Agent",
+      "horizon": "6–18 个月",
+      "heatScore": 91,
       "relatedNews": [
-        "GPT-6.2 Astra具身翻倍",
-        "国产触觉灵巧手全栈开源",
-        "OmAI VLX-X1端侧模组"
+        "ECC：Agent Harness 性能优化层",
+        "Qwen-SVG 代码生成有声视频",
+        "GPT-6.3 Astra 持久模式"
       ],
-      "coreLogic": "2026 下半年物理 AI 正式走出实验室，竞争核心从“纯视觉抓放演示”转向“3D空间感知（Molmo 3）+ 视触觉灵巧操作 + 端侧毫秒级实时控制”的工业闭环。",
-      "beneficiaries": "视触觉传感器、灵巧手执行器、端侧多模态智算模组、仿真平台（Isaac Lab / MuJoCo）与工业特种机器人集成商。",
-      "beginnerOpportunity": "自动化与机械/控制专业最强主战场！用开源 3D VLM + ROS 2 / LeRobot 做 1 个带力控或仿真闭环的小项目，远胜空谈大模型。"
+      "coreLogic": "模型能力趋同后，Agent 的稳定性取决于 Harness：技能库、记忆、权限、安全与可验证执行。编程 Agent 从补全走向长时任务，持久上下文和工具编排成为差异化。",
+      "beneficiaries": "Agent 运行时、技能市场、记忆中间件、权限网关、代码托管与CI",
+      "beginnerOpportunity": "给常用编程 Agent 写一张技能卡和一条危险命令拦截规则，观察重复任务成功率变化。"
     },
     {
-      "title": "03. Agent Harness 工程与可验证技能记忆（域 III）",
-      "horizon": "3–12 个月 · 工程普及",
-      "heatScore": 92,
+      "title": "03. 物理AI：世界模型与低成本动作数据",
+      "horizon": "6–18 个月",
+      "heatScore": 90,
       "relatedNews": [
-        "量子位2026十大趋势",
-        "吴恩达Agent Harness课",
-        "S-Code Verified Experience"
+        "酷哇：机器人需养成物理直觉",
+        "SoPhy 物理合理视频生成",
+        "Generative Action Synthesis 反推关节命令"
       ],
-      "coreLogic": "单纯堆砌基础模型参数的边际收益递减，2026–2027 价值重心转向“组织智能”：用标准化 Harness 约束 Agent 行为，并将验证通过的排错经验沉淀为可共享 Skill 与 Agentic Memory。",
-      "beneficiaries": "MCP/A2A 协议生态、Agent 控制平面与评测沙箱、AI 原生研发协作平台与企业知识记忆中间件。",
-      "beginnerOpportunity": "零硬件门槛即可上手！先为自己搭建 1 个能沉淀 Verified Experience 的科研/编程 Agent 工作流，立刻提升学习与项目产出效率。"
+      "coreLogic": "物理AI瓶颈从模型参数转向接触数据与物理一致性：用自蒸馏提升视频物理合理性，用生成模型补齐运动学演示缺失的关节命令，形成“仿真/视频预训练+真实闭环微调”的数据飞轮。",
+      "beneficiaries": "灵巧手、外骨骼采集、仿真引擎、世界模型、工业机器人",
+      "beginnerOpportunity": "用 PyBullet 或 MuJoCo 复现一个简单抓取，记录观测轨迹与关节命令差异，做一页误差分析。"
     },
     {
-      "title": "04. 认知数字孪生与物理安全控制平面（域 IV）",
-      "horizon": "12–36 个月 · 反内卷蓝海",
-      "heatScore": 89,
+      "title": "04. 3D原生多模态与数字孪生底座",
+      "horizon": "6–18 个月",
+      "heatScore": 82,
       "relatedNews": [
-        "agentgeex_core审计平面",
-        "Coarse Intent, Fine Physics",
-        "物理AI工业闭环"
+        "OmniDiMM 打通1D/2D/3D"
       ],
-      "coreLogic": "高安全工业场景（半导体 AMHS、低空 eVTOL、智能工厂）绝不允许 AI 黑盒直控设备，必须通过「高层语义意图 + 底层物理方程/数字孪生校验 + 审计控制平面」实现可信闭环。",
-      "beneficiaries": "工业数字孪生与 AI4MBSE 软件、物理仿真校验引擎、特种行业安全控制平面与系统架构服务商。",
-      "beginnerOpportunity": "护城河最高（93.5分）且最不内卷的方向；自动化学生将控制理论、系统建模与 GraphRAG/多智能体结合，极易形成稀缺复合壁垒。"
+      "coreLogic": "数字孪生需要统一理解网格、体素、高斯泼溅与NeRF，OmniDiMM 类任意模态模型把3D生成与理解合并，降低场景重建和仿真资产制作成本；与域II世界模型结合后可形成认知数字孪生。",
+      "beneficiaries": "3D重建、仿真资产、工业数字孪生、NeRF/高斯泼溅工具链",
+      "beginnerOpportunity": "用开源3D查看器分别加载 mesh 与 Gaussian splat，写一页表示差异与适用场景对比。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
       "domainId": "domain-1",
-      "toolName": "微实验 01 · KV Cache 显存墙与 SSD 卸载测算器（Python 可运行）",
-      "tag": "域 I 算力内存 · 5分钟跑出工程直觉",
-      "problem": "光看新闻说“HBM 不够用、需要 MFlashKV 卸载到 SSD”，没有量化体感，面试或设计系统时算不清显存账。",
-      "analogy": "12 行真实 Python 公式：改 1 个并发数或量化精度，立刻亲眼看到单卡 80GB HBM 在哪一刻爆显存（OOM）。",
-      "promptLabel": "一键复制 · 直接运行 `python kv_calc.py`",
-      "copyText": "def kv_gb(layers=80, kv_heads=8, head_dim=128, seq=131072, batch=16, bytes_per_elem=2):\n    # 公式: 2(K&V) * 层数 * KV头数 * 维度 * 序列长度 * 并发 * 字节数\n    return (2 * layers * kv_heads * head_dim * seq * batch * bytes_per_elem) / (1024**3)\n\nprint(f'70B模型 128K×16并发 FP16 KV Cache: {kv_gb(bytes_per_elem=2):.1f} GB  <-- 单卡80GB直接OOM!')\nprint(f'切换 LoD/INT4 量化后 KV Cache:      {kv_gb(bytes_per_elem=0.5):.1f} GB  <-- 压缩4倍')\nprint(f'若开启 MFlashKV 卸载90%冷KV至SSD:   {kv_gb(bytes_per_elem=2)*0.1:.1f} GB  <-- 轻松塞进显存')",
+      "toolName": "微实验 01 · 端侧语音 KV Cache 预算与首字延迟测算",
+      "tag": "域I · 8分钟跑出直觉",
+      "problem": "端侧语音助手要在有限内存和低延迟下决定上下文长度与量化策略，凭感觉调参容易爆显存或卡顿。",
+      "analogy": "把 KV Cache 当成对话记忆便签：每多记一个 token，就多占一张便签，层数和头数决定便签本厚度。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "# 端侧语音助手 KV Cache 显存与首字延迟粗算\nlayers, heads, dim = 32, 32, 128\nbytes_fp16, bytes_int8 = 2, 1\n\ndef kv_mb(tokens, batch=1, bytes_per=bytes_fp16):\n    return batch * layers * 2 * heads * dim * tokens * bytes_per / 1024**2\n\nfor t in (128, 512, 2048):\n    print(f'tokens={t:5d} FP16_KV={kv_mb(t):8.2f}MB INT8_KV={kv_mb(t, bytes_per=bytes_int8):8.2f}MB')\n\naudio_ms, decode_ms = 300, 12\nfor t in (128, 512, 2048):\n    print(f'ctx={t:5d} 首字延迟≈{audio_ms + decode_ms*t:7.0f}ms')",
       "quiz": {
-        "question": "【15秒盲点快测】在大模型长上下文（如 128K）高并发推理中，为什么 Decode 阶段往往卡在内存带宽而不是 GPU 算力？",
+        "question": "【15秒盲点快测】在层数、头数、维度固定时，KV Cache 显存随上下文 token 数如何变化？",
         "options": [
-          "A. 因为每生成一个新 Token 都要把整段历史 KV Cache 从显存搬运进计算单元，算术强度极低",
-          "B. 因为 GPU 的矩阵乘法单元不支持 128K 长度的并行计算",
-          "C. 因为 SSD 读取速度比 HBM 快，导致 GPU 等待"
+          "A. 按 token 数平方增长",
+          "B. 按 token 数线性增长",
+          "C. 与 token 数无关"
         ],
-        "answerIndex": 0,
-        "explanation": "答对！Decode 阶段是逐 Token 自回归生成，每步都要读取全部历史 KV Cache，导致约 70% 时间卡在内存带宽（Memory-Bound），这也是 MFlashKV 与 LoD Attention 要压缩/卸载 KV 的根本原因。"
+        "answerIndex": 1,
+        "explanation": "KV Cache 每个 token 都要存一份 K/V，固定模型结构下显存与 token 数近似线性增长。"
       },
       "steps": [
-        "复制上方 Python 脚本在本地或在线解释器运行，记录 FP16 vs INT4 的显存差值。",
-        "把 `batch=16` 改成 `batch=64`，亲手测出 80GB HBM 显卡触发 OOM 的并发临界点。",
-        "完成上方 15 秒盲点快测题，用 1 句话记住「算法压缩（LoD）+ 存储卸载（MFlashKV）」组合拳。"
+        "把 tokens 列表改成 (64, 1024, 4096)，观察显存增长曲线。",
+        "把 bytes_per 改成 1 模拟 INT8，比较节省比例。",
+        "把 decode_ms 改成 20，判断首字延迟是否仍满足 1 秒目标。"
       ],
-      "link": "https://pasqualepillitteri.it/en/news/40352/minimax-mflashkv-ssd-kv-cache-ai"
+      "link": "https://www.qbitai.com/2026/12/516705.html"
     },
     {
       "id": "w2",
       "domainId": "domain-2",
-      "toolName": "微实验 02 · 3D 视觉目标点 → 机器人基座坐标变换（NumPy 仿真）",
-      "tag": "域 II 物理AI · 零硬件打通“眼→手”数学链",
-      "problem": "看了 Molmo 3 输出 3D 坐标点的新闻，却不知道视觉模型坐标怎么变成机械臂能执行的基座坐标。",
-      "analogy": "用 15 行标准齐次变换矩阵（手眼标定外参），亲手把相机系 3D 点转换到机械臂基座系并做工作空间校验。",
-      "promptLabel": "一键复制 · 直接运行 `python hand_eye_demo.py`",
-      "copyText": "import numpy as np\n\n# 1. Molmo 3 等 3D VLM 输出的物体在相机坐标系下的位置 (单位: 米)\np_cam = np.array([0.15, -0.08, 0.52, 1.0])\n# 2. 手眼标定外参矩阵 T_base_cam (相机相对机械臂基座的旋转+平移)\nT_base_cam = np.array([\n    [ 0.0,  0.0, 1.0, 0.20],\n    [-1.0,  0.0, 0.0, 0.05],\n    [ 0.0, -1.0, 0.0, 0.65],\n    [ 0.0,  0.0, 0.0, 1.00]\n])\np_base = (T_base_cam @ p_cam)[:3]\nreach = np.linalg.norm(p_base)\nprint('机械臂基座目标坐标 (x,y,z):', np.round(p_base, 3))\nprint('可达性安全检查 (臂展<=0.85m):', 'PASS 可执行IK' if reach <= 0.85 else 'BLOCK 超出工作空间')",
+      "toolName": "微实验 02 · 接触时关节命令偏差快测",
+      "tag": "域II · 8分钟跑出直觉",
+      "problem": "运动学演示只给手部位置，接触时却需要关节命令；不知道刚度、力臂如何影响偏差，就无法复现力控操作。",
+      "analogy": "像捏鸡蛋：手的位置相同，但用劲不同，关节命令必须偏离观测位置才能产生接触力。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "# 接触时关节命令偏差快测：q_cmd = q_obs + tau/K\nK = 0.8          # 关节刚度 N·m/rad\nF_des = 3.0      # 期望接触力 N\nJ = 0.05         # 力臂 m\ntau_des = F_des * J\n\ndef q_cmd(q_obs, tau=tau_des, k=K):\n    return q_obs + tau / k\n\nfor q_obs in (-0.10, -0.05, 0.0, 0.05):\n    cmd = q_cmd(q_obs)\n    print(f'q_obs={q_obs:+.2f}rad q_cmd={cmd:+.3f}rad 偏差={cmd-q_obs:+.3f}rad')\n\nprint('K=1.6 时 q_obs=0 的 q_cmd=', q_cmd(0.0, k=1.6))",
       "quiz": {
-        "question": "【15秒盲点快测】当 3D 视觉大模型给出精准的抓取坐标后，为什么工业灵巧手依然需要 500Hz–1kHz 的视触觉/力控闭环？",
+        "question": "【15秒盲点快测】接触任务中，为什么关节命令不能简单等于运动学观测位置？",
         "options": [
-          "A. 因为视觉大模型帧率太高，电机跟不上",
-          "B. 因为接触瞬间存在毫米级标定误差、物体打滑与形变，必须靠高频力/触觉反馈毫秒级纠偏",
-          "C. 因为 1kHz 力控可以完全替代逆运动学（IK）计算"
+          "A. 因为观测位置总是不准确",
+          "B. 因为需要施加力矩产生期望接触力",
+          "C. 因为关节命令与位置无关"
         ],
         "answerIndex": 1,
-        "explanation": "精准命中！视觉规划通常在 5–10Hz 且存在遮挡与标定误差，真正决定“捏不碎、抓不滑”的是底层 1kHz 力/触觉实时闭环，这正是自动化控制专业的核心护城河。"
+        "explanation": "接触力来自关节力矩，q_cmd 需相对 q_obs 增加 tau/K 的偏置。"
       },
       "steps": [
-        "运行上方 NumPy 脚本，观察相机系坐标 `p_cam` 如何通过 `T_base_cam` 映射到机械臂基座系 `p_base`。",
-        "将 `p_cam` 的深度 `0.52` 改为 `0.95`，验证脚本自动触发 `BLOCK 超出工作空间` 保护。",
-        "答对上方快测题，彻底分清「上层 3D VLM 大脑（低频）」与「底层力/触觉小脑（高频）」的分工。"
+        "把 F_des 改成 5.0，观察关节命令偏差如何变化。",
+        "把 K 改成 1.6，验证刚度翻倍时偏差是否减半。",
+        "把 q_obs=0 的偏差与期望接触力矩对应，写一句控制含义。"
       ],
-      "link": "https://huggingface.co/blog/allenai/google-cloud-neurips"
-    },
-    {
-      "id": "w3",
-      "domainId": "domain-3",
-      "toolName": "微实验 03 · S-Code 风格 Verified Skill 工程资产卡片（立即可用）",
-      "tag": "域 III Agent工程 · 10分钟建立个人复利库",
-      "problem": "AI 写代码反复踩同一个环境/编译坑，每次都要重新对话 10 轮，白白消耗时间和 Token。",
-      "analogy": "照搬 arXiv:2612.07455（S-Code）的 Verified Experience 规范，把排错经验写成机器可读的规则卡，放进仓库让 AI 永久复用。",
-      "promptLabel": "一键复制 · 保存为项目根目录 `.ai/verified_skills.md`",
-      "copyText": "## Skill: [填写具体场景，如 ROS2 colcon 编译找不到自定义消息]\n- **Trigger (触发症状)**: `ModuleNotFoundError` 或 CMake 报 `find_package` 失败\n- **Verified Root Cause (已验证根因)**: 未先 source `install/setup.bash` 或 `package.xml` 漏声明依赖\n- **Deterministic Fix (确定性修复)**:\n  1. 检查 `package.xml` 添加 `<depend>your_msg_pkg</depend>`\n  2. 执行 `colcon build --packages-select your_pkg && source install/setup.bash`\n- **Verification Gate (必须通过的自检命令)**: `ros2 interface show your_msg_pkg/msg/YourMsg` 返回非空",
-      "quiz": {
-        "question": "【15秒盲点快测】在 S-Code 论文中，为什么“Verified Experience”能在不微调大模型权重的前提下让成功率提升 12%、调用减少 23%？",
-        "options": [
-          "A. 因为它把通过真实测试验证的确定性修复路径沉淀为外部记忆，避免了 Agent 重复试错",
-          "B. 因为它把模型参数量扩大了 2 倍",
-          "C. 因为它关闭了所有代码测试以加快输出速度"
-        ],
-        "answerIndex": 0,
-        "explanation": "完全正确！未经测试验证的总结可能是幻觉，只有附带「Verification Gate（可验证命令）」的真实排错资产，才能让 Agent 直接跳过无效探索。"
-      },
-      "steps": [
-        "在你常用的代码项目里新建 `.ai/verified_skills.md`，贴入上方 4 字段标准骨架。",
-        "填入 1 个你本周亲手修好的真实报错，必须写上可运行的 `Verification Gate` 验证命令。",
-        "下次让 AI 协助排错时引用该文件，体验直接省去 20%+ 无效对话轮次。"
-      ],
-      "link": "https://arxiv.org/abs/2612.07455"
-    },
-    {
-      "id": "w4",
-      "domainId": "domain-4",
-      "toolName": "微实验 04 · Coarse Intent × Fine Physics 工业安全护栏（Python 可运行）",
-      "tag": "域 IV 数字孪生 · 6分钟体验控制平面审计",
-      "problem": "知道工业场景不能让大模型直接控电机，但没亲手写过“语义意图 → 物理安全校验门”的拦截逻辑。",
-      "analogy": "14 行 Python 写一个迷你安全控制平面（Safety Gate）：大模型输出高层目标后，必须先过速度、力矩与禁区三重物理审计才放行。",
-      "promptLabel": "一键复制 · 直接运行 `python safety_gate.py`",
-      "copyText": "def physics_safety_gate(intent: dict) -> tuple[bool, str]:\n    # 物理约束红线（来自数字孪生/设备安全规范）\n    MAX_VEL, MAX_TORQUE = 1.2, 35.0  # m/s, N·m\n    if intent['velocity'] > MAX_VEL:\n        return False, f\"REJECT: 速度 {intent['velocity']}m/s 超出安全红线 {MAX_VEL}m/s\"\n    if intent['torque'] > MAX_TORQUE:\n        return False, f\"REJECT: 力矩 {intent['torque']}N·m 超出过载保护 {MAX_TORQUE}N·m\"\n    if intent.get('in_no_go_zone', False):\n        return False, 'REJECT: 目标轨迹侵入碰撞禁区，已拦截并触发急停审计'\n    return True, 'ALLOW: 通过物理约束校验，下发至底层 1kHz 控制器'\n\nllm_cmd = {'action': 'move_arm', 'velocity': 1.8, 'torque': 22.0, 'in_no_go_zone': False}\nprint(physics_safety_gate(llm_cmd))",
-      "quiz": {
-        "question": "【15秒盲点快测】为什么在航空、半导体产线与智能工厂中，必须采用「大模型高层意图（Coarse Intent）+ 物理数字孪生安全护栏（Fine Physics）」双层架构？",
-        "options": [
-          "A. 因为大模型是概率输出，无法提供 100% 确定性的物理碰撞与动力学安全保证",
-          "B. 因为大模型不支持 JSON 格式输出",
-          "C. 因为双层架构可以让工厂完全不需要传感器"
-        ],
-        "answerIndex": 0,
-        "explanation": "一针见血！概率生成的 LLM 擅长规划与意图理解，但工业安全需要确定性的物理方程与权限审计护栏（Control Plane）兜底，这也是域 IV 护城河高达 93.5 分的原因。"
-      },
-      "steps": [
-        "运行上方脚本，观察超速指令 `velocity: 1.8` 被物理护栏直接拦截并生成审计原因。",
-        "将 `velocity` 改为 `0.9`、`in_no_go_zone` 改为 `True`，测试禁区碰撞拦截分支。",
-        "答对上方快测题，把「确定性物理护栏包裹概率型 AI」记为你的系统工程设计铁律。"
-      ],
-      "link": "https://ramishaheen.cloud/knowledge-village/agentic-ai/2026-12-01/"
+      "link": "https://arxiv.org/abs/2612.17334v1"
     }
   ]
 }
