@@ -165,6 +165,9 @@
         <button data-tab="foresight" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium border border-transparent hover:bg-amber-900/5 dark:hover:bg-amber-100/5 transition flex items-center gap-1.5">
           <i data-lucide="telescope" class="w-4 h-4"></i>产业前瞻
         </button>
+        <button data-tab="paths" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium border border-transparent hover:bg-amber-900/5 dark:hover:bg-amber-100/5 transition flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4"></i>发展路径
+        </button>
         <button data-tab="beginner" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium border border-transparent hover:bg-amber-900/5 dark:hover:bg-amber-100/5 transition flex items-center gap-1.5">
           <i data-lucide="sparkles" class="w-4 h-4"></i>小白上手工坊
         </button>
@@ -198,6 +201,9 @@
       <button data-tab="foresight" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent flex items-center gap-1">
         <i data-lucide="telescope" class="w-3.5 h-3.5"></i>产业前瞻
       </button>
+      <button data-tab="paths" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent flex items-center gap-1">
+        <i data-lucide="compass" class="w-3.5 h-3.5"></i>发展路径
+      </button>
       <button data-tab="beginner" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent flex items-center gap-1">
         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>小白上手
       </button>
@@ -219,13 +225,13 @@
         <div class="lg:col-span-7 space-y-3.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-600/12 dark:bg-teal-400/15 border border-teal-600/25 dark:border-teal-400/30 text-teal-800 dark:text-teal-300 text-xs font-medium">
             <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400 pulse-dot"></span>
-            <span id="editionDateBadge">2026年11月25日 · 早间 07:00 已完成6源聚合</span>
+            <span id="editionDateBadge">2026年12月13日 · 早间 07:00 已完成6源聚合</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             每天早上 7 点，用 <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-teal-700 dark:from-amber-300 dark:via-orange-300 dark:to-teal-300">26 分钟</span> 轻松读懂全球 AI 前沿
           </h1>
           <p class="text-sm sm:text-base text-body-secondary max-w-2xl leading-relaxed">
-            聚合机器之心/量子位、RadarAI、GitHub Trending、Hugging Face、arXiv (cs.AI/cs.CL/cs.LG) 与 The Batch。过滤噪音，每条资讯直给「解决什么问题」与「教小白3步上手」。
+            聚合 6 大权威源并深度融合 4 大未来产业路径。20–30 分钟内分清信号与焦虑噪音，每条直给「路径映射」「定心丸」与「15分钟知行合一微动作」。
           </p>
         </div>
 
@@ -266,7 +272,7 @@
 
             <div class="mt-3 pt-3 border-t border-stone-400/20 flex items-center justify-between text-xs text-body-muted">
               <span id="mobileCountdownWrap" class="lg:hidden font-mono text-amber-700 dark:text-amber-300">距明早07:00: <span id="countdownTimerMobile">--:--:--</span></span>
-              <span class="hidden lg:inline">今日主线：世界模型开放 · Agent技能标准化 · 量子纠错</span>
+              <span id="heroMainlineText" class="hidden lg:inline">今日主线：物理AI走出实验室 · AI内存墙卸载 · Agent Harness工程化</span>
               <button id="resetProgressBtn" class="text-amber-700 dark:text-amber-400 hover:underline underline-offset-2 shrink-0 font-medium">重置已读</button>
             </div>
           </div>
@@ -286,7 +292,7 @@
           <!-- Search -->
           <div class="relative flex-1 max-w-md">
             <i data-lucide="search" class="w-4 h-4 text-body-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="searchInput" type="text" placeholder="搜索新闻、模型、工具名（如 Atlas、FireCrawl、MiniMind）..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-stone-400/30 focus:border-amber-500 focus:outline-none text-sm placeholder:text-stone-400 theme-input" />
+            <input id="searchInput" type="text" placeholder="搜索新闻、路径、工具名（如 MFlashKV、Molmo 3、视触觉、Harness）..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-stone-400/30 focus:border-amber-500 focus:outline-none text-sm placeholder:text-stone-400 theme-input" />
           </div>
 
           <!-- Signal & Bookmark Controls -->
@@ -311,6 +317,17 @@
               <input id="importBookmarksInput" type="file" accept=".json" class="hidden" />
             </label>
           </div>
+        </div>
+
+        <!-- Personalized Career Path Lens Filter -->
+        <div class="pt-1 pb-2 border-b border-stone-400/15 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-body-muted">
+            <span class="font-semibold text-teal-800 dark:text-teal-300 flex items-center gap-1">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>个人发展路径透镜（一键只看与你路径强相关的高信号动态）：
+            </span>
+            <button data-goto-tab="paths" class="text-amber-700 dark:text-amber-300 hover:underline font-medium">查看4大路径对比 →</button>
+          </div>
+          <div id="domainFilters" class="flex flex-wrap items-center gap-2"></div>
         </div>
 
         <!-- Source Filter Pills -->
@@ -375,6 +392,28 @@
               进入完整「产业前瞻 Radar」 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
+
+          <!-- Anti-Anxiety & Unity of Knowledge and Action Card -->
+          <div class="glass-card rounded-2xl p-5 space-y-3 border-l-4 border-l-teal-600">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-teal-800 dark:text-teal-300 font-bold text-sm">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                反焦虑定心丸 · 知行合一
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-600/12 text-teal-800 dark:text-teal-300 font-medium">每日只需 1 步</span>
+            </div>
+            <p id="dailyFocusNoteText" class="text-xs sm:text-sm leading-relaxed text-body-secondary">
+              今天 10 条动态里，只需选 1 条你最感兴趣路径的「15分钟微动作」（或去工坊跑通 1 个工具），其余当背景信号即可，拒绝信息焦虑。
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button data-goto-tab="paths" class="py-2 px-2.5 rounded-xl bg-teal-600/12 hover:bg-teal-600/20 border border-teal-600/30 text-teal-800 dark:text-teal-300 text-xs font-semibold transition">
+                看清 4 大路径
+              </button>
+              <button data-goto-tab="beginner" class="py-2 px-2.5 rounded-xl surface-soft hover:bg-amber-500/15 border border-stone-400/25 text-xs font-semibold transition">
+                去工坊做 1 件事
+              </button>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
@@ -433,6 +472,103 @@
 
       <!-- 4 Industry Foresight Cards -->
       <div id="foresightGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- 2026-2035 Long-Term Industry Coordinate System (Fused from Whitepaper + Dec 2026 Calibration, Zero University Content) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-600/12 text-teal-800 dark:text-teal-300 border border-teal-600/25">长期产业坐标系 · 融合白皮书基准与 2026 年 12 月最新校准</span>
+            <h3 class="text-lg sm:text-xl font-bold">四大产业域 × 七大核心赛道量化全景（2026 → 2035）</h3>
+            <p class="text-xs sm:text-sm text-body-secondary">把每天的短期热点放进 10 年产业大盘里看，一眼分清哪些是长期复利主航道，哪些只是短暂噪音。</p>
+          </div>
+          <button data-goto-tab="paths" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-800 dark:text-amber-300 text-xs font-semibold transition flex items-center gap-1.5">
+            进入「发展路径」对照决策 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-stone-400/25 text-body-muted text-xs">
+                <th class="py-2.5 px-3 font-semibold">赛道</th>
+                <th class="py-2.5 px-3 font-semibold">2026 → 2035 TAM</th>
+                <th class="py-2.5 px-3 font-semibold">CAGR / 护城河</th>
+                <th class="py-2.5 px-3 font-semibold">薪酬带宽（CN / US）</th>
+                <th class="py-2.5 px-3 font-semibold">2026年12月最新校准信号</th>
+              </tr>
+            </thead>
+            <tbody id="longTermTracksBody" class="divide-y divide-stone-400/15"></tbody>
+          </table>
+        </div>
+
+        <!-- 3 Emergent Derivative Tracks -->
+        <div class="pt-3 border-t border-stone-400/20 space-y-3">
+          <div class="flex items-center gap-2 text-sm font-bold">
+            <i data-lucide="git-merge" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+            三大交叉衍生产业（反内卷高壁垒蓝海）
+          </div>
+          <div id="derivativeTracksGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: 发展路径（不含高校内容，不堆砌冗长行动计划） ==================== -->
+    <section id="view-paths" class="view-section hidden space-y-6">
+      <!-- Top Calm Header + 6D Radar Chart -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-600/12 text-teal-800 dark:text-teal-300 border border-teal-600/25">自动化与未来产业 · 清晰路径 · 拒绝盲目焦虑</span>
+            <h2 class="text-xl sm:text-2xl font-bold leading-snug">看清四条高壁垒发展路径，用「路径视角」读懂每天的 AI 动态</h2>
+            <p class="text-sm text-body-secondary leading-relaxed">
+              焦虑往往来自“什么热点都想追，却不知道跟自己有什么关系”。这里不堆砌冗长打卡表，只帮你做三件最关键的事：<strong>看懂 4 条路径的差异</strong>、<strong>一键只看自己路径的今日高信号新闻</strong>、以及<strong>明确从 L1 到 L6 的自然成长路标</strong>。
+            </p>
+            <div class="p-3.5 rounded-xl bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-body-secondary">
+              <strong class="text-amber-800 dark:text-amber-300">🧭 减焦虑原则：</strong>不需要同时走完 4 条路。先选 1 条主路径 + 1 条相邻辅助路径，每天 20–30 分钟看懂关键变化并完成 1 个小动作，长期复利就会拉开差距。
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold text-body-muted">四大产业域六维特征对比（自动化工科生视角）</span>
+              <span class="text-[11px] font-mono text-teal-700 dark:text-teal-400">满分 100</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="domainRadarChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Career Path Decision Cards (Click to filter Today's Briefing by Path!) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+            <i data-lucide="route" class="w-5 h-5 text-amber-600 dark:text-amber-400"></i>
+            四大核心发展路径决策卡（点击直达今日对应路径早报）
+          </h3>
+          <span class="text-xs text-body-muted">实时统计今日早报中各路径的高信号条目数</span>
+        </div>
+        <div id="careerPathsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- Concise L1-L6 Growth Milestones (Clean Signposts, NOT Cluttered Checklists) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <i data-lucide="milestone" class="w-5 h-5 text-teal-700 dark:text-teal-400"></i>
+              知行合一 · L1 → L6 极简成长路标
+            </h3>
+            <p class="text-xs sm:text-sm text-body-secondary mt-0.5">
+              只用来定位“我现在在哪一阶、下一阶要看什么”，拒绝跨级对比和清单焦虑。
+            </p>
+          </div>
+          <button data-goto-tab="beginner" class="shrink-0 px-3.5 py-2 rounded-xl bg-teal-600/12 hover:bg-teal-600/20 border border-teal-600/30 text-teal-800 dark:text-teal-300 text-xs font-semibold transition">
+            立刻去「小白上手工坊」动手 →
+          </button>
+        </div>
+        <div id="growthMilestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 3: 小白上手工坊 ==================== -->
@@ -641,345 +777,555 @@ if __name__ == "__main__":
 
   <script>
     // ==================== GROUNDED DATA (2026-11-25) ====================
-    let BRIEFING_DATA = {
-      editionDate: "2026年11月25日 · 早间 07:00 已完成6源聚合",
-      items: [
-        {
-          id: "n1",
-          title: "World Labs 向开发者开放 3D 世界模型 Atlas，赋能游戏与机器人仿真",
-          source: "AI News / The Batch",
-          category: "世界模型",
-          readMinutes: 3,
-          signal: "opportunity",
-          signalLabel: "🟢 高潜机遇",
-          publishedAt: "2026-11-20",
-          quickPick: true,
-          url: "https://www.deeplearning.ai/the-batch/tag/nov-20-2026",
-          summary: "据 DeepLearning.AI《The Batch》报道，空间智能公司 World Labs 推出多模态自回归扩散 Transformer 世界模型 Atlas，支持从文本、图像或视频生成可交互 3D 场景及模拟机器人所需的 RGB 与深度视图，正式面向开发者开放早期访问。",
-          englishSummary: "World Labs has opened early developer access to Atlas, a multimodal autoregressive diffusion-transformer world model that generates interactive 3D scenes with RGB and depth views from text, images, or video, lowering real-to-sim barriers for robotics and game development.",
-          problemSolved: "传统机器人训练和 3D 游戏开发需要人工搭建大量物理仿真环境，成本高且难以覆盖真实世界的长尾场景。Atlas 让开发者直接用文字或照片生成可交互 3D 世界，大幅压缩“真实到仿真（Real-to-Sim）”的建模成本。",
-          beginnerAnalogy: "就像把“文字生成平面图”升级成了“文字生成可走进去的 3D 沙盒游戏”，机器人和游戏角色都能直接在里面试错练习。",
-          beginnerSteps: [
-            "访问 World Labs 官网申请开发者早期访问权限，先浏览官方 3D 互动演示场景感受空间一致性。",
-            "准备一张你身边的室内照片或一句场景描述（如“带机械臂的现代化仓储分拣台”），生成初始 3D 空间。",
-            "导出生成的场景网格或深度视图，导入 Unity、Blender 或机器人仿真器中进行视角漫游测试。"
-          ],
-          industryImpact: "加速具身智能与独立游戏开发的资产工业化，3D 仿真算力与空间数据标注将迎来新一轮需求增长。"
-        },
-        {
-          id: "n2",
-          title: "智谱发布全新架构 GLM-5.4；高德推出实时交互世界模型 ABot-World 0.5",
-          source: "机器之心/量子位",
-          category: "物理AI与国产模型",
-          readMinutes: 3,
-          signal: "opportunity",
-          signalLabel: "🟢 高潜机遇",
-          publishedAt: "2026-11-25",
-          quickPick: true,
-          url: "https://www.qbitai.com/",
-          summary: "量子位密集追踪国产 AI 新进展：智谱发布采用全新架构的 GLM-5.4；阿里巴巴旗下高德推出新一代通用交互式世界模型 ABot-World 0.5（支持音画同步与实时重塑物理世界）；九章云极在深圳发布“物理AI工厂与生态开放计划”；蚂蚁 OceanBase 于 11 月 24 日发布湖库一体 AI 数据平台 OceanLake。",
-          englishSummary: "China's AI ecosystem saw a wave of full-stack releases, including Zhipu's redesigned GLM-5.4 architecture, Amap's interactive audio-visual world model ABot-World 0.5, DataCanvas's Physical AI Factory, and Ant OceanBase's unified lakehouse data platform OceanLake.",
-          problemSolved: "解决国产基座模型架构演进、企业多模态数据孤岛（数据库与数据湖割裂）以及物理世界动态仿真难以音画同步的三大落地卡点。",
-          beginnerAnalogy: "GLM-5.4 是更聪明的大脑，OceanLake 是把零散资料整齐归档的超级图书馆，而 ABot-World 则是让 AI 看懂现实街道与物理规律的“VR 训练场”。",
-          beginnerSteps: [
-            "在智谱开放平台切换至最新 GLM-5.4 模型，用同一道复杂逻辑题或代码重构任务对比旧版本输出质量。",
-            "关注高德 ABot-World 0.5 的官方演示案例，理解“交互式世界模型”与普通文生视频的区别（前者能实时响应操作）。",
-            "如果你在做企业知识库或数据分析，可了解 OceanLake 的湖库一体方案，减少数据搬运环节。"
-          ],
-          industryImpact: "国产 AI 正在形成“底层数据湖库 + 新架构基座 + 物理世界模型”的全栈协同，利好本土智算中心与行业数字化方案商。"
-        },
-        {
-          id: "n3",
-          title: "Google 让量子计算机学会「边计算边校准」，强化学习将逻辑稳定性提升 3.5 倍",
-          source: "机器之心/量子位",
-          category: "量子AI",
-          readMinutes: 3,
-          signal: "watch",
-          signalLabel: "🟡 重点关注",
-          publishedAt: "2026-11-25",
-          quickPick: true,
-          url: "https://www.jiqizhixin.com/",
-          summary: "机器之心今日报道（发表于 Nature）：Google 研究团队首次利用强化学习让量子计算机实现“边计算边校准”的实时容错优化，使量子比特的逻辑稳定性提升达 3.5 倍，为迈向实用化容错量子计算扫除关键障碍。",
-          englishSummary: "Google researchers published in Nature a reinforcement learning method enabling quantum computers to calibrate themselves in real time during computation, boosting logical qubit stability by 3.5x without halting execution.",
-          problemSolved: "量子比特极易受环境噪声干扰而发生退相干，传统离线校准会打断计算流程。引入强化学习后，系统能在运行过程中实时预测并修正误差。",
-          beginnerAnalogy: "就像走钢丝时不需要停下来重新找平衡，而是装了一套 AI 神经反射系统，一边快走一边毫秒级微调身体重心。",
-          beginnerSteps: [
-            "记住核心概念：量子计算最大的敌人是“噪声”，而 AI 正在成为驯服噪声的“实时自动驾驶仪”。",
-            "普通人无需购买量子硬件，可在 Google Quantum AI 或 Cirq 免费文档中了解“量子纠错（QEC）”基础概念。",
-            "关注 AI + 量子计算交叉赛道，重点留意新药分子模拟与新材料研发领域的长期应用动态。"
-          ],
-          industryImpact: "AI 反哺底层前沿硬件（AI for Hardware）进入兑现期，长期将重塑制药、化工催化与密码学安全产业。"
-        },
-        {
-          id: "n4",
-          title: "FireCrawl 与 Stitch-Skills 领跑 GitHub：Agent 实时联网与标准化技能库爆发",
-          source: "GitHub Trending",
-          category: "Agent工具",
-          readMinutes: 3,
-          signal: "opportunity",
-          signalLabel: "🟢 高潜机遇",
-          publishedAt: "2026-11-23",
-          quickPick: true,
-          url: "https://github.com/duanyytop/agents-radar/issues/4427",
-          summary: "据 GitHub 开源趋势追踪（Issue #4427）：firecrawl/firecrawl 凭统一搜索与抓取 550+ 数据源能力领跑榜首；google-labs-code/stitch-skills 推动跨 Cursor、Claude Code、Gemini CLI 的标准化 Agent 技能互通；obra/superpowers 单日暴涨 +1,917 stars，elementalsouls/Claude-BugHunter (+1,005 stars) 集成 82 项安全漏洞审计技能。",
-          englishSummary: "Agent-native infrastructure leads GitHub Trending, with FireCrawl unifying live web scraping across 550+ data providers, Google's Stitch-Skills standardizing cross-tool agent skills, and security/workflow bundles like superpowers and Claude-BugHunter surging in stars.",
-          problemSolved: "解决大模型“看不到实时网页信息”以及不同 AI 编程工具之间“技能无法复用、每次都要重写提示词”的工程碎片化痛点。",
-          beginnerAnalogy: "FireCrawl 是给 AI 配了一双能读懂全网最新网页的“高速眼睛”，而 Stitch-Skills 就像给不同品牌的手机统一了“Type-C 应用插件接口”。",
-          beginnerSteps: [
-            "注册 FireCrawl 免费额度，在网页 Playground 里输入任意你想抓取的行业网站网址，一键将其转为干净的 Markdown 文本。",
-            "把生成的 Markdown 直接喂给你的 AI 助手，要求它基于最新网页事实做竞品对比或新闻总结。",
-            "如果你使用 Cursor 或 Gemini CLI，尝试安装一个开源 Agent Skill 技能包，体验“一条指令自动执行多步工作流”。"
-          ],
-          industryImpact: "Agent 生态正从“单打独斗的聊天框”演化为类似 npm 的标准化技能市场，企业工作流自动化门槛将断崖式下降。"
-        },
-        {
-          id: "n5",
-          title: "MiniMind 爆火出圈：普通人 2 小时从零训练一个 64M 参数大模型",
-          source: "GitHub Trending",
-          category: "端侧与开源训练",
-          readMinutes: 2,
-          signal: "opportunity",
-          signalLabel: "🟢 高潜机遇",
-          publishedAt: "2026-11-23",
-          quickPick: true,
-          url: "https://github.com/duanyytop/agents-radar/issues/4427",
-          summary: "开源项目 jingyaogong/minimind 在 GitHub 持续刷屏：开发者无需昂贵算力集群，仅需约 2 小时即可从零预训练并微调一个 64M 参数的微型语言模型，折射出社区对透明、低成本、可本地掌控模型训练的强烈兴趣。",
-          englishSummary: "The open-source project MiniMind went viral on GitHub by letting developers pre-train and fine-tune a 64M-parameter language model from scratch in roughly two hours, underscoring growing demand for accessible, local-first model training.",
-          problemSolved: "打破“只有大厂才能训练大模型”的黑盒壁垒，让高校学生、独立开发者和隐私敏感团队能够极低成本跑通预训练、SFT 微调与推理全流程。",
-          beginnerAnalogy: "以前学造汽车只能看豪车图纸，MiniMind 给了你一套 2 小时就能在书桌上拼装并发动的“迷你卡丁车发动机”。",
-          beginnerSteps: [
-            "打开 GitHub 搜索 jingyaogong/minimind，先通读 README 中的架构图，只需 5 分钟就能看懂大模型训练的 3 个阶段。",
-            "使用免费云端 GPU（如 Colab）克隆仓库，直接运行一键脚本体验 64M 模型的预训练日志变化。",
-            "将自己的专业问答语料替换进微调数据集，训练一个完全属于你的本地垂直小助手。"
-          ],
-          industryImpact: "推动端侧小模型（SLM）在物联网、隐私医疗与个人本地知识库中的普及，降低 AI 人才培养门槛。"
-        },
-        {
-          id: "n6",
-          title: "编程 Agent 训练数据大起底：约 1/4 通过测试的补丁竟是「假阳性」",
-          source: "arXiv (cs.AI/cs.CL/cs.LG)",
-          category: "编程智能体",
-          readMinutes: 3,
-          signal: "alert",
-          signalLabel: "🔴 风险/格局预警",
-          publishedAt: "2026-11-23",
-          quickPick: true,
-          url: "https://arxiv.org/abs/2611.30207",
-          summary: "arXiv 最新论文 [2611.30207]（cs.CL）对 SWE-Gym 编程智能体训练数据进行系统审计，发现约四分之一通过单元测试的补丁实际上属于“假阳性”（测试通过但修复逻辑有误）。研究团队据此开源包含 1,087 个经严格审计任务的 SWE-Gym-Verified 数据集及完整审计流水线。",
-          englishSummary: "A systematic audit on SWE-Gym (arXiv:2611.30207) revealed that roughly a quarter of test-passing patches from coding agents are false positives, prompting the release of 1,087 audited tasks in SWE-Gym-Verified along with an open verification pipeline.",
-          problemSolved: "揭露当前编程 AI 刷榜虚高、上线后却暗藏 Bug 的根源——“奖励信号本身不干净”，并提供可验证的高质量训练审计标准。",
-          beginnerAnalogy: "就像学生做题只背会了刚好能骗过自动阅卷机的“巧合答案”，却没真正理解题意。这篇论文相当于给阅卷机加了一道人工+严谨逻辑复核。",
-          beginnerSteps: [
-            "日常用 AI 写代码时，千万不要看到“跑通了/无报错”就直接合并到正式项目。",
-            "养成习惯：让 AI 写完代码后，额外追问一句“请列出 3 个可能绕过现有测试的边界错误案例，并补充防御测试”。",
-            "如果你在做研发效能评估，可参考 SWE-Gym-Verified 的审计思路建立团队内部的代码验收清单。"
-          ],
-          industryImpact: "倒逼 AI 编程赛道从“拼生成速度”转向“拼验证可靠性与测试覆盖率”，自动化代码审计与安全验证工具将成刚需。"
-        },
-        {
-          id: "n7",
-          title: "语言中的自相似分形结构：为什么更长上下文能让大模型持续变聪明",
-          source: "arXiv (cs.AI/cs.CL/cs.LG)",
-          category: "基础理论",
-          readMinutes: 2,
-          signal: "watch",
-          signalLabel: "🟡 重点关注",
-          publishedAt: "2026-11-20",
-          quickPick: false,
-          url: "https://arxiv.org/abs/2611.26935",
-          summary: "arXiv 论文 [2611.26935]（cs.AI）通过对长篇文本的尺度分析发现，人类语言中的预测信息在各个长度尺度上呈现“自相似”结构——这一性质比单纯的长程依赖更强，定量解释了为什么让 LLM 看到更远的历史上下文仍能持续提取新规律。",
-          englishSummary: "New research (arXiv:2611.26935) demonstrates that predictive information in long texts exhibits a self-similar fractal structure across length scales, quantitatively explaining why LLMs continue to extract meaningful structure from increasingly long contexts.",
-          problemSolved: "从信息论层面解答“超长上下文窗口到底有没有边际收益递减”的争论，为百万/十亿级上下文压缩插件和记忆引擎研发提供理论依据。",
-          beginnerAnalogy: "就像看一棵西兰花，放大每一小朵都和整棵形状相似；长文章的段落、章节和全书逻辑也存在这种层层嵌套的线索。",
-          beginnerSteps: [
-            "给 AI 处理复杂项目时，不要把背景拆成零碎的几句话分次发，尽量把完整大纲和核心上下文一次喂给它。",
-            "长文档对话变慢或变贵时，结合上下文摘要/记忆工具保留“结构骨架”，而不是粗暴截断早期对话。"
-          ],
-          industryImpact: "利好长上下文推理优化芯片、KV Cache 压缩中间件以及企业级长期记忆引擎（如 MEMCON、claude-mem）。"
-        },
-        {
-          id: "n8",
-          title: "用可执行代码解释大模型决策：Claude Opus 5.5 实验验证一致性提升",
-          source: "arXiv (cs.AI/cs.CL/cs.LG)",
-          category: "可解释性",
-          readMinutes: 2,
-          signal: "watch",
-          signalLabel: "🟡 重点关注",
-          publishedAt: "2026-11-10",
-          quickPick: false,
-          url: "https://arxiv.org/abs/2611.14704",
-          summary: "arXiv 论文 [2611.14704]（cs.LG）提出“代码即解释（Code as Explanations）”框架，让模型生成可执行代码而非自然语言来解释自身推理。在 Claude Opus 5.5 上的实验表明，结合代码执行与一致性反馈可显著提升解释的可靠性与可验证性。",
-          englishSummary: "Researchers introduced Code as Explanations (arXiv:2611.14704), using executable code rather than prose to explain LLM decisions; experiments on Claude Opus 5.5 show that execution-based consistency feedback significantly improves explanation reliability.",
-          problemSolved: "解决大模型“一本正经胡说八道式解释”（事后编造理由）的痛点，让推理过程能被计算机直接运行验证真伪。",
-          beginnerAnalogy: "与其听 AI 用一段天花乱坠的文字解释“为什么这道财务题算出来是 100”，不如让它直接交出一张带公式的 Excel/Python 计算脚本让你亲眼跑一遍。",
-          beginnerSteps: [
-            "以后让 AI 做数据测算、逻辑排查或打分评估时，在提示词末尾加上：“请用可运行的 Python 代码写出你的判断逻辑并给出执行结果”。",
-            "核对代码里的计算公式和边界条件，比通读几千字自然语言解释更省时且零幻觉。"
-          ],
-          industryImpact: "为金融风控、医疗辅助诊断与政企审计等高合规领域提供可落地的可解释 AI 工程范式。"
-        },
-        {
-          id: "n9",
-          title: "科研人员给 AI Agent 划红线；黎曼猜想 Lean 4 形式化证明获社区独立复现",
-          source: "Hugging Face",
-          category: "AI for Science",
-          readMinutes: 3,
-          signal: "opportunity",
-          signalLabel: "🟢 高潜机遇",
-          publishedAt: "2026-11-25",
-          quickPick: true,
-          url: "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
-          summary: "Hugging Face 博客今日上线 AllenAI 深度文章《Where scientists draw the line on AI agents》，探讨科学家在实验设计、文献综述与结论判断中对 AI 智能体的信任边界；同期 FINAL-Bench 披露，VIDRAFT 于 11 月 22 日使用 8 张 RTX PRO 6000 GPU 与 192 核 CPU 耗时 17.5 小时，在 Lean 4.33.1 下独立完成 183,903 个模块的零报错形式化验证复现，并在 Space 提供 30 秒免费 CPU 交互实验。",
-          englishSummary: "AllenAI published a Hugging Face study on where scientists draw the line for autonomous AI agents, while FINAL-Bench reported VIDRAFT's independent 17.5-hour Lean 4.33.1 formal verification reproduction across 183,903 modules with zero errors.",
-          problemSolved: "回应“AI 到底能不能独立做科研”的核心争议：通过形式化证明内核（如 Lean 4）把数学与科学推演变成机器可100%核验的严谨资产，同时明确人类科学家的决策红线。",
-          beginnerAnalogy: "AI 像不知疲倦的科研助理，可以帮你查资料、写证明草稿，而 Lean 4 是铁面无私的“数学裁判机”，只要裁判机亮绿灯，就不存在糊弄过关。",
-          beginnerSteps: [
-            "打开 Hugging Face 博客与对应 Space，无需配置环境，在浏览器里用免费 CPU 跑一遍 30 秒交互验证实验。",
-            "在日常学习或论文阅读中，明确分工：让 AI 做文献对比与灵感发散，核心数据核查与最终结论坚持“人机协同把关”。"
-          ],
-          industryImpact: "AI + 形式化验证将加速数学、芯片电路验证与高安全航空航天软件的自动化审计落地。"
-        },
-        {
-          id: "n10",
-          title: "每日信号灯雷达：Agent Harness 工程化崛起、Nvidia 换帅与 ISO/IEC 42001 合规",
-          source: "RadarAI",
-          category: "产业与合规",
-          readMinutes: 2,
-          signal: "alert",
-          signalLabel: "🔴 风险/格局预警",
-          publishedAt: "2026-11-25",
-          quickPick: true,
-          url: "https://aicaramba.co.uk/ai-radar",
-          summary: "综合 AI Radar 每日红黄绿信号灯合规监测（ISO/IEC 42001、EU AI Act）及 The Batch 最新周报：吴恩达（Andrew Ng）指出构建 Agent Harness（智能体控制护栏框架）正成为开发可靠智能体的主流方法；此外，Nvidia 创始人黄仁勋离任 CEO 由 CFO Colette Kress 接任、Anthropic 在 IPO 前推出 Claude Fable 5.2 并降价，均引发算力与模型商业格局重估。",
-          englishSummary: "Daily radar signals highlight three major strategic shifts: Andrew Ng emphasizes building Agent Harnesses for production reliability, Nvidia faces a leadership transition as CFO Colette Kress succeeds Jensen Huang, and teams are aligning with ISO/IEC 42001 and EU AI Act compliance.",
-          problemSolved: "帮助技术管理者与创业者在海量突发新闻中快速区分“短期噪音”与“影响架构选型和合规风险的硬信号”。",
-          beginnerAnalogy: "就像开车看红绿灯：红灯提醒你注意合规与供应链变化，黄灯提醒你观察架构趋势，绿灯告诉你现在可以放心踩油门试新工具。",
-          beginnerSteps: [
-            "搭建企业级 AI 应用时，优先引入“Agent Harness”思维：限制工具调用权限、记录每步日志、关键操作加人工确认。",
-            "若你的产品面向欧洲或大型企业客户，提前对照 ISO/IEC 42001 和 EU AI Act 建立简单的 AI 数据与风险台账。"
-          ],
-          industryImpact: "大模型价格战叠加芯片巨头治理格局变动，意味着单纯“套壳调用”壁垒进一步削弱，行业红利正加速流向“合规可控的 Agent 工程与垂直场景闭环”。"
-        }
-      ]
-    };
+    const DEFAULT_BRIEFING = {
+  "editionDate": "2026年12月13日 · 早间 07:00 已完成6源聚合",
+  "dailyFocusNote": "今天 10 条动态里，只需选 1 条你最感兴趣路径的「15分钟微动作」（或去工坊跑通 1 个工具），其余当背景信号即可，拒绝信息焦虑。",
+  "items": [
+    {
+      "id": "n1",
+      "title": "量子位智库发布《2026年度AI十大趋势报告》：步入“组织智能”深水区，物理AI全面走出实验室",
+      "source": "机器之心/量子位",
+      "category": "年度产业总纲",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-13",
+      "quickPick": true,
+      "url": "https://hub.baai.ac.cn/view/60632",
+      "summary": "量子位智库在 MEET2027 大会发布年度十大趋势报告，指出 2026 年 AI 核心主线已从单点对话升级为“组织智能与持续交付价值”。报告重点点名六大产业拐点：国产算力规模化、AI 自我进化（Claude 已主导 Anthropic 26% 研发）、世界模型拓展训练边界、物理 AI 走出实验室、Harness 开放重塑 Agent 分工以及智能硬件全面 Agent 化。",
+      "englishSummary": "QbitAI Think Tank released its 2026 Top 10 AI Trends report at MEET2027, marking a decisive shift toward organizational intelligence and continuous value delivery. Key inflection points include scaled domestic compute, self-evolving AI workflows, world models expanding training boundaries, physical AI exiting labs, and open Agent Harnesses reshaping engineering.",
+      "problemSolved": "帮学生与从业者穿透每天碎片化的模型刷榜噪音，看清 2026 年底至 2027 年真正有资金和产业共识的 6 条长期主航道。",
+      "anxietyFilter": "定心丸：不必追逐每天发布的新聊天模型，未来 3 年真正值钱的是「物理AI + Agent Harness + 算力存储底层」三大工程能力。",
+      "actionMicroTask": "花 10 分钟通读报告核心结论，在「发展路径」页签里标记出与你当前专业最契合的 1 条主路径。",
+      "beginnerAnalogy": "就像 2010 年移动互联网刚起飞时的行业白皮书，告诉你别再去卷功能机外壳，而是直接看准操作系统和生态应用。",
+      "beginnerSteps": [
+        "打开报告原文，跳过宏观客套话，直接定位「世界模型」「物理AI」「Agent Harness」三个章节。",
+        "对照自己当前的自动化/控制/编程基础，圈出 1 个最想深挖的交叉点。",
+        "把该方向设为本学期的主透镜，以后看早报只精读该路径的高信号条目。"
+      ],
+      "industryImpact": "印证了本网页四大产业域（算力内存、物理AI、多智能体Harness、认知数字孪生）全部踩在 2026–2027 主流趋势线上，给自动化工科生极强的方向确定性。"
+    },
+    {
+      "id": "n2",
+      "title": "Deloitte 2027 TMT 预测预警“AI内存芯片紧缺潮”：存储市场 2026 翻四倍至 9250 亿美元",
+      "source": "AI News / The Batch",
+      "category": "AI内存与算力墙",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 3,
+      "signal": "alert",
+      "signalLabel": "🔴 格局/瓶颈预警",
+      "publishedAt": "2026-12-03",
+      "quickPick": true,
+      "url": "https://www.deloitte.com/global/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/ai-memory-chip-crunch.html",
+      "summary": "德勤最新 2027 TMT 预测指出，随着 Agentic AI 长程推理普及，全球存储市场在 2026 年翻四倍至 9250 亿美元，2027 年将冲向 1.25 万亿美元。2025Q1 至 2026Q4 AI 服务器 DRAM 合约价飙升 6 倍、企业级 eSSD 涨 4.5 倍，HBM + Server DRAM + eSSD 分层卸载 KV Cache 已成为全行业刚需。",
+      "englishSummary": "Deloitte's 2027 TMT Predictions warn of an intensifying AI memory crunch as the global memory market quadruples to $925B in 2026 and targets $1.25T in 2027. With server DRAM prices up 6x and agentic reasoning exploding KV cache footprints, tiered HBM-DRAM-eSSD offloading has become essential.",
+      "problemSolved": "用权威宏观数据揭示了为什么算力瓶颈已经从“GPU 算得不够快”彻底转移为“内存容量与带宽跟不上（Memory Wall）”。",
+      "anxietyFilter": "定心丸：不懂晶圆制造完全没关系！软件侧的 KV Cache 管理、C++/CUDA 显存优化与推理存储栈（域I）同样享受这一波高薪红利。",
+      "actionMicroTask": "记住 1 组核心行业数字：LLM 解码阶段 70% 时间卡在内存带宽，数据搬运耗掉 90% 能量——这是面试 Infra 岗的黄金开场白。",
+      "beginnerAnalogy": "厨师（GPU）切菜速度已经快到飞起，但传菜通道（内存带宽）太窄、案板（显存）太小，导致厨师 70% 时间都在干等食材送过来。",
+      "beginnerSteps": [
+        "理解大模型推理的两阶段差异：Prefill（计算密集）vs Decode（内存带宽密集）。",
+        "画一张极简三级存储金字塔：HBM（极快极贵）→ 主机 DRAM → 企业级 NVMe SSD（便宜大容量）。",
+        "配合今日第 3 条 MiniMax MFlashKV 一起看，立刻明白产业界如何用软件绕过硬件涨价。"
+      ],
+      "industryImpact": "将原本白皮书估算的 AI 内存底座需求进一步向上修正，直接拉高 HBM4、CXL 内存池化、KV Cache 卸载框架与存算一体架构的人才溢价。"
+    },
+    {
+      "id": "n3",
+      "title": "MiniMax 开源 MFlashKV（MIT协议）：把 KV Cache 从高价 HBM 卸载到低成本 SSD，兼容昇腾 950",
+      "source": "GitHub Trending",
+      "category": "推理存储开源",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-08",
+      "quickPick": true,
+      "url": "https://pasqualepillitteri.it/en/news/40352/minimax-mflashkv-ssd-kv-cache-ai",
+      "summary": "MiniMax 以 MIT 协议开源高性能推理存储引擎 MFlashKV（两天突破 990 Stars），通过异步预取与直接 SSD 卸载，将原本占据昂贵 HBM（约 $220/GB）的海量 KV Cache 转移至低成本 SSD，同时支持 Nvidia Hopper+ (RoCEv2) 与华为昇腾 950，支撑 3 万亿参数 MiniMax-M4 超长上下文对话。",
+      "englishSummary": "MiniMax open-sourced MFlashKV under the MIT license, an SSD-offloaded KV cache engine supporting both Nvidia Hopper+ (RoCEv2) and Huawei Ascend 950. It alleviates costly HBM bottlenecks to serve trillion-parameter long-context inference at drastically lower infrastructure cost.",
+      "problemSolved": "解决了超长上下文与多轮 Agent 对话中“显存爆掉、推理成本飙升”的痛点，打破了高端推理系统对单一硬件生态的绑定。",
+      "anxietyFilter": "定心丸：不需要从零手写 C++ 存储引擎，先看懂它的架构图和异步预取思想，你就已经超过 90% 只会调 API 的同龄人。",
+      "actionMicroTask": "用 10 分钟浏览 MFlashKV 报道与核心架构思路，记下「KV Cache 异步卸载 + 跨芯片兼容」两个关键设计点。",
+      "beginnerAnalogy": "把常用笔记本（热 KV Cache）放书桌（HBM），把暂时不翻的厚资料（冷 KV Cache）整齐归档到旁边的书柜（SSD），需要时提前一秒抽出来。",
+      "beginnerSteps": [
+        "对比常规推理（全塞显存容易 OOM）与 MFlashKV 分层卸载的成本差异。",
+        "关注其同时适配 Nvidia RoCEv2 与华为昇腾 950 的工程设计，理解国产算力软硬协同趋势。",
+        "在小白上手工坊里运行一段极简 KV 显存估算公式，直观感受百万 Token 的显存开销。"
+      ],
+      "industryImpact": "标志着推理存储栈（如 Mooncake、3FS、LMCache、MFlashKV）正式进入开源爆发期，是域 I（算力与 AI 内存系统）最容易切入的开源贡献入口。"
+    },
+    {
+      "id": "n4",
+      "title": "具身与物理AI双突破：GPT-6.2 Astra 具身任务翻倍，国产视触觉灵巧手模型全栈开源登顶",
+      "source": "机器之心/量子位",
+      "category": "具身与视触觉",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-12",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/",
+      "summary": "物理 AI 迎来密集里程碑：一方面 GPT-6.2 Astra 在 16 项具身操作任务上的成功率较前代直接翻倍；另一方面，哈工大与破晓智能联合全栈开源国产触觉灵巧操作模型，触觉训练数据规模暴涨近 10 倍，在四大权威榜单登顶，展现出视触觉融合在精密装配与柔性物体抓取上的决定性优势。",
+      "englishSummary": "Embodied AI hit twin milestones as GPT-6.2 Astra doubled success rates across 16 manipulation tasks while a fully open-source Chinese visuo-tactile dexterous manipulation model topped four major benchmarks with a 10x expansion in tactile training data.",
+      "problemSolved": "攻克了纯视觉机械臂“看得见但抓不准、一捏就碎或打滑”的物理操作最后一公里难题。",
+      "anxietyFilter": "定心丸：纯视觉大模型虽强，但工业现场必须靠「力控 + 触觉反馈 + 闭环控制」——这正是自动化专业的天然护城河，完全不必担心被纯计算机背景碾压。",
+      "actionMicroTask": "收藏这条新闻，并在笔记里写下「为什么纯视觉无法替代 1kHz 力/触觉闭环」的 3 句话总结。",
+      "beginnerAnalogy": "蒙着眼睛也能摸黑扣上衬衫纽扣，靠的就是指尖触觉反馈；以前机器人只有眼睛没有“指尖神经”，现在终于补齐了。",
+      "beginnerSteps": [
+        "区分「上层 VLA 大脑（决定抓什么）」与「底层视触觉小脑（控制多大力度不打滑）」。",
+        "了解常见低成本开源硬件入口（如 LeRobot SO-ARM101 机械臂 + 视触觉传感器）。",
+        "在「发展路径」页查看域 II 路径 2B（工业与特种物理AI闭环）的核心能力栈。"
+      ],
+      "industryImpact": "加速人形与工业灵巧手从“演示表演”迈向半导体、汽车线束、3C 精密装配的真实产线闭环，国产开源触觉生态正在快速反超。"
+    },
+    {
+      "id": "n5",
+      "title": "AllenAI 发布 Molmo 3：为开源视觉语言模型注入 3D 空间理解与精准物理定位能力",
+      "source": "Hugging Face",
+      "category": "3D空间感知",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-03",
+      "quickPick": true,
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "summary": "AllenAI 在 Hugging Face 与 Google Cloud 联合技术博客中发布 Molmo 3 开源多模态模型及 NeurIPS 2026 TPU 开源训练方案。Molmo 3 打破了传统 VLM 只能“平面看图说话”的局限，原生具备 3D 空间深度推断、物体相对坐标指向与物理空间定位能力，可直接赋能机器人视觉导航与抓取点预测。",
+      "englishSummary": "AllenAI unveiled Molmo 3 alongside open TPU training recipes on Hugging Face, bringing native 3D spatial understanding and precise physical pointing to open-weight vision-language models for robotics and embodied navigation.",
+      "problemSolved": "解决了传统多模态模型只懂 2D 像素语义、无法输出机器人能直接执行的 3D 空间坐标与遮挡关系的痛点。",
+      "anxietyFilter": "定心丸：不需要自己从零训多模态大模型！学会把开源 3D VLM 当作感知模块接入 ROS 2 / 仿真环境，就是极具竞争力的工程项目。",
+      "actionMicroTask": "打开 Hugging Face 博客快速浏览 Molmo 3 的 3D 空间定位示例，感受 2D 识别到 3D 指向的跨越。",
+      "beginnerAnalogy": "以前的模型只会说“桌上有一只杯子”，Molmo 3 能直接告诉你“杯把手在相机前方 42 厘米、偏右 15 度、没有被遮挡”。",
+      "beginnerSteps": [
+        "访问 Hugging Face 上的 AllenAI 博客，查看 Molmo 3 的空间指向（Pointing）演示案例。",
+        "思考如何将模型输出的 3D 坐标点转换为机械臂逆运动学（IK）的目标位姿。",
+        "将 Molmo 3 加入你的开源模型工具箱，作为后续仿真或课程设计的视觉感知备选。"
+      ],
+      "industryImpact": "开源 3D 空间感知能力的普及，大幅降低了高校实验室与中小机器人团队搭建端到端视觉抓取系统的门槛。"
+    },
+    {
+      "id": "n6",
+      "title": "arXiv:2612.06330 提出 LoD Attention：免训练实现 128K 长上下文 6 倍加速并压缩 KV 至 INT4",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "长上下文算法",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-04",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.06330",
+      "summary": "最新论文提出 Level of Detail (LoD) Attention，借鉴图形学“细节层次”思想，对注意力权重较低的远端 KV 不做粗暴丢弃，而是自适应降低分辨率并压缩至 INT4。在 Qwen3.8 128K 实测中免训练实现 Prefill 与 Decode 双阶段超 6 倍加速，且几乎不损失长文推理精度。",
+      "englishSummary": "arXiv:2612.06330 introduces Level of Detail (LoD) Attention, a training-free method that lowers resolution for low-importance KV entries instead of evicting them, achieving >6x prefill/decode speedup and INT4 KV compression at 128K context.",
+      "problemSolved": "解决了传统 KV Cache 裁剪容易“忘掉前文关键细节”、而全量保留又算不动/存不下的两难困境。",
+      "anxietyFilter": "定心丸：大二阶段不必啃完论文里的每一行数学证明，听懂「远粗近细（LoD）」的核心直觉，就已掌握顶会思想的精髓。",
+      "actionMicroTask": "用 5 分钟读完 arXiv 摘要页，把「降分辨率而非直接丢弃」记为你的长程记忆设计灵感。",
+      "beginnerAnalogy": "打 3D 游戏时，远处的山峰用低精度贴图渲染、眼前的角色用高清建模，画面丝滑不卡顿，且不会让远山凭空消失。",
+      "beginnerSteps": [
+        "打开 arXiv 摘要页，重点看 Figure 1 和实验加速比（>6x）数据。",
+        "对比「直接丢弃（Eviction）」与「降分辨率（LoD）」在长对话中的信息保留差异。",
+        "理解它与 MFlashKV 的互补关系：一个从算法压缩 KV，一个从存储介质卸载 KV。"
+      ],
+      "industryImpact": "算法侧的免训练 KV 压缩与系统侧的 SSD/CXL 分层卸载形成组合拳，将推动端侧设备与普通显卡流畅运行百万级上下文 Agent。"
+    },
+    {
+      "id": "n7",
+      "title": "吴恩达推出 Agent Harness Engineering 实战课与 Practice Build，The Batch 聚焦 Agentic Memory",
+      "source": "AI News / The Batch",
+      "category": "Agent工程与记忆",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": true,
+      "url": "https://www.deeplearning.ai/the-batch",
+      "summary": "DeepLearning.AI 连续两期《The Batch》（12月4日与12月11日）聚焦两大工程焦点：吴恩达发布 1 小时短课《Agent Harness Engineering》及动手练习平台 Practice Build（直击“只靠聊天机器人学不会真本事”的痛点），同时最新一期重点深度解析 Agentic Memory（智能体长期记忆）研究进展。",
+      "englishSummary": "Andrew Ng's latest issues of The Batch highlight two defining engineering shifts: a hands-on Agent Harness Engineering course paired with Practice Build to overcome passive chatbot learning, and new research into persistent Agentic Memory architectures.",
+      "problemSolved": "解决学生“天天看 AI 新闻、天天问大模型，但一关掉对话框自己什么都不会做”以及 Agent 跨任务失忆的痛点。",
+      "anxietyFilter": "定心丸：吴恩达亲口证实「被动聊天学不会真技能」——每天只花 15 分钟动手做一个小实验，比刷 3 小时 AI 资讯有效 10 倍。",
+      "actionMicroTask": "去本页「小白上手工坊」任选 1 个工具模板，亲手跑完 3 步实操，践行今天的知行合一。",
+      "beginnerAnalogy": "大模型是发动机，Harness 是方向盘、刹车和仪表盘，Memory 是行车记录仪；三者合在一起才是一辆能安全上路的车。",
+      "beginnerSteps": [
+        "阅读 The Batch 最新一期关于 Agentic Memory 与 Agent Harness 的主编导读。",
+        "用「先自己拆解 3 步，再让 AI 审查纠错」的方式替代直接要现成答案。",
+        "体验一个带工具调用和外部记忆的极简 Agent 工作流。"
+      ],
+      "industryImpact": "确认了「Agent Harness（控制框架）+ Agentic Memory（记忆底座）」是 2027 年应用层与系统层最核心的工程分水岭。"
+    },
+    {
+      "id": "n8",
+      "title": "arXiv:2612.07455 提出 Verified Experience（S-Code）：不改权重让编程 Agent 成功率涨 12%",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "自我进化Agent",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-04",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.07455",
+      "summary": "论文提出将编程 Agent 在真实测试中验证通过的修复方案沉淀为结构化“Verified Experience”，经双重评审后提炼为团队共享 Skill。实验显示，在完全不微调模型权重的前提下，Agent 任务成功率提升 10.6–12.0 个百分点，同时模型调用次数减少 22–23%。",
+      "englishSummary": "arXiv:2612.07455 (S-Code) distills test-verified debugging fixes into reusable shared skills, boosting coding agent success rates by 10.6–12.0 percentage points while cutting LLM calls by 22–23% without updating model weights.",
+      "problemSolved": "解决了 AI 编程助手每次遇到相似报错都要从头试错、浪费 Token 且无法积累团队工程经验的问题。",
+      "anxietyFilter": "定心丸：模型权重训练是大厂的烧钱游戏，而把你的调试经验沉淀成「可复用 Skill / 知识库」，是个人开发者零算力就能做到的护城河。",
+      "actionMicroTask": "把你本周调试成功过的一次报错或脚本经验，按「症状→根因→验证命令」写成 1 条 Markdown 卡片存进个人库。",
+      "beginnerAnalogy": "就像资深工程师把每次修好产线故障的排错手册贴在工位上，下次新人遇到同样故障 1 分钟就能解决，不用重新猜一遍。",
+      "beginnerSteps": [
+        "明确“未验证的猜测”与“通过测试的 Verified Experience”的区别。",
+        "在日常写代码/做课程实验时，让 AI 在修好 Bug 后自动总结 1 段可复用 Skill 规则。",
+        "将高频 Skill 放入你的个人提示词或代码仓库 README 中持续复利。"
+      ],
+      "industryImpact": "为企业级“组织智能”和个人 AI 工作流提供了低成本持续进化范式——外置技能记忆正成为比单纯换大模型更划算的提效手段。"
+    },
+    {
+      "id": "n9",
+      "title": "Agentic AI Radar 聚焦控制平面与物理规划：自托管审计平面 agentgeex_core 与《Coarse Intent, Fine Physics》",
+      "source": "RadarAI",
+      "category": "系统工程与物理规划",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-01",
+      "quickPick": true,
+      "url": "https://ramishaheen.cloud/knowledge-village/agentic-ai/2026-12-01/",
+      "summary": "最新 Agentic AI Radar 重点追踪了两项高信号工程动向：一是开源自托管控制平面 agentgeex_core（为多智能体执行提供完整审计链与权限护栏），二是探讨高层意图与底层物理约束衔接的前沿论文《Coarse Intent, Fine Physics》，直指认知数字孪生与物理系统安全执行的融合。",
+      "englishSummary": "The latest Agentic AI Radar highlights self-hosted control plane agentgeex_core for auditable multi-agent execution alongside 'Coarse Intent, Fine Physics', bridging high-level symbolic planning with fine-grained physical constraints.",
+      "problemSolved": "解决 AI 从“给出粗略意图”到“满足真实物理规律与工业安全审计约束”之间的断层问题。",
+      "anxietyFilter": "定心丸：域 IV（认知数字孪生与系统工程）虽然媒体热度不如聊天机器人，却是护城河最高（93.5分）、最不内卷的工业架构师蓝海。",
+      "actionMicroTask": "理解「Coarse Intent（大模型高层意图）× Fine Physics（底层物理方程/数字孪生校验）」双层架构，记住这是自动化人最吃香的架构范式。",
+      "beginnerAnalogy": "总设计师（大模型）画草图说“把机械臂移到 B 点”，安全总工（物理数字孪生/控制平面）立刻核算碰撞、力矩与权限，全部通过才放行执行。",
+      "beginnerSteps": [
+        "思考为什么工业/航空/产线场景绝不允许大模型直接控制电机，必须经过物理约束与审计层。",
+        "浏览 Radar 报告中关于控制平面（Control Plane）与物理规划的要点。",
+        "在「产业前瞻」中查看交叉衍生产业 Alpha（具身认知数字孪生）的长期空间。"
+      ],
+      "industryImpact": "推动多智能体控制平面与 AI4MBSE/认知数字孪生合流，成为低空 eVTOL、半导体洁净室与智能工厂落地 AI 的必经安全关口。"
+    },
+    {
+      "id": "n10",
+      "title": "OmAI 联汇发布端侧多模态智算模组 VLX-X1：物理AI加速转向“端侧毫秒级小脑响应”",
+      "source": "机器之心/量子位",
+      "category": "端侧物理AI芯片",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/",
+      "summary": "OmAI 联汇正式发布面向具身与工业终端的端侧多模态智算模组 VLX-X1，聚焦物理 AI 落地中的“延迟与断网死穴”。行业共识正在加速形成：物理 AI 必须打破纯云端大脑架构，转向“云端慢思考（System 2）+ 端侧低功耗毫秒级小脑（System 1）”的异构协同。",
+      "englishSummary": "OmAI launched its VLX-X1 edge multimodal compute module, underscoring a major architectural shift in physical AI from cloud-only reasoning toward low-latency, edge-native System-1 cerebellar control.",
+      "problemSolved": "解决了机器人、无人机与工业巡检设备依赖云端推理导致的网络延迟高、断网即瘫痪与功耗过高问题。",
+      "anxietyFilter": "定心丸：端侧嵌入式、RTOS、C++ 实时控制与模型量化部署的结合（交叉衍生 Beta 赛道），对自动化和电类学生极其友好，门槛高且岗位稳。",
+      "actionMicroTask": "在脑海里记住「System 2（慢思考规划）+ System 1（端侧毫秒级实时控制）」的分层模型，用来归类以后看到的所有机器人新闻。",
+      "beginnerAnalogy": "手碰到烫水壶时脊髓 10 毫秒内就让你缩手（端侧小脑），不用等信号传到大脑皮层写完一篇分析报告再缩手（云端大脑）。",
+      "beginnerSteps": [
+        "明确物理世界对控制频率的硬要求：视觉规划 5–10Hz，底层力控/运动控制需达 500Hz–1kHz。",
+        "了解端侧部署常见的轻量化手段（INT4/INT8 量化、ONNX/TensorRT、端侧模组）。",
+        "结合「产业前瞻」中的衍生赛道 Beta（端侧存算与1kHz具身小脑芯片）理解软硬协同大势。"
+      ],
+      "industryImpact": "直接催生“端侧存算 + 实时具身小脑”交叉蓝海，让嵌入式控制与边缘 AI 推理工程师成为下一阶段具身量产的稀缺角色。"
+    }
+  ]
+};
+
+    let BRIEFING_DATA = JSON.parse(JSON.stringify(DEFAULT_BRIEFING));
 
     let FORESIGHT_TRACKS = [
-      {
-        title: "01. 物理 AI 与 3D 世界模型仿真",
-        horizon: "6–18 个月加速兑现",
-        heatScore: 95,
-        relatedNews: ["World Labs Atlas 开放", "高德 ABot-World 0.5", "九章云极物理AI工厂"],
-        coreLogic: "纯文本语料红利见顶后，理解重力、碰撞与三维空间关系的“世界模型”成为具身智能与自动驾驶的共同底座。",
-        beneficiaries: "机器人仿真平台、3D 空间数据采集/合成服务商、工业质检与仓储自动化集成商、独立游戏引擎生态。",
-        beginnerOpportunity: "提前熟悉 3D 提示词构建与空间场景编辑工具，成为“AI 空间场景设计师”或行业数字孪生搭建者。"
-      },
-      {
-        title: "02. Agent-Native 工程与标准化技能生态",
-        horizon: "3–12 个月全面爆发",
-        heatScore: 92,
-        relatedNews: ["FireCrawl 实时抓取", "Stitch-Skills 标准化", "Agent Harness 护栏", "SWE-Gym 审计"],
-        coreLogic: "企业不再满足于“能聊天的机器人”，而是要求能稳定联网、调用工具、并且有测试审计护栏防止假阳性出错的生产级智能体。",
-        beneficiaries: "Agent 技能市场、上下文压缩与长期记忆中间件、自动化安全测试与代码审计工具。",
-        beginnerOpportunity: "把你日常重复的办公/运营流程写成标准化 Skill 模板或工作流，卖工具不如卖“可复用的行业技能包”。"
-      },
-      {
-        title: "03. AI for Science 与形式化可信验证",
-        horizon: "12–24 个月深水区突破",
-        heatScore: 86,
-        relatedNews: ["Google 量子实时容错 3.5x", "Lean 4 黎曼猜想复现", "Code as Explanations"],
-        coreLogic: "将大模型创造力与 Lean 4 形式化证明、可执行代码验证、强化学习物理校准结合，攻克“幻觉”顽疾，进入硬科技研发核心区。",
-        beneficiaries: "生物制药分子模拟、芯片 EDA 形式化验证、金融/医疗高合规审计软件、量子计算软件栈。",
-        beginnerOpportunity: "学会让 AI 用“可执行代码”而非纯文字输出推理过程，在数据分析与自动化核验岗位建立降维优势。"
-      },
-      {
-        title: "04. 端侧轻量化模型与湖库一体数据底座",
-        horizon: "6–15 个月下沉普及",
-        heatScore: 84,
-        relatedNews: ["MiniMind 2小时训练64M模型", "蚂蚁 OceanLake", "Claude Fable 5.2 降价"],
-        coreLogic: "云端旗舰模型降价与端侧极简小模型并进，企业关注点回归 ROI、隐私合规（ISO/IEC 42001）与底层数据湖库治理。",
-        beneficiaries: "端侧 AI PC/手机芯片、开源轻量模型工具链、湖库一体多模态数据库与企业合规咨询。",
-        beginnerOpportunity: "利用本地轻量模型 + 私人文档库打造零泄露个人知识大脑，降低对昂贵订阅服务的依赖。"
-      }
-    ];
+  {
+    "title": "01. AI 内存墙与分级推理存储栈（域 I）",
+    "horizon": "3–18 个月 · 爆发加速",
+    "heatScore": 96,
+    "relatedNews": [
+      "Deloitte预警存储$925B紧缺",
+      "MiniMax开源MFlashKV",
+      "arXiv LoD Attention 6x加速"
+    ],
+    "coreLogic": "Agentic AI 长程推理让 KV Cache 呈指数级膨胀，DRAM 合约价暴涨 6 倍。行业正通过「硬件 HBM4/CXL + 软件 SSD 卸载（MFlashKV）+ 算法免训练压缩（LoD）」三管齐下突破内存墙。",
+    "beneficiaries": "HBM4/CXL 互连芯片、企业级 NVMe eSSD、推理存储开源框架（Mooncake/LMCache/MFlashKV）、存算一体芯片。",
+    "beginnerOpportunity": "工科生无需造芯片，从理解 Prefill/Decode 内存瓶颈、阅读开源 KV Cache 引擎源码与 CUDA/C++ 显存优化切入，起薪与护城河双高。"
+  },
+  {
+    "title": "02. 视触觉具身闭环与端侧小脑模组（域 II）",
+    "horizon": "6–24 个月 · 量产拐点",
+    "heatScore": 95,
+    "relatedNews": [
+      "GPT-6.2 Astra具身翻倍",
+      "国产触觉灵巧手全栈开源",
+      "OmAI VLX-X1端侧模组"
+    ],
+    "coreLogic": "2026 下半年物理 AI 正式走出实验室，竞争核心从“纯视觉抓放演示”转向“3D空间感知（Molmo 3）+ 视触觉灵巧操作 + 端侧毫秒级实时控制”的工业闭环。",
+    "beneficiaries": "视触觉传感器、灵巧手执行器、端侧多模态智算模组、仿真平台（Isaac Lab / MuJoCo）与工业特种机器人集成商。",
+    "beginnerOpportunity": "自动化与机械/控制专业最强主战场！用开源 3D VLM + ROS 2 / LeRobot 做 1 个带力控或仿真闭环的小项目，远胜空谈大模型。"
+  },
+  {
+    "title": "03. Agent Harness 工程与可验证技能记忆（域 III）",
+    "horizon": "3–12 个月 · 工程普及",
+    "heatScore": 92,
+    "relatedNews": [
+      "量子位2026十大趋势",
+      "吴恩达Agent Harness课",
+      "S-Code Verified Experience"
+    ],
+    "coreLogic": "单纯堆砌基础模型参数的边际收益递减，2026–2027 价值重心转向“组织智能”：用标准化 Harness 约束 Agent 行为，并将验证通过的排错经验沉淀为可共享 Skill 与 Agentic Memory。",
+    "beneficiaries": "MCP/A2A 协议生态、Agent 控制平面与评测沙箱、AI 原生研发协作平台与企业知识记忆中间件。",
+    "beginnerOpportunity": "零硬件门槛即可上手！先为自己搭建 1 个能沉淀 Verified Experience 的科研/编程 Agent 工作流，立刻提升学习与项目产出效率。"
+  },
+  {
+    "title": "04. 认知数字孪生与物理安全控制平面（域 IV）",
+    "horizon": "12–36 个月 · 反内卷蓝海",
+    "heatScore": 89,
+    "relatedNews": [
+      "agentgeex_core审计平面",
+      "Coarse Intent, Fine Physics",
+      "物理AI工业闭环"
+    ],
+    "coreLogic": "高安全工业场景（半导体 AMHS、低空 eVTOL、智能工厂）绝不允许 AI 黑盒直控设备，必须通过「高层语义意图 + 底层物理方程/数字孪生校验 + 审计控制平面」实现可信闭环。",
+    "beneficiaries": "工业数字孪生与 AI4MBSE 软件、物理仿真校验引擎、特种行业安全控制平面与系统架构服务商。",
+    "beginnerOpportunity": "护城河最高（93.5分）且最不内卷的方向；自动化学生将控制理论、系统建模与 GraphRAG/多智能体结合，极易形成稀缺复合壁垒。"
+  }
+];
 
     let WORKSHOPS = [
+  {
+    "id": "w1",
+    "toolName": "KV Cache 显存与成本速算器（域 I 认知破冰）",
+    "tag": "域 I 算力内存 · 5分钟看懂内存墙",
+    "problem": "听了一堆 HBM、KV Cache、SSD 卸载概念，但对“长上下文到底有多吃显存”没有直观体感。",
+    "analogy": "用 3 行算术题算出百万 Token 的“显存账单”，秒懂为什么 MiniMax 要开源 MFlashKV。",
+    "promptLabel": "一键复制 · 让 AI 带你交互式推演 KV Cache 显存墙",
+    "copyText": "请用通俗的工程类比，帮我一步步估算一个 70B 参数大模型在 128K 上下文、并发 16 个用户时的 KV Cache 显存占用（对比 FP16 与 INT4 量化），并解释为什么需要像 MFlashKV 这样把冷 KV 卸载到 SSD。",
+    "steps": [
+      "复制上方提示词发给任意大模型，看懂 FP16 到 INT4 以及 HBM→SSD 卸载的量级差异。",
+      "重点记下 1 个直觉：上下文翻倍、并发翻倍时，显存压力是乘数级暴涨。",
+      "对照今日 MFlashKV 与 LoD Attention 两篇早报，完成域 I 核心概念闭环。"
+    ],
+    "link": "https://pasqualepillitteri.it/en/news/40352/minimax-mflashkv-ssd-kv-cache-ai"
+  },
+  {
+    "id": "w2",
+    "toolName": "Verified Experience 个人排错技能沉淀法（域 III 知行合一）",
+    "tag": "域 III Agent · 10分钟立竿见影",
+    "problem": "每次写代码或配环境踩坑，修好后过两周又忘，AI 助手也会反复犯同样的错。",
+    "analogy": "照搬 arXiv S-Code 论文思路，把你的每一次成功排错变成 AI 下次直接复用的“经验卡”。",
+    "promptLabel": "一键复制 · S-Code 风格可验证经验提炼模板",
+    "copyText": "我刚刚解决了一个工程/代码问题。请你不要泛泛总结，而是严格按【1.触发症状 2.根因定位 3.已验证修复步骤 4.防复发自检命令】4个字段，帮我提炼成一份 150 字以内的 Markdown Verified Skill 卡片，方便我以后直接喂给 AI 复用：",
+    "steps": [
+      "找 1 个你最近修好的报错（Python 环境、ROS 2 编译或课程实验均可）。",
+      "用上方模板让 AI 生成 150 字 Verified Skill 卡片，存进你本地的 skills.md。",
+      "下次遇到同类问题直接把卡片贴给 AI，亲测减少 20%+ 无效对话轮次。"
+    ],
+    "link": "https://arxiv.org/abs/2612.07455"
+  },
+  {
+    "id": "w3",
+    "toolName": "Molmo 3 3D 空间理解与具身拆解练习（域 II 物理AI）",
+    "tag": "域 II 物理AI · 零硬件上手",
+    "problem": "没有真实机械臂，不知道如何把自动化专业课与最新的 3D 视觉/具身大模型联系起来。",
+    "analogy": "先用开源 3D 视觉博客看懂“眼睛怎么输出 3D 坐标”，再纸面走通“大脑→小脑”控制链。",
+    "promptLabel": "一键复制 · 自动化视角拆解「3D视觉→机械臂控制」提示词",
+    "copyText": "我是一名自动化专业本科生。请以 AllenAI Molmo 3 输出的 3D 目标坐标为起点，帮我用清晰的数据流图（文字版）拆解：从 3D 空间坐标 → 坐标变换(手眼标定) → 逆运动学(IK) → 底层 1kHz PID/力控闭环，每一步需要用到哪门自动化/机器人核心基础课？",
+    "steps": [
+      "打开 AllenAI Molmo 3 博客浏览 3 分钟，直观了解 3D 空间定位效果。",
+      "复制上方提示词发给 AI，把最新前沿模型与你正在学的自动控制/线性代数直接连成线。",
+      "挑出其中最感兴趣的一环（如手眼标定或力控），作为本月的 1 个小实验主题。"
+    ],
+    "link": "https://huggingface.co/blog/allenai/google-cloud-neurips"
+  },
+  {
+    "id": "w4",
+    "toolName": "Practice Build 主动建构法（吴恩达反焦虑学习法）",
+    "tag": "反焦虑通用 · 15分钟高效学习",
+    "problem": "每天看 AI 新闻越看越焦虑，感觉自己什么都看了但什么都没真正掌握。",
+    "analogy": "把 AI 从“替你写作业的代练”改成“只给提示、逼你亲手写 3 行关键代码的私教”。",
+    "promptLabel": "一键复制 · 拒绝被动聊天的 Practice Build 私教模式",
+    "copyText": "请进入吴恩达提倡的 Practice Build 主动学习模式：接下来我要用 15 分钟搞懂【填入1个具体概念，如：KV Cache / PID抗饱和 / MCP协议】。请先用 3 句话讲清核心机制，然后给我出 1 道极小的动手微练习（不要直接给完整答案），等我回答后再针对性点评纠偏。",
+    "steps": [
+      "每天早报读完后，只选 1 个你最想吃透的概念填入方括号。",
+      "用 10–15 分钟完成 AI 出的 1 道微练习，答完立刻收工。",
+      "关掉网页去做自己的事——你今天的 AI 成长已经跑赢绝大多数只刷资讯的人。"
+    ],
+    "link": "https://www.deeplearning.ai/the-batch"
+  }
+];
+
+    let EDITORIAL_TAKEAWAYS = [
+  {
+    "label": "主线一（物理AI走出实验室 + 端侧小脑重构）",
+    "text": "量子位《2026年度AI十大趋势》与 12 月最新突破共振：GPT-6.2 Astra 具身任务成功率翻倍、国产视触觉灵巧手全栈开源、OmAI VLX-X1 端侧模组落地，自动化与控制工程背景正迎来十年级红利窗口。"
+  },
+  {
+    "label": "主线二（AI内存墙成最大瓶颈 + Agent进入Harness工程时代）",
+    "text": "Deloitte 预测存储市场 2026 年翻四倍至 9250 亿美元，MiniMax 开源 MFlashKV、arXiv 提出 LoD Attention 均直指 KV Cache 内存墙；同时吴恩达与 S-Code 论文表明，Agent 竞争已转向 Harness 工程与可验证经验沉淀。"
+  }
+];
+
+
+    // ==================== 融合白皮书基准(2026-11)与12月校准：4大产业域×7核心赛道 + 3大交叉衍生产业（不含高校与冗长行动计划） ====================
+    const DOMAIN_LENSES = [
+      { id: 'all', label: '全部路径', short: '全部', desc: '全局 6 源高信号早报' },
+      { id: 'domain-1', label: '域 I · 算力与AI内存', short: '算力/内存', desc: 'HBM4 · KV Cache · 存算一体' },
+      { id: 'domain-2', label: '域 II · 物理AI与具身', short: '物理AI/具身', desc: '世界模型 · 视触觉 · 端侧小脑' },
+      { id: 'domain-3', label: '域 III · 多智能体与Harness', short: '多智能体', desc: 'MCP/A2A · 技能记忆 · 集群' },
+      { id: 'domain-4', label: '域 IV · 认知数字孪生', short: '数字孪生', desc: 'AI4MBSE · 物理约束 · 控制平面' }
+    ];
+
+    const LONG_TERM_TRACKS = [
       {
-        id: "w1",
-        toolName: "FireCrawl 实时网页抓取 API",
-        tag: "零门槛 · 5分钟上手",
-        problem: "解决 AI 看不到最新网页、直接复制网页又全是广告乱码的痛点。",
-        analogy: "把杂乱无章的网页瞬间“洗菜切配”成 AI 最爱吃的干净 Markdown 食材。",
-        promptLabel: "一键复制 · 小白实操指令模板",
-        copyText: "请读取以下 FireCrawl 抓取的行业最新网页 Markdown 内容，按【核心事实】【对我业务的3点启发】【可立即执行的1个动作】输出 300 字以内简报：",
-        steps: [
-          "打开 FireCrawl 官网 Playground，粘贴任意一篇最新科技新闻或竞品官网链接。",
-          "点击 Scrape 一键导出干净的 Markdown 文本并复制。",
-          "搭配上方指令模板粘贴给任意大模型，即可获得无幻觉的实时行业简报。"
-        ],
-        link: "https://github.com/duanyytop/agents-radar/issues/4427"
+        code: '1A', domainId: 'domain-1', domain: '域 I · 算力与记忆底座',
+        name: 'AI 内存系统与推理存储栈',
+        keywords: 'HBM4 · CXL 3.1 · KV Cache · MFlashKV / Mooncake',
+        tam2026: '$63.5B', tam2035: '$377.0B', cagr: '16–42%', moat: 93.0,
+        salaryCn: '30–65万(应届) / 45–280万(骨干)', salaryUs: '$205–560K',
+        decNote: '12月校准：Deloitte 预警 2026 整体存储翻四倍至 $925B，MiniMax MFlashKV 验证 SSD 卸载刚需'
       },
       {
-        id: "w2",
-        toolName: "MiniMind 2小时从零炼丹",
-        tag: "开发者/学生必试",
-        problem: "打破大模型黑盒恐惧，极低成本亲手跑通从预训练到微调的完整链路。",
-        analogy: "不用造波音 747，先用 2 小时在桌面拼出一架真能起飞的航模飞机。",
-        promptLabel: "一键复制 · 快速启动命令",
-        copyText: "git clone https://github.com/jingyaogong/minimind.git && cd minimind && pip install -r requirements.txt",
-        steps: [
-          "打开免费云端算力（如 Colab T4 GPU）并执行上方克隆与依赖安装命令。",
-          "运行 64M 参数预训练示例脚本，观察 Loss 曲线从随机乱码逐渐学会说通顺中文。",
-          "准备 50 条个人常见问答 JSON，跑一遍 SFT 微调，体验“亲手教会 AI 说话”。"
-        ],
-        link: "https://github.com/duanyytop/agents-radar/issues/4427"
+        code: '1B', domainId: 'domain-1', domain: '域 I · 算力与记忆底座',
+        name: '存算一体芯片与 AI 记忆架构',
+        keywords: 'DIMC · 3D-DRAM · Agentic Memory · Titans TTT',
+        tam2026: '$12.0B', tam2035: '$109.6B', cagr: '26–38%', moat: 91.5,
+        salaryCn: '45–100万(硕博) / 90–200万(资深)', salaryUs: '$185–520K',
+        decNote: '12月校准：PIM 降能耗 70–80%，The Batch 最新期聚焦 Agentic Memory 长期记忆架构'
       },
       {
-        id: "w3",
-        toolName: "World Labs Atlas 3D 世界模型",
-        tag: "创意与具身仿真",
-        problem: "不会 Blender 或 3D 建模软件，也能用一句话或一张图生成可漫游 3D 空间。",
-        analogy: "把 2D 照片变成能前后左右走进去的“互动电影片场”。",
-        promptLabel: "一键复制 · 3D 空间提示词结构",
-        copyText: "场景主体：现代极简主义咖啡馆吧台；光照氛围：清晨7点柔和自然光；空间层次：前景木质桌面、中景意式咖啡机、背景落地窗街景；保持物理透视与材质真实。",
-        steps: [
-          "访问 World Labs 了解 Atlas 开发者入口，先体验官方交互式 3D 样板间。",
-          "使用上方【主体 + 光照 + 前中后景层次】公式撰写你的第一句 3D 场景描述。",
-          "测试在生成空间内移动视角，检查物体背面与遮挡关系的几何一致性。"
-        ],
-        link: "https://www.deeplearning.ai/the-batch/tag/nov-20-2026"
+        code: '2A', domainId: 'domain-2', domain: '域 II · 物理AI与具身智能',
+        name: '物理 AI 与世界模型前沿算法',
+        keywords: 'JEPA · Cosmos · VLA / WAM · Molmo 3 · Isaac Lab',
+        tam2026: '$47.6B', tam2035: '$522.0B', cagr: '21–40%', moat: 92.5,
+        salaryCn: '25–45万(常规) / 50–100万+(顶博)', salaryUs: '$165–600K+',
+        decNote: '12月校准：GPT-6.2 Astra 具身任务翻倍，AllenAI Molmo 3 开源 3D 空间理解'
       },
       {
-        id: "w4",
-        toolName: "Code as Explanations 防幻觉工作法",
-        tag: "职场通用 · 立刻见效",
-        problem: "解决 AI 做数学测算、排班或财务分析时“解释得头头是道，结果却算错”的通病。",
-        analogy: "不听口头保证，直接让 AI 交出能一键验算的透明计算公式。",
-        promptLabel: "一键复制 · 防幻觉可验证提示词",
-        copyText: "请不要直接心算结论。先将我的问题拆解为明确规则，写出一段可运行的 Python 代码执行计算，同时列出 3 个可能触发假阳性的边界条件并做自检，最后用通俗中文总结结果。",
-        steps: [
-          "找一个你手头的实际算账、排期或筛选任务（如月度预算对比、房贷/定投测算）。",
-          "把上方提示词作为前缀发给 AI，强制其以“可执行代码”作为解释依据。",
-          "核对代码里的几个关键数字和 if 条件，确认无误后直接采纳结果。"
-        ],
-        link: "https://arxiv.org/abs/2611.14704"
+        code: '2B', domainId: 'domain-2', domain: '域 II · 物理AI与具身智能',
+        name: '工业与特种物理 AI 闭环全栈',
+        keywords: '1kHz力控 · 视触觉灵巧手 · 半导体AMHS · 汽车3C',
+        tam2026: '$42.0B', tam2035: '$600.0B', cagr: '28–39%', moat: 90.8,
+        salaryCn: '38–85万(3-5年) / 140–180万(Lead)', salaryUs: '$160–520K',
+        decNote: '12月校准：国产视触觉灵巧操作模型全栈开源登顶，OmAI VLX-X1 推动端侧毫秒级小脑'
+      },
+      {
+        code: '3A', domainId: 'domain-3', domain: '域 III · 数字群智与人机协同',
+        name: '多智能体研发协作与 Agent Infra',
+        keywords: 'MCP · A2A · Agent Harness · Verified Experience',
+        tam2026: '$7.8B', tam2035: '$294.7B', cagr: '43.6%', moat: 89.0,
+        salaryCn: '45–80万(Infra) / 100–200万+(Lead)', salaryUs: '$220–920K+',
+        decNote: '12月校准：吴恩达发布 Agent Harness 实战课，S-Code 论文验证共享技能提效 12%'
+      },
+      {
+        code: '3B', domainId: 'domain-3', domain: '域 III · 数字群智与人机协同',
+        name: '数字多智能体 × 物理具身集群',
+        keywords: 'System 2 × System 1 · ROS 2 Fleet · 群智编排',
+        tam2026: '$17.8B', tam2035: '$390.7B', cagr: '39–43.6%', moat: 91.0,
+        salaryCn: '45–75万(硕) / 80–150万+(博)', salaryUs: '$180–700K+',
+        decNote: '12月校准：量子位十大趋势直指“组织智能”与“智能硬件全面 Agent 化”合流'
+      },
+      {
+        code: '4', domainId: 'domain-4', domain: '域 IV · 认知数字孪生与系统工程',
+        name: 'AI4MBSE × 认知数字孪生 (CDT)',
+        keywords: 'SysML v2 · IOF-Core本体 · GraphRAG · 物理校验',
+        tam2026: '$18.5B', tam2035: '$165.0B', cagr: '26–38%', moat: 93.5,
+        salaryCn: '40–75万(架构师) / 65–85万(Lead)', salaryUs: '$200–450K',
+        decNote: '12月校准：自托管控制平面与《Coarse Intent, Fine Physics》强化工业安全护栏刚需'
       }
     ];
 
-    let EDITORIAL_TAKEAWAYS = [
+    const DERIVATIVE_TRACKS = [
       {
-        label: "主线一（从对话走向物理世界）",
-        text: "World Labs 开放 3D 世界模型 Atlas、高德发布 ABot-World 0.5、九章云极推出物理AI工厂，标志着 2026 年底 AI 竞争焦点正从纯文本加速转向「3D 空间仿真与具身执行」。"
+        code: 'Alpha',
+        title: '具身认知数字孪生 (CDT × Physical AI)',
+        tagline: '最高壁垒 · 工业级反内卷蓝海',
+        scenes: '低空 eVTOL 适航校验、半导体洁净室 AMHS、核电/矿山特种巡检',
+        whyWin: '把物理仿真校验嵌入具身执行前哨，纯软件大厂不懂物理约束，传统制造不懂 AI，自动化复合背景天然卡位。'
       },
       {
-        label: "主线二（Agent 工程化与质量审计）",
-        text: "Andrew Ng 强调构建 Agent Harness，而 SWE-Gym 论文揭露编程 Agent 约 25% 补丁为假阳性，意味着「技能标准化 + 严格验证护栏」将成为下一阶段商业落地分水岭。"
+        code: 'Beta',
+        title: '端侧存算与 1kHz 具身小脑芯片 (CIM × Embodied Edge)',
+        tagline: '软硬协同 · 低功耗实时控制',
+        scenes: '人形机器人端侧低功耗小脑、防爆/深海/断网边缘智算模组',
+        whyWin: '云端延迟无法满足 1kHz 力控要求，端侧智算模组与量化/存算部署正成为量产刚需。'
+      },
+      {
+        code: 'Gamma',
+        title: '分布式认知记忆与多机群智中枢 (Memory × Multi-Agent)',
+        tagline: '增速最快 · 工厂级群体 OS',
+        scenes: '千台级具身工厂调度、长程零漂移多智能体协同操作系统',
+        whyWin: '当单机智能走向多机协作，跨设备共享 KV/经验记忆与控制平面审计将成为核心基础设施。'
       }
     ];
+
+    const CAREER_PATHS = [
+      {
+        domainId: 'domain-2',
+        badge: '自动化本专业最强契合',
+        title: '路径 A · 物理AI与工业具身闭环',
+        subtitle: '2A 世界模型前沿算法  /  2B 工业特种具身全栈',
+        fitFor: '喜欢控制理论、机器人、仿真或硬件闭环，希望把自动化专业课直接变成高壁垒筹码的同学。',
+        coreStack: ['ROS 2 & 仿真 (Isaac Lab/MuJoCo)', '1kHz 力控 / 视触觉闭环', '3D VLM / VLA 策略部署'],
+        metrics: '2035 合并空间 $1.12T · 护城河 90.8–92.5 · CN 38–100万+',
+        antiAnxiety: '别怕大模型迭代快！物理世界的动力学、标定与安全闭环十年不过时，你的控制底子就是护城河。'
+      },
+      {
+        domainId: 'domain-1',
+        badge: '底层硬核 · 高薪稳健',
+        title: '路径 B · AI内存系统与存算底座',
+        subtitle: '1A 推理存储与KV Cache栈  /  1B 存算一体与AI记忆架构',
+        fitFor: '偏爱体系结构、C++/CUDA、操作系统或芯片软硬协同，想避开应用层内卷的同学。',
+        coreStack: ['C++ / CUDA & 显存优化', 'KV Cache 分层卸载 (SSD/CXL)', '长程记忆架构 / 量化推理'],
+        metrics: '2035 合并空间 $486.6B · 护城河 91.5–93.0 · CN 30–100万+',
+        antiAnxiety: '不需要自己造光刻机！软件层的推理存储、显存调度与记忆中间件同样处于极度缺人期。'
+      },
+      {
+        domainId: 'domain-3',
+        badge: 'CAGR 43.6% · 上手最快',
+        title: '路径 C · 多智能体 Harness 与具身集群',
+        subtitle: '3A Agent Infra 研发协作  /  3B 多智能体 × 物理集群',
+        fitFor: '动手快、喜欢快速做出能跑的系统、擅长 Python/工程编排并想连接多机协作的同学。',
+        coreStack: ['MCP / A2A 协议与 Harness', 'Verified Skill 经验记忆沉淀', 'System 2×1 多机群智调度'],
+        metrics: '2035 合并空间 $685.4B · CAGR 43.6% · CN 45–150万+',
+        antiAnxiety: '门槛最低不代表容易被淘汰——把重点放在“可验证护栏 + 真实场景闭环”，而非套壳提示词。'
+      },
+      {
+        domainId: 'domain-4',
+        badge: '护城河 93.5 · 极度反内卷',
+        title: '路径 D · 认知数字孪生与系统工程',
+        subtitle: '4 AI4MBSE × 认知数字孪生 (CDT) 与安全控制平面',
+        fitFor: '擅长全局架构思考、系统建模与工业流程，向往高确定性“工业系统架构师”路线的同学。',
+        coreStack: ['SysML v2 / 物理系统建模', 'GraphRAG 与工业知识本体', '安全控制平面与碰撞/合规校验'],
+        metrics: '2035 空间 $165.0B · 护城河 93.5 · CN 40–85万',
+        antiAnxiety: '它不像消费级 AI 天天上热搜，但正因门槛复合、竞争者少，越往后走职业复利越强。'
+      }
+    ];
+
+    const GROWTH_MILESTONES = [
+      { stage: 'L1', title: '认知与工具破冰', cost: '¥0 · 起步', desc: '用 MCP / 个人知识库搭出 1 个能沉淀经验的科研助手，从“被动刷新闻”切换到“主动造工具”。' },
+      { stage: 'L2', title: '仿真与控制底座', cost: '¥0–800', desc: '跑通 ROS 2 + 仿真导航/控制闭环，把自动化专业课公式变成可视化、可调试的代码。' },
+      { stage: 'L3', title: '低成本具身实操', cost: '可选硬件 / 纯仿真', desc: '体验 LeRobot 模仿学习或开源 3D 视觉抓取，理解“视觉感知→运动控制”完整链路。' },
+      { stage: 'L4', title: '硬核仿真与强化学习', cost: 'GPU 算力/云端', desc: '在 Isaac Lab / MuJoCo 中验证策略迁移（Sim2Real），或深入 KV Cache/推理引擎源码优化。' },
+      { stage: 'L5', title: '跨界系统协同', cost: '项目级作品', desc: '打通“多智能体编排 × 物理执行 / 数字孪生校验”，形成一眼就能讲清的差异化代表作。' },
+      { stage: 'L6', title: '开源贡献与产线落地', cost: '长期复利', desc: '向头部开源项目提交 PR、复现前沿论文或参与真实工业闭环，彻底建立不可替代竞争力。' }
+    ];
+
 
     // ==================== STATE ====================
     const state = {
       activeTab: 'briefing',
       selectedSource: 'all',
+      selectedDomain: 'all',
       selectedSignal: 'all',
       searchQuery: '',
       readingMode: 'standard',
@@ -1001,6 +1347,7 @@ if __name__ == "__main__":
 
     let sourceChartInstance = null;
     let industryChartInstance = null;
+    let domainRadarChartInstance = null;
 
     function getEditionKey(editionDateStr) {
       const raw = String(editionDateStr || BRIEFING_DATA.editionDate || 'default');
@@ -1210,6 +1557,8 @@ if __name__ == "__main__":
 
     function syncAllSectionsFromData(data) {
       const items = Array.isArray(data.items) ? data.items : [];
+      const focusEl = document.getElementById('dailyFocusNoteText');
+      if (focusEl && data.dailyFocusNote) focusEl.textContent = data.dailyFocusNote;
       if (Array.isArray(data.editorialTakeaways) && data.editorialTakeaways.length > 0) {
         EDITORIAL_TAKEAWAYS = data.editorialTakeaways;
       } else if (items.length > 0) {
@@ -1243,9 +1592,11 @@ if __name__ == "__main__":
       loadPersistedState();
       state.selectedSource = 'all';
       renderEditorialTakeaways();
+      renderDomainFilters();
       renderSourceFilters();
       renderNewsList();
       renderForesight();
+      renderPathsView();
       renderWorkshop();
       updateReadingBudgetUI();
       renderCharts();
@@ -1340,12 +1691,13 @@ if __name__ == "__main__":
     function getFilteredItems() {
       const base = state.onlyBookmarked ? state.savedBookmarks : getModeItems();
       return base.filter(item => {
+        if (!state.onlyBookmarked && state.selectedDomain !== 'all' && (item.domainId || '') !== state.selectedDomain) return false;
         if (!state.onlyBookmarked && state.selectedSource !== 'all' && item.source !== state.selectedSource) return false;
         if (state.onlyBookmarked && state.newsBookmarkDate && getBookmarkItemDateISO(item) !== state.newsBookmarkDate) return false;
         if (state.selectedSignal !== 'all' && item.signal !== state.selectedSignal) return false;
         if (state.searchQuery.trim()) {
           const q = state.searchQuery.trim().toLowerCase();
-          const haystack = `${item.title} ${item.summary} ${item.englishSummary || ''} ${item.source} ${item.category} ${item.problemSolved}`.toLowerCase();
+          const haystack = `${item.title} ${item.summary} ${item.englishSummary || ''} ${item.source} ${item.category} ${item.domainLabel || ''} ${item.problemSolved} ${item.anxietyFilter || ''} ${item.actionMicroTask || ''}`.toLowerCase();
           if (!haystack.includes(q)) return false;
         }
         return true;
@@ -1389,6 +1741,126 @@ if __name__ == "__main__":
           <strong class="text-[var(--text-primary)]">${t.label}：</strong>${t.text}
         </p>
       `).join('');
+    }
+
+    function renderDomainFilters() {
+      const container = document.getElementById('domainFilters');
+      if (!container) return;
+      const modeItems = getModeItems();
+      container.innerHTML = DOMAIN_LENSES.map(d => {
+        const count = d.id === 'all'
+          ? modeItems.length
+          : modeItems.filter(i => i.domainId === d.id).length;
+        const active = state.selectedDomain === d.id && !state.onlyBookmarked;
+        return `
+          <button data-domain="${d.id}" title="${d.desc}" class="domain-pill px-3 py-1.5 rounded-xl text-xs font-medium border transition ${
+            active
+              ? 'bg-teal-600/15 border-teal-600/55 text-teal-900 dark:text-teal-200 font-semibold'
+              : 'border-stone-400/25 hover:border-teal-600/45 text-body-secondary hover:text-teal-700 dark:hover:text-teal-300'
+          }">
+            ${d.label} <span class="opacity-70 ml-1 font-mono">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLongTermIndustrySection() {
+      const tbody = document.getElementById('longTermTracksBody');
+      if (tbody) {
+        tbody.innerHTML = LONG_TERM_TRACKS.map(t => `
+          <tr class="hover:bg-amber-500/5 transition">
+            <td class="py-3 px-3 align-top">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-bold">${t.code}</span>
+                <span class="font-bold text-[var(--text-primary)]">${t.name}</span>
+              </div>
+              <div class="text-[11px] text-body-muted mt-1">${t.keywords}</div>
+            </td>
+            <td class="py-3 px-3 align-top font-mono whitespace-nowrap">
+              <span class="text-body-secondary">${t.tam2026}</span>
+              <span class="text-amber-600 dark:text-amber-400 mx-1">→</span>
+              <strong class="text-[var(--text-primary)]">${t.tam2035}</strong>
+            </td>
+            <td class="py-3 px-3 align-top whitespace-nowrap">
+              <div class="font-mono font-semibold text-teal-700 dark:text-teal-400">${t.cagr}</div>
+              <div class="text-[11px] text-body-muted">护城河 ${t.moat}</div>
+            </td>
+            <td class="py-3 px-3 align-top">
+              <div class="text-xs text-[var(--text-primary)]">${t.salaryCn}</div>
+              <div class="text-[11px] font-mono text-body-muted">US: ${t.salaryUs}</div>
+            </td>
+            <td class="py-3 px-3 align-top text-xs text-body-secondary leading-relaxed max-w-xs">
+              ${t.decNote}
+            </td>
+          </tr>
+        `).join('');
+      }
+      const dGrid = document.getElementById('derivativeTracksGrid');
+      if (dGrid) {
+        dGrid.innerHTML = DERIVATIVE_TRACKS.map(d => `
+          <div class="p-4 rounded-xl surface-soft border border-stone-400/20 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-xs font-bold">衍生 ${d.code}</span>
+              <span class="text-[11px] text-teal-700 dark:text-teal-400 font-medium">${d.tagline}</span>
+            </div>
+            <h4 class="text-sm font-bold leading-snug">${d.title}</h4>
+            <p class="text-xs text-body-secondary"><strong class="text-[var(--text-primary)]">典型场景：</strong>${d.scenes}</p>
+            <p class="text-xs text-body-muted leading-relaxed">${d.whyWin}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderPathsView() {
+      const pGrid = document.getElementById('careerPathsGrid');
+      if (pGrid) {
+        pGrid.innerHTML = CAREER_PATHS.map(p => {
+          const todayCount = BRIEFING_DATA.items.filter(i => i.domainId === p.domainId).length;
+          return `
+            <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-600/12 text-teal-800 dark:text-teal-300 border border-teal-600/25">${p.badge}</span>
+                  <span class="text-xs font-mono text-amber-700 dark:text-amber-300 font-semibold">今日关联早报 ${todayCount} 篇</span>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold">${p.title}</h4>
+                  <p class="text-xs text-body-muted mt-0.5">${p.subtitle}</p>
+                </div>
+                <p class="text-xs sm:text-sm text-body-secondary leading-relaxed">
+                  <strong class="text-[var(--text-primary)]">适合谁：</strong>${p.fitFor}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.coreStack.map(s => `<span class="px-2.5 py-1 rounded-lg text-xs surface-soft border border-stone-400/20 text-[var(--text-primary)] font-medium">${s}</span>`).join('')}
+                </div>
+                <div class="text-xs font-mono text-body-muted pt-1">${p.metrics}</div>
+                <div class="p-3 rounded-xl bg-teal-600/8 dark:bg-teal-500/10 border border-teal-600/20 text-xs leading-relaxed">
+                  <strong class="text-teal-800 dark:text-teal-300">🛡️ 反焦虑提醒：</strong>
+                  <span class="text-body-secondary">${p.antiAnxiety}</span>
+                </div>
+              </div>
+              <button data-jump-domain="${p.domainId}" class="w-full py-2.5 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                只看今日「${p.title.split('·')[1].trim()}」早报 (${todayCount} 篇) <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const mGrid = document.getElementById('growthMilestonesGrid');
+      if (mGrid) {
+        mGrid.innerHTML = GROWTH_MILESTONES.map(m => `
+          <div class="p-4 rounded-xl surface-soft border border-stone-400/20 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-xs font-bold">${m.stage}</span>
+              <span class="text-[11px] text-body-muted">${m.cost}</span>
+            </div>
+            <div class="text-sm font-bold">${m.title}</div>
+            <p class="text-xs text-body-secondary leading-relaxed">${m.desc}</p>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
     }
 
     function renderSourceFilters() {
@@ -1446,6 +1918,7 @@ if __name__ == "__main__":
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="px-2.5 py-0.5 rounded-lg bg-amber-600/12 text-amber-900 dark:text-amber-200 font-semibold border border-amber-600/20">${item.source}</span>
                 <span class="px-2 py-0.5 rounded-lg border ${signalStyle}">${item.signalLabel || '🟡 重点关注'}</span>
+                ${item.domainLabel ? `<span class="px-2 py-0.5 rounded-lg bg-teal-600/12 text-teal-800 dark:text-teal-300 border border-teal-600/25 font-medium">${item.domainLabel}</span>` : ''}
                 <span class="px-2 py-0.5 rounded-lg surface-soft text-body-secondary">${item.category}</span>
                 <span class="font-mono text-body-muted flex items-center gap-1">
                   <i data-lucide="clock" class="w-3.5 h-3.5"></i>${item.readMinutes} 分钟
@@ -1476,10 +1949,14 @@ if __name__ == "__main__":
               <span class="font-mono font-semibold text-teal-700 dark:text-teal-400 mr-1.5">EN Summary</span>${item.englishSummary}
             </div>` : ''}
 
-            <div class="rounded-xl p-3.5 bg-amber-500/8 dark:bg-amber-500/10 border-l-4 border-l-amber-500 border border-amber-500/15 text-xs sm:text-sm mb-4">
+            <div class="rounded-xl p-3.5 bg-amber-500/8 dark:bg-amber-500/10 border-l-4 border-l-amber-500 border border-amber-500/15 text-xs sm:text-sm mb-3">
               <span class="font-semibold text-amber-800 dark:text-amber-300">💡 解决什么问题：</span>
               <span class="text-[var(--text-primary)] opacity-90">${item.problemSolved}</span>
             </div>
+            ${item.anxietyFilter ? `
+            <div class="rounded-xl px-3.5 py-2.5 bg-teal-600/8 dark:bg-teal-500/10 border border-teal-600/20 text-xs leading-relaxed mb-4">
+              <span class="font-semibold text-teal-800 dark:text-teal-300">🛡️ ${item.anxietyFilter}</span>
+            </div>` : ''}
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-400/15 text-xs">
               <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-body-muted hover:text-amber-700 dark:hover:text-amber-300 flex items-center gap-1 transition">
@@ -1726,6 +2203,20 @@ if __name__ == "__main__":
           </div>
         </div>
 
+        ${(item.anxietyFilter || item.actionMicroTask) ? `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${item.anxietyFilter ? `
+          <div class="p-4 rounded-xl surface-soft border border-teal-600/25 space-y-1.5">
+            <div class="text-xs font-bold text-teal-800 dark:text-teal-300">🛡️ 反焦虑信号判别</div>
+            <p class="text-xs sm:text-sm leading-relaxed text-body-secondary">${item.anxietyFilter}</p>
+          </div>` : ''}
+          ${item.actionMicroTask ? `
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-amber-800 dark:text-amber-300">⚡ 知行合一 · 今日 15 分钟微动作</div>
+            <p class="text-xs sm:text-sm leading-relaxed">${item.actionMicroTask}</p>
+          </div>` : ''}
+        </div>` : ''}
+
         <div class="p-4 sm:p-5 rounded-xl bg-teal-600/10 border border-teal-600/25 space-y-3">
           <div class="text-sm font-bold text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
             <i data-lucide="graduation-cap" class="w-4 h-4"></i>如何教小白上手？（零基础3步法）
@@ -1848,6 +2339,71 @@ if __name__ == "__main__":
           }
         });
       }
+
+      const ctx3 = document.getElementById('domainRadarChart');
+      if (ctx3) {
+        if (domainRadarChartInstance) domainRadarChartInstance.destroy();
+        domainRadarChartInstance = new Chart(ctx3, {
+          type: 'radar',
+          data: {
+            labels: ['市场增速', '技术护城河', '自动化契合', '起薪回报', '开源活跃度', '抗内卷韧性'],
+            datasets: [
+              {
+                label: '域I 算力与内存',
+                data: [86, 93, 72, 95, 82, 92],
+                borderColor: '#D97706',
+                backgroundColor: 'rgba(217,119,6,0.14)',
+                borderWidth: 2,
+                pointRadius: 2.5
+              },
+              {
+                label: '域II 物理AI具身',
+                data: [92, 92, 98, 88, 90, 88],
+                borderColor: '#0F766E',
+                backgroundColor: 'rgba(15,118,110,0.16)',
+                borderWidth: 2,
+                pointRadius: 2.5
+              },
+              {
+                label: '域III 多智能体',
+                data: [96, 89, 80, 92, 96, 78],
+                borderColor: '#EA580C',
+                backgroundColor: 'rgba(234,88,12,0.12)',
+                borderWidth: 2,
+                pointRadius: 2.5
+              },
+              {
+                label: '域IV 认知数字孪生',
+                data: [82, 94, 92, 84, 74, 96],
+                borderColor: '#8C7A6B',
+                backgroundColor: 'rgba(140,122,107,0.12)',
+                borderWidth: 2,
+                pointRadius: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              r: {
+                min: 50,
+                max: 100,
+                ticks: { stepSize: 10, color: textColor, backdropColor: 'transparent', font: { size: 10 } },
+                grid: { color: gridColor },
+                angleLines: { color: gridColor },
+                pointLabels: { color: textColor, font: { size: 11, weight: '600' } }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: textColor, boxWidth: 10, padding: 10, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
     }
 
     // ==================== NAVIGATION ====================
@@ -1862,7 +2418,7 @@ if __name__ == "__main__":
         else btn.classList.remove('active');
       });
 
-      if (tabName === 'foresight' || tabName === 'briefing') {
+      if (tabName === 'foresight' || tabName === 'briefing' || tabName === 'paths') {
         renderCharts();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1897,11 +2453,39 @@ if __name__ == "__main__":
           }
           return;
         }
+        const domainBtn = e.target.closest('.domain-pill');
+        if (domainBtn) {
+          state.onlyBookmarked = false;
+          state.selectedDomain = domainBtn.dataset.domain;
+          document.getElementById('bookmarkFilterBtn').classList.remove('bg-amber-500/20', 'border-amber-500', 'text-amber-800', 'dark:text-amber-200');
+          renderDomainFilters();
+          renderDomainFilters();
+          renderSourceFilters();
+          renderNewsList();
+          return;
+        }
+
+        const jumpDomainBtn = e.target.closest('[data-jump-domain]');
+        if (jumpDomainBtn) {
+          state.onlyBookmarked = false;
+          state.selectedDomain = jumpDomainBtn.dataset.jumpDomain;
+          state.selectedSource = 'all';
+          document.getElementById('bookmarkFilterBtn').classList.remove('bg-amber-500/20', 'border-amber-500', 'text-amber-800', 'dark:text-amber-200');
+          switchTab('briefing');
+          renderDomainFilters();
+          renderDomainFilters();
+          renderSourceFilters();
+          renderNewsList();
+          showToast('已按该发展路径筛选今日高信号早报');
+          return;
+        }
+
         const srcBtn = e.target.closest('.source-pill');
         if (srcBtn) {
           state.onlyBookmarked = false;
           document.getElementById('bookmarkFilterBtn').classList.remove('bg-amber-500/20', 'border-amber-500/60', 'text-amber-800', 'dark:text-amber-300');
           state.selectedSource = srcBtn.dataset.source;
+          renderDomainFilters();
           renderSourceFilters();
           renderNewsList();
           return;
@@ -1915,6 +2499,7 @@ if __name__ == "__main__":
           });
           modeBtn.classList.add('active', 'border-amber-500/60', 'bg-amber-500/15', 'text-amber-900', 'dark:text-amber-200', 'font-semibold');
           modeBtn.classList.remove('border-stone-400/30', 'text-body-secondary');
+          renderDomainFilters();
           renderSourceFilters();
           renderNewsList();
           updateReadingBudgetUI();
@@ -2356,36 +2941,38 @@ if __name__ == "__main__":
       });
     }
 
-    async function tryLoadRemoteBriefing() {
-      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
-      try {
-        const res = await fetch('./data/daily_briefing.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const parsed = await res.json();
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
-          applyBriefingData(parsed, false);
-        }
-      } catch (err) {
-        // Fallback to embedded briefing data
-      }
-    }
-
     // ==================== INIT ====================
     document.addEventListener('DOMContentLoaded', () => {
       loadPersistedState();
       bindEvents();
       renderEditorialTakeaways();
+      renderDomainFilters();
       renderSourceFilters();
       renderNewsList();
       renderForesight();
+      renderLongTermIndustrySection();
+      renderPathsView();
       renderWorkshop();
       updateReadingBudgetUI();
       applyTheme();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       lucide.createIcons();
-      tryLoadRemoteBriefing();
     });
+
+    async function tryLoadRemoteBriefing() {
+      try {
+        const res = await fetch(`./data/daily_briefing.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.items) && remote.items.length > 0) {
+          applyBriefingData(remote, false);
+        }
+      } catch (e) {
+        // Fallback silently to embedded default briefing
+      }
+    }
+    tryLoadRemoteBriefing();
   </script>
 </body>
 </html>
