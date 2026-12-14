@@ -1,379 +1,369 @@
 {
-  "editionDate": "2026-12-14",
-  "dailyFocusNote": "今天只做 w1 的 KV Cache 测算并跑通；其余新闻当背景信号，不必全追。",
+  "editionDate": "2026-12-15",
+  "dailyFocusNote": "今天只做 w1 的 KV Cache 显存测算，10 分钟跑完；其余当背景信号，不必追热点。",
   "editorialTakeaways": [
     {
-      "label": "主线一：异构推理与内存墙",
-      "text": "商汤异构混推与RadarAI基础设施日报共同指向：大模型竞争正从单卡算力转向异构调度、KV Cache与Agent Memory管理；域I的性价比指标会比峰值算力更影响落地。"
+      "label": "主线一 · Token Maxxing",
+      "text": "无问芯穹与RadarAI基建汇总同向：算力优化从GPU利用率转向按Token与Agent负载优化；CANN学生生态说明手搓算子仍是域I硬门槛，但不必人人从CUDA级起步。"
     },
     {
-      "label": "主线二：Harness与物理世界模型并进",
-      "text": "ECC、AI CLI与Mini-Frontier显示Agent竞争转向harness工程化；OmniDiMM、SoPhy与动作合成补物理合理性。域II/III/IV在仿真-动作-评测闭环上开始汇合，RhoVER则把代理模型延伸到AI4Science数字孪生。"
+      "label": "主线二 · Harness与具身闭环",
+      "text": "OpenAI Skydive、ECC与ADE把竞争推向Agent Harness与计算机使用；SCHetch、Mosaic4D、PLAMI则把VLM/VLA接入工程图纸、4D世界模型与长时操作，域III与域II/IV开始共享评测与编排层。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "商汤大装置：异构混推方案性价比最高达海外主流3倍",
+      "title": "无问芯穹：算力底座要从“人优化系统”走向“系统优化系统”",
       "source": "机器之心/量子位",
-      "category": "推理算力/异构计算",
+      "category": "AI Infra / RSI",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-13",
+      "publishedAt": "2026-12-14",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/516849.html",
-      "summary": "在MEET2027上，商汤大装置宣善明提出采用异构混推方案，将不同算力单元按任务特性混合调度，最高可实现海外主流算力方案3倍的性价比。其核心不是单一芯片堆叠，而是围绕大模型推理的算力供给重构，降低单位token成本并提升资源利用率。",
-      "englishSummary": "At MEET2027, SenseTime's large-scale device team presented a heterogeneous mixed-inference scheme that schedules different compute units by workload characteristics. It claims up to 3x better cost-performance than mainstream overseas compute solutions. The move signals that inference cost and utilization, rather than raw chip stacking, are becoming the core competition.",
-      "problemSolved": "大模型推理成本高、单一算力利用率低。",
-      "anxietyFilter": "不必追每一家算力参数；只需理解“异构混推=按任务分配合适算力”，核心是成本与利用率。",
-      "actionMicroTask": "用10分钟查vLLM或SGLang文档，记下3个影响吞吐的调度参数。",
-      "beginnerAnalogy": "像物流中心把大件、小件分给不同车辆，而不是全用卡车。",
+      "url": "https://www.qbitai.com/2026/12/517135.html",
+      "summary": "无问芯穹在MEET2027指出，RSI不应只发生在模型层，算力底座也要从“人优化系统”转向“系统优化系统”，Infra评价从GPU Maxxing转向Token Maxxing。这提示推理服务要围绕Token成本、吞吐与Agent负载做联合优化，而非只堆GPU利用率。",
+      "englishSummary": "Wuwen Xinqiong argues at MEET2027 that recursive self-improvement must extend from models to the compute stack, shifting infrastructure metrics from GPU Maxxing to Token Maxxing. The practical implication is to optimize inference around token cost, throughput, and agent workloads rather than raw GPU utilization.",
+      "problemSolved": "解决推理Infra只看GPU利用率、忽视Token经济性与Agent负载波动的痛点。",
+      "anxietyFilter": "需要懂的是Token成本与吞吐的权衡，不必因“RSI”一词焦虑；系统优化仍靠可测量的工程指标。",
+      "actionMicroTask": "用10分钟把一条本地推理请求的输入/输出Token、延迟和显存占用记到同一张表里。",
+      "beginnerAnalogy": "像快递站不只比卡车装满率，而要比每单送达成本和高峰期吞吐。",
       "beginnerSteps": [
-        "列出你熟悉的CPU/GPU/NPU各自擅长什么",
-        "在推理框架文档找continuous batching或tensor parallel参数",
-        "写一句：我的场景该把哪类请求分给哪类算力"
+        "列出当前推理服务的Token/秒、P99延迟、显存占用三项指标。",
+        "把GPU利用率从唯一目标改为与Token成本并列观察。",
+        "记录一次并发翻倍时哪项先恶化，形成基线。"
       ],
-      "industryImpact": "推理基础设施将从“买卡”转向“异构调度+内存管理”，自动化背景学生可切入算力编排、性能剖析与推理服务运维。"
+      "industryImpact": "推理基础设施将从卖算力转向卖Token效率，KV Cache、批处理调度和Agent负载感知会成为域I的工程核心。"
     },
     {
       "id": "n2",
-      "title": "AI基础设施日报：vLLM、SGLang、llama.cpp等6项目集中更新",
-      "source": "RadarAI",
-      "category": "推理框架/基础设施",
+      "title": "2万+大学生涌入CANN开源社区，手搓算子成新入口",
+      "source": "机器之心/量子位",
+      "category": "AI编译器/算子生态",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-13",
+      "publishedAt": "2026-12-14",
       "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4742",
-      "summary": "RadarAI 2026-12-13基础设施日报覆盖vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目，横向对比近期issue与PR。焦点集中在推理性能、量化、服务化与多模型路由，反映开源推理栈正围绕吞吐、显存和部署便利性快速迭代。",
-      "englishSummary": "RadarAI's Dec 13 infrastructure digest tracks six open-source projects including vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth. The cross-project comparison highlights inference performance, quantization, serving and multi-model routing. It shows the open-source inference stack is iterating quickly around throughput, memory and deployment simplicity.",
-      "problemSolved": "开源推理框架碎片化，难以快速判断社区重点。",
-      "anxietyFilter": "不必逐个追PR；只需知道vLLM/SGLang主攻高吞吐服务，llama.cpp/Ollama偏本地部署，够用。",
-      "actionMicroTask": "10分钟打开日报，只记录vLLM和SGLang各1个与你项目相关的关键词。",
-      "beginnerAnalogy": "像看六家快递公司的本周动态，不必读完全部，只看哪家在你常走的线路提速。",
+      "url": "https://www.qbitai.com/2026/12/517230.html",
+      "summary": "量子位报道，2万多名大学生进入CANN开源社区参与开发，“调库侠的尽头是手搓算子”成为讨论焦点。它反映国产AI算力栈正把算子、编译与社区实践作为学生进入底层Infra的入口，而不仅是会调用高层库。",
+      "englishSummary": "More than 20,000 university students have joined the CANN open-source community, highlighting operator development as a new entry point into AI infrastructure. The signal is that China's compute stack is building talent through compilers and kernels, beyond high-level library calls.",
+      "problemSolved": "解决学生只会调库、难以理解算子与编译层为何影响推理性能的痛点。",
+      "anxietyFilter": "会调库已够入门，手搓算子不是人人必修；理解算子为何影响带宽/延迟即可，不必被“2万+”规模吓到。",
+      "actionMicroTask": "花12分钟在CANN或开源算子库里找一个ReLU/MatMul实现，读懂它的输入输出与并行维度。",
+      "beginnerAnalogy": "像会开车不等于会修发动机，但懂发动机原理能判断什么时候该换挡。",
       "beginnerSteps": [
-        "打开日报，先看Cross-Project Comparison表",
-        "只圈出与“吞吐/显存/量化”相关的词",
-        "把圈出的词贴到你自己的推理实验笔记里"
+        "打开一个CANN示例算子目录，找到kernel入口函数。",
+        "标注它处理的张量形状和并行维度。",
+        "用自己的话写一句它为什么可能受带宽限制。"
       ],
-      "industryImpact": "推理框架竞争会推动标准化benchmark与运维工具，工科生可做性能对比实验而非只看模型榜单。"
+      "industryImpact": "国产算力生态需要既懂模型又懂算子的工程人才，域I的竞争会从框架层下沉到编译/算子层。"
     },
     {
       "id": "n3",
-      "title": "OmniDiMM：打通1D/2D/3D的任意到任意多模态建模",
-      "source": "Hugging Face",
-      "category": "3D多模态/世界模型",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-04",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.09231",
-      "summary": "Hugging Face论文OmniDiMM提出任意到任意基础模型，统一处理文本等1D、图像等2D，以及mesh、Gaussian splat、体素、NeRF等3D模态。它试图让模型原生理解并生成三维物理世界表示，为具身智能和空间推理提供更完整的多模态底座。",
-      "englishSummary": "OmniDiMM introduces an any-to-any foundation model spanning 1D text, 2D images and 3D representations such as meshes, Gaussian splats, voxels and NeRFs. It aims to natively model and generate across spatial modalities for better physical-world understanding. This is relevant to embodied AI and 3D world models.",
-      "problemSolved": "多模态模型多停留在文本和图像，缺少原生3D理解与生成。",
-      "anxietyFilter": "不必会训练3D大模型；只需理解“3D表示可被统一token化/生成”，关注输入输出模态即可。",
-      "actionMicroTask": "10分钟浏览论文首页图，写下它支持的3种3D表示名称。",
-      "beginnerAnalogy": "像同一个翻译器既能读文字、看图，也能直接生成3D模型。",
-      "beginnerSteps": [
-        "打开论文页，找Abstract里的3D模态列表",
-        "把mesh、Gaussian splat、voxel、NeRF抄下来",
-        "判断你的机器人场景最需要哪一种表示"
-      ],
-      "industryImpact": "3D原生多模态将加速仿真资产生成、机器人场景理解与数字孪生建模。"
-    },
-    {
-      "id": "n4",
-      "title": "SoPhy：用自蒸馏生成物理上更合理的视频",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "视频世界模型/物理合理性",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
+      "title": "RadarAI基建周报：vLLM、SGLang、llama.cpp等六项目对比",
+      "source": "RadarAI",
+      "category": "推理引擎生态",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-13",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.17344v1",
-      "summary": "arXiv论文SoPhy研究视频扩散模型物理合理性不足的问题，提出不依赖额外预训练理解模型，而是从生成模型自身提取物理引导。方法利用稀疏关键帧条件提升物理合理性，并通过自蒸馏把这种能力迁移到普通生成过程，减少物体穿模和违反运动规律的现象。",
-      "englishSummary": "SoPhy addresses physically implausible motion in video diffusion models by extracting physical guidance from the generative model itself. It uses sparse keyframe conditioning and self-distillation to transfer improved physical plausibility into normal generation. The work targets artifacts such as object penetration and motion violations.",
-      "problemSolved": "视频生成看似逼真但物理错误多，难以用于仿真和机器人。",
-      "anxietyFilter": "不必追所有视频生成模型；只需记住“物理合理性可用关键帧自蒸馏提升”，评估时看穿模和运动约束。",
-      "actionMicroTask": "10分钟在论文里找到1个物理合理性评价指标，抄到笔记。",
-      "beginnerAnalogy": "像先用关键姿势定骨架，再让模型补间，动作不容易飘。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4742",
+      "summary": "RadarAI的AI Infrastructure Digest汇总vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目的跨项目对比，覆盖推理服务、本地部署、路由与微调工具链。它把分散的GitHub动态压缩成基础设施生态视图，适合快速判断推理栈的分层与互补关系。",
+      "englishSummary": "RadarAI's AI Infrastructure Digest compares vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth across serving, local deployment, routing, and fine-tuning. It compresses fragmented GitHub activity into a layered view of the inference infrastructure stack.",
+      "problemSolved": "解决推理工具链信息碎片化、学生不知道vLLM/SGLang/llama.cpp各自边界的痛点。",
+      "anxietyFilter": "不必追每个release；只需记住vLLM/SGLang偏服务吞吐、llama.cpp/Ollama偏本地部署、LiteLLM偏路由，够用。",
+      "actionMicroTask": "用10分钟画一张六项目分层图：服务引擎、本地运行、路由、微调各放哪一层。",
+      "beginnerAnalogy": "像把厨房设备分成灶台、冰箱、传菜台和备菜区，先知道谁负责什么。",
       "beginnerSteps": [
-        "在论文中定位“物理合理性”评估小节",
-        "抄下一个指标名称和它的含义",
-        "用一句话说明它和穿模/碰撞的关系"
+        "在周报里抄下六个项目名。",
+        "按“服务/本地/路由/微调”四类各归位。",
+        "圈出你最可能先用的一个并写出理由。"
       ],
-      "industryImpact": "物理可信视频生成是机器人仿真、工业数字孪生和世界模型的底层能力。"
+      "industryImpact": "推理基础设施正在形成清晰分层，域I的机会在吞吐优化、KV Cache管理和多引擎路由，而非重复造轮子。"
     },
     {
-      "id": "n5",
-      "title": "Generative Action Synthesis：从运动学演示推断机器人关节动作",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "具身动作生成/灵巧手",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.17334v1",
-      "summary": "论文针对灵巧手运动捕捉手套和DexUMI外骨骼只能记录手部运动、缺少关节命令的问题，提出从运动学演示生成机器人动作。方法重点处理接触时关节命令需偏离观测构型的难点，使演示数据可直接用于机器人学习，降低对遥操作数据的依赖。",
-      "englishSummary": "The paper infers robot joint commands from kinematic demonstrations collected by motion-capture gloves and DexUMI-style exoskeletons. It specifically handles contact phases where joint commands must differ from observed hand configurations. This reduces reliance on costly robot teleoperation data for dexterous manipulation.",
-      "problemSolved": "灵巧手演示数据缺关节命令，遥操作采集成本高。",
-      "anxietyFilter": "不必自己采机器人数据；只需理解“运动学演示≠关节命令，接触阶段是关键差异”。",
-      "actionMicroTask": "10分钟画一个“观测手姿→关节命令”的输入输出小框图。",
-      "beginnerAnalogy": "像只看别人手部动作录像，要反推出每个手指电机该出多大力。",
-      "beginnerSteps": [
-        "画两个框：左边写“手套/外骨骼观测”，右边写“关节命令”",
-        "在箭头中间标“接触阶段需修正”",
-        "补一句：为什么不能直接复制手部姿态"
-      ],
-      "industryImpact": "低成本演示数据将加速灵巧手技能学习，利好数据采集、仿真重定向和工业装配。"
-    },
-    {
-      "id": "n6",
-      "title": "ECC：面向Claude Code/Codex等Agent的Harness性能优化系统",
-      "source": "GitHub Trending",
-      "category": "Agent Harness/工程化",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-10",
-      "quickPick": true,
-      "url": "https://github.com/affaan-m/ECC",
-      "summary": "GitHub项目ECC定位为Agent Harness性能优化系统，面向Claude Code、Codex、OpenCode、Cursor等编码Agent，整合skills、instincts、memory、security与研究优先开发流程。它把竞争焦点从单次提示词转向可复用的Agent运行时能力，包括记忆、安全与工具调用治理。",
-      "englishSummary": "ECC is an agent harness optimization system for Claude Code, Codex, OpenCode and Cursor. It bundles skills, instincts, memory, security and research-first development into the agent runtime. The project reflects a shift from prompt engineering to reusable harness capabilities such as memory, safety and tool governance.",
-      "problemSolved": "编码Agent缺少统一记忆、安全与可复用技能层。",
-      "anxietyFilter": "不必马上换工具；只需理解“Harness=模型外面的记忆、安全、工具治理”，会看结构就够。",
-      "actionMicroTask": "10分钟打开README，列出它提供的3个harness模块名称。",
-      "beginnerAnalogy": "像给同一个司机配导航、行车记录仪和安全带，车还是那辆车，系统能力变了。",
-      "beginnerSteps": [
-        "打开README，找skills/memory/security关键词",
-        "把3个模块名写进笔记",
-        "任选一个模块，写一句它解决什么问题"
-      ],
-      "industryImpact": "Agent竞争将从模型能力转向运行时工程，自动化学生可切入工具编排、日志审计与安全策略。"
-    },
-    {
-      "id": "n7",
-      "title": "AI CLI工具日报：Claude Code、Codex、Qwen Code等社区动态",
+      "id": "n4",
+      "title": "ADE生态周报：Agent开发环境进入编排器混战",
       "source": "RadarAI",
-      "category": "编程Agent/CLI",
+      "category": "Agent开发环境",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
+      "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-13",
       "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4740",
-      "summary": "RadarAI 2026-12-13 AI CLI工具日报覆盖Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code及Claude Code Skills。社区议题集中在命令体验、技能扩展、权限与多工具协作，显示终端里的编程Agent正从单命令助手演化为可配置工作台。",
-      "englishSummary": "RadarAI's AI CLI digest covers Claude Code, OpenAI Codex, Antigravity CLI, OpenCode, Pi, Qwen Code and Claude Code Skills. Community activity centers on command experience, skill extensions, permissions and multi-tool collaboration. Coding agents in the terminal are becoming configurable workbenches rather than single-command assistants.",
-      "problemSolved": "编程Agent工具多、迭代快，难判断社区真实使用重点。",
-      "anxietyFilter": "不必每个CLI都装；只需选一个主用，理解权限、技能和日志三个词。",
-      "actionMicroTask": "10分钟只读日报标题，记下你主用CLI的1个高频issue关键词。",
-      "beginnerAnalogy": "像看各款IDE插件周报，不必全装，先看自己常用编辑器的更新。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4741",
+      "summary": "RadarAI的ADE Ecosystem Digest覆盖Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro等10个Agent开发环境项目，汇总约500个issue和500个PR。信号是Agent IDE/编排器正在快速分化，竞争点从“能聊天”转向任务编排、并行会话与开发者工作流。",
+      "englishSummary": "RadarAI's ADE Ecosystem Digest tracks ten agent development environment projects, including Orca, T3 Code, Paseo, and Orchestrator, covering roughly 500 issues and 500 PRs. The competition is shifting from chat capability to orchestration, parallel sessions, and developer workflow.",
+      "problemSolved": "解决Agent开发工具繁多、难以判断编排器与IDE层差异的痛点。",
+      "anxietyFilter": "不必每个ADE都试；理解“会话编排+工具调用+状态管理”三件事即可，工具会换，抽象层不换。",
+      "actionMicroTask": "用10分钟列出你现有开发流中可交给Agent编排的1个重复步骤，并标注输入/输出。",
+      "beginnerAnalogy": "像从单个厨师变成中央厨房，关键不是锅多，而是订单如何分派和回收。",
       "beginnerSteps": [
-        "打开日报，只扫项目标题",
-        "挑你正在用的CLI，记一个issue关键词",
-        "把关键词和“权限/技能/日志”之一对应起来"
+        "选一个ADE项目看它的README功能列表。",
+        "把功能归到编排、工具、状态、评审四类。",
+        "对照自己流程，找出一个可替换的重复步骤。"
       ],
-      "industryImpact": "CLI Agent将成为软件工程入口，权限模型与技能市场是下一阶段竞争点。"
+      "industryImpact": "域III的组织智能将从单Agent对话转向多会话/多Agent编排，Harness和开发环境会成为新的入口层。"
     },
     {
-      "id": "n8",
-      "title": "Mini-Frontier-Lab：Agent能否自动做AI研究并从零训练语言模型？",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "自进化Agent/研究自动化",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-10",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.17333v1",
-      "summary": "论文提出Mini-Frontier-Lab基准，模拟前沿模型开发闭环，包含29个长周期开放式研究任务，覆盖大规模架构、真实LLM训练与有限GPU条件。它把递归自我改进从概念变成可测量能力，用于评估Agent能否自主提出实验、训练模型并迭代研究流程。",
-      "englishSummary": "Mini-Frontier-Lab is a benchmark that emulates the frontier model development loop with 29 long-horizon open-ended research tasks. It covers large-scale architectures, realistic LLM training and limited GPU access. The work turns recursive self-improvement into a measurable agent capability.",
-      "problemSolved": "自进化Agent缺少贴近真实训练闭环的评测基准。",
-      "anxietyFilter": "不必担心Agent立刻取代研究者；只需知道评测仍受任务、算力和验证限制，先看它如何定义任务。",
-      "actionMicroTask": "10分钟读摘要，写下该基准的1个任务类型和1个限制条件。",
-      "beginnerAnalogy": "像给AI一个缩小的自动驾驶测试场，看它能否自己完成研发闭环。",
-      "beginnerSteps": [
-        "读摘要，找“29 tasks”和“limited GPU”",
-        "写下任务类型与资源限制各一个",
-        "判断你的课程项目能否借鉴这种评测结构"
-      ],
-      "industryImpact": "研究自动化将影响AI研发组织方式，工科生可关注实验编排、资源调度与自动评测。"
-    },
-    {
-      "id": "n9",
-      "title": "RhoVER：学习电子密度，构建量子信息分子代理模型",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "AI4Science/物理建模",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-10",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.17340v1",
-      "summary": "论文提出RhoVER，用等变表示学习分子体系电子密度，目标是以机器学习替代昂贵从头算，加速基态性质预测并提升对大体系的泛化。电子密度编码全部基态性质，该工作探索其能否复现实验可观测量，为分子模拟和材料数字孪生提供可学习代理模型。",
-      "englishSummary": "RhoVER learns electron densities with equivariant representations to replace expensive ab initio calculations. It aims to accelerate ground-state property prediction and generalize to larger systems. The approach points toward learnable surrogate models for molecular simulation and materials digital twins.",
-      "problemSolved": "从头算电子密度计算昂贵，限制大体系和长时间模拟。",
-      "anxietyFilter": "不必懂量子化学细节；只需理解“用ML代理昂贵物理仿真”这一模式，和数字孪生同源。",
-      "actionMicroTask": "10分钟在论文里找到训练输入和预测目标各1个，写成一行。",
-      "beginnerAnalogy": "像用快速近似计算器代替每次手工解微分方程。",
-      "beginnerSteps": [
-        "在论文中找输入表示（如分子结构/等变特征）",
-        "找预测目标（如电子密度/基态性质）",
-        "写成“输入→代理模型→输出”一行"
-      ],
-      "industryImpact": "AI代理物理仿真将推进AI4Science与工业数字孪生，但需关注分布外泛化与实验验证。"
-    },
-    {
-      "id": "n10",
-      "title": "GPT-6.3 Astra：更便宜、多模态、持久模式的编码Agent信号",
-      "source": "AI News / The Batch",
-      "category": "模型发布/编码Agent",
+      "id": "n5",
+      "title": "ECC冲上GitHub Trending：Agent Harness性能优化系统受关注",
+      "source": "GitHub Trending",
+      "category": "Agent Harness",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-12",
-      "quickPick": false,
-      "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
-      "summary": "AINews汇总称OpenAI在11周年发布GPT-6.3 Astra，强调更智能、单位任务成本降低至约三分之一，并支持原生音视频、3D渲染与持久模式。文中还提到Codex整日运行的内核基准，显示模型发布正与长时编码Agent工作流绑定，而非单纯刷榜。",
-      "englishSummary": "AINews reports OpenAI's GPT-6.3 Astra with claims of higher intelligence, roughly 3x lower cost per task, native audio/video, 3D rendering and a persistent mode. It also highlights Codex full-day kernel benchmarks. The release signals tighter coupling between model updates and long-running coding-agent workflows.",
-      "problemSolved": "长时编码Agent需要更低成本、多模态输入与持久上下文。",
-      "anxietyFilter": "不必被版本号焦虑；只需看“单位任务成本”和“持久模式”两个工程指标，模型排名当背景。",
-      "actionMicroTask": "10分钟把你当前一个编码任务拆成“可持久运行”的3个检查点。",
-      "beginnerAnalogy": "像手机升级不只是跑分，而是续航、相机和常驻后台能力一起变。",
+      "publishedAt": "2026-12-14",
+      "quickPick": true,
+      "url": "https://github.com/affaan-m/ECC",
+      "summary": "GitHub Trending项目affaan-m/ECC定位为Agent Harness性能优化系统，覆盖Skills、instincts、memory、security与research-first开发，面向Claude Code、Codex、Opencode、Cursor等编程Agent。它说明社区竞争正从模型能力转向Harness层的记忆、技能与安全治理。",
+      "englishSummary": "ECC, trending on GitHub, positions itself as an agent harness performance optimization system covering skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, and Cursor. It shows community competition shifting from raw model capability to memory, skills, and security at the harness layer.",
+      "problemSolved": "解决编程Agent缺少统一技能、记忆、权限与失败回滚机制的痛点。",
+      "anxietyFilter": "不用马上换工具；先懂Harness=技能+记忆+权限+评测，能解释一次Agent失败原因就够。",
+      "actionMicroTask": "用12分钟给你的编程Agent列一张四格表：技能、记忆、权限、失败回滚，各填1项。",
+      "beginnerAnalogy": "像给赛车手配维修团队：引擎再强，进站、轮胎和规则执行决定完赛率。",
       "beginnerSteps": [
-        "选一个你手上的编码任务",
-        "写下开始、中间验证、提交三个检查点",
-        "标出哪一步最需要持久上下文"
+        "打开ECC README，摘出它声称优化的四个维度。",
+        "对照自己的Agent使用习惯，每维打1-5分。",
+        "选最低分维度写一个最小改进动作。"
       ],
-      "industryImpact": "模型迭代将更强调Agent工作流适配，编码Agent的上下文管理与成本控制成为落地关键。"
+      "industryImpact": "编程Agent的差异化将集中在Harness：记忆管理、工具权限、安全沙箱和可复现评测，域III的工程门槛正在这里形成。"
+    },
+    {
+      "id": "n6",
+      "title": "OpenAI Skydive：语音控制电脑，ChatGPT直接操作macOS应用",
+      "source": "AI News / The Batch",
+      "category": "计算机使用Agent",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-14",
+      "quickPick": false,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+      "summary": "OpenAI为ChatGPT macOS桌面应用推出Skydive，基于GPT-6.1 Terra，可用语音高速控制电脑、点击应用并完成任务，官方称比人工操作快得多。它把计算机使用Agent从演示推向桌面工作流，也放大了权限、误操作与可审计性风险。",
+      "englishSummary": "OpenAI launched Skydive for ChatGPT's macOS desktop app, powered by GPT-6.1 Terra, enabling voice-controlled computer use to click through apps and complete tasks. It moves computer-use agents into desktop workflows while raising permission, misoperation, and auditability risks.",
+      "problemSolved": "解决桌面重复操作难以自动化、人机交互仍依赖鼠标键盘的痛点。",
+      "anxietyFilter": "需要关注的是权限与回滚，不必因“比人快”焦虑；先学会给Agent限定可操作窗口和确认点。",
+      "actionMicroTask": "用10分钟写下你允许桌面Agent操作的3个应用和1个禁止动作，形成最小权限清单。",
+      "beginnerAnalogy": "像自动驾驶先限定在封闭园区，不能一上来就开放全城道路。",
+      "beginnerSteps": [
+        "列出你日常最重复的1个桌面操作。",
+        "写出该操作的输入、输出和失败后果。",
+        "为它设定一个人工确认点再考虑自动化。"
+      ],
+      "industryImpact": "桌面计算机使用Agent会推动GUI自动化、权限沙箱和审计日志需求，域III的Harness必须内建安全边界。"
+    },
+    {
+      "id": "n7",
+      "title": "Kara融资820万美元：用实验室培育钻石冷却AI芯片",
+      "source": "AI News / The Batch",
+      "category": "AI芯片散热",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-14",
+      "quickPick": false,
+      "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
+      "summary": "Kara完成820万美元融资，尝试用实验室培育钻石为AI芯片散热。报道指出，AI芯片冷却已成为行业最顽固、最昂贵的瓶颈之一。该信号提醒算力竞争不只在制程和HBM，也在热管理与封装材料，散热会直接约束持续吞吐和部署密度。",
+      "englishSummary": "Kara raised $8.2M to cool AI chips using lab-grown diamonds, addressing one of the industry's most stubborn and expensive bottlenecks. The signal is that compute competition is not only about process nodes and HBM, but also thermal management and packaging materials.",
+      "problemSolved": "解决AI芯片功耗密度上升、散热成为吞吐和部署密度瓶颈的痛点。",
+      "anxietyFilter": "不必追材料细节；记住“功耗墙会转化为散热墙”，懂热设计影响吞吐这一点就够。",
+      "actionMicroTask": "用10分钟查你本地GPU/开发板的最大功耗与散热方式，记下温度墙触发时的频率变化。",
+      "beginnerAnalogy": "像给高功率电机选风扇：扭矩再大，过热降频就发挥不出来。",
+      "beginnerSteps": [
+        "查设备TDP或功耗规格。",
+        "跑一个短负载并记录温度/频率。",
+        "写一句温度升高时性能是否下降。"
+      ],
+      "industryImpact": "域I的算力竞争将把散热、封装和液冷/材料创新纳入系统级设计，热管理会成为推理成本的一部分。"
+    },
+    {
+      "id": "n8",
+      "title": "Mosaic4D：用相机射线锚定生成高质量4D网格",
+      "source": "Hugging Face",
+      "category": "4D世界模型",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-10",
+      "quickPick": false,
+      "url": "https://huggingface.co/papers/2612.18685",
+      "summary": "Hugging Face论文Mosaic4D提出从视频生成高质量4D网格：不再把整段序列塞进一个规范box，而是让每帧在自己紧致box中、以该帧相机射线为锚生成几何，再求解所有box的拼接。它针对大平移/形变下分辨率和质量下降的问题，是动态虚拟世界与具身仿真的一步。",
+      "englishSummary": "Mosaic4D generates high-quality 4D meshes from video by anchoring each frame's geometry in its own tight box using that frame's camera rays, then solving for box placement. This targets resolution and quality loss under large translations and deformations, supporting dynamic virtual worlds and embodied simulation.",
+      "problemSolved": "解决单规范box生成4D网格时，大平移和形变导致分辨率与几何质量下降的痛点。",
+      "anxietyFilter": "不必立刻复现4D生成；理解“每帧局部锚定再全局对齐”这一思路，就能看懂世界模型几何管线。",
+      "actionMicroTask": "用10分钟画一个两帧示意图：各自局部box、相机射线、拼接变换三要素。",
+      "beginnerAnalogy": "像拍全景照片：先拍清每张小图，再按位置拼起来，而不是一张超广角硬拍。",
+      "beginnerSteps": [
+        "写下单box方案在大平移时为何丢分辨率。",
+        "画出每帧紧致box与相机射线的关系。",
+        "用一句话解释拼接求解要优化什么。"
+      ],
+      "industryImpact": "动态4D重建会服务具身仿真、世界模型和数字孪生，域II需要能把视频先验转成可交互几何的工程管线。"
+    },
+    {
+      "id": "n9",
+      "title": "SCHetch基准：让VLM从PCB图片重建可验证原理图",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "工程视觉/EDA",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.19037v1",
+      "summary": "arXiv论文SCHetch发布PCB原理图重建基准，含2171个来自真实硬件设计的样本，要求视觉语言模型从PCB图片识别元件与连接关系，重建出可验证的原理图。它把VLM能力从看图问答推进到工程逆向与设计理解，直接连接EDA、MBSE和工业知识数字化。",
+      "englishSummary": "SCHetch introduces a benchmark for verifiable PCB schematic reconstruction from images, with 2,171 samples from real hardware designs. It requires vision-language models to identify components and connections and produce verifiable schematics, linking VLM capability to EDA, MBSE, and industrial knowledge digitization.",
+      "problemSolved": "解决VLM只能看图问答、难以完成可验证工程图纸逆向与连接关系推理的痛点。",
+      "anxietyFilter": "不必担心VLM立刻取代硬件工程师；先懂“识别元件—追踪网络—生成可验证网表”这条链路，就抓住重点。",
+      "actionMicroTask": "用12分钟找一张简单PCB图，标出3个元件和它们之间的2条连接，练习网络追踪。",
+      "beginnerAnalogy": "像从城市航拍图反推地下管线图：看到的是表面，重建的是连接关系。",
+      "beginnerSteps": [
+        "选一张低复杂度PCB图。",
+        "圈出3个元件并记录丝印。",
+        "沿铜箔/网络标号追踪2条连接，写下不确定性。"
+      ],
+      "industryImpact": "域IV的认知数字孪生需要把图纸、图像和模型对齐，PCB/EDA视觉重建会成为AI4MBSE与工业控制平面的入口能力。"
+    },
+    {
+      "id": "n10",
+      "title": "PLAMI：用Agent框架协调冻结VLA做长时机器人操作",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "具身智能/VLA",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.19034v1",
+      "summary": "arXiv论文PLAMI提出面向长时操作的机器人Agent框架：让通用Agent负责计划、监控与干预，冻结的VLA策略负责执行动作，从而兼顾长时推理、失败恢复与较低推理开销。它针对VLA长时推理弱、通用Agent直接控机器人开销大的矛盾，给出分层协调接口。",
+      "englishSummary": "PLAMI proposes an agentic framework for long-horizon robot manipulation, where a general agent plans, monitors, and intervenes while a frozen VLA policy executes actions. It targets weak long-horizon reasoning in VLAs and high inference overhead when general agents directly control robots.",
+      "problemSolved": "解决VLA长时推理和失败恢复弱、通用Agent直接控机器人推理开销大的痛点。",
+      "anxietyFilter": "不必焦虑VLA不够强；关键信号是“Agent规划+VLA执行”分层，懂计划/监控/干预三接口即可。",
+      "actionMicroTask": "用12分钟画一个三层框图：规划Agent、监控器、冻结VLA执行器，并标出失败回滚箭头。",
+      "beginnerAnalogy": "像工长负责拆任务和纠偏，熟练工人负责具体动作，不必让工长亲自拧每颗螺丝。",
+      "beginnerSteps": [
+        "写出长时任务中一次典型失败。",
+        "判断应由规划、监控还是执行层发现。",
+        "画一条从监控到重新规划的箭头。"
+      ],
+      "industryImpact": "域II的工业闭环会采用分层Agent架构，VLA负责端侧动作，Agent负责长时任务与恢复，推理开销和可靠性因此可解耦。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 异构推理与KV Cache/Agent Memory",
-      "horizon": "3–12 个月",
-      "heatScore": 93,
-      "relatedNews": [
-        "商汤异构混推性价比达3倍",
-        "AI基础设施日报：vLLM/SGLang等更新"
-      ],
-      "coreLogic": "推理成本与显存墙驱动异构调度、PagedAttention/KV Cache压缩和多模态Agent Memory协同优化，性价比取代峰值算力成为核心指标。",
-      "beneficiaries": "推理框架、异构算力调度、HBM/CXL、KV Cache管理、模型服务化工具",
-      "beginnerOpportunity": "用vLLM跑一个7B模型，记录不同并发下的吞吐与KV Cache占用，形成一页对比表。"
-    },
-    {
-      "title": "02. 物理世界模型与具身动作生成",
-      "horizon": "6–18 个月",
-      "heatScore": 91,
-      "relatedNews": [
-        "OmniDiMM统一1D/2D/3D多模态",
-        "SoPhy提升视频物理合理性",
-        "从运动学演示推断关节动作"
-      ],
-      "coreLogic": "3D原生表示、物理可信视频生成与接触感知动作合成三者互补，推动世界模型从“看起来真”走向“动起来对”，补齐sim2real数据与约束缺口。",
-      "beneficiaries": "3D生成、机器人仿真、灵巧手数据采集、工业装配与视触觉传感",
-      "beginnerOpportunity": "在PyBullet或MuJoCo里做一个简单接触力检查脚本，理解摩擦锥与关节命令差异。"
-    },
-    {
-      "title": "03. Agent Harness与CLI工程化",
+      "title": "01. 推理基础设施：Token Maxxing",
       "horizon": "3–12 个月",
       "heatScore": 94,
       "relatedNews": [
-        "ECC优化Agent Harness",
-        "AI CLI工具日报",
-        "GPT-6.3 Astra持久模式"
+        "RSI不止在模型层",
+        "AI Infrastructure Digest 2026-12-13",
+        "用实验室钻石冷却AI芯片"
       ],
-      "coreLogic": "竞争从模型能力转向Harness：技能、记忆、安全、权限、重试与可观测性成为可复用工程层，长时编码Agent推动CLI工作台化。",
-      "beneficiaries": "Agent运行时、CLI工具、评测与安全、日志审计、工具编排平台",
-      "beginnerOpportunity": "给一个工具调用加幂等键和结构化日志，观察重试时是否重复产生副作用。"
+      "coreLogic": "推理成本从GPU利用率转向每Token成本与吞吐，KV Cache、批处理、路由与散热共同决定可服务容量。",
+      "beneficiaries": "推理引擎、KV Cache/显存、液冷/散热、AI芯片封装、模型路由",
+      "beginnerOpportunity": "用vLLM或llama.cpp跑一次小模型并测KV Cache/吞吐曲线，比背框架名更有用。"
     },
     {
-      "title": "04. AI4Science与认知数字孪生",
+      "title": "02. Agent Harness与计算机使用",
       "horizon": "6–18 个月",
-      "heatScore": 86,
+      "heatScore": 91,
       "relatedNews": [
-        "RhoVER学习电子密度代理模型"
+        "ECC Agent Harness性能优化",
+        "ADE Ecosystem Digest",
+        "OpenAI Skydive"
       ],
-      "coreLogic": "用可学习代理模型替代昂贵物理仿真，从分子电子密度到工业MBSE/控制平面，共通点是可微分代理+约束校验+实验闭环。",
-      "beneficiaries": "AI4Science、仿真软件、数字孪生平台、材料与生物计算",
-      "beginnerOpportunity": "选一个简单物理仿真，记录输入、输出与约束，训练一个回归代理模型做误差对比。"
+      "coreLogic": "模型能力趋同后，技能、记忆、权限、沙箱、回滚与评测成为Agent可靠性的主战场，桌面操作是新增执行面。",
+      "beneficiaries": "编程Agent、工具权限/沙箱、Agent评测、工作流自动化",
+      "beginnerOpportunity": "给一个CLI Agent写最小权限配置和失败回滚脚本，理解Harness四要素。"
+    },
+    {
+      "title": "03. 物理AI与工程认知孪生",
+      "horizon": "6–18 个月",
+      "heatScore": 89,
+      "relatedNews": [
+        "Mosaic4D 4D网格生成",
+        "SCHetch PCB原理图重建",
+        "PLAMI 长时机器人操作"
+      ],
+      "coreLogic": "视频/图像先验正被转成可交互几何、可验证网表和分层机器人策略，域II与域IV在仿真与工程语义处交汇。",
+      "beneficiaries": "VLA、4D生成、PCB/EDA视觉、工业数字孪生、机器人仿真",
+      "beginnerOpportunity": "用开源VLM试读一张原理图并记录失败模式，或画一次VLA长时任务分层框图。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
       "domainId": "domain-1",
-      "toolName": "微实验 01 · KV Cache显存估算器",
+      "toolName": "微实验 01 · KV Cache 显存与Token吞吐估算器",
       "tag": "域I · 8分钟跑出直觉",
-      "problem": "部署大模型时说不清序列长度、批大小与KV Cache显存的关系。",
-      "analogy": "KV Cache像每个token的历史笔记，序列越长、批越大，笔记占的柜子越多。",
-      "promptLabel": "一键复制 · 可运行 Python：KV Cache显存估算",
-      "copyText": "def kv_cache_gib(layers, kv_heads, head_dim, seq_len, batch=1, bytes_per=2):\n    # K+V, each layer has kv_heads\n    elems = layers * 2 * kv_heads * head_dim * seq_len * batch\n    return elems * bytes_per / (1024 ** 3)\n\nfor seq in [4096, 16384, 65536]:\n    gib = kv_cache_gib(32, 8, 128, seq)\n    print(f'seq={seq:>6}  KV cache={gib:6.2f} GiB')\n\n# seq_len x4 -> KV cache x4, linear not quadratic\nassert kv_cache_gib(32, 8, 128, 8192) > kv_cache_gib(32, 8, 128, 4096)\nprint('linear scaling check passed')",
+      "problem": "推理服务常凭感觉加卡，无法快速判断KV Cache是显存瓶颈还是带宽瓶颈。",
+      "analogy": "KV Cache像每轮对话都要带着的草稿纸，序列越长、并发越高，草稿纸越占显存。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "import math\n\ndef kv_cache_gb(layers=32, kv_heads=8, head_dim=128, seq=8192, batch=8, bytes_per=2):\n    elems = 2 * layers * kv_heads * head_dim * seq * batch\n    return elems * bytes_per / 1e9\n\nfor seq in [2048, 8192, 32768]:\n    gb = kv_cache_gb(seq=seq, batch=8)\n    print(f\"seq={seq:6d}  batch=8  KV Cache≈{gb:.2f} GB\")\n\nprint(\"调大 batch 或 seq，观察显存线性增长\")\n",
       "quiz": {
-        "question": "【15秒盲点快测】KV Cache随序列长度如何增长？",
+        "question": "【15秒盲点快测】KV Cache显存占用随序列长度和并发batch近似如何变化？",
         "options": [
-          "A. 线性增长",
-          "B. 平方增长",
-          "C. 恒定不变"
+          "A. 与二者乘积近似线性增长",
+          "B. 与序列长度无关",
+          "C. 随batch平方增长"
         ],
         "answerIndex": 0,
-        "explanation": "KV Cache按token逐位保存K/V，序列长度翻倍，缓存元素数近似线性翻倍，不是注意力矩阵的平方复杂度。"
+        "explanation": "每层每头都要缓存K/V，元素数∝层数×头数×head_dim×seq×batch，因此对seq和batch近似线性。"
       },
       "steps": [
-        "运行脚本，记录4096/16384/65536三档显存",
-        "把kv_heads改成4，观察显存如何变化",
-        "把batch改成4，验证是否近似线性放大"
+        "把batch从8改成16，运行脚本观察显存翻倍。",
+        "把seq从8192改成32768，观察4倍增长。",
+        "记录哪个参数最先让你的显存预算超限。"
       ],
       "link": "https://github.com/duanyytop/agents-radar/issues/4742"
     },
     {
       "id": "w2",
       "domainId": "domain-3",
-      "toolName": "微实验 02 · Agent工具调用幂等重试模板",
+      "toolName": "微实验 02 · Agent Harness 权限最小化评分器",
       "tag": "域III · 8分钟跑出直觉",
-      "problem": "编码Agent重试工具调用时，容易重复执行移动/写入等副作用操作。",
-      "analogy": "幂等键像快递单号，同一单号重复提交只发货一次。",
-      "promptLabel": "一键复制 · 可运行 Python：幂等重试模板",
-      "copyText": "import hashlib, json\ndef idem_key(tool, args):\n    raw = tool + json.dumps(args, sort_keys=True)\n    return hashlib.sha256(raw.encode()).hexdigest()[:16]\n\ndef call_tool(tool, args, seen):\n    k = idem_key(tool, args)\n    if k in seen:\n        return seen[k], 'cached'\n    out = {'status': 'ok', 'tool': tool, 'args': args}\n    seen[k] = out\n    return out, 'executed'\n\nseen = {}\nfor i in range(3):\n    out, state = call_tool('move_joint', {'joint': 3, 'deg': 15}, seen)\n    print(i, state, out['status'])",
+      "problem": "给Claude Code/Codex等接工具时，常把所有权限打开，安全与性能风险难量化。",
+      "analogy": "像给新员工发门禁卡，只开当前任务需要的门，而不是整栋楼。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "required = {\"read_repo\": \"read\", \"run_tests\": \"exec\", \"edit_file\": \"write\"}\ngranted = {\"read_repo\": \"read\", \"run_tests\": \"exec\", \"edit_file\": \"write\", \"delete_repo\": \"admin\", \"deploy\": \"admin\"}\n\ndef risk(granted, required):\n    extra = [k for k in granted if k not in required]\n    return len(extra), extra\n\nn, extra = risk(granted, required)\nprint(f\"额外权限数={n}，清单={extra}\")\nprint(\"把delete_repo/deploy移出granted后重新运行\")\n",
       "quiz": {
-        "question": "【15秒盲点快测】重试时幂等键的主要作用是什么？",
+        "question": "【15秒盲点快测】Agent Harness采用最小权限原则，最直接降低哪类风险？",
         "options": [
-          "A. 提升模型精度",
-          "B. 避免重复副作用",
-          "C. 压缩KV Cache"
+          "A. 工具越权与误操作面",
+          "B. 模型参数量",
+          "C. 训练数据版权"
         ],
-        "answerIndex": 1,
-        "explanation": "幂等键让同一工具+参数在重试时命中缓存，从而避免移动、写入等副作用被执行多次。"
+        "answerIndex": 0,
+        "explanation": "最小权限限制Agent可调用的工具/范围，直接缩小越权和误操作影响面，不改变模型参数或数据版权。"
       },
       "steps": [
-        "运行脚本，观察第2、3次调用返回cached",
-        "删掉seen缓存再运行，观察重复executed",
-        "加一行打印幂等键，确认参数变化会生成新键"
+        "运行脚本，记录当前额外权限数和清单。",
+        "删除delete_repo/deploy后重跑，观察风险分数下降。",
+        "把剩下工具逐项标注“任务必需/可选”。"
       ],
       "link": "https://github.com/affaan-m/ECC"
     }
