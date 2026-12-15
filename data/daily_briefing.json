@@ -1,371 +1,382 @@
 {
-  "editionDate": "2026-12-15",
-  "dailyFocusNote": "今天只做 w1 的 KV Cache 显存测算，10 分钟跑完；其余当背景信号，不必追热点。",
+  "editionDate": "2026-12-16",
+  "dailyFocusNote": "今天只做域III的Harness成本测算，其余算力/世界模型新闻当背景信号，别被加速数字带节奏。",
   "editorialTakeaways": [
     {
-      "label": "主线一 · Token Maxxing",
-      "text": "无问芯穹与RadarAI基建汇总同向：算力优化从GPU利用率转向按Token与Agent负载优化；CANN学生生态说明手搓算子仍是域I硬门槛，但不必人人从CUDA级起步。"
+      "label": "主线一：算力底座与物理数据飞轮",
+      "text": "今日超节点、低精度异步RL与群核/阿里世界模型同向表明：域I的整柜互连和低精度栈在降低单位Token成本，域II则用3D高斯与可交互世界模型批量生产机器人训练数据；对自动化学生，应把数据闭环与部署约束看成一件事，而不是追单个模型参数。"
     },
     {
-      "label": "主线二 · Harness与具身闭环",
-      "text": "OpenAI Skydive、ECC与ADE把竞争推向Agent Harness与计算机使用；SCHetch、Mosaic4D、PLAMI则把VLM/VLA接入工程图纸、4D世界模型与长时操作，域III与域II/IV开始共享评测与编排层。"
+      "label": "主线二：Harness工程化决定Agent落地",
+      "text": "ECC、AtomHarness、Skydive与PDE算子世界模型显示，域III竞争从更会聊天转向评测、成本、实时Computer Use与安全编排，域IV则把物理求解器封装成可调用认知资产；工科生的机会在把领域约束写成可测试的Harness。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "无问芯穹：算力底座要从“人优化系统”走向“系统优化系统”",
+      "title": "国产超节点“旗舰”发布：单柜192卡全互连",
       "source": "机器之心/量子位",
-      "category": "AI Infra / RSI",
+      "category": "算力基础设施",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-14",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/517135.html",
-      "summary": "无问芯穹在MEET2027指出，RSI不应只发生在模型层，算力底座也要从“人优化系统”转向“系统优化系统”，Infra评价从GPU Maxxing转向Token Maxxing。这提示推理服务要围绕Token成本、吞吐与Agent负载做联合优化，而非只堆GPU利用率。",
-      "englishSummary": "Wuwen Xinqiong argues at MEET2027 that recursive self-improvement must extend from models to the compute stack, shifting infrastructure metrics from GPU Maxxing to Token Maxxing. The practical implication is to optimize inference around token cost, throughput, and agent workloads rather than raw GPU utilization.",
-      "problemSolved": "解决推理Infra只看GPU利用率、忽视Token经济性与Agent负载波动的痛点。",
-      "anxietyFilter": "需要懂的是Token成本与吞吐的权衡，不必因“RSI”一词焦虑；系统优化仍靠可测量的工程指标。",
-      "actionMicroTask": "用10分钟把一条本地推理请求的输入/输出Token、延迟和显存占用记到同一张表里。",
-      "beginnerAnalogy": "像快递站不只比卡车装满率，而要比每单送达成本和高峰期吞吐。",
+      "publishedAt": "2026-12-15",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/517388.html",
+      "summary": "12月15日，量子位报道国产超节点“旗舰”方案，核心指标是单柜192卡全互连，面向大模型训练与推理的整柜交付。报道强调国产互连与集群工程能力，而非单卡峰值；这意味着竞争焦点进一步转向柜内/柜间通信、供电散热与调度软件协同，单位Token成本成为评价重点。",
+      "englishSummary": "A Chinese vendor unveiled a flagship supernode with 192 accelerators fully interconnected in a single rack. The emphasis is on rack-scale engineering, interconnect, power/cooling and scheduling rather than raw chip peak. This shifts competition toward token-level cost and deployable cluster efficiency.",
+      "problemSolved": "解决大模型集群中单卡算力强但整柜通信/调度效率低、部署碎片化的问题。",
+      "anxietyFilter": "核心信号是整柜互连与单位Token成本，不必被“192卡”数字吓到；你只需懂互连带宽和通信开销会限制扩展效率。",
+      "actionMicroTask": "用10分钟画一张“单柜192卡→柜间交换机→训练任务”的通信路径草图，并标出最可能成为瓶颈的一跳。",
+      "beginnerAnalogy": "像把192个工位放进同一车间：真正决定产量的是传送带和班组调度，不是单个工位手速。",
       "beginnerSteps": [
-        "列出当前推理服务的Token/秒、P99延迟、显存占用三项指标。",
-        "把GPU利用率从唯一目标改为与Token成本并列观察。",
-        "记录一次并发翻倍时哪项先恶化，形成基线。"
+        "写下柜内全互连与柜间互连的差异",
+        "标出一次All-Reduce需要经过哪些链路",
+        "用“最慢链路决定吞吐”解释为何要整柜交付"
       ],
-      "industryImpact": "推理基础设施将从卖算力转向卖Token效率，KV Cache、批处理调度和Agent负载感知会成为域I的工程核心。"
+      "industryImpact": "国产算力从卖卡转向卖整柜与软件栈，自动化人才可切入集群监控、液冷控制和调度策略；域I的存储/互连瓶颈会更直接影响推理成本。"
     },
     {
       "id": "n2",
-      "title": "2万+大学生涌入CANN开源社区，手搓算子成新入口",
-      "source": "机器之心/量子位",
-      "category": "AI编译器/算子生态",
+      "title": "低精度异步RL端到端后训练：4/8位模型可直接强化学习",
+      "source": "Hugging Face",
+      "category": "训练效率",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-14",
+      "publishedAt": "2026-12-10",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517230.html",
-      "summary": "量子位报道，2万多名大学生进入CANN开源社区参与开发，“调库侠的尽头是手搓算子”成为讨论焦点。它反映国产AI算力栈正把算子、编译与社区实践作为学生进入底层Infra的入口，而不仅是会调用高层库。",
-      "englishSummary": "More than 20,000 university students have joined the CANN open-source community, highlighting operator development as a new entry point into AI infrastructure. The signal is that China's compute stack is building talent through compilers and kernels, beyond high-level library calls.",
-      "problemSolved": "解决学生只会调库、难以理解算子与编译层为何影响推理性能的痛点。",
-      "anxietyFilter": "会调库已够入门，手搓算子不是人人必修；理解算子为何影响带宽/延迟即可，不必被“2万+”规模吓到。",
-      "actionMicroTask": "花12分钟在CANN或开源算子库里找一个ReLU/MatMul实现，读懂它的输入输出与并行维度。",
-      "beginnerAnalogy": "像会开车不等于会修发动机，但懂发动机原理能判断什么时候该换挡。",
+      "url": "https://huggingface.co/papers/2612.18291",
+      "summary": "Hugging Face论文提出随机舍入支持端到端低精度异步强化学习后训练：rollout引擎与训练器前向/反向都使用4位或8位权重，无需先转回16位或冻结量化权重再训练适配器。随机舍入用于稳定低精度下的梯度与更新，目标是降低RL后训练的显存与通信开销。",
+      "englishSummary": "A Hugging Face paper shows end-to-end low-precision asynchronous RL post-training, with rollout and trainer forwards/backwards using 4- or 8-bit weights. Stochastic rounding stabilizes updates, avoiding the usual conversion to 16-bit or frozen quantized adapters. The impact is lower memory and communication cost for RL post-training.",
+      "problemSolved": "解决RL后训练通常要回到高精度、显存与通信开销大的问题。",
+      "anxietyFilter": "核心是低精度训练链路能否稳定，不是又一个新的万亿参数神话；懂“随机舍入减少量化偏差”就够。",
+      "actionMicroTask": "用12分钟查你熟悉框架是否支持bf16/fp8混合精度，并记录开启低精度后最可能先出问题的三个环节。",
+      "beginnerAnalogy": "像用更粗的刻度尺反复测量并随机补偿误差，避免每次都换成精密尺导致流程变慢。",
       "beginnerSteps": [
-        "打开一个CANN示例算子目录，找到kernel入口函数。",
-        "标注它处理的张量形状和并行维度。",
-        "用自己的话写一句它为什么可能受带宽限制。"
+        "区分量化推理与低精度训练",
+        "写下随机舍入相比最近舍入的优势",
+        "列出rollout与训练器精度不一致的风险"
       ],
-      "industryImpact": "国产算力生态需要既懂模型又懂算子的工程人才，域I的竞争会从框架层下沉到编译/算子层。"
+      "industryImpact": "RL后训练成本下降会让更多团队能做领域Agent；域I的推理存储和低精度算子将影响端侧/云侧部署。"
     },
     {
       "id": "n3",
-      "title": "RadarAI基建周报：vLLM、SGLang、llama.cpp等六项目对比",
-      "source": "RadarAI",
-      "category": "推理引擎生态",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
+      "title": "群核用机器狗+3D高斯批量生产机器人训练数据",
+      "source": "机器之心/量子位",
+      "category": "具身数据流水线",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-13",
+      "publishedAt": "2026-12-15",
       "quickPick": true,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4742",
-      "summary": "RadarAI的AI Infrastructure Digest汇总vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目的跨项目对比，覆盖推理服务、本地部署、路由与微调工具链。它把分散的GitHub动态压缩成基础设施生态视图，适合快速判断推理栈的分层与互补关系。",
-      "englishSummary": "RadarAI's AI Infrastructure Digest compares vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth across serving, local deployment, routing, and fine-tuning. It compresses fragmented GitHub activity into a layered view of the inference infrastructure stack.",
-      "problemSolved": "解决推理工具链信息碎片化、学生不知道vLLM/SGLang/llama.cpp各自边界的痛点。",
-      "anxietyFilter": "不必追每个release；只需记住vLLM/SGLang偏服务吞吐、llama.cpp/Ollama偏本地部署、LiteLLM偏路由，够用。",
-      "actionMicroTask": "用10分钟画一张六项目分层图：服务引擎、本地运行、路由、微调各放哪一层。",
-      "beginnerAnalogy": "像把厨房设备分成灶台、冰箱、传菜台和备菜区，先知道谁负责什么。",
+      "url": "https://www.qbitai.com/2026/12/517395.html",
+      "summary": "12月15日，量子位报道群核科技用机器狗与3D高斯重建改造机器人数据流水线，批量生产可用于训练的世界模型/机器人教材。报道称物理AI不必在仿真与真实数据间二选一，而是把真实场景扫描、3D高斯表达与自动标注结合，降低采集成本并提升覆盖。",
+      "englishSummary": "Qunhe is using robot dogs and 3D Gaussian reconstruction to industrialize robot training-data production. The pipeline combines real scans, Gaussian representations and automated labeling to cut collection cost and improve coverage. It bets on a hybrid real-to-simulation data flywheel rather than choosing one source.",
+      "problemSolved": "解决机器人真实数据采集贵、仿真保真度不足、训练教材不足的痛点。",
+      "anxietyFilter": "核心信号是数据流水线开始工业化，不是机器狗本身；懂“3D高斯把真实场景变成可复用训练资产”就够，不必追每个模型榜单。",
+      "actionMicroTask": "花12分钟在纸上画“真实扫描→3D高斯→自动标注→训练任务”四步，并标注哪一步最可能丢失物理细节。",
+      "beginnerAnalogy": "像把街景拍成可反复编辑的3D地图，让机器人驾校不用每次封路练车。",
       "beginnerSteps": [
-        "在周报里抄下六个项目名。",
-        "按“服务/本地/路由/微调”四类各归位。",
-        "圈出你最可能先用的一个并写出理由。"
+        "列出真实数据与仿真数据各自缺点",
+        "在流程图中标出3D高斯的位置",
+        "写出一个可用成功率验证的数据覆盖指标"
       ],
-      "industryImpact": "推理基础设施正在形成清晰分层，域I的机会在吞吐优化、KV Cache管理和多引擎路由，而非重复造轮子。"
+      "industryImpact": "物理AI竞争向上游数据工厂迁移；自动化学生可关注3D重建、自动标注和仿真到真机的误差闭环。"
     },
     {
       "id": "n4",
-      "title": "ADE生态周报：Agent开发环境进入编排器混战",
-      "source": "RadarAI",
-      "category": "Agent开发环境",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-13",
-      "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4741",
-      "summary": "RadarAI的ADE Ecosystem Digest覆盖Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro等10个Agent开发环境项目，汇总约500个issue和500个PR。信号是Agent IDE/编排器正在快速分化，竞争点从“能聊天”转向任务编排、并行会话与开发者工作流。",
-      "englishSummary": "RadarAI's ADE Ecosystem Digest tracks ten agent development environment projects, including Orca, T3 Code, Paseo, and Orchestrator, covering roughly 500 issues and 500 PRs. The competition is shifting from chat capability to orchestration, parallel sessions, and developer workflow.",
-      "problemSolved": "解决Agent开发工具繁多、难以判断编排器与IDE层差异的痛点。",
-      "anxietyFilter": "不必每个ADE都试；理解“会话编排+工具调用+状态管理”三件事即可，工具会换，抽象层不换。",
-      "actionMicroTask": "用10分钟列出你现有开发流中可交给Agent编排的1个重复步骤，并标注输入/输出。",
-      "beginnerAnalogy": "像从单个厨师变成中央厨房，关键不是锅多，而是订单如何分派和回收。",
-      "beginnerSteps": [
-        "选一个ADE项目看它的README功能列表。",
-        "把功能归到编排、工具、状态、评审四类。",
-        "对照自己流程，找出一个可替换的重复步骤。"
-      ],
-      "industryImpact": "域III的组织智能将从单Agent对话转向多会话/多Agent编排，Harness和开发环境会成为新的入口层。"
-    },
-    {
-      "id": "n5",
-      "title": "ECC冲上GitHub Trending：Agent Harness性能优化系统受关注",
-      "source": "GitHub Trending",
-      "category": "Agent Harness",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-14",
-      "quickPick": true,
-      "url": "https://github.com/affaan-m/ECC",
-      "summary": "GitHub Trending项目affaan-m/ECC定位为Agent Harness性能优化系统，覆盖Skills、instincts、memory、security与research-first开发，面向Claude Code、Codex、Opencode、Cursor等编程Agent。它说明社区竞争正从模型能力转向Harness层的记忆、技能与安全治理。",
-      "englishSummary": "ECC, trending on GitHub, positions itself as an agent harness performance optimization system covering skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, and Cursor. It shows community competition shifting from raw model capability to memory, skills, and security at the harness layer.",
-      "problemSolved": "解决编程Agent缺少统一技能、记忆、权限与失败回滚机制的痛点。",
-      "anxietyFilter": "不用马上换工具；先懂Harness=技能+记忆+权限+评测，能解释一次Agent失败原因就够。",
-      "actionMicroTask": "用12分钟给你的编程Agent列一张四格表：技能、记忆、权限、失败回滚，各填1项。",
-      "beginnerAnalogy": "像给赛车手配维修团队：引擎再强，进站、轮胎和规则执行决定完赛率。",
-      "beginnerSteps": [
-        "打开ECC README，摘出它声称优化的四个维度。",
-        "对照自己的Agent使用习惯，每维打1-5分。",
-        "选最低分维度写一个最小改进动作。"
-      ],
-      "industryImpact": "编程Agent的差异化将集中在Harness：记忆管理、工具权限、安全沙箱和可复现评测，域III的工程门槛正在这里形成。"
-    },
-    {
-      "id": "n6",
-      "title": "OpenAI Skydive：语音控制电脑，ChatGPT直接操作macOS应用",
-      "source": "AI News / The Batch",
-      "category": "计算机使用Agent",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-14",
-      "quickPick": false,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
-      "summary": "OpenAI为ChatGPT macOS桌面应用推出Skydive，基于GPT-6.1 Terra，可用语音高速控制电脑、点击应用并完成任务，官方称比人工操作快得多。它把计算机使用Agent从演示推向桌面工作流，也放大了权限、误操作与可审计性风险。",
-      "englishSummary": "OpenAI launched Skydive for ChatGPT's macOS desktop app, powered by GPT-6.1 Terra, enabling voice-controlled computer use to click through apps and complete tasks. It moves computer-use agents into desktop workflows while raising permission, misoperation, and auditability risks.",
-      "problemSolved": "解决桌面重复操作难以自动化、人机交互仍依赖鼠标键盘的痛点。",
-      "anxietyFilter": "需要关注的是权限与回滚，不必因“比人快”焦虑；先学会给Agent限定可操作窗口和确认点。",
-      "actionMicroTask": "用10分钟写下你允许桌面Agent操作的3个应用和1个禁止动作，形成最小权限清单。",
-      "beginnerAnalogy": "像自动驾驶先限定在封闭园区，不能一上来就开放全城道路。",
-      "beginnerSteps": [
-        "列出你日常最重复的1个桌面操作。",
-        "写出该操作的输入、输出和失败后果。",
-        "为它设定一个人工确认点再考虑自动化。"
-      ],
-      "industryImpact": "桌面计算机使用Agent会推动GUI自动化、权限沙箱和审计日志需求，域III的Harness必须内建安全边界。"
-    },
-    {
-      "id": "n7",
-      "title": "Kara融资820万美元：用实验室培育钻石冷却AI芯片",
-      "source": "AI News / The Batch",
-      "category": "AI芯片散热",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-14",
-      "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
-      "summary": "Kara完成820万美元融资，尝试用实验室培育钻石为AI芯片散热。报道指出，AI芯片冷却已成为行业最顽固、最昂贵的瓶颈之一。该信号提醒算力竞争不只在制程和HBM，也在热管理与封装材料，散热会直接约束持续吞吐和部署密度。",
-      "englishSummary": "Kara raised $8.2M to cool AI chips using lab-grown diamonds, addressing one of the industry's most stubborn and expensive bottlenecks. The signal is that compute competition is not only about process nodes and HBM, but also thermal management and packaging materials.",
-      "problemSolved": "解决AI芯片功耗密度上升、散热成为吞吐和部署密度瓶颈的痛点。",
-      "anxietyFilter": "不必追材料细节；记住“功耗墙会转化为散热墙”，懂热设计影响吞吐这一点就够。",
-      "actionMicroTask": "用10分钟查你本地GPU/开发板的最大功耗与散热方式，记下温度墙触发时的频率变化。",
-      "beginnerAnalogy": "像给高功率电机选风扇：扭矩再大，过热降频就发挥不出来。",
-      "beginnerSteps": [
-        "查设备TDP或功耗规格。",
-        "跑一个短负载并记录温度/频率。",
-        "写一句温度升高时性能是否下降。"
-      ],
-      "industryImpact": "域I的算力竞争将把散热、封装和液冷/材料创新纳入系统级设计，热管理会成为推理成本的一部分。"
-    },
-    {
-      "id": "n8",
-      "title": "Mosaic4D：用相机射线锚定生成高质量4D网格",
-      "source": "Hugging Face",
-      "category": "4D世界模型",
+      "title": "阿里HappyOyster 1.5世界模型支持实时文本指令控制",
+      "source": "机器之心/量子位",
+      "category": "世界模型/交互仿真",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-15",
       "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.18685",
-      "summary": "Hugging Face论文Mosaic4D提出从视频生成高质量4D网格：不再把整段序列塞进一个规范box，而是让每帧在自己紧致box中、以该帧相机射线为锚生成几何，再求解所有box的拼接。它针对大平移/形变下分辨率和质量下降的问题，是动态虚拟世界与具身仿真的一步。",
-      "englishSummary": "Mosaic4D generates high-quality 4D meshes from video by anchoring each frame's geometry in its own tight box using that frame's camera rays, then solving for box placement. This targets resolution and quality loss under large translations and deformations, supporting dynamic virtual worlds and embodied simulation.",
-      "problemSolved": "解决单规范box生成4D网格时，大平移和形变导致分辨率与几何质量下降的痛点。",
-      "anxietyFilter": "不必立刻复现4D生成；理解“每帧局部锚定再全局对齐”这一思路，就能看懂世界模型几何管线。",
-      "actionMicroTask": "用10分钟画一个两帧示意图：各自局部box、相机射线、拼接变换三要素。",
-      "beginnerAnalogy": "像拍全景照片：先拍清每张小图，再按位置拼起来，而不是一张超广角硬拍。",
+      "url": "https://www.qbitai.com/2026/12/517377.html",
+      "summary": "12月15日，阿里巴巴发布世界模型HappyOyster 1.5，新增实时文本指令控制，画面响应约1秒。相比只生成视频，实时可控世界模型可让智能体在“想象环境”中试错，为机器人/具身智能提供低成本训练与规划沙盒，但真实物理一致性仍需验证。",
+      "englishSummary": "Alibaba released HappyOyster 1.5, a world model with real-time text instruction control and roughly one-second visual response. It moves from passive video generation toward interactive imagination environments for agent and robot training. Physical fidelity and evaluation remain the key open questions.",
+      "problemSolved": "解决世界模型只能离线生成、难以按指令实时交互用于训练的问题。",
+      "anxietyFilter": "核心是一秒级交互带来的训练沙盒可能性，不是“世界模型已替代真实世界”；懂“可控性≠物理正确”就够。",
+      "actionMicroTask": "用10分钟列出三个必须在真实世界验证、不能只靠世界模型判断的机器人指标（如碰撞、摩擦、延迟）。",
+      "beginnerAnalogy": "像飞行模拟器：能实时响应操纵，但湍流和机体损伤仍要靠真机校准。",
       "beginnerSteps": [
-        "写下单box方案在大平移时为何丢分辨率。",
-        "画出每帧紧致box与相机射线的关系。",
-        "用一句话解释拼接求解要优化什么。"
+        "区分视频生成与可交互世界模型",
+        "写下文本指令到画面响应的延迟链路",
+        "列出至少一个仿真到真实的验证缺口"
       ],
-      "industryImpact": "动态4D重建会服务具身仿真、世界模型和数字孪生，域II需要能把视频先验转成可交互几何的工程管线。"
+      "industryImpact": "实时世界模型会推动具身智能训练从离线数据集转向交互式沙盒；域II的评测与安全约束将成为瓶颈。"
+    },
+    {
+      "id": "n5",
+      "title": "正行创新开源Lento 1.0：真机闭环决策快12.5倍",
+      "source": "机器之心/量子位",
+      "category": "机器人端侧闭环",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-15",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/517336.html",
+      "summary": "12月15日，量子位报道正行创新开源Lento 1.0，主打真机端到端闭环决策，称其比GPT-6 Astra快12.5倍，把机器人闭环推进到亚秒级。开源方案若能在真实产线稳定复现，将降低具身智能从演示到工业节拍的门槛，但需关注任务范围与安全兜底。",
+      "englishSummary": "Zhengxing Innovation open-sourced Lento 1.0 for end-to-end closed-loop decision-making on real robots, claiming 12.5x faster than GPT-6 Astra and sub-second response. If reproducible on production lines, it lowers the barrier from demo to industrial cycle time. Task scope and safety fallback still need scrutiny.",
+      "problemSolved": "解决大模型真机闭环决策延迟高、难以满足工业节拍的问题。",
+      "anxietyFilter": "核心是亚秒级闭环与开源可复现，不必被“快12.5倍”营销数字带跑；懂延迟预算和失败安全策略就够。",
+      "actionMicroTask": "用12分钟把一条机器人任务拆成感知/决策/执行三段，给每段填一个可接受延迟上限（毫秒）。",
+      "beginnerAnalogy": "像把“先开会再动手”改成“班组长现场秒拍板”，但必须有急停按钮。",
+      "beginnerSteps": [
+        "列出闭环中每段延迟",
+        "标出超过100ms会影响的动作",
+        "写一条模型犹豫时的安全回退规则"
+      ],
+      "industryImpact": "真机闭环进入亚秒级后，工业机器人可尝试更灵巧任务；自动化工程师需同时设计模型与安全PLC兜底。"
+    },
+    {
+      "id": "n6",
+      "title": "ECC开源Agent Harness性能优化系统",
+      "source": "GitHub Trending",
+      "category": "Agent Harness",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-15",
+      "quickPick": false,
+      "url": "https://github.com/affaan-m/ECC",
+      "summary": "GitHub Trending项目ECC定位为Agent Harness性能优化系统，面向Claude Code、Codex、OpenCode、Cursor等，集成技能、直觉、记忆、安全与研究优先开发。它反映Agent工程正从单一提示词转向可复用的运行时层：记忆管理、工具调用、权限与评测共同决定实际产出。",
+      "englishSummary": "ECC is trending as an agent-harness performance optimization system for Claude Code, Codex, OpenCode and Cursor. It bundles skills, instincts, memory, security and research-first development. The signal is that agent engineering is shifting from prompts to reusable runtime layers.",
+      "problemSolved": "解决多Agent开发中记忆、技能、安全和工具调用重复造轮子的问题。",
+      "anxietyFilter": "核心是Harness层开始产品化，不是又一个“万能Agent”；懂记忆/权限/工具调用是运行时问题就够。",
+      "actionMicroTask": "用10分钟列出你本机Agent最常重复的三个操作，判断哪个应写进Harness而不是每次提示。",
+      "beginnerAnalogy": "像给多个工种的工人配同一套工具箱和安全规章，而不是每次现场手写说明书。",
+      "beginnerSteps": [
+        "打开仓库README扫一遍模块",
+        "圈出memory与security两个模块",
+        "写一个你想固化成skill的重复操作"
+      ],
+      "industryImpact": "Agent竞争转向工程化运行时；会写Harness和评测的工科生比只会调提示词更有壁垒。"
+    },
+    {
+      "id": "n7",
+      "title": "AtomHarness：把Agent机器人任务拆成原子步骤，减少每步LLM调用",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "Agent编排/机器人",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-14",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.22959v1",
+      "summary": "arXiv论文AtomHarness研究Agent机器人是否真的每一步都需要调用LLM。作者把任务拆成原子步骤，在关键步骤调用LLM，其余用解析原语或冻结VLA执行，以降低延迟与成本。核心贡献是把“每步问模型”改为“原子级编排”，为机器人Agent的Harness设计提供可验证路径。",
+      "englishSummary": "AtomHarness asks whether agentic robots need an LLM call at every step. It splits tasks into atomic steps and invokes the LLM only where needed, offloading the rest to analytic primitives or a frozen VLA. The contribution is an atomic-level harness that cuts latency and cost while preserving robustness.",
+      "problemSolved": "解决Agent机器人每步调用LLM导致昂贵、缓慢、难上产线的问题。",
+      "anxietyFilter": "核心是“不是每步都要问大模型”，不必担心被复杂系统吞没；懂把任务拆原子步骤并识别关键决策点就够。",
+      "actionMicroTask": "用15分钟把一个重复流程拆成5个原子步骤，标记哪一步必须LLM、哪一步可用脚本替代。",
+      "beginnerAnalogy": "像医院分诊：只有疑难杂症叫专家，常规检查走标准流程。",
+      "beginnerSteps": [
+        "写出任务原子步骤清单",
+        "给每步标注LLM/脚本/VLA",
+        "估算减少LLM调用后的延迟与成本"
+      ],
+      "industryImpact": "机器人Agent将更像可编排的控制系统；域III的Harness与域II的端侧执行会在工业闭环中融合。"
+    },
+    {
+      "id": "n8",
+      "title": "OpenAI Skydive让实时Computer Use快10–26倍",
+      "source": "AI News / The Batch",
+      "category": "Computer Use",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-15",
+      "quickPick": false,
+      "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+      "summary": "12月15日，AI News/The Batch报道OpenAI的Skydive把实时Computer Use提速10–26倍，并讨论当人与模型可同时使用同一台Mac时交互方式的变化。更快的屏幕理解与操作闭环意味着桌面Agent更接近可用，但权限隔离、操作审计与错误回滚会成为落地关键。",
+      "englishSummary": "OpenAI’s Skydive is reported to make realtime computer use 10–26x faster, raising the question of humans and models sharing the same Mac simultaneously. Faster screen understanding and action loops move desktop agents closer to practical use. Permission isolation, audit and rollback become the deployment bottlenecks.",
+      "problemSolved": "解决Computer Use延迟高、难以实时协作和自动操作的问题。",
+      "anxietyFilter": "核心是桌面Agent操作闭环变快，不是“电脑自己会干活”；懂权限隔离与回滚比追速度更重要。",
+      "actionMicroTask": "用12分钟列出你电脑上最不该让Agent自动碰的三个目录/应用，并写一条回滚规则。",
+      "beginnerAnalogy": "像给实习生开远程桌面：手速再快，也要先划清哪些文件夹不能碰。",
+      "beginnerSteps": [
+        "区分屏幕理解与鼠标键盘执行",
+        "列出高风险操作清单",
+        "写一条失败后如何恢复到快照的规则"
+      ],
+      "industryImpact": "桌面Agent加速将冲击RPA与软件测试；自动化人才可切入操作审计、权限沙箱和可回滚工作流。"
     },
     {
       "id": "n9",
-      "title": "SCHetch基准：让VLM从PCB图片重建可验证原理图",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "工程视觉/EDA",
+      "title": "PDE算子语言模型：用文字描述直接求解30类方程",
+      "source": "Hugging Face",
+      "category": "科学世界模型",
       "domainId": "domain-4",
       "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-11",
+      "publishedAt": "2026-12-13",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.19037v1",
-      "summary": "arXiv论文SCHetch发布PCB原理图重建基准，含2171个来自真实硬件设计的样本，要求视觉语言模型从PCB图片识别元件与连接关系，重建出可验证的原理图。它把VLM能力从看图问答推进到工程逆向与设计理解，直接连接EDA、MBSE和工业知识数字化。",
-      "englishSummary": "SCHetch introduces a benchmark for verifiable PCB schematic reconstruction from images, with 2,171 samples from real hardware designs. It requires vision-language models to identify components and connections and produce verifiable schematics, linking VLM capability to EDA, MBSE, and industrial knowledge digitization.",
-      "problemSolved": "解决VLM只能看图问答、难以完成可验证工程图纸逆向与连接关系推理的痛点。",
-      "anxietyFilter": "不必担心VLM立刻取代硬件工程师；先懂“识别元件—追踪网络—生成可验证网表”这条链路，就抓住重点。",
-      "actionMicroTask": "用12分钟找一张简单PCB图，标出3个元件和它们之间的2条连接，练习网络追踪。",
-      "beginnerAnalogy": "像从城市航拍图反推地下管线图：看到的是表面，重建的是连接关系。",
+      "url": "https://huggingface.co/papers/2612.22806",
+      "summary": "Hugging Face论文提出算子语言模型OLM，作为PDE的世界模型：可从文字描述、稀疏测量和示例解直接获得30类偏微分方程的解，目标接近数值求解器精度。它把物理规律当作可调用认知资产，为数字孪生、CAE与控制平面提供自然语言到仿真结果的接口，但外推与稳定性仍需验证。",
+      "englishSummary": "The Operator Language Model (OLM) is a PDE world model that solves 30 equation families from written descriptions, sparse measurements and example solutions. It aims at numerical-solver-level precision while exposing a natural-language interface to simulation. Extrapolation and stability remain validation targets.",
+      "problemSolved": "解决每个PDE问题都要专家或LLM写专门代码、成本高且易错的问题。",
+      "anxietyFilter": "核心是PDE求解接口被语言模型封装，不是取代数值方法；懂“先验证稳定性和误差”就够。",
+      "actionMicroTask": "用15分钟跑一个1D热方程有限差分，并记录改变步长后解是否稳定。",
+      "beginnerAnalogy": "像给仿真软件配了一个懂物理口音的翻译，但翻译错了要拿守恒量验收。",
       "beginnerSteps": [
-        "选一张低复杂度PCB图。",
-        "圈出3个元件并记录丝印。",
-        "沿铜箔/网络标号追踪2条连接，写下不确定性。"
+        "写一个最小PDE与边界条件",
+        "用有限差分得到基准解",
+        "比较改变参数后的误差与稳定性"
       ],
-      "industryImpact": "域IV的认知数字孪生需要把图纸、图像和模型对齐，PCB/EDA视觉重建会成为AI4MBSE与工业控制平面的入口能力。"
+      "industryImpact": "工业数字孪生可能从手工建模转向“语言+算子”混合流程；域IV需要既懂物理又懂验证的工程师。"
     },
     {
       "id": "n10",
-      "title": "PLAMI：用Agent框架协调冻结VLA做长时机器人操作",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "具身智能/VLA",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
+      "title": "商汤SenseNova 6.9 Flash用代码重建卢浮宫",
+      "source": "机器之心/量子位",
+      "category": "代码生成3D/数字孪生",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-11",
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-15",
       "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.19034v1",
-      "summary": "arXiv论文PLAMI提出面向长时操作的机器人Agent框架：让通用Agent负责计划、监控与干预，冻结的VLA策略负责执行动作，从而兼顾长时推理、失败恢复与较低推理开销。它针对VLA长时推理弱、通用Agent直接控机器人开销大的矛盾，给出分层协调接口。",
-      "englishSummary": "PLAMI proposes an agentic framework for long-horizon robot manipulation, where a general agent plans, monitors, and intervenes while a frozen VLA policy executes actions. It targets weak long-horizon reasoning in VLAs and high inference overhead when general agents directly control robots.",
-      "problemSolved": "解决VLA长时推理和失败恢复弱、通用Agent直接控机器人推理开销大的痛点。",
-      "anxietyFilter": "不必焦虑VLA不够强；关键信号是“Agent规划+VLA执行”分层，懂计划/监控/干预三接口即可。",
-      "actionMicroTask": "用12分钟画一个三层框图：规划Agent、监控器、冻结VLA执行器，并标出失败回滚箭头。",
-      "beginnerAnalogy": "像工长负责拆任务和纠偏，熟练工人负责具体动作，不必让工长亲自拧每颗螺丝。",
+      "url": "https://www.qbitai.com/2026/12/517454.html",
+      "summary": "12月15日，量子位报道商汤SenseNova 6.9 Flash用代码重建整个卢浮宫，且模型为Flash轻量版本。该演示把建筑/场景生成为可执行代码与3D结构，指向“代码即数字孪生”的路径：比纯视频生成更可编辑、可查询，但精细几何与物理属性仍需工程校验。",
+      "englishSummary": "SenseNova 6.9 Flash demonstrated rebuilding the Louvre through code, using a lightweight Flash model. The output points to code-as-digital-twin: editable 3D structure rather than passive video. Fine geometry and physical attributes still require engineering validation.",
+      "problemSolved": "解决3D场景/数字孪生手工建模慢、纯生成视频不可编辑的问题。",
+      "anxietyFilter": "核心是代码化3D资产可编辑，不是模型一键替代建模师；懂“生成结构≠工程精度”就够。",
+      "actionMicroTask": "用12分钟列出一个你熟悉的工业场景中，哪些属性必须由传感器/CAE保证，不能只靠生成。",
+      "beginnerAnalogy": "像让AI先搭乐高骨架，承重和管线还得工程师复核。",
       "beginnerSteps": [
-        "写出长时任务中一次典型失败。",
-        "判断应由规划、监控还是执行层发现。",
-        "画一条从监控到重新规划的箭头。"
+        "区分视频生成与代码化3D",
+        "列出可编辑数字孪生需要的元数据",
+        "标出必须人工校验的几何/物理项"
       ],
-      "industryImpact": "域II的工业闭环会采用分层Agent架构，VLA负责端侧动作，Agent负责长时任务与恢复，推理开销和可靠性因此可解耦。"
+      "industryImpact": "数字孪生建模成本可能下降，但工业落地更看重可验证数据链；域IV将与MBSE和CAE工具链结合。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 推理基础设施：Token Maxxing",
+      "title": "01. 超节点与低精度推理栈",
+      "horizon": "6–18 个月",
+      "heatScore": 88,
+      "relatedNews": [
+        "国产超节点单柜192卡全互连",
+        "低精度异步RL端到端后训练"
+      ],
+      "coreLogic": "训练/推理集群从单卡算力转向整柜互连+低精度端到端，内存墙由互连、量化和异步流水共同缓解；谁能把通信/精度/调度做成默认栈，谁掌握单位Token成本。",
+      "beneficiaries": "高速互连、HBM/CXL、液冷整柜、低精度训练框架、推理调度",
+      "beginnerOpportunity": "用Python测算不同互连/精度下的吞吐与成本，先掌握roofline和KV Cache占用估算。"
+    },
+    {
+      "title": "02. 物理AI数据飞轮与世界模型",
       "horizon": "3–12 个月",
       "heatScore": 94,
       "relatedNews": [
-        "RSI不止在模型层",
-        "AI Infrastructure Digest 2026-12-13",
-        "用实验室钻石冷却AI芯片"
+        "群核机器狗+3D高斯数据流水线",
+        "阿里HappyOyster 1.5实时世界模型",
+        "Lento 1.0真机闭环"
       ],
-      "coreLogic": "推理成本从GPU利用率转向每Token成本与吞吐，KV Cache、批处理、路由与散热共同决定可服务容量。",
-      "beneficiaries": "推理引擎、KV Cache/显存、液冷/散热、AI芯片封装、模型路由",
-      "beginnerOpportunity": "用vLLM或llama.cpp跑一次小模型并测KV Cache/吞吐曲线，比背框架名更有用。"
+      "coreLogic": "真实数据昂贵，3D高斯/仿真+可交互世界模型正成为机器人训练教材工厂；VLA与端到端闭环的瓶颈转向数据覆盖、实时性和安全约束。",
+      "beneficiaries": "3D高斯、仿真引擎、机器人数据采集、端侧推理芯片、VLA",
+      "beginnerOpportunity": "在仿真里做一个抓取/导航小任务，记录成功率、延迟和失败模式，比追论文名词更快形成工程直觉。"
     },
     {
-      "title": "02. Agent Harness与计算机使用",
-      "horizon": "6–18 个月",
+      "title": "03. Agent Harness与评测",
+      "horizon": "3–12 个月",
       "heatScore": 91,
       "relatedNews": [
-        "ECC Agent Harness性能优化",
-        "ADE Ecosystem Digest",
-        "OpenAI Skydive"
+        "ECC Agent Harness性能优化系统",
+        "AtomHarness原子级编排",
+        "Skydive实时Computer Use提速"
       ],
-      "coreLogic": "模型能力趋同后，技能、记忆、权限、沙箱、回滚与评测成为Agent可靠性的主战场，桌面操作是新增执行面。",
-      "beneficiaries": "编程Agent、工具权限/沙箱、Agent评测、工作流自动化",
-      "beginnerOpportunity": "给一个CLI Agent写最小权限配置和失败回滚脚本，理解Harness四要素。"
+      "coreLogic": "Agent能力被封装进Harness：技能、记忆、安全、评测和工具调用决定实际产出；关键趋势是减少每步LLM调用、用确定性原语下沉，并把评测/安全前置。",
+      "beneficiaries": "Agent编排框架、评测基准、Computer Use、终端安全、可观测性",
+      "beginnerOpportunity": "选一个重复工作流，统计LLM调用次数与token成本，尝试每N步调用一次LLM+确定性脚本。"
     },
     {
-      "title": "03. 物理AI与工程认知孪生",
+      "title": "04. 认知数字孪生",
       "horizon": "6–18 个月",
-      "heatScore": 89,
+      "heatScore": 84,
       "relatedNews": [
-        "Mosaic4D 4D网格生成",
-        "SCHetch PCB原理图重建",
-        "PLAMI 长时机器人操作"
+        "PDE算子语言模型",
+        "代码重建卢浮宫"
       ],
-      "coreLogic": "视频/图像先验正被转成可交互几何、可验证网表和分层机器人策略，域II与域IV在仿真与工程语义处交汇。",
-      "beneficiaries": "VLA、4D生成、PCB/EDA视觉、工业数字孪生、机器人仿真",
-      "beginnerOpportunity": "用开源VLM试读一张原理图并记录失败模式，或画一次VLA长时任务分层框图。"
+      "coreLogic": "世界模型从视频生成转向可计算的物理/几何资产：PDE算子模型和代码化3D场景把仿真、规划与控制平面连接，数字孪生开始具备可查询、可验证的认知层。",
+      "beneficiaries": "科学计算、CAE/工业软件、3D场景生成、MBSE、控制平面",
+      "beginnerOpportunity": "用10行有限差分跑1D热方程，再与论文的算子预测对比误差，理解“世界模型”的可验证边界。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "domainId": "domain-1",
-      "toolName": "微实验 01 · KV Cache 显存与Token吞吐估算器",
-      "tag": "域I · 8分钟跑出直觉",
-      "problem": "推理服务常凭感觉加卡，无法快速判断KV Cache是显存瓶颈还是带宽瓶颈。",
-      "analogy": "KV Cache像每轮对话都要带着的草稿纸，序列越长、并发越高，草稿纸越占显存。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "import math\n\ndef kv_cache_gb(layers=32, kv_heads=8, head_dim=128, seq=8192, batch=8, bytes_per=2):\n    elems = 2 * layers * kv_heads * head_dim * seq * batch\n    return elems * bytes_per / 1e9\n\nfor seq in [2048, 8192, 32768]:\n    gb = kv_cache_gb(seq=seq, batch=8)\n    print(f\"seq={seq:6d}  batch=8  KV Cache≈{gb:.2f} GB\")\n\nprint(\"调大 batch 或 seq，观察显存线性增长\")\n",
+      "domainId": "domain-3",
+      "toolName": "微实验 01 · Agent Harness 每步调用成本削减测算器",
+      "tag": "域III · 8分钟跑出直觉",
+      "problem": "Agent每步都问LLM导致延迟和token成本爆炸，如何判断哪些步骤可下沉为确定性原语？",
+      "analogy": "像流水线只让质检员看关键工位，其余工位用固定机械臂。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "def sim(steps=20, every=4, llm_lat=2.0, prim_lat=0.05, llm_cost=0.002, prim_cost=0.00001):\n    calls = sum(1 for i in range(steps) if i % every == 0)\n    prim = steps - calls\n    latency = calls*llm_lat + prim*prim_lat\n    cost = calls*llm_cost + prim*prim_cost\n    return calls, latency, cost\n\nbase = sim(every=1)\nopt = sim(every=4)\nprint(\"baseline:\", base)\nprint(\"optimized:\", opt)\nprint(\"latency_speedup:\", round(base[1]/opt[1], 2), \"x\")\nprint(\"cost_saving:\", round((1-opt[2]/base[2])*100, 1), \"%\")\n# 改 every=1/2/4/8 观察拐点",
       "quiz": {
-        "question": "【15秒盲点快测】KV Cache显存占用随序列长度和并发batch近似如何变化？",
+        "question": "【15秒盲点快测】只把LLM调用间隔从每步拉到每4步，但保留其余原语，主要节省来自哪里？",
         "options": [
-          "A. 与二者乘积近似线性增长",
-          "B. 与序列长度无关",
-          "C. 随batch平方增长"
+          "A. LLM调用延迟与token成本",
+          "B. 机械臂绝对定位精度",
+          "C. 传感器采样带宽"
         ],
         "answerIndex": 0,
-        "explanation": "每层每头都要缓存K/V，元素数∝层数×头数×head_dim×seq×batch，因此对seq和batch近似线性。"
+        "explanation": "脚本中成本与延迟由LLM调用次数主导，减少调用直接削减token与推理等待。"
       },
       "steps": [
-        "把batch从8改成16，运行脚本观察显存翻倍。",
-        "把seq从8192改成32768，观察4倍增长。",
-        "记录哪个参数最先让你的显存预算超限。"
+        "运行脚本记录latency_speedup与cost_saving",
+        "把every改为1/2/4/8，观察加速与成本拐点",
+        "用你真实任务的每步延迟替换参数，检查结论是否仍成立"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4742"
+      "link": "https://arxiv.org/abs/2612.22959v1"
     },
     {
       "id": "w2",
-      "domainId": "domain-3",
-      "toolName": "微实验 02 · Agent Harness 权限最小化评分器",
-      "tag": "域III · 8分钟跑出直觉",
-      "problem": "给Claude Code/Codex等接工具时，常把所有权限打开，安全与性能风险难量化。",
-      "analogy": "像给新员工发门禁卡，只开当前任务需要的门，而不是整栋楼。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "required = {\"read_repo\": \"read\", \"run_tests\": \"exec\", \"edit_file\": \"write\"}\ngranted = {\"read_repo\": \"read\", \"run_tests\": \"exec\", \"edit_file\": \"write\", \"delete_repo\": \"admin\", \"deploy\": \"admin\"}\n\ndef risk(granted, required):\n    extra = [k for k in granted if k not in required]\n    return len(extra), extra\n\nn, extra = risk(granted, required)\nprint(f\"额外权限数={n}，清单={extra}\")\nprint(\"把delete_repo/deploy移出granted后重新运行\")\n",
+      "domainId": "domain-4",
+      "toolName": "微实验 02 · 1D热方程算子世界模型最小仿真",
+      "tag": "域IV · 10分钟跑出直觉",
+      "problem": "PDE世界模型声称接近数值求解器，工程上如何建立最小可信基准？",
+      "analogy": "像用一张热扩散模板反复推演，先看守恒和稳定边界。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "import numpy as np\ndef step(u, alpha=0.1, dx=0.1, dt=0.001):\n    r = alpha*dt/dx**2\n    return u + r*(np.roll(u,-1) - 2*u + np.roll(u,1))\nn = 50\nu = np.zeros(n); u[n//2] = 100.0\nfor t in range(200):\n    u = step(u)\nprint(\"max_temp:\", round(float(u.max()), 3))\nprint(\"center_temp:\", round(float(u[n//2]), 3))\nprint(\"neighbor_sum:\", round(float(u[n//2-1]+u[n//2+1]), 3))\nprint(\"stable:\", 0.1*0.001/0.1**2 <= 0.5)\n# 改 alpha/dt 观察稳定条件 r<=0.5",
       "quiz": {
-        "question": "【15秒盲点快测】Agent Harness采用最小权限原则，最直接降低哪类风险？",
+        "question": "【15秒盲点快测】一维热方程显式有限差分的稳定条件，主要看哪个无量纲数？",
         "options": [
-          "A. 工具越权与误操作面",
-          "B. 模型参数量",
-          "C. 训练数据版权"
+          "A. r = αΔt/Δx² 不超过约0.5",
+          "B. Δt越大越稳定",
+          "C. 只看初始温度峰值"
         ],
         "answerIndex": 0,
-        "explanation": "最小权限限制Agent可调用的工具/范围，直接缩小越权和误操作影响面，不改变模型参数或数据版权。"
+        "explanation": "显式格式要求扩散数r足够小，超过阈值会数值震荡甚至发散。"
       },
       "steps": [
-        "运行脚本，记录当前额外权限数和清单。",
-        "删除delete_repo/deploy后重跑，观察风险分数下降。",
-        "把剩下工具逐项标注“任务必需/可选”。"
+        "运行脚本记录max_temp与stable",
+        "把dt放大10倍重跑，观察stable何时变False",
+        "把结果与OLM论文的30类方程目标对照，写下外推风险"
       ],
-      "link": "https://github.com/affaan-m/ECC"
+      "link": "https://huggingface.co/papers/2612.22806"
     }
   ]
 }
