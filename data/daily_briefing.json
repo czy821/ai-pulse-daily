@@ -1,150 +1,154 @@
 {
-  "editionDate": "2026-12-16",
-  "dailyFocusNote": "今天只做域III的Harness成本测算，其余算力/世界模型新闻当背景信号，别被加速数字带节奏。",
+  "editionDate": "2026-12-17",
+  "dailyFocusNote": "今天只做一件事：打开RadarAI推理摘要，挑一条更新判断它影响吞吐、延迟还是显存；其余当背景信号。",
   "editorialTakeaways": [
     {
-      "label": "主线一：算力底座与物理数据飞轮",
-      "text": "今日超节点、低精度异步RL与群核/阿里世界模型同向表明：域I的整柜互连和低精度栈在降低单位Token成本，域II则用3D高斯与可交互世界模型批量生产机器人训练数据；对自动化学生，应把数据闭环与部署约束看成一件事，而不是追单个模型参数。"
+      "label": "主线一 · 推理栈与权重效率",
+      "text": "RadarAI推理摘要、Theta权重基础模型与LLM服务延迟估算共同指向同一趋势：模型能力趋同后，成本由显存带宽、权重压缩与调度效率决定。对工科生而言，AI内存与推理服务工程正在成为比“追模型”更稳定的能力底座。"
     },
     {
-      "label": "主线二：Harness工程化决定Agent落地",
-      "text": "ECC、AtomHarness、Skydive与PDE算子世界模型显示，域III竞争从更会聊天转向评测、成本、实时Computer Use与安全编排，域IV则把物理求解器封装成可调用认知资产；工科生的机会在把领域约束写成可测试的Harness。"
+      "label": "主线二 · Harness与ADE成为Agent主战场",
+      "text": "ECC、ADE生态摘要与Google Titanium显示，Agent竞争正从单条提示词转向技能、记忆、权限、安全与评测的工程化Harness层。编程Agent与工业Agent的落地质量，将取决于编排与审计能力，而非单纯模型参数。"
+    },
+    {
+      "label": "主线三 · 数字孪生补物理参数，具身评测防自嗨",
+      "text": "PokeBot用手机与力读数补齐摩擦、质量分布等交互物理参数，RoboRSIBench则强调用迁移任务区分真实能力增长与轨迹记忆。物理AI与数字孪生正从“看起来像”走向“算得准、可迁移”。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "国产超节点“旗舰”发布：单柜192卡全互连",
+      "title": "百曜科技亮出AI虚拟细胞“登月”计划：打造生命科学版EDA",
       "source": "机器之心/量子位",
-      "category": "算力基础设施",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
+      "category": "AI4Science / 数字孪生",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-15",
+      "publishedAt": "2026-12-16",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517388.html",
-      "summary": "12月15日，量子位报道国产超节点“旗舰”方案，核心指标是单柜192卡全互连，面向大模型训练与推理的整柜交付。报道强调国产互连与集群工程能力，而非单卡峰值；这意味着竞争焦点进一步转向柜内/柜间通信、供电散热与调度软件协同，单位Token成本成为评价重点。",
-      "englishSummary": "A Chinese vendor unveiled a flagship supernode with 192 accelerators fully interconnected in a single rack. The emphasis is on rack-scale engineering, interconnect, power/cooling and scheduling rather than raw chip peak. This shifts competition toward token-level cost and deployable cluster efficiency.",
-      "problemSolved": "解决大模型集群中单卡算力强但整柜通信/调度效率低、部署碎片化的问题。",
-      "anxietyFilter": "核心信号是整柜互连与单位Token成本，不必被“192卡”数字吓到；你只需懂互连带宽和通信开销会限制扩展效率。",
-      "actionMicroTask": "用10分钟画一张“单柜192卡→柜间交换机→训练任务”的通信路径草图，并标出最可能成为瓶颈的一跳。",
-      "beginnerAnalogy": "像把192个工位放进同一车间：真正决定产量的是传送带和班组调度，不是单个工位手速。",
+      "url": "https://www.qbitai.com/2026/12/517538.html",
+      "summary": "百曜科技发布AI虚拟细胞“登月”计划，提出把AI虚拟细胞作为生命科学版EDA中的核心仿真与预测引擎，覆盖细胞状态建模、扰动预测与实验前筛选，目标降低湿实验试错成本并缩短研发周期。该方向把“数字孪生+可计算仿真”从工程系统延伸到生物系统。",
+      "englishSummary": "Baiyao Technology unveiled an AI virtual cell 'moonshot' plan, positioning virtual-cell models as a core simulation and prediction engine in a 'Bio-EDA' stack. The goal is to cut wet-lab trial-and-error and shorten discovery cycles through predictive cell-state modeling.",
+      "problemSolved": "生物实验试错成本高、周期长，缺少可计算、可预测的“细胞级仿真器”。",
+      "anxietyFilter": "核心信号是“仿真引擎正在跨行业复用”，不是让你转行学生物；懂“数字孪生=可计算模型+闭环验证”这一层就够，不必被“登月”叙事带节奏。",
+      "actionMicroTask": "用10分钟把“AI虚拟细胞”画成一张输入-模型-输出-实验回流的四框流程图，并标注哪一步可被仿真替代。",
+      "beginnerAnalogy": "像给细胞建一个“可试驾的飞行模拟器”，先在模拟器里撞墙，再上真实实验。",
       "beginnerSteps": [
-        "写下柜内全互连与柜间互连的差异",
-        "标出一次All-Reduce需要经过哪些链路",
-        "用“最慢链路决定吞吐”解释为何要整柜交付"
+        "打开链接，摘出计划中的三类输入：组学、扰动、表型。",
+        "在纸上画“仿真—实验”闭环，标出预测输出。",
+        "写一句：它和工业数字孪生的共同点是什么。"
       ],
-      "industryImpact": "国产算力从卖卡转向卖整柜与软件栈，自动化人才可切入集群监控、液冷控制和调度策略；域I的存储/互连瓶颈会更直接影响推理成本。"
+      "industryImpact": "未来AI4Science与工业数字孪生共享“代理模型+闭环实验”范式；自动化学生可迁移的是数据闭环、模型校准与实验编排能力，而非生物细节。"
     },
     {
       "id": "n2",
-      "title": "低精度异步RL端到端后训练：4/8位模型可直接强化学习",
-      "source": "Hugging Face",
-      "category": "训练效率",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
+      "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案",
+      "source": "机器之心/量子位",
+      "category": "端侧交互 / AI硬件",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-16",
       "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.18291",
-      "summary": "Hugging Face论文提出随机舍入支持端到端低精度异步强化学习后训练：rollout引擎与训练器前向/反向都使用4位或8位权重，无需先转回16位或冻结量化权重再训练适配器。随机舍入用于稳定低精度下的梯度与更新，目标是降低RL后训练的显存与通信开销。",
-      "englishSummary": "A Hugging Face paper shows end-to-end low-precision asynchronous RL post-training, with rollout and trainer forwards/backwards using 4- or 8-bit weights. Stochastic rounding stabilizes updates, avoiding the usual conversion to 16-bit or frozen quantized adapters. The impact is lower memory and communication cost for RL post-training.",
-      "problemSolved": "解决RL后训练通常要回到高精度、显存与通信开销大的问题。",
-      "anxietyFilter": "核心是低精度训练链路能否稳定，不是又一个新的万亿参数神话；懂“随机舍入减少量化偏差”就够。",
-      "actionMicroTask": "用12分钟查你熟悉框架是否支持bf16/fp8混合精度，并记录开启低精度后最可能先出问题的三个环节。",
-      "beginnerAnalogy": "像用更粗的刻度尺反复测量并随机补偿误差，避免每次都换成精密尺导致流程变慢。",
+      "url": "https://www.qbitai.com/2026/12/517527.html",
+      "summary": "华为云联合任意门、元汐发布多场景交互AI硬件解决方案，围绕端侧语音/视觉交互、云边协同与多场景设备适配，提供从模型接入到硬件落地的组合能力，指向AI从屏幕走向可穿戴、车载与空间交互等物理终端。",
+      "englishSummary": "Huawei Cloud, together with partners, launched a multi-scenario interactive AI hardware solution covering edge-cloud collaboration and device adaptation. The offering aims to move AI interaction from screens into wearables, vehicles and spatial terminals.",
+      "problemSolved": "交互AI硬件碎片化，端侧模型、云服务与外设适配割裂，落地集成成本高。",
+      "anxietyFilter": "核心信号是“交互入口向物理终端扩散”，不是某一家方案立刻通吃；你只要理解端-云分工与延迟/隐私约束，不必焦虑自己没做过硬件。",
+      "actionMicroTask": "用10分钟列一张“端侧/云端任务分工表”：语音唤醒、视觉识别、大模型推理分别放哪端，并写一条理由。",
+      "beginnerAnalogy": "像给不同房间装同一套智能开关：云端是电站，端侧是开关和传感器，协议统一才不打架。",
       "beginnerSteps": [
-        "区分量化推理与低精度训练",
-        "写下随机舍入相比最近舍入的优势",
-        "列出rollout与训练器精度不一致的风险"
+        "打开新闻看方案覆盖的场景。",
+        "选一个场景画端-云数据流。",
+        "标出延迟小于100ms必须端侧处理的环节。"
       ],
-      "industryImpact": "RL后训练成本下降会让更多团队能做领域Agent；域I的推理存储和低精度算子将影响端侧/云侧部署。"
+      "industryImpact": "物理AI的入口竞争将从模型转向“端侧交互+云边协同”的工程栈，自动化/嵌入式背景学生在设备适配、实时控制与功耗优化上有天然切口。"
     },
     {
       "id": "n3",
-      "title": "群核用机器狗+3D高斯批量生产机器人训练数据",
-      "source": "机器之心/量子位",
-      "category": "具身数据流水线",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
+      "title": "谷歌发布首个专用前沿网络安全模型Titanium",
+      "source": "AI News / The Batch",
+      "category": "安全Agent / 攻防自动化",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-16",
+      "quickPick": false,
+      "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+      "summary": "谷歌发布首个专用前沿网络安全模型Titanium，称已用于帮助研究人员发现关键系统中的零日漏洞。该模型把前沿推理能力直接用于代码审计、漏洞挖掘与攻防自动化，意味着“安全Agent”从辅助工具走向可执行攻防任务的分工层。",
+      "englishSummary": "Google launched Titanium, its first dedicated frontier cyber model, saying it has been used to help researchers uncover zero-day vulnerabilities in critical systems. The move signals that frontier reasoning is being packaged into specialized security agents for code audit and vulnerability discovery.",
+      "problemSolved": "关键系统漏洞挖掘人力不足，传统静态扫描对复杂逻辑漏洞覆盖有限。",
+      "anxietyFilter": "核心信号是“专用安全Agent开始产品化”，不是每个学生都要去做攻防；懂“Agent=模型+工具+权限边界”即可，别被零日漏洞标题吓到。",
+      "actionMicroTask": "用10分钟给你常用的代码仓库写一张“Agent可执行权限清单”：可读/可改/可提交三级，并标出必须人工复核的动作。",
+      "beginnerAnalogy": "像给新来的安全审计员发门禁卡：能力很强，但只能进指定楼层，关键阀门仍要人签字。",
+      "beginnerSteps": [
+        "读原文确认Titanium的用途边界。",
+        "列出3个可交给Agent的审计任务。",
+        "为每个任务写一条“禁止自动执行”的红线。"
+      ],
+      "industryImpact": "安全将成为Agent编排的刚需模块；自动化背景可切入“工控/代码/云配置”的合规检查Agent，重点在权限、审计与可回滚。"
+    },
+    {
+      "id": "n4",
+      "title": "RadarAI AI推理基础设施周报：vLLM、SGLang、llama.cpp等六项目动态",
+      "source": "RadarAI",
+      "category": "推理基础设施",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-15",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/517395.html",
-      "summary": "12月15日，量子位报道群核科技用机器狗与3D高斯重建改造机器人数据流水线，批量生产可用于训练的世界模型/机器人教材。报道称物理AI不必在仿真与真实数据间二选一，而是把真实场景扫描、3D高斯表达与自动标注结合，降低采集成本并提升覆盖。",
-      "englishSummary": "Qunhe is using robot dogs and 3D Gaussian reconstruction to industrialize robot training-data production. The pipeline combines real scans, Gaussian representations and automated labeling to cut collection cost and improve coverage. It bets on a hybrid real-to-simulation data flywheel rather than choosing one source.",
-      "problemSolved": "解决机器人真实数据采集贵、仿真保真度不足、训练教材不足的痛点。",
-      "anxietyFilter": "核心信号是数据流水线开始工业化，不是机器狗本身；懂“3D高斯把真实场景变成可复用训练资产”就够，不必追每个模型榜单。",
-      "actionMicroTask": "花12分钟在纸上画“真实扫描→3D高斯→自动标注→训练任务”四步，并标注哪一步最可能丢失物理细节。",
-      "beginnerAnalogy": "像把街景拍成可反复编辑的3D地图，让机器人驾校不用每次封路练车。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4776",
+      "summary": "RadarAI汇总vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个推理基础设施项目的最新社区动态，覆盖服务调度、量化、批处理、本地部署与统一API等议题，反映开源推理栈正围绕吞吐、显存效率和多后端兼容持续迭代。",
+      "englishSummary": "RadarAI's AI Infrastructure Digest tracks the latest activity across vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth. The recurring themes are serving throughput, memory efficiency, quantization and multi-backend compatibility in the open-source inference stack.",
+      "problemSolved": "推理框架更新快、选型碎片化，开发者难判断哪些变化影响延迟、显存和部署成本。",
+      "anxietyFilter": "核心信号是“推理栈在持续工程化”，不是每个PR都要追；你只需盯住显存、带宽、批处理三个变量，不必被项目数量淹没。",
+      "actionMicroTask": "用12分钟打开Digest，挑vLLM或SGLang一条更新，记录它影响的是吞吐、延迟还是显存，并写一句“对我的场景是否相关”。",
+      "beginnerAnalogy": "像看城市公交系统周报：线路很多，但你只关心常坐的那条是否改道、是否提速。",
       "beginnerSteps": [
-        "列出真实数据与仿真数据各自缺点",
-        "在流程图中标出3D高斯的位置",
-        "写出一个可用成功率验证的数据覆盖指标"
+        "打开链接浏览Cross-Project Comparison。",
+        "选一个项目记一条具体变更。",
+        "用“吞吐/延迟/显存”三栏判断影响。"
       ],
-      "industryImpact": "物理AI竞争向上游数据工厂迁移；自动化学生可关注3D重建、自动标注和仿真到真机的误差闭环。"
+      "industryImpact": "推理成本与显存效率决定Agent和物理AI能否规模化；自动化学生可从服务指标、压测与容量规划切入，而不是只追模型参数。"
     },
     {
-      "id": "n4",
-      "title": "阿里HappyOyster 1.5世界模型支持实时文本指令控制",
-      "source": "机器之心/量子位",
-      "category": "世界模型/交互仿真",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 3,
+      "id": "n5",
+      "title": "RadarAI ADE生态摘要：Agent开发环境正在形成独立工具层",
+      "source": "RadarAI",
+      "category": "Agent开发环境",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-15",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517377.html",
-      "summary": "12月15日，阿里巴巴发布世界模型HappyOyster 1.5，新增实时文本指令控制，画面响应约1秒。相比只生成视频，实时可控世界模型可让智能体在“想象环境”中试错，为机器人/具身智能提供低成本训练与规划沙盒，但真实物理一致性仍需验证。",
-      "englishSummary": "Alibaba released HappyOyster 1.5, a world model with real-time text instruction control and roughly one-second visual response. It moves from passive video generation toward interactive imagination environments for agent and robot training. Physical fidelity and evaluation remain the key open questions.",
-      "problemSolved": "解决世界模型只能离线生成、难以按指令实时交互用于训练的问题。",
-      "anxietyFilter": "核心是一秒级交互带来的训练沙盒可能性，不是“世界模型已替代真实世界”；懂“可控性≠物理正确”就够。",
-      "actionMicroTask": "用10分钟列出三个必须在真实世界验证、不能只靠世界模型判断的机器人指标（如碰撞、摩擦、延迟）。",
-      "beginnerAnalogy": "像飞行模拟器：能实时响应操纵，但湍流和机体损伤仍要靠真机校准。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4775",
+      "summary": "RadarAI的ADE生态摘要覆盖Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro等10个Agent开发环境项目，聚焦多Agent编排、会话管理、任务分派与开发工作流集成，显示“Agent开发环境”正在成为独立工具层。",
+      "englishSummary": "RadarAI's ADE Ecosystem Digest covers ten agent development environment projects, including Orca, T3 Code, Paseo and Orchestrator. The focus is on multi-agent orchestration, session management and integration into developer workflows, indicating that ADEs are becoming a distinct tool layer.",
+      "problemSolved": "多Agent开发缺少统一的会话、任务与工具管理界面，调试和复现成本高。",
+      "anxietyFilter": "核心信号是“Agent开发环境在标准化”，不是你要立刻换工具；理解“编排层管任务、模型层管推理”即可，不必每个项目都装。",
+      "actionMicroTask": "用10分钟打开Digest，选一个ADE项目，写清它解决的是“任务分派、上下文管理还是结果验收”中的哪一项。",
+      "beginnerAnalogy": "像IDE之于程序员：模型是编译器，ADE是带调试器和项目管理的IDE。",
       "beginnerSteps": [
-        "区分视频生成与可交互世界模型",
-        "写下文本指令到画面响应的延迟链路",
-        "列出至少一个仿真到真实的验证缺口"
+        "浏览项目列表。",
+        "选一个看README定位核心功能。",
+        "在笔记里画“用户—编排器—工具—Agent”四层。"
       ],
-      "industryImpact": "实时世界模型会推动具身智能训练从离线数据集转向交互式沙盒；域II的评测与安全约束将成为瓶颈。"
-    },
-    {
-      "id": "n5",
-      "title": "正行创新开源Lento 1.0：真机闭环决策快12.5倍",
-      "source": "机器之心/量子位",
-      "category": "机器人端侧闭环",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-15",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517336.html",
-      "summary": "12月15日，量子位报道正行创新开源Lento 1.0，主打真机端到端闭环决策，称其比GPT-6 Astra快12.5倍，把机器人闭环推进到亚秒级。开源方案若能在真实产线稳定复现，将降低具身智能从演示到工业节拍的门槛，但需关注任务范围与安全兜底。",
-      "englishSummary": "Zhengxing Innovation open-sourced Lento 1.0 for end-to-end closed-loop decision-making on real robots, claiming 12.5x faster than GPT-6 Astra and sub-second response. If reproducible on production lines, it lowers the barrier from demo to industrial cycle time. Task scope and safety fallback still need scrutiny.",
-      "problemSolved": "解决大模型真机闭环决策延迟高、难以满足工业节拍的问题。",
-      "anxietyFilter": "核心是亚秒级闭环与开源可复现，不必被“快12.5倍”营销数字带跑；懂延迟预算和失败安全策略就够。",
-      "actionMicroTask": "用12分钟把一条机器人任务拆成感知/决策/执行三段，给每段填一个可接受延迟上限（毫秒）。",
-      "beginnerAnalogy": "像把“先开会再动手”改成“班组长现场秒拍板”，但必须有急停按钮。",
-      "beginnerSteps": [
-        "列出闭环中每段延迟",
-        "标出超过100ms会影响的动作",
-        "写一条模型犹豫时的安全回退规则"
-      ],
-      "industryImpact": "真机闭环进入亚秒级后，工业机器人可尝试更灵巧任务；自动化工程师需同时设计模型与安全PLC兜底。"
+      "industryImpact": "Agent Harness/ADE会成为组织智能的入口；工科生可把自动化里的状态机、任务调度与可观测性经验迁移到Agent编排。"
     },
     {
       "id": "n6",
-      "title": "ECC开源Agent Harness性能优化系统",
+      "title": "GitHub热门ECC：把编程Agent的提示词技巧工程化为Harness层",
       "source": "GitHub Trending",
       "category": "Agent Harness",
       "domainId": "domain-3",
@@ -152,231 +156,246 @@
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-15",
-      "quickPick": false,
+      "publishedAt": "2026-12-16",
+      "quickPick": true,
       "url": "https://github.com/affaan-m/ECC",
-      "summary": "GitHub Trending项目ECC定位为Agent Harness性能优化系统，面向Claude Code、Codex、OpenCode、Cursor等，集成技能、直觉、记忆、安全与研究优先开发。它反映Agent工程正从单一提示词转向可复用的运行时层：记忆管理、工具调用、权限与评测共同决定实际产出。",
-      "englishSummary": "ECC is trending as an agent-harness performance optimization system for Claude Code, Codex, OpenCode and Cursor. It bundles skills, instincts, memory, security and research-first development. The signal is that agent engineering is shifting from prompts to reusable runtime layers.",
-      "problemSolved": "解决多Agent开发中记忆、技能、安全和工具调用重复造轮子的问题。",
-      "anxietyFilter": "核心是Harness层开始产品化，不是又一个“万能Agent”；懂记忆/权限/工具调用是运行时问题就够。",
-      "actionMicroTask": "用10分钟列出你本机Agent最常重复的三个操作，判断哪个应写进Harness而不是每次提示。",
-      "beginnerAnalogy": "像给多个工种的工人配同一套工具箱和安全规章，而不是每次现场手写说明书。",
+      "summary": "GitHub Trending项目ECC定位为Agent Harness性能优化系统，面向Claude Code、Codex、OpenCode、Cursor等编程Agent，整合技能、直觉规则、记忆、安全与研究优先开发流程，试图把“提示词技巧”沉淀为可复用的工程化Harness层。",
+      "englishSummary": "ECC is trending on GitHub as an agent harness performance optimization system for Claude Code, Codex, OpenCode and Cursor. It packages skills, instincts, memory, security and research-first workflows into a reusable harness layer rather than ad-hoc prompts.",
+      "problemSolved": "编程Agent效果依赖零散提示词和个人经验，缺少可复用、可审计的Harness资产。",
+      "anxietyFilter": "核心信号是“Agent竞争力从模型转向Harness资产”，不是要你收集一堆技能包；先掌握技能、记忆、权限三件套的结构就够。",
+      "actionMicroTask": "用12分钟打开ECC仓库，抄下它的目录结构，只保留“skills / memory / security”三个文件夹骨架到自己的项目。",
+      "beginnerAnalogy": "像给新员工配标准作业手册+工牌权限+经验笔记，而不是每天口头交代。",
       "beginnerSteps": [
-        "打开仓库README扫一遍模块",
-        "圈出memory与security两个模块",
-        "写一个你想固化成skill的重复操作"
+        "打开仓库看README。",
+        "记录三类资产：技能、记忆、安全规则。",
+        "在自己的代码库建同名空目录并写一行用途。"
       ],
-      "industryImpact": "Agent竞争转向工程化运行时；会写Harness和评测的工科生比只会调提示词更有壁垒。"
+      "industryImpact": "Harness工程化将决定编程Agent与工业Agent的落地质量；自动化学生擅长流程、约束与审计，适合做“Agent的工装夹具”。"
     },
     {
       "id": "n7",
-      "title": "AtomHarness：把Agent机器人任务拆成原子步骤，减少每步LLM调用",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "Agent编排/机器人",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
+      "title": "Theta：首个面向神经网络权重的基础模型，可将权重压缩约2倍",
+      "source": "Hugging Face",
+      "category": "权重表征 / 模型压缩",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-14",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.22959v1",
-      "summary": "arXiv论文AtomHarness研究Agent机器人是否真的每一步都需要调用LLM。作者把任务拆成原子步骤，在关键步骤调用LLM，其余用解析原语或冻结VLA执行，以降低延迟与成本。核心贡献是把“每步问模型”改为“原子级编排”，为机器人Agent的Harness设计提供可验证路径。",
-      "englishSummary": "AtomHarness asks whether agentic robots need an LLM call at every step. It splits tasks into atomic steps and invokes the LLM only where needed, offloading the rest to analytic primitives or a frozen VLA. The contribution is an atomic-level harness that cuts latency and cost while preserving robustness.",
-      "problemSolved": "解决Agent机器人每步调用LLM导致昂贵、缓慢、难上产线的问题。",
-      "anxietyFilter": "核心是“不是每步都要问大模型”，不必担心被复杂系统吞没；懂把任务拆原子步骤并识别关键决策点就够。",
-      "actionMicroTask": "用15分钟把一个重复流程拆成5个原子步骤，标记哪一步必须LLM、哪一步可用脚本替代。",
-      "beginnerAnalogy": "像医院分诊：只有疑难杂症叫专家，常规检查走标准流程。",
+      "url": "https://huggingface.co/papers/2612.25075",
+      "summary": "Hugging Face论文Theta提出“神经网络的基础模型”：用Transformer自编码器直接编码/解码网络权重，在5万个开源模型的170B权重token上预训练，可将任意网络权重压缩约2倍为平滑表征，指向权重级表征学习与模型存储/检索新路径。",
+      "englishSummary": "Theta introduces a foundation model that learns from neural network weights directly via transformer autoencoders. Pretrained on 170B weight tokens from 50,000 open-weight models, it compresses arbitrary network weights about 2x into a smooth representation, pointing to weight-level learning and model storage/retrieval.",
+      "problemSolved": "模型权重数量爆炸，权重检索、压缩、复用缺少通用表征；传统压缩多为逐模型手工处理。",
+      "anxietyFilter": "核心信号是“权重本身正在变成可学习数据”，不是明天就能替代HBM；你只需理解“权重压缩/表征”与显存占用的关系，不必焦虑新范式。",
+      "actionMicroTask": "用12分钟读摘要，写下Theta的输入/输出各是什么，并把“2x权重压缩”换算成你的显卡能多放几个模型。",
+      "beginnerAnalogy": "像给成千上万本书做统一书脊编码：不读全文，也能按厚度和主题快速压缩、检索、重组。",
       "beginnerSteps": [
-        "写出任务原子步骤清单",
-        "给每步标注LLM/脚本/VLA",
-        "估算减少LLM调用后的延迟与成本"
+        "打开论文页读摘要。",
+        "记下200M/1B/3B三个模型规模。",
+        "用“参数量×2字节÷2”估算压缩后显存。"
       ],
-      "industryImpact": "机器人Agent将更像可编排的控制系统；域III的Harness与域II的端侧执行会在工业闭环中融合。"
+      "industryImpact": "权重级基础模型可能改变模型分发、边缘部署与AI内存层级；自动化背景可关注压缩后推理精度、加载时延与存储带宽的工程权衡。"
     },
     {
       "id": "n8",
-      "title": "OpenAI Skydive让实时Computer Use快10–26倍",
-      "source": "AI News / The Batch",
-      "category": "Computer Use",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
+      "title": "LLM服务延迟估算：当GPU与模型偏离训练数据时误差有多大",
+      "source": "Hugging Face",
+      "category": "推理延迟 / 容量规划",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-14",
+      "quickPick": false,
+      "url": "https://huggingface.co/papers/2612.25078",
+      "summary": "论文研究LLM服务延迟估计在GPU、模型或部署配置偏离训练数据时的误差变化，用公开规格计算roofline下界并结合学习修正预测TPOT，并评估在目标GPU上补一次实测能带来多少提升，对推理硬件选型与容量规划有直接价值。",
+      "englishSummary": "The paper studies how LLM serving latency estimates degrade when GPU, model or deployment configuration differs from training data. It combines roofline bounds from public specs with learned corrections to predict TPOT, and quantifies how much one measured run on the target GPU helps.",
+      "problemSolved": "新GPU/新模型上线前缺少实测延迟，采购与容量规划容易拍脑袋。",
+      "anxietyFilter": "核心信号是“延迟估算可工程化”，不是要你精通所有GPU规格；抓住roofline的“算力墙/带宽墙”二分法就够。",
+      "actionMicroTask": "用10分钟打开论文摘要，写下TPOT的定义，并用一句话判断你的场景是memory-bound还是compute-bound。",
+      "beginnerAnalogy": "像买房前用“通勤距离×交通工具速度”估时间：先算物理下界，再用实测校正。",
+      "beginnerSteps": [
+        "读摘要找TPOT全称。",
+        "画一条roofline示意线。",
+        "标出batch增大时拐点向哪边移动。"
+      ],
+      "industryImpact": "推理容量规划会成为AI基础设施的日常工程；自动化学生可用建模、压测和反馈校正做“算力数字孪生”。"
+    },
+    {
+      "id": "n9",
+      "title": "PokeBot：用手机和一次“戳”生成带物理参数的即用型数字孪生",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "real2sim / 物理数字孪生",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-15",
-      "quickPick": false,
-      "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
-      "summary": "12月15日，AI News/The Batch报道OpenAI的Skydive把实时Computer Use提速10–26倍，并讨论当人与模型可同时使用同一台Mac时交互方式的变化。更快的屏幕理解与操作闭环意味着桌面Agent更接近可用，但权限隔离、操作审计与错误回滚会成为落地关键。",
-      "englishSummary": "OpenAI’s Skydive is reported to make realtime computer use 10–26x faster, raising the question of humans and models sharing the same Mac simultaneously. Faster screen understanding and action loops move desktop agents closer to practical use. Permission isolation, audit and rollback become the deployment bottlenecks.",
-      "problemSolved": "解决Computer Use延迟高、难以实时协作和自动操作的问题。",
-      "anxietyFilter": "核心是桌面Agent操作闭环变快，不是“电脑自己会干活”；懂权限隔离与回滚比追速度更重要。",
-      "actionMicroTask": "用12分钟列出你电脑上最不该让Agent自动碰的三个目录/应用，并写一条回滚规则。",
-      "beginnerAnalogy": "像给实习生开远程桌面：手速再快，也要先划清哪些文件夹不能碰。",
-      "beginnerSteps": [
-        "区分屏幕理解与鼠标键盘执行",
-        "列出高风险操作清单",
-        "写一条失败后如何恢复到快照的规则"
-      ],
-      "industryImpact": "桌面Agent加速将冲击RPA与软件测试；自动化人才可切入操作审计、权限沙箱和可回滚工作流。"
-    },
-    {
-      "id": "n9",
-      "title": "PDE算子语言模型：用文字描述直接求解30类方程",
-      "source": "Hugging Face",
-      "category": "科学世界模型",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-13",
       "quickPick": true,
-      "url": "https://huggingface.co/papers/2612.22806",
-      "summary": "Hugging Face论文提出算子语言模型OLM，作为PDE的世界模型：可从文字描述、稀疏测量和示例解直接获得30类偏微分方程的解，目标接近数值求解器精度。它把物理规律当作可调用认知资产，为数字孪生、CAE与控制平面提供自然语言到仿真结果的接口，但外推与稳定性仍需验证。",
-      "englishSummary": "The Operator Language Model (OLM) is a PDE world model that solves 30 equation families from written descriptions, sparse measurements and example solutions. It aims at numerical-solver-level precision while exposing a natural-language interface to simulation. Extrapolation and stability remain validation targets.",
-      "problemSolved": "解决每个PDE问题都要专家或LLM写专门代码、成本高且易错的问题。",
-      "anxietyFilter": "核心是PDE求解接口被语言模型封装，不是取代数值方法；懂“先验证稳定性和误差”就够。",
-      "actionMicroTask": "用15分钟跑一个1D热方程有限差分，并记录改变步长后解是否稳定。",
-      "beginnerAnalogy": "像给仿真软件配了一个懂物理口音的翻译，但翻译错了要拿守恒量验收。",
+      "url": "https://arxiv.org/abs/2612.25144v1",
+      "summary": "arXiv论文PokeBot提出低成本real2sim框架：人用带力读数的工具“戳”物体，配合单手机拍摄，即可重建含摩擦、质量分布等交互物理属性的仿真资产，用于real2sim2real操作任务，弥补外观重建无法确定动力学的缺口。",
+      "englishSummary": "PokeBot is a low-cost real2sim framework that turns human-driven pokes with force readings and single-phone captures into simulator assets rich in interaction physics such as friction and mass distribution. It targets real2sim2real manipulation, where visual reconstruction alone cannot determine dynamics.",
+      "problemSolved": "视觉重建只给形状和外观，不给摩擦/质量等交互物理，仿真到现实迁移容易失败。",
+      "anxietyFilter": "核心信号是“数字孪生开始补物理参数”，不是要你买昂贵设备；懂“外观≠动力学，交互测量补参数”就够。",
+      "actionMicroTask": "用12分钟找一个小物块，记录一次水平推力的力读数、质量和加速度，用F−ma估算摩擦系数并写进一张资产卡。",
+      "beginnerAnalogy": "给仿真世界里的物体不仅拍照，还“捏一捏、推一推”，把胖瘦和脾气一起录进去。",
       "beginnerSteps": [
-        "写一个最小PDE与边界条件",
-        "用有限差分得到基准解",
-        "比较改变参数后的误差与稳定性"
+        "读论文摘要确认输入是力读数+手机视频。",
+        "用身边物块做一次推物实验。",
+        "记录mass/friction/restitution三项参数。"
       ],
-      "industryImpact": "工业数字孪生可能从手工建模转向“语言+算子”混合流程；域IV需要既懂物理又懂验证的工程师。"
+      "industryImpact": "物理AI与工业数字孪生的瓶颈正从几何建模转向物理参数标定；自动化学生可用传感器、系统辨识与实验设计切入real2sim。"
     },
     {
       "id": "n10",
-      "title": "商汤SenseNova 6.9 Flash用代码重建卢浮宫",
-      "source": "机器之心/量子位",
-      "category": "代码生成3D/数字孪生",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 3,
+      "title": "RoboRSIBench：给具身智能体的递归自我改进做防过拟合评测",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "具身Agent / 评测基准",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-15",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517454.html",
-      "summary": "12月15日，量子位报道商汤SenseNova 6.9 Flash用代码重建整个卢浮宫，且模型为Flash轻量版本。该演示把建筑/场景生成为可执行代码与3D结构，指向“代码即数字孪生”的路径：比纯视频生成更可编辑、可查询，但精细几何与物理属性仍需工程校验。",
-      "englishSummary": "SenseNova 6.9 Flash demonstrated rebuilding the Louvre through code, using a lightweight Flash model. The output points to code-as-digital-twin: editable 3D structure rather than passive video. Fine geometry and physical attributes still require engineering validation.",
-      "problemSolved": "解决3D场景/数字孪生手工建模慢、纯生成视频不可编辑的问题。",
-      "anxietyFilter": "核心是代码化3D资产可编辑，不是模型一键替代建模师；懂“生成结构≠工程精度”就够。",
-      "actionMicroTask": "用12分钟列出一个你熟悉的工业场景中，哪些属性必须由传感器/CAE保证，不能只靠生成。",
-      "beginnerAnalogy": "像让AI先搭乐高骨架，承重和管线还得工程师复核。",
+      "url": "https://arxiv.org/abs/2612.25122v1",
+      "summary": "arXiv论文RoboRSIBench针对具身智能体的递归自我改进（RSI）提出基准与评估框架，区分“重复任务成功率上升”与“可迁移能力增长”，防止把单任务轨迹记忆误判为泛化能力，覆盖代码、技能与记忆等自我改进路径。",
+      "englishSummary": "RoboRSIBench introduces a benchmark and evaluation framework for recursive self-improvement in embodied agents. It separates transferable capability growth from single-task trajectory memorization across code, skill and memory refinement.",
+      "problemSolved": "具身Agent在同一任务上越练越熟，但可能只是记住轨迹，缺少迁移性评估。",
+      "anxietyFilter": "核心信号是“具身自我改进需要防过拟合评测”，不是又一个新的排行榜焦虑；你只需记住“换任务还能成”才算真进步。",
+      "actionMicroTask": "用10分钟读摘要，写下一个你关心的机器人任务，并补一条“换物体/换位置”的迁移测试条件。",
+      "beginnerAnalogy": "像练投篮：定点连中不等于比赛能进，必须换距离、换防守再测。",
       "beginnerSteps": [
-        "区分视频生成与代码化3D",
-        "列出可编辑数字孪生需要的元数据",
-        "标出必须人工校验的几何/物理项"
+        "打开论文页读评估维度。",
+        "列出“原任务/迁移任务”两列。",
+        "写一条可量化的成功标准，如换物体后成功率不低于60%。"
       ],
-      "industryImpact": "数字孪生建模成本可能下降，但工业落地更看重可验证数据链；域IV将与MBSE和CAE工具链结合。"
+      "industryImpact": "具身智能的评测将从单任务成功率转向迁移与持续学习；自动化学生可用实验设计、状态辨识和闭环评测建立优势。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 超节点与低精度推理栈",
-      "horizon": "6–18 个月",
-      "heatScore": 88,
-      "relatedNews": [
-        "国产超节点单柜192卡全互连",
-        "低精度异步RL端到端后训练"
-      ],
-      "coreLogic": "训练/推理集群从单卡算力转向整柜互连+低精度端到端，内存墙由互连、量化和异步流水共同缓解；谁能把通信/精度/调度做成默认栈，谁掌握单位Token成本。",
-      "beneficiaries": "高速互连、HBM/CXL、液冷整柜、低精度训练框架、推理调度",
-      "beginnerOpportunity": "用Python测算不同互连/精度下的吞吐与成本，先掌握roofline和KV Cache占用估算。"
-    },
-    {
-      "title": "02. 物理AI数据飞轮与世界模型",
+      "title": "01. 推理栈与权重级效率",
       "horizon": "3–12 个月",
-      "heatScore": 94,
+      "heatScore": 92,
       "relatedNews": [
-        "群核机器狗+3D高斯数据流水线",
-        "阿里HappyOyster 1.5实时世界模型",
-        "Lento 1.0真机闭环"
+        "RadarAI AI推理基础设施周报",
+        "Theta权重基础模型",
+        "LLM服务延迟估算"
       ],
-      "coreLogic": "真实数据昂贵，3D高斯/仿真+可交互世界模型正成为机器人训练教材工厂；VLA与端到端闭环的瓶颈转向数据覆盖、实时性和安全约束。",
-      "beneficiaries": "3D高斯、仿真引擎、机器人数据采集、端侧推理芯片、VLA",
-      "beginnerOpportunity": "在仿真里做一个抓取/导航小任务，记录成功率、延迟和失败模式，比追论文名词更快形成工程直觉。"
+      "coreLogic": "模型能力趋同后，推理成本由显存带宽、批处理与调度决定；权重压缩、roofline估算和多后端服务框架成为刚需，开源推理栈持续工程化。",
+      "beneficiaries": "HBM/内存与存储、推理框架、量化工具、云服务、边缘推理设备",
+      "beginnerOpportunity": "做一个“给定GPU与模型，估算TPOT与并发上限”的容量规划小工具，用实测校正模型。"
     },
     {
-      "title": "03. Agent Harness与评测",
+      "title": "02. Agent Harness与ADE编排层",
       "horizon": "3–12 个月",
-      "heatScore": 91,
+      "heatScore": 90,
       "relatedNews": [
-        "ECC Agent Harness性能优化系统",
-        "AtomHarness原子级编排",
-        "Skydive实时Computer Use提速"
+        "ECC编程Agent Harness",
+        "ADE生态摘要",
+        "Google Titanium安全模型"
       ],
-      "coreLogic": "Agent能力被封装进Harness：技能、记忆、安全、评测和工具调用决定实际产出；关键趋势是减少每步LLM调用、用确定性原语下沉，并把评测/安全前置。",
-      "beneficiaries": "Agent编排框架、评测基准、Computer Use、终端安全、可观测性",
-      "beginnerOpportunity": "选一个重复工作流，统计LLM调用次数与token成本，尝试每N步调用一次LLM+确定性脚本。"
+      "coreLogic": "Agent从单提示词走向技能、记忆、权限、安全与评测的工程化Harness；安全审计与可复现工作流是进入企业场景的前提，ADE成为独立工具层。",
+      "beneficiaries": "编程Agent、企业编排平台、安全审计、CI/CD与可观测性工具",
+      "beginnerOpportunity": "给一个开源代码库搭最小Harness：技能目录+记忆文件+权限清单+验收脚本。"
     },
     {
-      "title": "04. 认知数字孪生",
+      "title": "03. 物理参数孪生与具身迁移评测",
       "horizon": "6–18 个月",
-      "heatScore": 84,
+      "heatScore": 86,
       "relatedNews": [
-        "PDE算子语言模型",
-        "代码重建卢浮宫"
+        "PokeBot物理数字孪生",
+        "RoboRSIBench具身自我改进评测",
+        "华为云多场景交互AI硬件"
       ],
-      "coreLogic": "世界模型从视频生成转向可计算的物理/几何资产：PDE算子模型和代码化3D场景把仿真、规划与控制平面连接，数字孪生开始具备可查询、可验证的认知层。",
-      "beneficiaries": "科学计算、CAE/工业软件、3D场景生成、MBSE、控制平面",
-      "beginnerOpportunity": "用10行有限差分跑1D热方程，再与论文的算子预测对比误差，理解“世界模型”的可验证边界。"
+      "coreLogic": "real2sim2real从外观重建转向摩擦、质量分布等力学参数标定；具身评测从单任务成功率转向迁移能力，端侧交互硬件提供真实数据入口。",
+      "beneficiaries": "传感器、仿真软件、机器人本体、工业数字孪生与实验设备",
+      "beginnerOpportunity": "用手机+力传感器做小物体参数标定，在仿真中复现推物结果并对比误差。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "domainId": "domain-3",
-      "toolName": "微实验 01 · Agent Harness 每步调用成本削减测算器",
-      "tag": "域III · 8分钟跑出直觉",
-      "problem": "Agent每步都问LLM导致延迟和token成本爆炸，如何判断哪些步骤可下沉为确定性原语？",
-      "analogy": "像流水线只让质检员看关键工位，其余工位用固定机械臂。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
-      "copyText": "def sim(steps=20, every=4, llm_lat=2.0, prim_lat=0.05, llm_cost=0.002, prim_cost=0.00001):\n    calls = sum(1 for i in range(steps) if i % every == 0)\n    prim = steps - calls\n    latency = calls*llm_lat + prim*prim_lat\n    cost = calls*llm_cost + prim*prim_cost\n    return calls, latency, cost\n\nbase = sim(every=1)\nopt = sim(every=4)\nprint(\"baseline:\", base)\nprint(\"optimized:\", opt)\nprint(\"latency_speedup:\", round(base[1]/opt[1], 2), \"x\")\nprint(\"cost_saving:\", round((1-opt[2]/base[2])*100, 1), \"%\")\n# 改 every=1/2/4/8 观察拐点",
+      "domainId": "domain-1",
+      "toolName": "微实验 01 · 用Roofline估算LLM单token延迟下界",
+      "tag": "域I · 8分钟跑出直觉",
+      "problem": "选GPU或部署模型时，不知道TPOT瓶颈在算力还是显存带宽，容易拍脑袋采购。",
+      "analogy": "先算“必须搬多少砖、路有多宽”的物理下界，再用实测校正，而不是凭感觉猜。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "# roofline_tpot.py：估算 decode 单 token 的显存带宽下界\nhbm_bw = 3.35e12          # B/s，示例值，可按目标GPU修改\nparams = 7e9              # 模型参数量\nbytes_per_param = 2       # FP16\nmodel_bytes = params * bytes_per_param\nt_token = model_bytes / hbm_bw\nprint(f\"权重读取量: {model_bytes/1e9:.1f} GB\")\nprint(f\"memory-bound TPOT 下界: {t_token*1000:.2f} ms\")\nbatch = 32\nthroughput = batch / t_token\nprint(f\"batch={batch} 时每token吞吐上限: {throughput:.0f} tok/s\")\n# 尝试把 hbm_bw 减半，观察 TPOT 如何变化",
       "quiz": {
-        "question": "【15秒盲点快测】只把LLM调用间隔从每步拉到每4步，但保留其余原语，主要节省来自哪里？",
+        "question": "【15秒盲点快测】decode阶段batch=1时，TPOT通常更受什么限制？",
         "options": [
-          "A. LLM调用延迟与token成本",
-          "B. 机械臂绝对定位精度",
-          "C. 传感器采样带宽"
+          "A. 显存带宽（memory-bound）",
+          "B. 张量核心算力（compute-bound）",
+          "C. 网络延迟"
         ],
         "answerIndex": 0,
-        "explanation": "脚本中成本与延迟由LLM调用次数主导，减少调用直接削减token与推理等待。"
+        "explanation": "自回归decode每生成一个token都要读取一遍权重，单请求时计算强度低，通常先撞显存带宽墙。"
       },
       "steps": [
-        "运行脚本记录latency_speedup与cost_saving",
-        "把every改为1/2/4/8，观察加速与成本拐点",
-        "用你真实任务的每步延迟替换参数，检查结论是否仍成立"
+        "运行脚本，记录7B FP16模型的TPOT下界。",
+        "把hbm_bw减半，观察TPOT与吞吐如何变化。",
+        "把params改为14e9，验证TPOT是否近似翻倍。"
       ],
-      "link": "https://arxiv.org/abs/2612.22959v1"
+      "link": "https://huggingface.co/papers/2612.25078"
     },
     {
       "id": "w2",
       "domainId": "domain-4",
-      "toolName": "微实验 02 · 1D热方程算子世界模型最小仿真",
+      "toolName": "微实验 02 · 一次推物反推摩擦系数，生成real2sim参数卡",
       "tag": "域IV · 10分钟跑出直觉",
-      "problem": "PDE世界模型声称接近数值求解器，工程上如何建立最小可信基准？",
-      "analogy": "像用一张热扩散模板反复推演，先看守恒和稳定边界。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
-      "copyText": "import numpy as np\ndef step(u, alpha=0.1, dx=0.1, dt=0.001):\n    r = alpha*dt/dx**2\n    return u + r*(np.roll(u,-1) - 2*u + np.roll(u,1))\nn = 50\nu = np.zeros(n); u[n//2] = 100.0\nfor t in range(200):\n    u = step(u)\nprint(\"max_temp:\", round(float(u.max()), 3))\nprint(\"center_temp:\", round(float(u[n//2]), 3))\nprint(\"neighbor_sum:\", round(float(u[n//2-1]+u[n//2+1]), 3))\nprint(\"stable:\", 0.1*0.001/0.1**2 <= 0.5)\n# 改 alpha/dt 观察稳定条件 r<=0.5",
+      "problem": "视觉重建只给形状外观，不给摩擦与质量分布，仿真到现实迁移容易失败。",
+      "analogy": "给物体拍照之外，再推它一下，把“脾气”也录进仿真资产。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "# poke_physics.py：一次水平推物反推摩擦系数\nF_push = 12.0      # N，力传感器/手机读数\nm = 2.0            # kg\na = 1.2            # m/s^2，由视频位移拟合\ng = 9.81\nF_friction = F_push - m * a\nmu = F_friction / (m * g)\nprint(f\"摩擦力={F_friction:.2f} N\")\nprint(f\"摩擦系数 μ={mu:.3f}\")\nasset = {\"mass\": m, \"friction\": round(mu, 3), \"restitution\": 0.1}\nprint(\"sim_asset =\", asset)\n# 改 m 或 a，观察 μ 的敏感性",
       "quiz": {
-        "question": "【15秒盲点快测】一维热方程显式有限差分的稳定条件，主要看哪个无量纲数？",
+        "question": "【15秒盲点快测】为什么仅靠外观重建无法唯一确定摩擦与质量分布？",
         "options": [
-          "A. r = αΔt/Δx² 不超过约0.5",
-          "B. Δt越大越稳定",
-          "C. 只看初始温度峰值"
+          "A. 因为颜色信息不足",
+          "B. 因为外观几何不包含动力学参数",
+          "C. 因为手机像素太低"
         ],
-        "answerIndex": 0,
-        "explanation": "显式格式要求扩散数r足够小，超过阈值会数值震荡甚至发散。"
+        "answerIndex": 1,
+        "explanation": "形状和纹理不约束摩擦、质量分布等动力学量，必须通过交互测量或系统辨识补参数。"
       },
       "steps": [
-        "运行脚本记录max_temp与stable",
-        "把dt放大10倍重跑，观察stable何时变False",
-        "把结果与OLM论文的30类方程目标对照，写下外推风险"
+        "用身边物块测一次推力、质量和加速度并填入脚本。",
+        "运行脚本得到摩擦系数与sim_asset。",
+        "把质量加倍，检查μ是否对质量不敏感、对加速度敏感。"
       ],
-      "link": "https://huggingface.co/papers/2612.22806"
+      "link": "https://arxiv.org/abs/2612.25144v1"
+    },
+    {
+      "id": "w3",
+      "domainId": "domain-3",
+      "toolName": "微实验 03 · 从Agent轨迹离线提炼技能卡",
+      "tag": "域III · 8分钟跑出直觉",
+      "problem": "Agent在环境中反复试错成本高，且很多生产环境不可重放，技能难以沉淀。",
+      "analogy": "不重新演练，直接翻历史工单找出最常卡住的工序，写成标准作业卡。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "# skill_refine.py：离线汇总 Agent 轨迹并生成技能卡骨架\nimport json\nfrom collections import Counter\ntraces = [\n {\"task\":\"parse_pdf\",\"steps\":[\"ocr\",\"extract\",\"validate\"],\"ok\":False,\"fail_step\":\"validate\"},\n {\"task\":\"parse_pdf\",\"steps\":[\"ocr\",\"extract\",\"validate\"],\"ok\":True},\n {\"task\":\"query_db\",\"steps\":[\"connect\",\"sql\",\"format\"],\"ok\":False,\"fail_step\":\"sql\"},\n]\nfails = Counter(t.get(\"fail_step\") for t in traces if not t.get(\"ok\"))\nprint(\"失败热点:\", fails.most_common())\nskill_card = {\"name\":\"parse_pdf\",\"checklist\":[\"字段完整性校验\",\"空值回退\"],\"evidence\":dict(fails)}\nprint(json.dumps(skill_card, ensure_ascii=False, indent=2))",
+      "quiz": {
+        "question": "【15秒盲点快测】离线技能提炼相比在线rollout的最大优势是什么？",
+        "options": [
+          "A. 不需要可重放环境，直接利用历史轨迹",
+          "B. 一定能提升模型参数",
+          "C. 可以替代所有评测"
+        ],
+        "answerIndex": 0,
+        "explanation": "离线方法从已部署轨迹与结果中总结技能，不依赖环境可重放，也不等于修改模型参数。"
+      },
+      "steps": [
+        "运行脚本，观察失败热点计数。",
+        "把第三条轨迹的fail_step改为validate，再运行对比。",
+        "把skill_card另存为JSON，作为Harness的技能资产模板。"
+      ],
+      "link": "https://github.com/affaan-m/ECC"
     }
   ]
 }
