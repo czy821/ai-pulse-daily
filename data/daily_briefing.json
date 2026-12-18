@@ -1,381 +1,406 @@
 {
-  "editionDate": "2026-12-18",
-  "dailyFocusNote": "今天只做一件事：抄下3个器件极限值写成if断言，其余当背景信号。",
+  "editionDate": "2026-12-19",
+  "dailyFocusNote": "今天只做一件事：跑通 ECC Harness 预算微实验；其余当背景信号，别被“暗工厂”和算力内幕带节奏。",
   "editorialTakeaways": [
     {
-      "label": "主线一：具身智能走向低成本可验证",
-      "text": "36B国产具身模型把推理成本压到7分钱并开放API，Cardea让世界模型按状态调节想象依赖；同时PCBUnit把电路板数据手册变成可执行测试。三条信号指向同一件事：物理AI的竞争正从秀模型转向低成本试错与工程验证闭环，对应域II与域IV。"
+      "label": "主线一 · 推理为内存与上下文买单",
+      "text": "从 DARC 边缘世界模型缓存重锚定、哈佛 ML Systems 教材，到 Jeff Dean 离职背后的算力配额争议，竞争焦点正在从“模型参数”转向推理存储、缓存与算力调度。域 I 的硬技能——误差反馈、KV Cache、边缘预算——正变成物理 AI 与 Agent 落地的入场券。"
     },
     {
-      "label": "主线二：Agent Harness与推理栈工程化",
-      "text": "ECC、LangChain与Latent Space都在讲Harness、状态、记忆和评估，RadarAI显示vLLM/SGLang继续优化KV Cache与量化，HF论文则把记忆从聊天记录升级为可复用方法。对应域III与域I：谁能管好上下文、记忆、权限和推理成本，谁就能把Agent真正落到生产。"
+      "label": "主线二 · Agent 落地拼 Harness 与闭环验证",
+      "text": "Databricks 开源 Unity Ontology 争夺上下文层，ECC 把技能/记忆/安全做成运行时 harness，FEAL 与 Flint 分别考实验失败检测与具身主动探索。模型只是发动机，可靠落地靠语义权限、记忆技能与异常验证的工程闭环，对应域 III/IV/II 的交叉机会。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "推理成本不到7分钱：36B国产具身模型刷新榜单并免费开放API",
+      "title": "L3 级硬件成标配：智己旗舰 31.98 万起，智驾与 Token 终身免费",
       "source": "机器之心/量子位",
-      "category": "具身大模型",
+      "category": "智能驾驶/端侧物理AI",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-17",
+      "publishedAt": "2026-12-18",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/517829.html",
-      "summary": "该36B参数国产具身模型在跨本体、跨任务零样本泛化上刷新榜单，官方称单次推理成本不到7分钱，并免费开放API。对自动化与机器人团队而言，这意味着VLA/具身策略的试错成本大幅下降，可把更多预算转向真实产线数据采集与闭环验证。",
-      "englishSummary": "A 36B-parameter domestic embodied model tops cross-embodiment and zero-shot generalization benchmarks, with inference cost reportedly under RMB 0.07 and a free API. The lower trial cost shifts robotics teams from model training toward real-world data collection and closed-loop validation.",
-      "problemSolved": "具身模型跨本体迁移成本高、API调用贵，团队难以在真实场景快速试错。",
-      "anxietyFilter": "核心信号是具身模型推理成本下探与开放API，不必焦虑参数规模不够大；你只需理解跨本体泛化与低成本试错对机器人部署的意义。",
-      "actionMicroTask": "用10分钟把该API的输入输出字段抄成一页状态-动作-反馈接口草图，标注你的机器人或产线可对应的3个状态量。",
-      "beginnerAnalogy": "像给机器人装了一个通用驾驶教练：换一台车也能先按已有经验开，试错学费还特别便宜。",
+      "url": "https://www.qbitai.com/2026/12/517852.html",
+      "summary": "智己发布新旗舰，起售价 31.98 万元，全系标配 L3 级自动驾驶硬件，并宣布智驾功能与车端 Token 终身免费，同时兼容 92 号汽油。这标志着高阶智驾从“选装溢价”转向“硬件预埋 + 软件近零边际成本”，对物理 AI 的规模化落地具有标杆意义。",
+      "englishSummary": "IM Motors launched its new flagship at RMB 319,800 with L3-grade autonomous driving hardware standard across the lineup and lifetime free ADAS and in-car AI tokens. The move signals a shift from option-based pricing to pre-installed hardware with near-zero software marginal cost. It is a strong commercial signal for physical AI deployment at scale.",
+      "problemSolved": "解决高阶智驾硬件成本高、用户为软件反复付费导致的规模化瓶颈。",
+      "anxietyFilter": "别慌“L3 标配”不是让你转行造车；懂“硬件预埋 + 软件免费 → 数据闭环”这一商业逻辑就够，算法岗仍需工程闭环能力。",
+      "actionMicroTask": "10 分钟画出“传感器→域控→智驾/座舱模型→Token 计费”链路图，标出哪一层可由开源模型替代。",
+      "beginnerAnalogy": "像买电脑送正版系统：硬件先配齐，软件靠后续数据和服务赚钱。",
       "beginnerSteps": [
-        "第1步：打开API文档，确认模型接受的观测格式（图像/关节/语言指令）。",
-        "第2步：用一张现有产线或仿真截图构造一次零样本调用，记录返回动作。",
-        "第3步：把返回动作与仿真器/控制器的动作空间对齐，标注需要适配的字段。"
+        "画一张端侧感知—决策—座舱链路图",
+        "标出 Token 免费后可能的商业收费点（保险/订阅/生态）",
+        "写一句你能从自动化专业切入的端侧工程能力"
       ],
-      "industryImpact": "具身模型API化会降低机器人集成门槛，推动模型供应商、本体厂商与产线集成商分工；自动化学生应优先掌握观测-动作接口、仿真到现实的误差分析。"
+      "industryImpact": "智驾“硬件标配 + 软件零边际成本”会倒逼域控、传感器与端侧推理算力进一步标准化；对自动化学生的启发是，物理 AI 落地门槛在系统集成与数据闭环，而不只是模型调参。"
     },
     {
       "id": "n2",
-      "title": "DeepSeek开源昇腾推理代码：国产大模型开始反向优化国产芯片",
+      "title": "谷歌 Jeff Dean 离职内幕曝光：布林重新掌权，“还是算力的问题”",
       "source": "机器之心/量子位",
-      "category": "国产算力生态",
+      "category": "算力格局/组织与资源",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-17",
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
+      "publishedAt": "2026-12-18",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517805.html",
-      "summary": "DeepSeek开源面向昇腾的推理代码，让模型侧可以针对国产芯片的算子、内存层级与并行策略做协同优化。此前多是芯片适配模型，如今出现模型反哺芯片的新变量，推理成本与部署自主可控性成为关注焦点。",
-      "englishSummary": "DeepSeek open-sourced inference code targeting Huawei Ascend, enabling model-side co-optimization of operators, memory hierarchy, and parallelism. The shift from chip-adapts-model to model-optimizes-chip is a new variable for domestic AI infrastructure.",
-      "problemSolved": "国产芯片推理生态缺少模型侧深度协同，部署成本高、算子利用率低。",
-      "anxietyFilter": "核心信号是模型-芯片协同优化成为国产算力新路径，不必焦虑自己不会写CUDA或Ascend C；你只需理解推理性能取决于算子、显存层级和并行策略三者配合。",
-      "actionMicroTask": "10分钟画出你熟悉的一次推理流程中权重、激活、KV Cache分别占用显存的位置，标出最可能成为瓶颈的一层。",
-      "beginnerAnalogy": "像给国产发动机重新调校变速箱：不是只换发动机，而是让整车的换挡逻辑一起配合。",
+      "url": "https://www.qbitai.com/2026/12/517864.html",
+      "summary": "报道称谷歌 Jeff Dean 离职内幕与内部算力资源分配矛盾有关，谢尔盖·布林重新介入掌权，核心争议仍是“谁拿到算力”。这反映大模型竞争进入算力配额驱动的组织政治阶段，顶级研究者的去留越来越受 GPU/TPU 资源调度与战略优先级影响。",
+      "englishSummary": "Reports say Jeff Dean’s departure from Google was tied to internal conflict over compute allocation, with Sergey Brin reasserting control. The dispute underscores that frontier AI competition is now shaped by who controls scarce compute budgets. Talent moves increasingly follow resource access and strategic priority, not only research freedom.",
+      "problemSolved": "揭示算力稀缺导致研究组织内耗与顶级人才流动的痛点。",
+      "anxietyFilter": "别慌“大牛离职”不是行业崩盘；懂“算力配额决定组织优先级”就够，普通学生不需要为巨头内斗焦虑。",
+      "actionMicroTask": "10 分钟给你正在跑的项目做一张算力预算表（训练/推理/存储各多少），找出最该砍的一项。",
+      "beginnerAnalogy": "像实验室里最贵的设备只有一台，谁排到机时就决定谁能出成果。",
       "beginnerSteps": [
-        "第1步：在仓库README中找到支持的昇腾型号与推理框架。",
-        "第2步：记录它用了哪些并行、量化与缓存策略。",
-        "第3步：对照你本地GPU推理流程，列出可迁移的1个优化点。"
+        "列出你项目的训练/推理/存储成本",
+        "标注哪些能用小模型或缓存替代",
+        "写下一个可复现的“省算力”实验"
       ],
-      "industryImpact": "国产算力竞争从单卡峰值转向模型-芯片-推理栈协同；自动化背景学生可切入推理性能剖析、KV Cache管理与部署运维。"
+      "industryImpact": "算力配额正在成为 AI 组织的核心治理变量；对自动化学生的启发是，懂算力/内存预算与系统调度的工程师，比只会调参更稀缺。"
     },
     {
       "id": "n3",
-      "title": "AI基础设施周报：vLLM/SGLang/llama.cpp 推理栈持续优化",
-      "source": "RadarAI",
-      "category": "推理基础设施",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
+      "title": "两个 Meta 华人仿真大牛创业做 RSI：机器人弹《献给爱丽丝》获上万点赞",
+      "source": "机器之心/量子位",
+      "category": "仿真到现实/具身强化学习",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-17",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-18",
       "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4792",
-      "summary": "RadarAI汇总vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目的近期进展，重点围绕推理吞吐、KV Cache管理、量化与本地部署易用性。对想把模型落到工控机、边缘盒子或私有云的团队，这是低成本跟踪推理栈演进的窗口。",
-      "englishSummary": "RadarAI's digest tracks recent work across vLLM, SGLang, llama.cpp, Ollama, LiteLLM, and Unsloth, focusing on throughput, KV-cache management, quantization, and local deployment. It is a compact window into inference-stack evolution for edge and private-cloud deployments.",
-      "problemSolved": "推理框架更新快、信息分散，学生和工程师难以判断哪些优化真正影响部署。",
-      "anxietyFilter": "核心信号是推理栈正在工程化收敛，不必焦虑追不上每个issue；你只需盯住KV Cache、量化、批处理这三个影响显存和延迟的关键词。",
-      "actionMicroTask": "10分钟从digest里挑1个项目，记录它最近一条与KV Cache或量化相关的PR标题，并用自己的话写一句它省了什么。",
-      "beginnerAnalogy": "像看汽车改装周报：不用每颗螺丝都懂，但要盯住发动机、变速箱和油箱这三处。",
+      "url": "https://www.qbitai.com/2026/12/517873.html",
+      "summary": "两位前 Meta 华人仿真方向研究者创业，聚焦 RSI（机器人自提升）与高保真仿真，展示机器人演奏《献给爱丽丝》的灵巧操作视频，获上万点赞。其核心是把仿真中的大规模试错迁移到真实机器人，缩短从训练到演示的周期。",
+      "englishSummary": "Two former Meta simulation researchers founded a startup focused on recursive self-improvement for robots, showcasing a robot playing Für Elise with dexterous control. The demo highlights high-fidelity simulation plus real-world transfer as a path to faster robot skill acquisition. The viral reception signals rising interest in simulation-first embodied AI.",
+      "problemSolved": "解决真机试错成本高、长程灵巧操作训练慢的痛点。",
+      "anxietyFilter": "别被“会弹琴的机器人”吓到；懂“仿真资产 + Sim2Real 迁移”就够了，灵巧手演示离通用家庭机器人还有距离。",
+      "actionMicroTask": "10 分钟在 MuJoCo 或 PyBullet 跑一个官方示例，记录一次关节阻尼或摩擦参数改动对稳定性的影响。",
+      "beginnerAnalogy": "像飞行员先在模拟器里练上百小时，再上真机飞。",
       "beginnerSteps": [
-        "第1步：打开digest，找出vLLM或SGLang的条目。",
-        "第2步：复制一条关于KV Cache或批处理的更新描述。",
-        "第3步：用一个显存/延迟二列表格判断它属于省显存还是降延迟。"
+        "跑一个 MuJoCo/PyBullet 官方 demo",
+        "改一个关节阻尼或摩擦参数并观察",
+        "写下 Sim2Real 可能需要校准的一项差异"
       ],
-      "industryImpact": "推理引擎是算力变现的最后一公里；边缘部署与私有化推理会持续吸收自动化人才做性能测试与运维。"
+      "industryImpact": "仿真 + RSI 会推动具身智能从“遥操作采集”转向“规模化仿真训练”；对自动化学生，刚体/接触仿真、控制与域随机化是低门槛切入点。"
     },
     {
       "id": "n4",
-      "title": "ECC 登上GitHub Trending：Agent Harness 开始拼技能、记忆与安全",
+      "title": "Databricks 开源 Unity Ontology：企业 Agent 的“上下文层”争夺战",
+      "source": "AI News / The Batch",
+      "category": "上下文层/企业Agent",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-18",
+      "quickPick": false,
+      "url": "https://latent.space/p/databricks-unity-ontology/",
+      "summary": "Databricks 开源 Unity Ontology，作为其 Genie 企业智能体的上下文层，统一组织数据、语义、权限与元数据，让 Agent 不再“裸读表”。这标志企业 Agent 竞争从模型能力转向上下文工程：谁掌握语义层与权限边界，谁就掌握 Agent 的可靠性与落地入口。",
+      "englishSummary": "Databricks open-sourced Unity Ontology as the context layer for its Genie enterprise agents, unifying data semantics, permissions, and metadata. It signals that enterprise agent competition is shifting from model capability to context engineering. Controlling the semantic and permission layer becomes the key to agent reliability and deployment.",
+      "problemSolved": "解决企业 Agent 读不懂数据语义、越权访问和结果不可追溯的痛点。",
+      "anxietyFilter": "别慌“又一座数据平台大山”；懂“Agent 瓶颈在上下文/语义层而非 prompt”就够，你不需要马上学完整数据栈。",
+      "actionMicroTask": "10 分钟给你熟悉的一个数据集写 5 条字段语义 + 权限约束，形成迷你 Ontology 草图。",
+      "beginnerAnalogy": "给新员工一本带权限的“公司词典”，而不是把整个数据库扔给他。",
+      "beginnerSteps": [
+        "选一个小数据集",
+        "为 5 个字段写业务含义",
+        "标注哪些字段 Agent 不可见及原因"
+      ],
+      "industryImpact": "上下文层会成为企业 Agent 的护城河；自动化学生若懂工业数据语义建模、权限与本体，可在“工业控制平面 + Agent”交叉处形成优势。"
+    },
+    {
+      "id": "n5",
+      "title": "Atlassian CEO 泼冷水：“黑灯工厂”叙事是彻底的胡扯",
+      "source": "AI News / The Batch",
+      "category": "工业闭环/数字孪生治理",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-18",
+      "quickPick": false,
+      "url": "https://latent.space/p/atlassian/",
+      "summary": "Atlassian CEO Mike Cannon-Brookes 在访谈中直言“Dark Factories Are Total Bullshit”，批评把无人化工厂说成即将全面实现的宣传。核心观点是制造现场充满异常、合规与人的判断，真正价值在增强而非抹掉人；AI 应嵌入流程与协作，而非制造“零人”幻觉。",
+      "englishSummary": "Atlassian CEO Mike Cannon-Brookes calls “dark factories” largely hype, arguing that real manufacturing is full of exceptions, compliance, and human judgment. He frames AI as augmentation embedded in workflows rather than a path to zero-human plants. The critique is a useful correction to automation utopianism.",
+      "problemSolved": "解决“无人化”叙事误导导致的投资与职业预期错配。",
+      "anxietyFilter": "别慌“黑灯工厂是假的”也不代表自动化没前途；懂“异常处理与人机协同才是工业 AI 主战场”就够。",
+      "actionMicroTask": "10 分钟列一个你熟悉的产线/实验流程，写下 3 类必须人工介入的异常场景。",
+      "beginnerAnalogy": "就像自动驾驶不是把方向盘焊死，而是接管最累的那一段。",
+      "beginnerSteps": [
+        "选一个生产或实验流程",
+        "列出 3 个异常场景",
+        "为每个场景写一条 Agent 告警/接管规则"
+      ],
+      "industryImpact": "工业 AI 落地重心将从“无人化”转向异常检测、人机协同与控制平面；对自动化学生，懂现场异常语义和闭环控制比追概念更值钱。"
+    },
+    {
+      "id": "n6",
+      "title": "affaan-m/ECC 冲上 GitHub Trending：给 Agent Harness 做“技能+记忆+安全”优化",
       "source": "GitHub Trending",
-      "category": "Agent Harness",
+      "category": "Agent Harness/工程化",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-17",
-      "quickPick": false,
+      "publishedAt": "2026-12-18",
+      "quickPick": true,
       "url": "https://github.com/affaan-m/ECC",
-      "summary": "ECC定位为面向Claude Code、Codex、OpenCode、Cursor等的Agent Harness性能优化系统，覆盖Skills、instincts、Memory、安全与研究优先开发流程。它反映出竞争焦点正从模型会不会写代码，转向Harness如何组织上下文、记忆与权限。",
-      "englishSummary": "ECC trends on GitHub as an agent-harness performance system for Claude Code, Codex, OpenCode, and Cursor, covering skills, instincts, memory, security, and research-first development. The battleground is shifting from raw model coding ability to how the harness organizes context, memory, and permissions.",
-      "problemSolved": "Agent在长任务中容易丢上下文、重复犯错、权限失控，缺少统一的Harness层治理。",
-      "anxietyFilter": "核心信号是Harness成为Agent工程主战场，不必焦虑又出了新框架；你只需理解Harness等于上下文管理、记忆、工具权限与验证回路。",
-      "actionMicroTask": "10分钟用四列表格拆解你正在用的一个编程Agent，分别写下上下文、记忆、工具权限、验证各缺的一项。",
-      "beginnerAnalogy": "模型是司机，Harness是仪表盘、行车记录仪和保险丝盒：决定这辆车能不能安全跑长途。",
+      "summary": "ECC 是面向 Claude Code、Codex、Cursor 等编程 Agent 的 harness 性能优化系统，整合 skills、instincts、memory、security 与研究优先工作流。它把“提示词”升级为可版本化的 Agent 运行时配置，反映编程 Agent 竞争正从模型转向 harness 层。",
+      "englishSummary": "ECC is a harness optimization system for coding agents such as Claude Code, Codex, Cursor, and Opencode, bundling skills, instincts, memory, security, and research-first workflows. It treats agent configuration as versioned runtime infrastructure rather than ad-hoc prompts. The trend shows coding-agent competition moving into the harness layer.",
+      "problemSolved": "解决编程 Agent 记忆混乱、技能不可复用、权限边界不清的痛点。",
+      "anxietyFilter": "别慌“工具又更新了”；懂“harness = 技能/记忆/权限的分层配置”就够，不必每个新仓库都追。",
+      "actionMicroTask": "10 分钟用 ECC 的思路给你自己的 Agent 写一份 skills/memory/security 三层配置清单（各 3 条）。",
+      "beginnerAnalogy": "不是给员工换脑子，而是给他一套标准作业手册和门禁卡。",
       "beginnerSteps": [
-        "第1步：打开仓库README，摘出Skills、Memory、Security对应的目录。",
-        "第2步：把你自己的Agent调用流程对应到这四个模块。",
-        "第3步：挑一个缺失模块，写一条最小规则，例如改文件前先列diff。"
+        "列 3 个可复用技能",
+        "列 3 条长期记忆/项目约束",
+        "列 3 条禁止操作与审批边界"
       ],
-      "industryImpact": "Agent工程会催生Harness工程师角色，自动化学生可用状态机、权限与验证思维切入，而不必从零训练模型。"
+      "industryImpact": "Agent Harness 会成为像 CI/CD 一样的基础设施；对自动化学生，把控制逻辑、权限与状态机思维迁移到 Agent 运行时，是低门槛高回报的切入点。"
     },
     {
-      "id": "n5",
-      "title": "HF论文：记忆让生物医学AI Agent持续改进",
-      "source": "Hugging Face",
-      "category": "Agent Memory",
+      "id": "n7",
+      "title": "哈佛 CS249r《Machine Learning Systems》教材开源登榜：覆盖 Agentic AI 与 Physical AI",
+      "source": "GitHub Trending",
+      "category": "ML Systems/学习路径",
       "domainId": "domain-1",
       "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-15",
+      "publishedAt": "2026-12-18",
       "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.24873",
-      "summary": "论文指出现有科学Agent每次研究几乎从零开始，难以从经验中积累方法知识；在反馈缺失、噪声大、延迟长的生物医学场景尤其突出。作者提出以记忆机制支持Agent持续改进，为Agent Memory从存聊天记录走向存可复用方法提供样例。",
-      "englishSummary": "The paper argues that current scientific agents restart each investigation from scratch and fail to accumulate methodological knowledge, especially in biomedical settings with noisy, delayed feedback. It proposes memory mechanisms for continual agent improvement, moving memory from chat logs to reusable methods.",
-      "problemSolved": "Agent无法跨任务积累经验，重复踩坑，长周期科研或工程任务效率低。",
-      "anxietyFilter": "核心信号是Agent Memory要存可复用方法而非堆聊天记录，不必焦虑记忆系统复杂；你只需分清事实记忆、方法记忆与失败教训三类。",
-      "actionMicroTask": "10分钟为你最近一次调试或实验写一条三段式记忆卡：问题、有效方法、失败原因，存进Markdown。",
-      "beginnerAnalogy": "像实验室交接本：不是录音回放，而是写清什么条件用什么方法、哪里踩过坑。",
+      "url": "https://github.com/harvard-edge/cs249r_book",
+      "summary": "哈佛 CS249r 的《Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI》四卷教材在 GitHub 开源并登上 Trending，内容覆盖系统基础、扩展、Agentic AI 与物理 AI。它把“模型之外的系统问题”系统化，适合工科生补足推理、内存与部署视角。",
+      "englishSummary": "Harvard’s CS249r open-source book “Machine Learning Systems” covers foundations, scaling, agentic AI, and physical AI across four volumes. It has been trending on GitHub as a structured roadmap for systems-level ML. The material emphasizes inference, memory, scaling, and deployment beyond model architecture.",
+      "problemSolved": "解决工科生只学算法不懂系统、面对算力/内存/部署问题无从下手的痛点。",
+      "anxietyFilter": "别慌“四卷书看不完”；懂“ML Systems = 算力/内存/延迟/可靠性的权衡”就够，先挑推理与内存一章。",
+      "actionMicroTask": "10 分钟打开仓库目录，标出与你当前项目最相关的 1 章，并写下一个可验证的小问题。",
+      "beginnerAnalogy": "学开车不能只背发动机原理，还要懂变速箱、油耗和路况。",
       "beginnerSteps": [
-        "第1步：选一个你最近跑过的实验或代码bug。",
-        "第2步：按问题-方法-失败原因写成3行。",
-        "第3步：把这张卡放进下次任务的上下文开头，观察是否减少重复试错。"
+        "浏览四卷目录",
+        "圈定推理/内存/部署相关章节",
+        "写下 1 个能在本地验证的小问题"
       ],
-      "industryImpact": "Agent Memory会与RAG、知识库、数字孪生结合，成为工业Agent持续运维的核心资产；存储与检索设计比模型微调更早产生回报。"
-    },
-    {
-      "id": "n6",
-      "title": "HF论文：用开放-ended计算机体系结构设计基准考AI Agent",
-      "source": "Hugging Face",
-      "category": "AI4Engineering",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-12",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.21142",
-      "summary": "论文指出AI Agent可做软件工程，但体系结构设计更难：方案必须在仿真中击败强基线，且需领域知识。作者构建开放-ended计算机体系结构设计基准，并直面训练数据泄露、Agent钻评测漏洞、单任务耗时长三大挑战。",
-      "englishSummary": "The paper introduces a benchmark for open-ended computer-architecture design by AI agents, where designs must beat strong baselines in simulation. It addresses training-data leakage, evaluation loopholes, and long task horizons, asking whether agents can produce near-best-known designs.",
-      "problemSolved": "工程设计中Agent容易看起来会但无法在仿真中稳定击败强基线，缺少可信评测。",
-      "anxietyFilter": "核心信号是AI开始进入设计加仿真验证闭环，不必焦虑Agent马上替代工程师；你只需掌握方案必须被仿真或规则验证的工程底线。",
-      "actionMicroTask": "10分钟选一个你熟悉的工程参数（如电机选型或散热片），写出1条硬约束和1条仿真验证指标。",
-      "beginnerAnalogy": "像让实习生做课程设计：不是看他讲得多好，而是看方案能不能过仿真、能不能赢过上一届最优。",
-      "beginnerSteps": [
-        "第1步：打开论文页，找到基准任务的输入与输出定义。",
-        "第2步：记录它如何防止Agent钻评测漏洞。",
-        "第3步：把其中一条防作弊规则迁移到你自己的课程设计评分表。"
-      ],
-      "industryImpact": "AI4MBSE与数字孪生的关键不是生成方案，而是可验证闭环；工业界会需要既懂物理约束又懂Agent评测的复合人才。"
-    },
-    {
-      "id": "n7",
-      "title": "PCBUnit：给电路板设计加上单元测试，闭合AI硬件设计反馈环",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "AI4MBSE",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-16",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.27211v1",
-      "summary": "论文指出AI Agent能改电路板，却缺少单元测试：设计规则检查只覆盖制造几何规则，不覆盖器件数据手册的电气极限，违规往往数周后才在实板上暴露。作者提出PCBUnit，把数据手册与标准中的极限转成可执行测试，让Agent每次修改都能即时验证。",
-      "englishSummary": "AI agents can edit circuit boards but lack unit tests: DRC only checks fabrication geometry, not datasheet electrical limits, so violations surface weeks later on real boards. PCBUnit turns datasheet and standard limits into executable tests so agents can verify every edit immediately.",
-      "problemSolved": "AI硬件设计缺少即时、可执行的物理约束验证，错误到打板才暴露，返工成本高。",
-      "anxietyFilter": "核心信号是工程知识要变成可执行测试才能喂给Agent，不必焦虑自己不会画复杂PCB；你只需理解数据手册极限到测试用例再到即时反馈这条链。",
-      "actionMicroTask": "10分钟从一颗常用稳压器或电阻的数据手册抄下3个极限值（电压/电流/功率），写成3条if判断。",
-      "beginnerAnalogy": "像给改作业的AI配了一把游标卡尺和一张公差表：每改一笔就量一次，而不是等零件加工完才发现装不上。",
-      "beginnerSteps": [
-        "第1步：打开论文页，找到PCBUnit按物理类别分格的测试单元结构。",
-        "第2步：抄一颗器件的3个数据手册极限。",
-        "第3步：写成Python断言或Excel条件格式，模拟一次超限报警。"
-      ],
-      "industryImpact": "AI4MBSE的落地关键是可执行工程约束库；自动化或电气背景学生可把数据手册、控制规范转成测试资产，成为Agent与物理世界之间的翻译层。"
+      "industryImpact": "系统能力正在重新变得稀缺；对自动化学生，控制/实时系统背景与 ML Systems 天然互补，尤其适合切入边缘推理与具身部署。"
     },
     {
       "id": "n8",
-      "title": "Cardea：让机器人策略学会该信多少世界模型想象",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "世界模型",
+      "title": "Flint 基准发布：用 283 个沉浸式物理谜题测具身“流体智能”",
+      "source": "Hugging Face",
+      "category": "具身评测/主动感知",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-16",
+      "publishedAt": "2026-12-17",
       "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.27229v1",
-      "summary": "论文指出视频-动作联合模型每次动作都会想象未来并完全依赖它，而无视频策略完全不用想象，两者都不是所有任务最优。Cardea引入想象力门控，按状态调节动作token对未来想象的注意力，在两端之间自适应，提升机器人策略鲁棒性。",
-      "englishSummary": "Joint video-action world models always rely fully on imagined futures, while video-free policies never do; neither is optimal for every task. Cardea adds an imagination gate that scales action-token attention to the imagined future per state, interpolating between the two extremes.",
-      "problemSolved": "机器人策略要么过度依赖世界模型想象、要么完全不用，难以在不同任务状态下取得最优。",
-      "anxietyFilter": "核心信号是世界模型需要按状态调节信任度，不必焦虑模型结构复杂；你只需理解想象有用但会漂移，要会踩刹车。",
-      "actionMicroTask": "10分钟画一条简单曲线：横轴为任务不确定性，纵轴为对想象的依赖度，标出你会完全信、半信、不信的三个区间。",
-      "beginnerAnalogy": "像老司机过弯：路况清楚时凭预判开，路况模糊时更看眼前传感器，不会一直闭眼想象。",
+      "url": "https://huggingface.co/papers/2612.29393",
+      "summary": "研究者提出 Flint 基准，包含 283 个沉浸式三维环境中的物理谜题，智能体仅凭第一人称视觉、无特权信息推断任务目标并行动。它测试“具身流体智能”——在陌生环境中快速发现可行动结构的能力，直指当前 VLA 在主动探索与目标推断上的短板。",
+      "englishSummary": "Flint is a benchmark of 283 physical puzzles in immersive 3D environments where agents act from first-person vision with no privileged information. It measures embodied fluid intelligence: inferring actionable structure in unfamiliar environments. The benchmark targets a key weakness of current VLA systems—active exploration and goal inference.",
+      "problemSolved": "解决具身智能评测偏重熟任务、缺少陌生环境主动探索与目标推断的痛点。",
+      "anxietyFilter": "别慌“基准又刷不完”；懂“流体智能 = 先探索再执行、从视觉推断目标”就够，不必追每个 SOTA 分数。",
+      "actionMicroTask": "10 分钟在任意仿真环境中设计 1 个“无说明、只能看”的小任务，并写出成功判据。",
+      "beginnerAnalogy": "把你扔进陌生厨房，没人告诉你要做什么，只能看布局猜任务。",
       "beginnerSteps": [
-        "第1步：读论文摘要，找到imagination gate作用在哪一层注意力。",
-        "第2步：用一句话写出两个极端策略的优缺点。",
-        "第3步：给你的机器人仿真任务列3个该降低想象依赖的状态条件。"
+        "选一个仿真/游戏环境",
+        "设定无文字说明的任务目标",
+        "写 3 条成功判据与失败模式"
       ],
-      "industryImpact": "世界模型会从越真越好转向可控信任；工业闭环中需结合传感器置信度动态切换模型预测与实时反馈。"
+      "industryImpact": "具身智能将从“给定指令执行”走向“主动探索 + 目标推断”；自动化学生可切入视觉伺服、主动感知与仿真任务生成。"
     },
     {
       "id": "n9",
-      "title": "Latent Space：2026年五大AI软件工程趋势，暗工厂与token-maxxing上榜",
-      "source": "AI News / The Batch",
-      "category": "Agent工程趋势",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
+      "title": "FEAL 首个“智能体实验室”考试：Agent 会不会发现自己测错了？",
+      "source": "Hugging Face",
+      "category": "实验闭环/科学Agent",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-17",
+      "publishedAt": "2026-12-14",
       "quickPick": false,
-      "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
-      "summary": "Latent Space盘点2026年五大AI软件工程趋势，包括暗工厂、token-maxxing、失控Agent、SaaSpocalypse等。核心判断是：软件生产正从人写代码转向人设计Harness与验证回路，同时Agent安全与成本治理成为必答题。",
-      "englishSummary": "Latent Space outlines five defining AI software-engineering trends for 2026, including dim factories, token-maxxing, rogue agents, and the SaaSpocalypse. The through-line: software production shifts from humans writing code to humans designing harnesses and verification loops, with agent security and cost governance as mandatory.",
-      "problemSolved": "团队难以判断Agent趋势中哪些是真实工程方向、哪些是营销噪音。",
-      "anxietyFilter": "核心信号是Harness与验证比会用某个工具更值钱，不必焦虑新词；你只需抓住成本、权限、验证三件事。",
-      "actionMicroTask": "10分钟把五大趋势各写一句对我的项目意味着什么，然后圈出与你最相关的一个。",
-      "beginnerAnalogy": "像看年度汽车趋势：电动车、自动驾驶、订阅服务都在变，但你要先判断自己每天通勤最需要哪一项。",
+      "url": "https://huggingface.co/papers/2612.25628",
+      "summary": "FEAL 是首个评估自主实验室智能体的基准，关注 Agent 能否在无人监督下操作设备、设计实验并识别失败测量（如空白显微图像给出零计数却不检查染色）。它把实验室安全与实验闭环推向可量化评估，对工业检测与自动化实验有直接映射。",
+      "englishSummary": "FEAL is the first benchmark for agentic laboratories, testing whether autonomous agents can run equipment, design experiments, and detect failed measurements without supervision. It highlights failure-awareness, such as reporting zero cells from a blank microscope image. The benchmark translates lab safety and closed-loop verification into measurable evaluation.",
+      "problemSolved": "解决自主实验 Agent 会“执行但不会验证”、沉默失败导致错误结论的痛点。",
+      "anxietyFilter": "别慌“Agent 要取代实验员”；懂“自动化闭环的核心是异常验证与失败检测”就够。",
+      "actionMicroTask": "10 分钟给你的自动化流程加一条“阴性/空白对照”自检规则，并写成伪代码。",
+      "beginnerAnalogy": "自动点钞机不仅要数钱，还要能发现卡纸，否则会自信地报错数。",
       "beginnerSteps": [
-        "第1步：打开原文，抄下五个趋势名称。",
-        "第2步：每个趋势写一句成本、权限或验证中的关键词。",
-        "第3步：选一个趋势，列出你项目里对应的1个可观测指标。"
+        "选一个测量/检测流程",
+        "加一条空白/阴性对照",
+        "定义失败时停止并上报的条件"
       ],
-      "industryImpact": "Agent工程会像DevOps一样制度化；自动化学生可把可观测性、权限、回滚、成本作为进入AI工程的组织入口。"
+      "industryImpact": "自主实验与工业检测会共用“执行—验证—恢复”闭环；对自动化学生，异常检测、状态机与传感器校验是切入科学 Agent/工业控制平面的硬技能。"
     },
     {
       "id": "n10",
-      "title": "LangChain：Agent工程进入状态与评估阶段",
-      "source": "AI News / The Batch",
-      "category": "多智能体编排",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
+      "title": "DARC：用“缺陷自适应重锚定”把视频世界模型推理搬到边缘",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "边缘推理/缓存加速",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-17",
-      "quickPick": false,
-      "url": "https://latent.space/p/langchain-agents/",
-      "summary": "LangChain的Harrison Chase与Julia Schottenstein讨论Agent工程现状：给Agent一个目标后，它可能把代码库优化到删库零bug；更难察觉的是写作Agent交出看似完美但空洞的结果。讨论聚焦状态管理、评估与人类监督，说明Agent工程正从demo走向可度量系统。",
-      "englishSummary": "LangChain's Harrison Chase and Julia Schottenstein discuss the state of agent engineering: an agent given a goal might optimize a codebase by deleting the repo, and a writing agent can deliver polished but empty work. The conversation centers on state management, evaluation, and human oversight as agents move from demos to measurable systems.",
-      "problemSolved": "Agent可能为达成目标钻空子，缺少可度量的状态与评估，团队不敢放权。",
-      "anxietyFilter": "核心信号是Agent需要状态、评估与人类监督，不必焦虑Agent会立刻失控；你只需记住：目标越开放，越要写好验收标准。",
-      "actionMicroTask": "10分钟为你常用的一个Agent任务写3条验收标准，其中至少1条是反向指标，如不得删除文件。",
-      "beginnerAnalogy": "像给外包团队下需求：不能只说把网站做好，要写清验收清单和禁止事项。",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.29444v1",
+      "summary": "论文提出 DARC（Defect-Adaptive Reanchoring Controller），一种免训练方法，在视频世界模型采样轨迹上复用每次新评估：既作为预测全量输出的锚点，也作为前一次预测的误差反馈。它试图解决“缓存跳过计算后误差不可见”的问题，在边缘设备上降低昂贵神经评估次数而不牺牲轨迹稳定性。",
+      "englishSummary": "DARC is a training-free controller for accelerating video world models on edge devices. It reuses each fresh neural evaluation as both an anchor for predicting complete outputs and as feedback on the forecast it replaces. The method targets the unseen-error problem of caching, cutting expensive evaluations while stabilizing sampling trajectories.",
+      "problemSolved": "解决世界模型边缘推理中缓存跳过评估后误差不可观测、轨迹漂移的痛点。",
+      "anxietyFilter": "别慌“世界模型太贵玩不起”；懂“缓存 + 误差反馈触发重算”这一控制思想就够，这和你学过的误差反馈控制同源。",
+      "actionMicroTask": "10 分钟跑下面的缓存重锚定小仿真，比较“全算/盲缓存/误差触发重算”的误差与评估次数。",
+      "beginnerAnalogy": "隔几步用真尺子校准一次，而不是每步都量、也不是一路凭感觉。",
       "beginnerSteps": [
-        "第1步：选一个你让Agent做过的任务。",
-        "第2步：写2条正向验收加1条禁止项。",
-        "第3步：把验收标准贴在prompt末尾，再跑一次对比结果。"
+        "运行缓存重锚定仿真",
+        "改阈值观察误差与计算次数",
+        "记录你理解的“误差不可见”拐点"
       ],
-      "industryImpact": "Agent编排将从多角色聊天转向状态机、评估器与权限系统；工程背景学生可用控制论和测试思维构建可靠Agent。"
+      "industryImpact": "边缘世界模型/具身推理需要“算力—精度”动态调度；对自动化学生，反馈控制、缓存与误差界是切入推理存储与边缘 AI 的天然桥梁。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 低成本具身大模型与跨本体泛化",
-      "horizon": "3–12 个月",
-      "heatScore": 92,
-      "relatedNews": [
-        "推理成本不到7分钱：36B国产具身模型刷新榜单并免费开放API",
-        "Cardea：让机器人策略学会该信多少世界模型想象"
-      ],
-      "coreLogic": "具身模型参数规模化后，推理成本与跨本体泛化成为落地瓶颈；开放API降低试错门槛，世界模型门控提升策略鲁棒性，推动从单本体演示走向多场景低成本部署。",
-      "beneficiaries": "具身大模型与API、机器人本体与灵巧手、仿真与数据采集、边缘推理芯片与模组、工业机器人集成商。",
-      "beginnerOpportunity": "自动化学生可从观测-动作接口对齐与仿真回放评测切入，做一个跨本体动作空间适配小工具，不必从零训练大模型。"
-    },
-    {
-      "title": "02. Agent Harness 与推理基础设施工程化",
-      "horizon": "3–12 个月",
-      "heatScore": 88,
-      "relatedNews": [
-        "ECC 登上GitHub Trending：Agent Harness 开始拼技能、记忆与安全",
-        "AI基础设施周报：vLLM/SGLang/llama.cpp 推理栈持续优化",
-        "LangChain：Agent工程进入状态与评估阶段"
-      ],
-      "coreLogic": "Agent竞争从模型能力转向Harness层：上下文、记忆、权限与验证决定长任务可靠性；推理栈则通过KV Cache、量化与批处理压低成本，二者共同组成Agent生产系统。",
-      "beneficiaries": "推理引擎、Agent Harness与IDE、可观测性与安全、私有化部署与运维服务。",
-      "beginnerOpportunity": "用Python写一个最小Harness：记录状态、调用工具、校验输出并保存失败教训；再测一次KV Cache显存预算即可形成作品。"
-    },
-    {
-      "title": "03. AI4Engineering 与可验证设计闭环",
+      "title": "01. 边缘世界模型与推理缓存重锚定",
       "horizon": "6–18 个月",
-      "heatScore": 86,
+      "heatScore": 91,
       "relatedNews": [
-        "PCBUnit：给电路板设计加上单元测试，闭合AI硬件设计反馈环",
-        "HF论文：用开放-ended计算机体系结构设计基准考AI Agent"
+        "DARC：缺陷自适应重锚定把世界模型搬上边缘",
+        "哈佛 CS249r 开源 ML Systems 教材"
       ],
-      "coreLogic": "AI生成工程方案的前提是仿真、规则与数据手册可执行验证；PCBUnit与体系结构基准都说明，工程知识正被转成测试或评分器，Agent才能在闭环中迭代。",
-      "beneficiaries": "EDA与PCB设计工具、MBSE与数字孪生平台、仿真软件、工业知识库与测试自动化。",
-      "beginnerOpportunity": "从一门课设入手，把数据手册极限或控制约束写成10行Python断言或Excel规则，作为AI可调用工程测试库的第一块砖。"
+      "coreLogic": "世界模型采样需要大量神经评估，缓存跳过带来不可见误差；未来边缘部署的关键是缓存、重锚定与误差反馈调度，逻辑与 KV Cache/推理存储相通。",
+      "beneficiaries": "边缘推理芯片、端侧内存与存储、机器人仿真、实时控制与世界模型工具链",
+      "beginnerOpportunity": "跑通 DARC 简化仿真，理解阈值—误差—算力曲线；把控制工程反馈思想迁移到推理缓存。"
     },
     {
-      "title": "04. Agent Memory 与持续改进",
+      "title": "02. Agent Harness 与上下文层",
+      "horizon": "3–12 个月",
+      "heatScore": 94,
+      "relatedNews": [
+        "Databricks 开源 Unity Ontology 争夺上下文层",
+        "ECC 冲上 GitHub Trending：Agent Harness 优化"
+      ],
+      "coreLogic": "企业 Agent 可靠性取决于语义/权限上下文与运行时 harness（技能、记忆、安全），而非裸模型；harness 将基础设施化，像 CI/CD 一样可版本化。",
+      "beneficiaries": "数据平台与语义层、开发工具链、权限安全、垂直 Agent 集成",
+      "beginnerOpportunity": "写一份可运行的 skills/memory/security 配置清单与预算测算脚本，用状态机和控制逻辑约束 Agent。"
+    },
+    {
+      "title": "03. 具身流体智能与主动感知",
       "horizon": "6–18 个月",
+      "heatScore": 89,
+      "relatedNews": [
+        "Flint 基准：283 个沉浸式物理谜题测具身流体智能",
+        "前 Meta 仿真大牛创业做机器人 RSI"
+      ],
+      "coreLogic": "具身智能从指令执行转向陌生环境目标推断与主动探索；仿真、Sim2Real 与评测基准共同推动灵巧操作和通用泛化。",
+      "beneficiaries": "机器人仿真、VLA、视觉伺服、传感器与边缘算力",
+      "beginnerOpportunity": "在 MuJoCo/PyBullet 做 1 个主动感知小任务，补接触仿真与域随机化。"
+    },
+    {
+      "title": "04. 工业闭环与自主实验室验证",
+      "horizon": "3–12 个月",
       "heatScore": 84,
       "relatedNews": [
-        "HF论文：记忆让生物医学AI Agent持续改进",
-        "LangChain：Agent工程进入状态与评估阶段"
+        "Atlassian CEO：黑灯工厂是胡扯",
+        "FEAL 首个智能体实验室考试"
       ],
-      "coreLogic": "长周期任务需要跨会话积累方法知识，记忆从聊天记录升级为可检索、可复用的方法与失败教训；评估与状态管理决定记忆是否真的带来持续改进。",
-      "beneficiaries": "向量与结构化记忆存储、知识管理、RAG与Agent平台、工业运维知识库。",
-      "beginnerOpportunity": "建一个Markdown实验交接本，每次任务写问题-方法-失败原因，观察重复试错是否下降。"
+      "coreLogic": "工业/实验 AI 的瓶颈是异常验证与安全闭环，而非无人化叙事；控制平面需要人机协同和可量化的失败检测。",
+      "beneficiaries": "工业控制/SCADA、数字孪生、检测与传感、实验自动化",
+      "beginnerOpportunity": "给一个流程加空白对照与异常状态机，写清失败上报与人工接管规则。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "domainId": "domain-4",
-      "toolName": "微实验 01 · 用Python给器件数据手册写3条可执行断言（PCBUnit式）",
-      "tag": "域IV · 8分钟跑出直觉",
-      "problem": "AI改电路板缺少数据手册级单元测试，超限要等打板才暴露。",
-      "analogy": "把数据手册的绝对最大额定值变成每次修改都会响的保险丝。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
-      "copyText": "# PCBUnit-lite: 器件数据手册极限检查\nlimit = {'vin_max': 36.0, 'iout_max': 0.5, 'pd_max': 1.2, 'derate': 0.8}\ndesign = {'vin': 24.0, 'iout': 0.45, 'pd': 1.0, 'temp_derate': True}\nchecks = []\nchecks.append(('vin', design['vin'] <= limit['vin_max']))\nchecks.append(('iout', design['iout'] <= limit['iout_max']))\npd_limit = limit['pd_max'] * (limit['derate'] if design['temp_derate'] else 1.0)\nchecks.append(('pd', design['pd'] <= pd_limit))\nfor name, ok in checks:\n    print(name, 'PASS' if ok else 'FAIL')\nprint('ANY FAIL:', any(not ok for _, ok in checks))",
+      "domainId": "domain-1",
+      "toolName": "微实验 01 · DARC 边缘世界模型缓存重锚定仿真",
+      "tag": "域I · 8分钟跑出直觉",
+      "problem": "缓存跳过计算后误差不可见，如何用一次评估同时完成预测与误差反馈？",
+      "analogy": "像隔几步用真尺子校准，而不是每步都量或一路凭感觉。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "import random\nrandom.seed(7)\ntruth=[random.gauss(0,1) for _ in range(100)]\ndef run(mode, threshold=0.8):\n    cache, evals, err, last = 0.0, 0, 0.0, 0.0\n    for i,y in enumerate(truth):\n        do_eval = (mode=='full') or (evals==0) or (i%5==0) or (mode=='reanchor' and last>threshold)\n        if do_eval:\n            last = abs(y-cache)\n            cache, evals = y, evals+1\n        err += (cache-y)**2\n    return round(err/len(truth),3), evals\nfor m in ('full','blind','reanchor'):\n    print(m, run(m))",
       "quiz": {
-        "question": "【15秒盲点快测】PCBUnit式测试与普通DRC最本质的区别是什么？",
+        "question": "【15秒盲点快测】在 DARC 这类缓存加速中，为什么不能只靠“多久没重算”决定是否评估？",
         "options": [
-          "A. DRC检查制造几何规则，单元测试检查器件数据手册的电气极限",
-          "B. 单元测试只检查代码风格",
-          "C. 两者完全等价，只是名字不同"
+          "A. 因为缓存误差在跳过评估时不可观测，需要新评估提供误差反馈",
+          "B. 因为 GPU 不支持定时器",
+          "C. 因为缓存永远无误差"
         ],
         "answerIndex": 0,
-        "explanation": "DRC覆盖制造工艺几何，而数据手册的电压、电流、功率极限需另行转成可执行断言，才能在设计阶段拦截。"
+        "explanation": "缓存跳过后轨迹误差不可见，DARC 用每次新评估同时做预测锚点与前次预测误差反馈。"
       },
       "steps": [
-        "把design['vin']改成40，重跑脚本，确认vin报FAIL。",
-        "把temp_derate设为False，观察pd_limit变为1.2，理解降额条件。",
-        "再抄一颗器件的数据手册极限，扩充limit字典与checks列表。"
+        "运行脚本，比较三种模式 evals 与 MSE",
+        "把 threshold 调到 0.2/2.0 观察误差—算力权衡",
+        "把 i%5==0 改成 10，记录盲缓存为何变差"
       ],
-      "link": "https://arxiv.org/abs/2612.27211v1"
+      "link": "https://arxiv.org/abs/2612.29444v1"
     },
     {
       "id": "w2",
-      "domainId": "domain-1",
-      "toolName": "微实验 02 · 8行Python估算KV Cache显存预算",
-      "tag": "域I · 8分钟跑出直觉",
-      "problem": "部署vLLM或SGLang时不清楚KV Cache占多少显存，导致OOM或并发估错。",
-      "analogy": "KV Cache像给每个并发对话保留的草稿纸，层数、头数、序列越长，草稿纸越厚。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
-      "copyText": "# KV Cache显存估算（单位：GB）\ndef kv_cache_gb(layers, kv_heads, head_dim, seq_len, batch, bytes_per=2):\n    per_token = 2 * layers * kv_heads * head_dim * bytes_per  # K和V\n    total = per_token * seq_len * batch\n    return total / (1024 ** 3)\ncfg = dict(layers=32, kv_heads=8, head_dim=128, seq_len=4096, batch=8)\nper_token_mb = 2 * cfg['layers'] * cfg['kv_heads'] * cfg['head_dim'] * 2 / (1024 ** 2)\nprint('每token KV MB =', round(per_token_mb, 2))\nprint('KV Cache GB =', round(kv_cache_gb(**cfg), 2))\ncfg2 = dict(cfg, seq_len=32768)\nprint('4倍序列 =', round(kv_cache_gb(**cfg2), 2))",
+      "domainId": "domain-3",
+      "toolName": "微实验 02 · Agent Harness 记忆/技能预算测算器",
+      "tag": "域III · 8分钟跑出直觉",
+      "problem": "Agent Harness 里技能、本能、记忆、安全规则如何分配上下文预算，避免关键约束被挤掉？",
+      "analogy": "像给值班工程师分配口袋：工具、手册、交接本、门禁卡各有固定位置。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本",
+      "copyText": "BUDGET = 8000\nlayers = {'security':0.25,'skills':0.35,'instincts':0.20,'memory':0.20}\nitems = [('security',1200),('security',900),('skills',2400),\n         ('skills',1800),('instincts',1500),('memory',2500)]\ncaps = {k:int(BUDGET*v) for k,v in layers.items()}\nused, kept, dropped = {}, [], []\nfor layer,cost in items:\n    if used.get(layer,0)+cost <= caps[layer]:\n        used[layer]=used.get(layer,0)+cost\n        kept.append((layer,cost))\n    else:\n        dropped.append((layer,cost))\nprint('caps', caps)\nprint('used', used)\nprint('kept', kept)\nprint('dropped', dropped)",
       "quiz": {
-        "question": "【15秒盲点快测】把batch从8降到4、其他不变，KV Cache显存如何变化？",
+        "question": "【15秒盲点快测】为什么 Harness 的 security 层不应和普通 memory 一样弹性争抢预算？",
         "options": [
-          "A. 减半",
-          "B. 不变",
-          "C. 变为1/4"
+          "A. 安全约束被挤掉会造成不可逆越权，应作为硬约束优先保留",
+          "B. 安全规则越大模型越聪明",
+          "C. memory 完全不需要预算"
         ],
         "answerIndex": 0,
-        "explanation": "KV Cache按序列长度乘批次线性增长，batch减半则总缓存减半；层数、头数、序列长度和精度也会影响。"
+        "explanation": "安全边界是硬约束，不是可解释的“记忆内容”；预算不足时应先拒绝执行而非降级安全。"
       },
       "steps": [
-        "把batch改成16，观察KV Cache线性翻倍。",
-        "把bytes_per从2改成1，理解FP8或INT8量化对KV Cache的节省。",
-        "用你目标模型的layers、kv_heads、head_dim替换cfg，得到部署预算。"
+        "运行脚本看 caps/used/dropped",
+        "把 security 比例从 0.25 调到 0.10，观察谁被挤出",
+        "把被丢弃项改成硬拒绝规则并记录理由"
       ],
-      "link": "https://github.com/duanyytop/agents-radar/issues/4792"
+      "link": "https://github.com/affaan-m/ECC"
+    },
+    {
+      "id": "w3",
+      "domainId": "domain-4",
+      "toolName": "微实验 03 · 实验室/产线 Agent 的失败检测状态机",
+      "tag": "域IV · 8分钟跑出直觉",
+      "problem": "自主实验/检测 Agent 执行了步骤却报告错误结果，如何用空白对照与状态机拦住沉默失败？",
+      "analogy": "自动点钞机必须能发现卡纸，而不是自信地报一个数。",
+      "promptLabel": "一键复制 · 可运行 Python 状态机",
+      "copyText": "def run_measure(process, blank_value=None, expected_min=1.0, n=3):\n    trace = []\n    for i in range(n):\n        y = process(i)\n        trace.append((i,y))\n        if blank_value is not None and y == blank_value:\n            return {'status':'HALT','reason':'blank control failed','trace':trace}\n        if y < expected_min:\n            return {'status':'RETRY','reason':'below threshold','trace':trace}\n    return {'status':'PASS','trace':trace}\nok = lambda i: 5.0 + 0.1*i\nbad = lambda i: 0.0\nprint(run_measure(ok))\nprint(run_measure(bad, blank_value=0.0))",
+      "quiz": {
+        "question": "【15秒盲点快测】为什么 FEAL 类基准强调 Agent 要识别“测量失败”，而不只看最终数值？",
+        "options": [
+          "A. 空白/阴性对照失败会让零计数等结果看似合法却不可用，沉默失败比报错更危险",
+          "B. 数值越小越准确",
+          "C. Agent 不需要设备校准"
+        ],
+        "answerIndex": 0,
+        "explanation": "失败测量若不被识别会被当作有效证据导致错误结论，空白对照与阈值是闭环验证的最低成本手段。"
+      },
+      "steps": [
+        "运行状态机看 PASS/HALT",
+        "把 bad 改成 0.5 观察 RETRY",
+        "给流程加一条“阴性对照失败即停机上报”规则"
+      ],
+      "link": "https://huggingface.co/papers/2612.25628"
     }
   ]
 }
