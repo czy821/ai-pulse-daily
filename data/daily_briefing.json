@@ -1,406 +1,438 @@
 {
-  "editionDate": "2026-12-19",
-  "dailyFocusNote": "今天只做一件事：跑通 ECC Harness 预算微实验；其余当背景信号，别被“暗工厂”和算力内幕带节奏。",
+  "editionDate": "2026-12-20",
+  "dailyFocusNote": "今天只做一件：给一个小脚本写 3 条可执行验收命令（n1 微动作），其余全部当背景信号。",
   "editorialTakeaways": [
     {
-      "label": "主线一 · 推理为内存与上下文买单",
-      "text": "从 DARC 边缘世界模型缓存重锚定、哈佛 ML Systems 教材，到 Jeff Dean 离职背后的算力配额争议，竞争焦点正在从“模型参数”转向推理存储、缓存与算力调度。域 I 的硬技能——误差反馈、KV Cache、边缘预算——正变成物理 AI 与 Agent 落地的入场券。"
+      "label": "主线一 · 编程 Agent 进入并行与验收时代",
+      "text": "谷歌新一代 Gemini 直接以「并行开发」为卖点并宣称编程成本降约 30%，RadarAI 的 ADE 摘要显示 500 条 issue/PR 的高频诉求集中在多 Agent 编排、会话隔离与合并审批，三家三天连发实时双工模型又把交互延迟打下来。域 III 的竞争重心已从「谁的模型回答好」转向「谁的任务拆分、验收与交互更工程化」——对自动化背景的学生，稀缺能力是写出可执行的验收条件，而不是自己敲完所有代码。"
     },
     {
-      "label": "主线二 · Agent 落地拼 Harness 与闭环验证",
-      "text": "Databricks 开源 Unity Ontology 争夺上下文层，ECC 把技能/记忆/安全做成运行时 harness，FEAL 与 Flint 分别考实验失败检测与具身主动探索。模型只是发动机，可靠落地靠语义权限、记忆技能与异常验证的工程闭环，对应域 III/IV/II 的交叉机会。"
+      "label": "主线二 · 世界模型的账单，写在内存与边缘",
+      "text": "DARC 用「缓存跳过 + 误差反馈重锚定」给视频世界模型省算力，MEO-WM 多视角效率模型直指「单目看不清、多目算不起」，Flint 又要求第一人称、无特权信息的具身流体智能，再叠上 RadarAI 基础设施摘要中 vLLM/SGLang 对 KV Cache 与显存复用的争夺——域 II 的门槛正从「能不能规划」变成「能不能在边缘端以可承受显存规划」。域 I 与域 II 正被 KV Cache 与缓存一致性物理绑定。"
+    },
+    {
+      "label": "主线三 · 关键基础设施要责任链，而非更强模型",
+      "text": "FAA 空管 AI 工具 SMART 因「仓促集成」让一线管制员困惑沮丧，问题不在精度而在流程兼容、培训与责任交接；与之互为镜像的是 MuJoCo 混合解析可微研究对「梯度稳定却偷偷改了前向」的警惕。域 IV 的认知数字孪生与工业控制平面若不能事先界定人工接管、回滚与仿真忠实度，模型越准反而越危险。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "L3 级硬件成标配：智己旗舰 31.98 万起，智驾与 Token 终身免费",
+      "title": "谷歌新一代 Gemini 主打「并行开发」，宣称编程综合成本降约 30%",
       "source": "机器之心/量子位",
-      "category": "智能驾驶/端侧物理AI",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
+      "category": "编程Agent / 开发流水线",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-19",
       "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/517852.html",
-      "summary": "智己发布新旗舰，起售价 31.98 万元，全系标配 L3 级自动驾驶硬件，并宣布智驾功能与车端 Token 终身免费，同时兼容 92 号汽油。这标志着高阶智驾从“选装溢价”转向“硬件预埋 + 软件近零边际成本”，对物理 AI 的规模化落地具有标杆意义。",
-      "englishSummary": "IM Motors launched its new flagship at RMB 319,800 with L3-grade autonomous driving hardware standard across the lineup and lifetime free ADAS and in-car AI tokens. The move signals a shift from option-based pricing to pre-installed hardware with near-zero software marginal cost. It is a strong commercial signal for physical AI deployment at scale.",
-      "problemSolved": "解决高阶智驾硬件成本高、用户为软件反复付费导致的规模化瓶颈。",
-      "anxietyFilter": "别慌“L3 标配”不是让你转行造车；懂“硬件预埋 + 软件免费 → 数据闭环”这一商业逻辑就够，算法岗仍需工程闭环能力。",
-      "actionMicroTask": "10 分钟画出“传感器→域控→智驾/座舱模型→Token 计费”链路图，标出哪一层可由开源模型替代。",
-      "beginnerAnalogy": "像买电脑送正版系统：硬件先配齐，软件靠后续数据和服务赚钱。",
+      "url": "https://www.qbitai.com/2026/12/517989.html",
+      "summary": "谷歌发布新一代 Gemini，明确「为并行开发而生」：同一代码库上多任务并行生成、分发与合并，官方称可使编程综合成本下降约 30%。路线重点不在单次回答更强，而在多 Agent 并行吞吐加 harness 级任务拆分、冲突处理与自动验收，与今年 ADE（Agent 开发环境）生态爆发方向完全一致。",
+      "englishSummary": "Google released a new Gemini generation explicitly aimed at parallel software development, claiming roughly a 30% cut in overall coding cost. The emphasis shifts from a single stronger answer to multi-agent parallel throughput, task decomposition, merge handling and automated verification. This matches the rapid rise of Agent Development Environment tooling.",
+      "problemSolved": "单 Agent 串行写代码的瓶颈：等待久、上下文挤、合并冲突全靠人扛。",
+      "anxietyFilter": "信号是「并行编排 + 自动化验收」成为工程重心，噪音是「程序员要没了」；你只要吃透 harness 里的任务拆分与验收两个环节，就不必跟着焦虑转行。",
+      "actionMicroTask": "把你手上一个 30 行小脚本拆成 3 个可并行子任务，并为每个写一条可执行的验收命令（12 分钟）。",
+      "beginnerAnalogy": "像一个人写论文改成三个人分章并行写，但必须提前定好目录和查重规则——真正难的是定规则和终审。",
       "beginnerSteps": [
-        "画一张端侧感知—决策—座舱链路图",
-        "标出 Token 免费后可能的商业收费点（保险/订阅/生态）",
-        "写一句你能从自动化专业切入的端侧工程能力"
+        "拉一个自己的小项目，列出 3 个互不冲突的子任务文件",
+        "为每个子任务写一条验收命令（pytest 或 python xxx.py 能跑通）",
+        "让 Agent 并行产出后，只按验收命令决定采纳与否，不逐行读代码"
       ],
-      "industryImpact": "智驾“硬件标配 + 软件零边际成本”会倒逼域控、传感器与端侧推理算力进一步标准化；对自动化学生的启发是，物理 AI 落地门槛在系统集成与数据闭环，而不只是模型调参。"
+      "industryImpact": "编程成本下降会把自动化工程师的稀缺能力从「写代码」推到「定义接口 + 自动化验收」；结合域 IV 的工业控制平面，未来 PLC 逻辑与工艺脚本生成也会走「并行生成 + 仿真验收」路径。"
     },
     {
       "id": "n2",
-      "title": "谷歌 Jeff Dean 离职内幕曝光：布林重新掌权，“还是算力的问题”",
+      "title": "GPT-6.3 Astra 被指「听声就能修车」：AI 开始吃工业现场的声学时序数据",
       "source": "机器之心/量子位",
-      "category": "算力格局/组织与资源",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
+      "category": "声学诊断 / 工业闭环",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-18",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517864.html",
-      "summary": "报道称谷歌 Jeff Dean 离职内幕与内部算力资源分配矛盾有关，谢尔盖·布林重新介入掌权，核心争议仍是“谁拿到算力”。这反映大模型竞争进入算力配额驱动的组织政治阶段，顶级研究者的去留越来越受 GPU/TPU 资源调度与战略优先级影响。",
-      "englishSummary": "Reports say Jeff Dean’s departure from Google was tied to internal conflict over compute allocation, with Sergey Brin reasserting control. The dispute underscores that frontier AI competition is now shaped by who controls scarce compute budgets. Talent moves increasingly follow resource access and strategic priority, not only research freedom.",
-      "problemSolved": "揭示算力稀缺导致研究组织内耗与顶级人才流动的痛点。",
-      "anxietyFilter": "别慌“大牛离职”不是行业崩盘；懂“算力配额决定组织优先级”就够，普通学生不需要为巨头内斗焦虑。",
-      "actionMicroTask": "10 分钟给你正在跑的项目做一张算力预算表（训练/推理/存储各多少），找出最该砍的一项。",
-      "beginnerAnalogy": "像实验室里最贵的设备只有一台，谁排到机时就决定谁能出成果。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-19",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/518009.html",
+      "summary": "报道称 GPT-6.3 Astra 能依据发动机与机械部件的异响判断故障位置，并能在「没拍到画面」的情况下推断现场状态。这类能力把推理模型从文本、图像扩展到声学时序信号，正好对上设备预测性维护里「传感器便宜、缺陷样本昂贵」的现实痛点。",
+      "englishSummary": "Reports say GPT-6.3 Astra diagnoses vehicle and machinery faults from engine sounds, and infers physical state even without visual footage. The capability pushes reasoning models into time-series acoustic signals, matching predictive-maintenance reality where sensors are cheap but labeled defect data is scarce.",
+      "problemSolved": "现场诊断长期依赖老师傅听声，缺陷样本少、标注贵，画面看不清时更无从判断。",
+      "anxietyFilter": "信号是「多模态模型开始读时序传感数据」，噪音是「模型抢修理工饭碗」；你只要懂信号到特征的映射思路（采样率、主频、包络），就不必去卷大模型训练。",
+      "actionMicroTask": "用手机录 10 秒风扇或电机声音，用 Python 画出频谱图，标出主频与异常毛刺（12 分钟）。",
+      "beginnerAnalogy": "像给机器请了个老中医：不看片子，靠声音的粗细高低就能判断哪颗螺母松了。",
       "beginnerSteps": [
-        "列出你项目的训练/推理/存储成本",
-        "标注哪些能用小模型或缓存替代",
-        "写下一个可复现的“省算力”实验"
+        "用手机录一段自己的风扇或电机 10 秒音频",
+        "用 scipy.signal.spectrogram 画频谱，观察主频是否漂移",
+        "提取「RMS 能量 + 主频」两列最小特征，写一条阈值告警规则"
       ],
-      "industryImpact": "算力配额正在成为 AI 组织的核心治理变量；对自动化学生的启发是，懂算力/内存预算与系统调度的工程师，比只会调参更稀缺。"
+      "industryImpact": "工业现场的声音与振动数据几乎免费，模型一旦读得懂，预测性维护就从「加传感器」变成「加推理」；自动化学生的物理信号机理知识正好是别人替代不了的护城河。"
     },
     {
       "id": "n3",
-      "title": "两个 Meta 华人仿真大牛创业做 RSI：机器人弹《献给爱丽丝》获上万点赞",
-      "source": "机器之心/量子位",
-      "category": "仿真到现实/具身强化学习",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
+      "title": "三天内三家连发实时双工模型：交互成本被压到「最低工资」以下",
+      "source": "AI News / The Batch",
+      "category": "实时交互 / Agent 交互层",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-18",
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-19",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/517873.html",
-      "summary": "两位前 Meta 华人仿真方向研究者创业，聚焦 RSI（机器人自提升）与高保真仿真，展示机器人演奏《献给爱丽丝》的灵巧操作视频，获上万点赞。其核心是把仿真中的大规模试错迁移到真实机器人，缩短从训练到演示的周期。",
-      "englishSummary": "Two former Meta simulation researchers founded a startup focused on recursive self-improvement for robots, showcasing a robot playing Für Elise with dexterous control. The demo highlights high-fidelity simulation plus real-world transfer as a path to faster robot skill acquisition. The viral reception signals rising interest in simulation-first embodied AI.",
-      "problemSolved": "解决真机试错成本高、长程灵巧操作训练慢的痛点。",
-      "anxietyFilter": "别被“会弹琴的机器人”吓到；懂“仿真资产 + Sim2Real 迁移”就够了，灵巧手演示离通用家庭机器人还有距离。",
-      "actionMicroTask": "10 分钟在 MuJoCo 或 PyBullet 跑一个官方示例，记录一次关节阻尼或摩擦参数改动对稳定性的影响。",
-      "beginnerAnalogy": "像飞行员先在模拟器里练上百小时，再上真机飞。",
+      "url": "https://latent.space/p/ainews-gpt-live-1-2/",
+      "summary": "AINews 汇总：OpenAI、Google 与 Thinking Machines 在三天内相继发布实时双工（live duplex）交互模型，可同时听与说、支持打断与并行推理，其单位成本已低到被形容为「低于最低工资」。实时交互正在从炫技演示，变成可规模部署的基础设施能力。",
+      "englishSummary": "AINews reports that OpenAI, Google and Thinking Machines each shipped live duplex interaction models within three days, supporting simultaneous listening, speaking, interruption and concurrent reasoning. Unit costs are described as already below minimum wage, turning real-time interaction from a demo into deployable infrastructure.",
+      "problemSolved": "传统「录音→转写→思考→合成」的串行链路延迟大、无法打断，做不好现场值守与语音人机协同。",
+      "anxietyFilter": "信号是交互延迟与成本在快速下降，噪音是「又一个模型刷榜」；你只需记住双工就是「边听、边想、随时插话」，不必追每个版本号。",
+      "actionMicroTask": "画出你设想的一条语音链路时序图，标注录音、ASR、推理、TTS 各段延迟并圈出可并行的一段（12 分钟）。",
+      "beginnerAnalogy": "从对讲机升级到打电话：对讲机必须等你说完，电话可以随时打断。",
       "beginnerSteps": [
-        "跑一个 MuJoCo/PyBullet 官方 demo",
-        "改一个关节阻尼或摩擦参数并观察",
-        "写下 Sim2Real 可能需要校准的一项差异"
+        "选定一个端侧语音场景，如设备语音报障",
+        "按录音、ASR、推理、TTS 四个框标出预估毫秒数",
+        "标出能并行的两框，并写一句「被打断时如何降级」的策略"
       ],
-      "industryImpact": "仿真 + RSI 会推动具身智能从“遥操作采集”转向“规模化仿真训练”；对自动化学生，刚体/接触仿真、控制与域随机化是低门槛切入点。"
+      "industryImpact": "工业 HMI 与巡检运维里，双工交互把「翻手册」变成「边走边问」；端侧实时性的瓶颈会从模型转向调度与内存（回接域 I）。"
     },
     {
       "id": "n4",
-      "title": "Databricks 开源 Unity Ontology：企业 Agent 的“上下文层”争夺战",
+      "title": "FAA 内部爆料：空管 AI 工具 SMART 上线太急，一线管制员「困惑又沮丧」",
       "source": "AI News / The Batch",
-      "category": "上下文层/企业Agent",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-18",
-      "quickPick": false,
-      "url": "https://latent.space/p/databricks-unity-ontology/",
-      "summary": "Databricks 开源 Unity Ontology，作为其 Genie 企业智能体的上下文层，统一组织数据、语义、权限与元数据，让 Agent 不再“裸读表”。这标志企业 Agent 竞争从模型能力转向上下文工程：谁掌握语义层与权限边界，谁就掌握 Agent 的可靠性与落地入口。",
-      "englishSummary": "Databricks open-sourced Unity Ontology as the context layer for its Genie enterprise agents, unifying data semantics, permissions, and metadata. It signals that enterprise agent competition is shifting from model capability to context engineering. Controlling the semantic and permission layer becomes the key to agent reliability and deployment.",
-      "problemSolved": "解决企业 Agent 读不懂数据语义、越权访问和结果不可追溯的痛点。",
-      "anxietyFilter": "别慌“又一座数据平台大山”；懂“Agent 瓶颈在上下文/语义层而非 prompt”就够，你不需要马上学完整数据栈。",
-      "actionMicroTask": "10 分钟给你熟悉的一个数据集写 5 条字段语义 + 权限约束，形成迷你 Ontology 草图。",
-      "beginnerAnalogy": "给新员工一本带权限的“公司词典”，而不是把整个数据库扔给他。",
-      "beginnerSteps": [
-        "选一个小数据集",
-        "为 5 个字段写业务含义",
-        "标注哪些字段 Agent 不可见及原因"
-      ],
-      "industryImpact": "上下文层会成为企业 Agent 的护城河；自动化学生若懂工业数据语义建模、权限与本体，可在“工业控制平面 + Agent”交叉处形成优势。"
-    },
-    {
-      "id": "n5",
-      "title": "Atlassian CEO 泼冷水：“黑灯工厂”叙事是彻底的胡扯",
-      "source": "AI News / The Batch",
-      "category": "工业闭环/数字孪生治理",
+      "category": "关键基础设施 / 人机协同控制平面",
       "domainId": "domain-4",
       "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
+      "publishedAt": "2026-12-19",
+      "quickPick": true,
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "summary": "TechCrunch 报道，一名 FAA 空管人员爆料称，名为 SMART 的 AI 工具被「仓促集成」进日常空管流程，令一线管制员困惑且沮丧。症结不在模型精度，而在工具与既有人机流程、责任划分、培训及变更管理的错配，是安全关键系统落地的典型反面案例。",
+      "englishSummary": "A TechCrunch-reported FAA whistleblower says the hasty integration of an AI tool called SMART has left air traffic controllers confused and frustrated. The failure is less about model accuracy than about mismatch with existing procedures, accountability, training and change management, a canonical negative case for safety-critical deployment.",
+      "problemSolved": "安全关键行业引入 AI 最大的坑不是算法，而是「谁负责、怎么交接、旧流程如何兼容」。",
+      "anxietyFilter": "信号是「AI 落地难点在流程与责任边界」，噪音是「AI 在关键行业全面失败」；你只要学会把人工兜底与回滚写进方案，就不必恐慌。",
+      "actionMicroTask": "为你正在做的小项目补一页「人工兜底表」：判定阈值、谁按停、回滚到旧逻辑的具体步骤（12 分钟）。",
+      "beginnerAnalogy": "像给老司机副驾装了个不停改导航的后座指挥：路线也许对，但没人说清到底听谁的。",
+      "beginnerSteps": [
+        "选定你手上的一个自动化或 AI 流程",
+        "写出 3 个「判断可能出错」的场景与对应人工接管动作",
+        "把接管触发条件写成一行可判定的布尔表达式"
+      ],
+      "industryImpact": "这直指域 IV 的落地门槛：工业控制平面（数字孪生 + AI4MBSE）真正的护城河是责任链与变更管理；会写「人机交接协议」的工程师在智能制造项目里明显更值钱。"
+    },
+    {
+      "id": "n5",
+      "title": "AI 基础设施摘要：vLLM/SGLang 的战场已经移到「显存与缓存」",
+      "source": "RadarAI",
+      "category": "推理引擎 / 显存与缓存",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-18",
       "quickPick": false,
-      "url": "https://latent.space/p/atlassian/",
-      "summary": "Atlassian CEO Mike Cannon-Brookes 在访谈中直言“Dark Factories Are Total Bullshit”，批评把无人化工厂说成即将全面实现的宣传。核心观点是制造现场充满异常、合规与人的判断，真正价值在增强而非抹掉人；AI 应嵌入流程与协作，而非制造“零人”幻觉。",
-      "englishSummary": "Atlassian CEO Mike Cannon-Brookes calls “dark factories” largely hype, arguing that real manufacturing is full of exceptions, compliance, and human judgment. He frames AI as augmentation embedded in workflows rather than a path to zero-human plants. The critique is a useful correction to automation utopianism.",
-      "problemSolved": "解决“无人化”叙事误导导致的投资与职业预期错配。",
-      "anxietyFilter": "别慌“黑灯工厂是假的”也不代表自动化没前途；懂“异常处理与人机协同才是工业 AI 主战场”就够。",
-      "actionMicroTask": "10 分钟列一个你熟悉的产线/实验流程，写下 3 类必须人工介入的异常场景。",
-      "beginnerAnalogy": "就像自动驾驶不是把方向盘焊死，而是接管最累的那一段。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4806",
+      "summary": "RadarAI 12 月 18 日基础设施摘要横向对比 6 个主流推理项目（vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth）。共性议题集中在 KV Cache 管理、显存复用、量化与批处理调度，说明推理成本的竞争主战场已从模型本身下移到内存与调度层。",
+      "englishSummary": "RadarAI's 2026-12-18 infrastructure digest compares six major inference projects: vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth. Recurring themes are KV-cache management, memory reuse, quantization and batch scheduling, showing that inference cost competition has moved down to the memory and scheduling layer.",
+      "problemSolved": "同一模型不同引擎的吞吐与显存占用能差数倍，算力账本其实写在 KV Cache 与调度上。",
+      "anxietyFilter": "信号是「内存与调度决定推理成本」，噪音是「又冒出一堆框架要学」；你只要吃透 KV Cache 是什么、为什么随上下文线性涨，读任何引擎文档都不慌。",
+      "actionMicroTask": "用一行公式手算一个 7B 模型的 KV Cache 占用：2 × 层数 × KV头数 × 头维 × 序列长 × batch × 2 字节（12 分钟）。",
+      "beginnerAnalogy": "像复印店：模型是复印机，KV Cache 是摊在桌上的原稿——原稿越厚、同时开的单越多，桌子越快爆。",
       "beginnerSteps": [
-        "选一个生产或实验流程",
-        "列出 3 个异常场景",
-        "为每个场景写一条 Agent 告警/接管规则"
+        "查一个 7B 模型的公开参数（层数、KV 头数、头维）",
+        "代入公式算出 1k、4k、16k 上下文的最小 KV 显存",
+        "与单卡显存上限相除，写出「最大并发 batch」"
       ],
-      "industryImpact": "工业 AI 落地重心将从“无人化”转向异常检测、人机协同与控制平面；对自动化学生，懂现场异常语义和闭环控制比追概念更值钱。"
+      "industryImpact": "AI 内存（HBM/CXL/存算一体）需求正被 KV Cache 直接拉动；懂内存层级与调度语义的自动化学生，在推理部署与边缘服务器设计上天然占位。"
     },
     {
       "id": "n6",
-      "title": "affaan-m/ECC 冲上 GitHub Trending：给 Agent Harness 做“技能+记忆+安全”优化",
-      "source": "GitHub Trending",
-      "category": "Agent Harness/工程化",
+      "title": "ADE 生态开始成型：Agent 开发环境正在长出编排、隔离与合并审批",
+      "source": "RadarAI",
+      "category": "Agent 开发环境 / 编排",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-18",
-      "quickPick": true,
-      "url": "https://github.com/affaan-m/ECC",
-      "summary": "ECC 是面向 Claude Code、Codex、Cursor 等编程 Agent 的 harness 性能优化系统，整合 skills、instincts、memory、security 与研究优先工作流。它把“提示词”升级为可版本化的 Agent 运行时配置，反映编程 Agent 竞争正从模型转向 harness 层。",
-      "englishSummary": "ECC is a harness optimization system for coding agents such as Claude Code, Codex, Cursor, and Opencode, bundling skills, instincts, memory, security, and research-first workflows. It treats agent configuration as versioned runtime infrastructure rather than ad-hoc prompts. The trend shows coding-agent competition moving into the harness layer.",
-      "problemSolved": "解决编程 Agent 记忆混乱、技能不可复用、权限边界不清的痛点。",
-      "anxietyFilter": "别慌“工具又更新了”；懂“harness = 技能/记忆/权限的分层配置”就够，不必每个新仓库都追。",
-      "actionMicroTask": "10 分钟用 ECC 的思路给你自己的 Agent 写一份 skills/memory/security 三层配置清单（各 3 条）。",
-      "beginnerAnalogy": "不是给员工换脑子，而是给他一套标准作业手册和门禁卡。",
-      "beginnerSteps": [
-        "列 3 个可复用技能",
-        "列 3 条长期记忆/项目约束",
-        "列 3 条禁止操作与审批边界"
-      ],
-      "industryImpact": "Agent Harness 会成为像 CI/CD 一样的基础设施；对自动化学生，把控制逻辑、权限与状态机思维迁移到 Agent 运行时，是低门槛高回报的切入点。"
-    },
-    {
-      "id": "n7",
-      "title": "哈佛 CS249r《Machine Learning Systems》教材开源登榜：覆盖 Agentic AI 与 Physical AI",
-      "source": "GitHub Trending",
-      "category": "ML Systems/学习路径",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-18",
       "quickPick": false,
-      "url": "https://github.com/harvard-edge/cs249r_book",
-      "summary": "哈佛 CS249r 的《Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI》四卷教材在 GitHub 开源并登上 Trending，内容覆盖系统基础、扩展、Agentic AI 与物理 AI。它把“模型之外的系统问题”系统化，适合工科生补足推理、内存与部署视角。",
-      "englishSummary": "Harvard’s CS249r open-source book “Machine Learning Systems” covers foundations, scaling, agentic AI, and physical AI across four volumes. It has been trending on GitHub as a structured roadmap for systems-level ML. The material emphasizes inference, memory, scaling, and deployment beyond model architecture.",
-      "problemSolved": "解决工科生只学算法不懂系统、面对算力/内存/部署问题无从下手的痛点。",
-      "anxietyFilter": "别慌“四卷书看不完”；懂“ML Systems = 算力/内存/延迟/可靠性的权衡”就够，先挑推理与内存一章。",
-      "actionMicroTask": "10 分钟打开仓库目录，标出与你当前项目最相关的 1 章，并写下一个可验证的小问题。",
-      "beginnerAnalogy": "学开车不能只背发动机原理，还要懂变速箱、油耗和路况。",
+      "url": "https://github.com/duanyytop/agents-radar/issues/4805",
+      "summary": "RadarAI 的 ADE（Agent 开发环境）摘要覆盖 Orca、T3 Code、Paseo、Orchestrator、Maestro 等 10 个项目，500 条 issue 与 PR 的高频诉求集中在多 Agent 编排、会话隔离、任务队列与合并审批。竞争焦点正从「对话能力」转向「工程化的流水线控制」。",
+      "englishSummary": "RadarAI's ADE digest covers ten agent development environment projects including Orca, T3 Code, Paseo, Orchestrator and Maestro. Across 500 issues and pull requests, the dominant asks are multi-agent orchestration, session isolation, task queues and merge approval, shifting competition from chat quality to engineered pipeline control.",
+      "problemSolved": "多 Agent 并行后上下文串味、任务互相踩踏、产出无法审计；ADE 就是给它们装上队列与审批阀门。",
+      "anxietyFilter": "信号是「Agent 正在被工程化封装」，噪音是「一天一个新工具」；你只要抓住队列、隔离、审批这三个词，任何新品 10 分钟就能看懂。",
+      "actionMicroTask": "给你的 Agent 流程加一个 status 字段（todo/running/blocked/done），把 3 个任务改成可审计状态机（10 分钟）。",
+      "beginnerAnalogy": "把散兵游勇编成车间班组：要有工位（会话隔离）、工单（任务队列）和质检（审批）。",
       "beginnerSteps": [
-        "浏览四卷目录",
-        "圈定推理/内存/部署相关章节",
-        "写下 1 个能在本地验证的小问题"
+        "把你现在让 Agent 做的事写成 3 张工单",
+        "给每张工单补「输入物 / 验收命令 / 状态」三个字段",
+        "规定只有状态为 done 才能进入下一步，跑一遍看会不会卡住"
       ],
-      "industryImpact": "系统能力正在重新变得稀缺；对自动化学生，控制/实时系统背景与 ML Systems 天然互补，尤其适合切入边缘推理与具身部署。"
+      "industryImpact": "ADE 是域 III 组织智能的雏形，其逻辑与工厂 MES 高度同构——工单、状态、审批、回溯，自动化专业的人读这些工具会异常顺手。"
     },
     {
-      "id": "n8",
-      "title": "Flint 基准发布：用 283 个沉浸式物理谜题测具身“流体智能”",
+      "id": "n7",
+      "title": "Flint 基准：283 个物理谜题，考的是机器人有没有「具身流体智能」",
       "source": "Hugging Face",
-      "category": "具身评测/主动感知",
+      "category": "具身评测 / 世界模型",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-17",
-      "quickPick": false,
+      "quickPick": true,
       "url": "https://huggingface.co/papers/2612.29393",
-      "summary": "研究者提出 Flint 基准，包含 283 个沉浸式三维环境中的物理谜题，智能体仅凭第一人称视觉、无特权信息推断任务目标并行动。它测试“具身流体智能”——在陌生环境中快速发现可行动结构的能力，直指当前 VLA 在主动探索与目标推断上的短板。",
-      "englishSummary": "Flint is a benchmark of 283 physical puzzles in immersive 3D environments where agents act from first-person vision with no privileged information. It measures embodied fluid intelligence: inferring actionable structure in unfamiliar environments. The benchmark targets a key weakness of current VLA systems—active exploration and goal inference.",
-      "problemSolved": "解决具身智能评测偏重熟任务、缺少陌生环境主动探索与目标推断的痛点。",
-      "anxietyFilter": "别慌“基准又刷不完”；懂“流体智能 = 先探索再执行、从视觉推断目标”就够，不必追每个 SOTA 分数。",
-      "actionMicroTask": "10 分钟在任意仿真环境中设计 1 个“无说明、只能看”的小任务，并写出成功判据。",
-      "beginnerAnalogy": "把你扔进陌生厨房，没人告诉你要做什么，只能看布局猜任务。",
+      "summary": "Hugging Face 论文提出 Flint 基准：在沉浸式三维环境中布置 283 个物理谜题，智能体只能以第一人称视觉感知、没有任何特权信息，必须从布局与外观推断目标并动手完成。它考的不是背下来的知识，而是陌生环境里快速摸清可用结构的具身流体智能。",
+      "englishSummary": "The Flint benchmark stages 283 physical puzzles in immersive 3D environments where agents perceive only first-person vision with no privileged information. Agents must infer the objective from layout and appearance and then act, testing embodied fluid intelligence rather than memorized knowledge.",
+      "problemSolved": "现有具身评测常给特权信息（物体坐标、目标标注），高分并不等于能在陌生现场干活。",
+      "anxietyFilter": "信号是「评测开始奖励探索与推断，而不是背数据」，噪音是「机器人要统治世界」；你只要记住第一人称、无特权信息、需自推目标这三条，就等于读完全文。",
+      "actionMicroTask": "在任意开源仿真里跑一次「只给图像、不给坐标」的抓取：用颜色阈值估位置并记录误差（15 分钟）。",
+      "beginnerAnalogy": "像蒙眼进厨房做菜：没人告诉你锅在哪、菜是什么，你得先摸清布局再动手。",
       "beginnerSteps": [
-        "选一个仿真/游戏环境",
-        "设定无文字说明的任务目标",
-        "写 3 条成功判据与失败模式"
+        "打开一个开源仿真环境，取物体的 RGB 图像与真值坐标",
+        "屏蔽真值坐标，仅用像素估计物体位置（哪怕先上颜色阈值）",
+        "记录估计误差，作为「无特权信息」条件下的基线分数"
       ],
-      "industryImpact": "具身智能将从“给定指令执行”走向“主动探索 + 目标推断”；自动化学生可切入视觉伺服、主动感知与仿真任务生成。"
+      "industryImpact": "工业现场天然「无特权信息」：工件位姿未知、任务靠口头下达。Flint 这类基准会影响具身模型选型，也会催生更便宜的现场感知方案。"
+    },
+    {
+      "id": "n8",
+      "title": "DARC：让视频世界模型在边缘跑快，靠「错了就重锚定」的缓存反馈",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "缓存复算 / 边缘推理",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-17",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.29444v1",
+      "summary": "论文提出 DARC（缺陷自适应重锚定控制器），一个免训练方法。视频世界模型沿采样轨迹需要大量昂贵推理，缓存可跳过部分调用，但每次近似输出都会改变后续轨迹，其误差恰在被跳过的时刻变得不可观测。DARC 让每次新评估「用两次」：既作预测锚点，也作对上一次预测的反馈。",
+      "englishSummary": "The paper introduces DARC, a training-free defect-adaptive reanchoring controller for video world models. Caching skips expensive evaluations but hides the resulting error precisely where it is skipped; DARC uses each fresh evaluation twice, as an anchor for predicting outputs and as feedback on the forecast it replaces.",
+      "problemSolved": "世界模型推理太贵，缓存能省算力却让误差沉默累积，边缘端又没有余量兜底。",
+      "anxietyFilter": "信号是「缓存必须配误差反馈闭环」，噪音是「新算法层出不穷」；你只要记住跳过计算等于欠债、必须留个信号还债，就抓到了核心。",
+      "actionMicroTask": "在你自己脚本里给可跳过的昂贵调用加「误差累加 + 超阈值强制重算」开关，数省下的调用次数（12 分钟）。",
+      "beginnerAnalogy": "像省略打卡的巡检：可以少跑几趟，但每趟真去时顺手核对上次报告。",
+      "beginnerSteps": [
+        "找脚本里一个可跳过的昂贵函数（模型调用或图像处理）",
+        "加一个误差累加器与阈值，超阈值就强制真算",
+        "阈值设 3 档各跑一遍，记录实际调用次数与误差"
+      ],
+      "industryImpact": "机器人、工控终端的算力有限，「缓存 + 反馈重锚定」是把世界模型塞进端侧的现实路径，也是缓存一致性在 AI 时代的新形态。"
     },
     {
       "id": "n9",
-      "title": "FEAL 首个“智能体实验室”考试：Agent 会不会发现自己测错了？",
-      "source": "Hugging Face",
-      "category": "实验闭环/科学Agent",
+      "title": "混合解析可微：MuJoCo 仿真如何拿到稳定梯度，又不偷偷改动前向",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "可微物理 / 数字孪生",
       "domainId": "domain-4",
       "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-14",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.25628",
-      "summary": "FEAL 是首个评估自主实验室智能体的基准，关注 Agent 能否在无人监督下操作设备、设计实验并识别失败测量（如空白显微图像给出零计数却不检查染色）。它把实验室安全与实验闭环推向可量化评估，对工业检测与自动化实验有直接映射。",
-      "englishSummary": "FEAL is the first benchmark for agentic laboratories, testing whether autonomous agents can run equipment, design experiments, and detect failed measurements without supervision. It highlights failure-awareness, such as reporting zero cells from a blank microscope image. The benchmark translates lab safety and closed-loop verification into measurable evaluation.",
-      "problemSolved": "解决自主实验 Agent 会“执行但不会验证”、沉默失败导致错误结论的痛点。",
-      "anxietyFilter": "别慌“Agent 要取代实验员”；懂“自动化闭环的核心是异常验证与失败检测”就够。",
-      "actionMicroTask": "10 分钟给你的自动化流程加一条“阴性/空白对照”自检规则，并写成伪代码。",
-      "beginnerAnalogy": "自动点钞机不仅要数钱，还要能发现卡纸，否则会自信地报错数。",
-      "beginnerSteps": [
-        "选一个测量/检测流程",
-        "加一条空白/阴性对照",
-        "定义失败时停止并上报的条件"
-      ],
-      "industryImpact": "自主实验与工业检测会共用“执行—验证—恢复”闭环；对自动化学生，异常检测、状态机与传感器校验是切入科学 Agent/工业控制平面的硬技能。"
-    },
-    {
-      "id": "n10",
-      "title": "DARC：用“缺陷自适应重锚定”把视频世界模型推理搬到边缘",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "边缘推理/缓存加速",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-17",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.29444v1",
-      "summary": "论文提出 DARC（Defect-Adaptive Reanchoring Controller），一种免训练方法，在视频世界模型采样轨迹上复用每次新评估：既作为预测全量输出的锚点，也作为前一次预测的误差反馈。它试图解决“缓存跳过计算后误差不可见”的问题，在边缘设备上降低昂贵神经评估次数而不牺牲轨迹稳定性。",
-      "englishSummary": "DARC is a training-free controller for accelerating video world models on edge devices. It reuses each fresh neural evaluation as both an anchor for predicting complete outputs and as feedback on the forecast it replaces. The method targets the unseen-error problem of caching, cutting expensive evaluations while stabilizing sampling trajectories.",
-      "problemSolved": "解决世界模型边缘推理中缓存跳过评估后误差不可观测、轨迹漂移的痛点。",
-      "anxietyFilter": "别慌“世界模型太贵玩不起”；懂“缓存 + 误差反馈触发重算”这一控制思想就够，这和你学过的误差反馈控制同源。",
-      "actionMicroTask": "10 分钟跑下面的缓存重锚定小仿真，比较“全算/盲缓存/误差触发重算”的误差与评估次数。",
-      "beginnerAnalogy": "隔几步用真尺子校准一次，而不是每步都量、也不是一路凭感觉。",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.29429v1",
+      "summary": "论文针对 GPU 批量可微仿真器提出混合解析可微方法。主流做法对前向动力学做源到源自动微分，为求稳定梯度常需额外平滑或改动求解器与积分器，结果把「前向」也改了；作者利用 MuJoCo 软接触与软约束的凸优化结构解析求梯度，保持前向一致。",
+      "englishSummary": "The paper proposes hybrid analytic differentiability for GPU-batched physics simulators. Source-to-source autodiff of forward dynamics often needs ad hoc smoothing that silently alters the forward simulation; exploiting MuJoCo's soft-contact and soft-constraint convex structure yields stable gradients while keeping the forward model intact.",
+      "problemSolved": "仿真里「梯度稳定」与「前向真实」目前经常二选一，导致 sim2real 还没出门就对不上。",
+      "anxietyFilter": "信号是「可微仿真的忠实度」成为新指标，噪音是「又是看不懂的数学论文」；你只要知道梯度平滑会偷偷改物理这件事，选型时就能避坑。",
+      "actionMicroTask": "用 20 行 numpy 对比一维接触势的解析梯度与多种步长有限差分，看误差如何随步长漂移（15 分钟）。",
+      "beginnerAnalogy": "像给秤做校准：为了读数稳把秤砣磨圆了——稳了，但称出来的已不是原来那件事。",
       "beginnerSteps": [
-        "运行缓存重锚定仿真",
-        "改阈值观察误差与计算次数",
-        "记录你理解的“误差不可见”拐点"
+        "写一个一维软接触势函数，例如 k·max(0, d−x)²/2",
+        "算解析梯度，再用 h 从 1e−6 到 1e−2 的有限差分对比",
+        "记录步长变大（等价于平滑）时误差如何变，写一句选型建议"
       ],
-      "industryImpact": "边缘世界模型/具身推理需要“算力—精度”动态调度；对自动化学生，反馈控制、缓存与误差界是切入推理存储与边缘 AI 的天然桥梁。"
+      "industryImpact": "数字孪生一旦用于优化与控制，梯度就必须可信；这条线直接连着域 IV 的 AI4MBSE——仿真器不再只是被「看」，而是要成为被优化的对象。"
+    },
+    {
+      "id": "n10",
+      "title": "MEO-WM：多视角世界模型做机器人零样本规划，先算清一笔效率账",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "世界模型 / 机器人规划",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-17",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.29441v1",
+      "summary": "论文提出 MEO-WM（多视角效率导向世界模型），面向零样本机器人操作规划。现有潜在世界模型多依赖单目相机，三维精度与抗遮挡能力差；直接堆多视角又让反复的世界模型推理贵到不可接受。MEO-WM 在多视角精度与推理成本之间做效率化设计。",
+      "englishSummary": "MEO-WM targets zero-shot robotic manipulation planning with latent world models. Single-camera models suffer weak 3D precision and occlusion, while naively adding views makes repeated world-model inference prohibitively expensive; the paper designs a multi-view efficiency-oriented world model to balance accuracy and cost.",
+      "problemSolved": "零样本规划要反复「想象结果」，单目看不清、多目算不起，效率成落地门槛。",
+      "anxietyFilter": "信号是「多视角 + 效率」成为具身世界模型标配，噪音是「单目模型全废」；你只要理解视角越多越准但越贵这条基本权衡就够。",
+      "actionMicroTask": "对同一物体固定距离拍两张照片（水平位移 5–8 cm），用视差粗算深度并与卷尺实测对比（15 分钟）。",
+      "beginnerAnalogy": "像辨距离：一只眼只能靠大小猜，两只眼一夹就出深度，但信息量和算力也翻倍。",
+      "beginnerSteps": [
+        "对同一物体拍两张水平位移约 5–8 cm 的照片",
+        "用 d ≈ f·B/视差 粗算深度，并与卷尺实测值比较",
+        "记录单目「按大小猜」的误差，作为是否需要多视角的判据"
+      ],
+      "industryImpact": "机器人端侧算力受限，「多视角 + 效率设计」决定世界模型能否真上机；这与域 I 的缓存与显存调度其实是同一道题的两面。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 边缘世界模型与推理缓存重锚定",
-      "horizon": "6–18 个月",
-      "heatScore": 91,
-      "relatedNews": [
-        "DARC：缺陷自适应重锚定把世界模型搬上边缘",
-        "哈佛 CS249r 开源 ML Systems 教材"
-      ],
-      "coreLogic": "世界模型采样需要大量神经评估，缓存跳过带来不可见误差；未来边缘部署的关键是缓存、重锚定与误差反馈调度，逻辑与 KV Cache/推理存储相通。",
-      "beneficiaries": "边缘推理芯片、端侧内存与存储、机器人仿真、实时控制与世界模型工具链",
-      "beginnerOpportunity": "跑通 DARC 简化仿真，理解阈值—误差—算力曲线；把控制工程反馈思想迁移到推理缓存。"
-    },
-    {
-      "title": "02. Agent Harness 与上下文层",
+      "title": "01. 推理内存与缓存复算",
       "horizon": "3–12 个月",
-      "heatScore": 94,
+      "heatScore": 90,
       "relatedNews": [
-        "Databricks 开源 Unity Ontology 争夺上下文层",
-        "ECC 冲上 GitHub Trending：Agent Harness 优化"
+        "AI 基础设施摘要：vLLM/SGLang 战场移到显存与缓存",
+        "DARC：边缘侧视频世界模型的缓存重锚定"
       ],
-      "coreLogic": "企业 Agent 可靠性取决于语义/权限上下文与运行时 harness（技能、记忆、安全），而非裸模型；harness 将基础设施化，像 CI/CD 一样可版本化。",
-      "beneficiaries": "数据平台与语义层、开发工具链、权限安全、垂直 Agent 集成",
-      "beginnerOpportunity": "写一份可运行的 skills/memory/security 配置清单与预算测算脚本，用状态机和控制逻辑约束 Agent。"
+      "coreLogic": "模型能力趋同后，推理成本由 KV Cache 与调度决定；如今缓存跳过不仅出现在 LLM 解码，也出现在世界模型采样轨迹上，且必须配误差反馈闭环，于是「内存层级 + 缓存一致性」成为跨模型、跨场景的通用工程问题。",
+      "beneficiaries": "HBM/CXL 内存与模组、AI 服务器与边缘算力模组、推理引擎（vLLM/SGLang/llama.cpp）、量化与编译工具链",
+      "beginnerOpportunity": "先用一行公式手算 KV Cache 显存上限，再给开源引擎补一个显存/缓存相关的 benchmark 脚本或文档 PR，门槛低且立刻可见效。"
     },
     {
-      "title": "03. 具身流体智能与主动感知",
-      "horizon": "6–18 个月",
-      "heatScore": 89,
-      "relatedNews": [
-        "Flint 基准：283 个沉浸式物理谜题测具身流体智能",
-        "前 Meta 仿真大牛创业做机器人 RSI"
-      ],
-      "coreLogic": "具身智能从指令执行转向陌生环境目标推断与主动探索；仿真、Sim2Real 与评测基准共同推动灵巧操作和通用泛化。",
-      "beneficiaries": "机器人仿真、VLA、视觉伺服、传感器与边缘算力",
-      "beginnerOpportunity": "在 MuJoCo/PyBullet 做 1 个主动感知小任务，补接触仿真与域随机化。"
-    },
-    {
-      "title": "04. 工业闭环与自主实验室验证",
+      "title": "02. 编程 Agent 的并行流水线",
       "horizon": "3–12 个月",
-      "heatScore": 84,
+      "heatScore": 92,
       "relatedNews": [
-        "Atlassian CEO：黑灯工厂是胡扯",
-        "FEAL 首个智能体实验室考试"
+        "谷歌 Gemini 主打并行开发，编程成本降约 30%",
+        "ADE 生态长出编排、隔离与合并审批",
+        "三家三天连发实时双工交互模型"
       ],
-      "coreLogic": "工业/实验 AI 的瓶颈是异常验证与安全闭环，而非无人化叙事；控制平面需要人机协同和可量化的失败检测。",
-      "beneficiaries": "工业控制/SCADA、数字孪生、检测与传感、实验自动化",
-      "beginnerOpportunity": "给一个流程加空白对照与异常状态机，写清失败上报与人工接管规则。"
+      "coreLogic": "单 Agent 串行模式触顶后，价值转移到任务拆分、会话隔离、合并审批与自动验收；实时双工把交互延迟压下来，使「人盯着队列验收」成为新的工作形态，瓶颈会持续后移到验收环节。",
+      "beneficiaries": "ADE/CLI 工具链、代码托管与 CI 平台、自动化测试与仿真验收、算力与推理服务",
+      "beginnerOpportunity": "把任意一个小项目改造成「可验收任务」，给每个子任务写一条可执行校验命令，再把 3 条命令串成一个 15 行的验收脚本。"
+    },
+    {
+      "title": "03. 具身世界模型与无特权信息评测",
+      "horizon": "6–18 个月",
+      "heatScore": 86,
+      "relatedNews": [
+        "Flint：283 个物理谜题测具身流体智能",
+        "MEO-WM：多视角效率导向世界模型",
+        "GPT-6.3 Astra 听声修车"
+      ],
+      "coreLogic": "评测从「有真值、有标注」走向「第一人称、无特权信息」，同时世界模型必须在边缘端以可承受成本做多视角推理；声学等非视觉通道也会并入现场状态推断，形成多通道、低成本、可落地的现场智能。",
+      "beneficiaries": "多目视觉与视触觉传感器、边缘推理芯片、机器人仿真与数据平台、工业声学与振动监测",
+      "beginnerOpportunity": "从单通道做起：用手机录声做频谱 + 双图视差估深度，两个 15 分钟小实验就能攒出「无特权信息感知」的最小作品集。"
+    },
+    {
+      "title": "04. 工业控制平面与人机责任链",
+      "horizon": "6–18 个月",
+      "heatScore": 80,
+      "relatedNews": [
+        "FAA：空管 AI 工具 SMART 仓促集成引发一线不满",
+        "混合解析可微：可微仿真要保住前向忠实度"
+      ],
+      "coreLogic": "认知数字孪生进入控制回路后，评价标准从「模型多准」变成「责任怎么分、仿真是否忠实」；梯度平滑篡改前向、工具强行接入旧流程，本质都是同一类失效——系统在无人负责处悄悄偏离真实。",
+      "beneficiaries": "工业软件与数字孪生平台、MBSE 工具链、功能安全与合规服务、可微仿真与优化工具",
+      "beginnerOpportunity": "给自己的项目加两页纸资产：一页「人工接管与回滚清单」，一页「仿真忠实度检查（解析 vs 数值梯度）」，这类文档在工业项目评审中极稀缺。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
       "domainId": "domain-1",
-      "toolName": "微实验 01 · DARC 边缘世界模型缓存重锚定仿真",
+      "toolName": "微实验 01 · 缓存重锚定：省算力还是欠误差债？",
       "tag": "域I · 8分钟跑出直觉",
-      "problem": "缓存跳过计算后误差不可见，如何用一次评估同时完成预测与误差反馈？",
-      "analogy": "像隔几步用真尺子校准，而不是每步都量或一路凭感觉。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "import random\nrandom.seed(7)\ntruth=[random.gauss(0,1) for _ in range(100)]\ndef run(mode, threshold=0.8):\n    cache, evals, err, last = 0.0, 0, 0.0, 0.0\n    for i,y in enumerate(truth):\n        do_eval = (mode=='full') or (evals==0) or (i%5==0) or (mode=='reanchor' and last>threshold)\n        if do_eval:\n            last = abs(y-cache)\n            cache, evals = y, evals+1\n        err += (cache-y)**2\n    return round(err/len(truth),3), evals\nfor m in ('full','blind','reanchor'):\n    print(m, run(m))",
+      "problem": "推理缓存跳过部分昂贵计算后误差会沉默累积，不知道周期与阈值该怎么设。",
+      "analogy": "少跑几趟巡检可以，但每趟真去时必须顺手核对上次那份报告。",
+      "promptLabel": "一键复制 · 可运行 Python 测算脚本",
+      "copyText": "import numpy as np\nrng = np.random.default_rng(0)\n\ndef run(period, steps=64, tol=0.02):\n    evals, err = 0, 0.0\n    for t in range(steps):\n        if t % period == 0:\n            evals += 1          # 真实评估 = 重锚点\n            err = 0.0\n        err += abs(rng.normal(0, 0.004))   # 跳过时的预测误差累积\n        if err > tol:           # 缺陷自适应：超阈值强制真算\n            evals += 1\n            err = 0.0\n    return evals\n\nfor p in (1, 2, 4, 8, 16):\n    print(f\"period={p:2d}  平均调用={np.mean([run(p) for _ in range(200)]):.1f}/64\")",
       "quiz": {
-        "question": "【15秒盲点快测】在 DARC 这类缓存加速中，为什么不能只靠“多久没重算”决定是否评估？",
+        "question": "【15秒盲点快测】为什么被缓存跳过的那些步，误差会「变得不可观测」？",
         "options": [
-          "A. 因为缓存误差在跳过评估时不可观测，需要新评估提供误差反馈",
-          "B. 因为 GPU 不支持定时器",
-          "C. 因为缓存永远无误差"
+          "A. 因为模型输出的时间戳丢失了",
+          "B. 因为真实输出根本没有产生，没有参照物可比",
+          "C. 因为显存不足导致静默错误"
         ],
-        "answerIndex": 0,
-        "explanation": "缓存跳过后轨迹误差不可见，DARC 用每次新评估同时做预测锚点与前次预测误差反馈。"
+        "answerIndex": 1,
+        "explanation": "跳过的那一步只留下预测值而没有真值，误差无从对照，这正是必须用下一次真实评估反过来做反馈的原因。"
       },
       "steps": [
-        "运行脚本，比较三种模式 evals 与 MSE",
-        "把 threshold 调到 0.2/2.0 观察误差—算力权衡",
-        "把 i%5==0 改成 10，记录盲缓存为何变差"
+        "直接运行脚本，记录 period=1 与 period=8 的调用次数比值",
+        "把 tol 从 0.02 改成 0.005，看省下的调用是否被强制重算吃掉",
+        "把最优的 period 与 tol 组合写进你的部署笔记一栏"
       ],
       "link": "https://arxiv.org/abs/2612.29444v1"
     },
     {
       "id": "w2",
-      "domainId": "domain-3",
-      "toolName": "微实验 02 · Agent Harness 记忆/技能预算测算器",
-      "tag": "域III · 8分钟跑出直觉",
-      "problem": "Agent Harness 里技能、本能、记忆、安全规则如何分配上下文预算，避免关键约束被挤掉？",
-      "analogy": "像给值班工程师分配口袋：工具、手册、交接本、门禁卡各有固定位置。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "BUDGET = 8000\nlayers = {'security':0.25,'skills':0.35,'instincts':0.20,'memory':0.20}\nitems = [('security',1200),('security',900),('skills',2400),\n         ('skills',1800),('instincts',1500),('memory',2500)]\ncaps = {k:int(BUDGET*v) for k,v in layers.items()}\nused, kept, dropped = {}, [], []\nfor layer,cost in items:\n    if used.get(layer,0)+cost <= caps[layer]:\n        used[layer]=used.get(layer,0)+cost\n        kept.append((layer,cost))\n    else:\n        dropped.append((layer,cost))\nprint('caps', caps)\nprint('used', used)\nprint('kept', kept)\nprint('dropped', dropped)",
+      "domainId": "domain-2",
+      "toolName": "微实验 02 · 多视角世界模型的「视角门控」成本测算",
+      "tag": "域II · 8分钟跑出直觉",
+      "problem": "零样本机器人规划要反复想象结果，单目精度差、多目算不起，不知道该不该加视角。",
+      "analogy": "两眼能看出深度，但你要付的不只是像素钱，还有算力账单。",
+      "promptLabel": "一键复制 · 可运行 Python 成本/精度权衡脚本",
+      "copyText": "import numpy as np\nrng = np.random.default_rng(1)\nACC = [0.55, 0.78, 0.86, 0.88]   # 视角数 1..4 对应的规划成功率\nCOST = 1.0                        # 单视角一次世界模型推理的相对成本\n\ndef plan(k, trials=3000):\n    return np.mean([rng.random() < ACC[k - 1] for _ in range(trials)])\n\nfor k in range(1, 5):\n    print(f\"视角数={k}  成功率={plan(k):.3f}  成本={k * COST:.1f}\")\n\nconf = np.array([0.72, 0.86, 0.79, 0.91])   # 2视角置信度\np_add = (conf < 0.80).mean()\nprint(f\"门控策略：平均视角数={2 + p_add:.2f}  成功率≈{ACC[1] + 0.08 * p_add:.3f}\")",
       "quiz": {
-        "question": "【15秒盲点快测】为什么 Harness 的 security 层不应和普通 memory 一样弹性争抢预算？",
+        "question": "【15秒盲点快测】「视角门控」按置信度决定是否追加视角，主要改善了什么？",
         "options": [
-          "A. 安全约束被挤掉会造成不可逆越权，应作为硬约束优先保留",
-          "B. 安全规则越大模型越聪明",
-          "C. memory 完全不需要预算"
+          "A. 降低平均推理成本，同时尽量保住规划成功率",
+          "B. 提升单目模型本身的分辨率",
+          "C. 从物理上消除遮挡物"
         ],
         "answerIndex": 0,
-        "explanation": "安全边界是硬约束，不是可解释的“记忆内容”；预算不足时应先拒绝执行而非降级安全。"
+        "explanation": "门控不改变单视角能力，只是把昂贵的额外视角花在真正不确定的样本上，属于典型的成本—精度取舍。"
       },
       "steps": [
-        "运行脚本看 caps/used/dropped",
-        "把 security 比例从 0.25 调到 0.10，观察谁被挤出",
-        "把被丢弃项改成硬拒绝规则并记录理由"
+        "运行脚本，记录 1 到 4 视角的成功率边际增益边际递减点",
+        "把门控阈值从 0.80 改到 0.60，观察平均视角数与成功率的权衡",
+        "写一句「我的场景需要几视角」的结论并记下成本量级"
       ],
-      "link": "https://github.com/affaan-m/ECC"
+      "link": "https://arxiv.org/abs/2612.29441v1"
     },
     {
       "id": "w3",
-      "domainId": "domain-4",
-      "toolName": "微实验 03 · 实验室/产线 Agent 的失败检测状态机",
-      "tag": "域IV · 8分钟跑出直觉",
-      "problem": "自主实验/检测 Agent 执行了步骤却报告错误结果，如何用空白对照与状态机拦住沉默失败？",
-      "analogy": "自动点钞机必须能发现卡纸，而不是自信地报一个数。",
-      "promptLabel": "一键复制 · 可运行 Python 状态机",
-      "copyText": "def run_measure(process, blank_value=None, expected_min=1.0, n=3):\n    trace = []\n    for i in range(n):\n        y = process(i)\n        trace.append((i,y))\n        if blank_value is not None and y == blank_value:\n            return {'status':'HALT','reason':'blank control failed','trace':trace}\n        if y < expected_min:\n            return {'status':'RETRY','reason':'below threshold','trace':trace}\n    return {'status':'PASS','trace':trace}\nok = lambda i: 5.0 + 0.1*i\nbad = lambda i: 0.0\nprint(run_measure(ok))\nprint(run_measure(bad, blank_value=0.0))",
+      "domainId": "domain-3",
+      "toolName": "微实验 03 · 并行编程 Agent 的墙钟与瓶颈测算",
+      "tag": "域III · 8分钟跑出直觉",
+      "problem": "并行 Agent 看似更快，但验收与合并是串行队列，并行度加上去墙钟几乎不降。",
+      "analogy": "灶台从两个加到八个，出菜速度却取决于那唯一一个装盘的人。",
+      "promptLabel": "一键复制 · 可运行 Python 流水线瓶颈测算",
+      "copyText": "import math\nn, gen, review = 12, 6.0, 3.0   # 12个任务，单任务生成6min，单个验收3min\n\ndef wall(parallel, reviewers=1):\n    gen_wall = math.ceil(n / parallel) * gen     # 并行生成阶段\n    rev_wall = n * review / reviewers            # 串行验收/合并排队\n    return gen_wall + rev_wall\n\nfor p in (1, 2, 4, 8, 16):\n    print(f\"并行度={p:2d}  墙钟={wall(p):6.1f}min\")\nprint(f\"并行度=8 且验收并行度=2  墙钟={wall(8, 2):6.1f}min\")\nprint(f\"验收改为自动校验(0.5min/项)  墙钟={math.ceil(n/8)*gen + n*0.5:6.1f}min\")",
       "quiz": {
-        "question": "【15秒盲点快测】为什么 FEAL 类基准强调 Agent 要识别“测量失败”，而不只看最终数值？",
+        "question": "【15秒盲点快测】并行度从 4 提到 16 但墙钟几乎不变，最可能的原因是？",
         "options": [
-          "A. 空白/阴性对照失败会让零计数等结果看似合法却不可用，沉默失败比报错更危险",
-          "B. 数值越小越准确",
-          "C. Agent 不需要设备校准"
+          "A. 模型 token 成本上升拖慢了推理",
+          "B. 串行验收与合并环节成为新的瓶颈",
+          "C. 网络带宽不足导致生成变慢"
         ],
-        "answerIndex": 0,
-        "explanation": "失败测量若不被识别会被当作有效证据导致错误结论，空白对照与阈值是闭环验证的最低成本手段。"
+        "answerIndex": 1,
+        "explanation": "生成时间趋近于零后，剩余的 n×review 串行项不随并行度下降，必须并行验收或自动化校验才能继续提速。"
       },
       "steps": [
-        "运行状态机看 PASS/HALT",
-        "把 bad 改成 0.5 观察 RETRY",
-        "给流程加一条“阴性对照失败即停机上报”规则"
+        "运行脚本，记录并行度 4 到 16 之间墙钟的变化量",
+        "把 reviewers 设为 2，看墙钟下降多少",
+        "把 review 换成「自动验收命令」按 0.5 分钟计，再算一次墙钟"
       ],
-      "link": "https://huggingface.co/papers/2612.25628"
+      "link": "https://www.qbitai.com/2026/12/517989.html"
+    },
+    {
+      "id": "w4",
+      "domainId": "domain-4",
+      "toolName": "微实验 04 · 可微接触势：解析梯度 vs 有限差分，前向被谁改了？",
+      "tag": "域IV · 8分钟跑出直觉",
+      "problem": "仿真追求稳定梯度时常做平滑，结果前向物理被悄悄改掉，sim2real 从一开始就对不上。",
+      "analogy": "为让读数更稳把秤砣磨圆了：稳是稳了，但称出来的已经不是你原来要称的东西。",
+      "promptLabel": "一键复制 · 可运行 Python 梯度忠实度检查脚本",
+      "copyText": "import numpy as np\nd, k = 0.05, 200.0          # 软接触：穿透余量 d，刚度 k\n\ndef phi(x):                  # 接触势能\n    return 0.5 * k * np.maximum(0.0, d - x) ** 2\n\ndef grad_analytic(x):        # 解析梯度\n    return -k * np.maximum(0.0, d - x)\n\nx = 0.04                     # 处于接触区内\nprint(\"解析梯度 =\", round(float(grad_analytic(x)), 4))\nfor h in (1e-6, 1e-5, 1e-4, 1e-3, 1e-2):\n    fd = (phi(x + h) - phi(x - h)) / (2 * h)\n    print(f\"h={h:.0e}  有限差分={fd:9.4f}  误差={abs(fd - grad_analytic(x)):8.4f}\")",
+      "quiz": {
+        "question": "【15秒盲点快测】把有限差分步长 h 调大，为什么不能真正改善梯度可信度？",
+        "options": [
+          "A. 因为 h 太大会导致数值溢出",
+          "B. 因为大 h 等价于对物理做平滑，梯度稳了但前向动力学已经被改动",
+          "C. 因为 numpy 只有 float64 精度"
+        ],
+        "answerIndex": 1,
+        "explanation": "大 h 会抹平接触不连续，梯度看起来更稳，但此时算的是被修改过的动力学，这正是论文要保留解析可微结构的原因。"
+      },
+      "steps": [
+        "运行脚本，记录各 h 值下的梯度误差变化",
+        "把 x 从 0.04 改到 0.06（脱离接触区），看差异是否消失",
+        "写一句结论：我的仿真是否允许用平滑换稳定，代价是什么"
+      ],
+      "link": "https://arxiv.org/abs/2612.29429v1"
     }
   ]
 }
