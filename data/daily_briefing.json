@@ -1,437 +1,409 @@
 {
-  "editionDate": "2026-12-23",
-  "dailyFocusNote": "只跑 Workshop 1 的 KV Cache 显存测算，搞懂长上下文先卡内存；其余新闻当背景信号。",
+  "editionDate": "2026-12-24",
+  "dailyFocusNote": "今天只做一件事：跑通 w1 的模型名自检脚本；其余 9 条当背景信号，扫标题即可。",
   "editorialTakeaways": [
     {
-      "label": "主线一：成本骤降，Harness成价值锚点",
-      "text": "Claude Opus 5.6/Sonnet 5.6把单位智能成本再压约10倍，叠加ECC、ADE与Devin移动端，说明竞争焦点正从“模型能不能做”转向“任务如何拆、上下文如何管、结果如何验收”。域III的多智能体与Harness层正在成为应用工程的主战场。"
+      "label": "主线一 · 物理AI进入“基建+物理基模”之战",
+      "text": "百度百舸把具身智能拉回数据基座与统一训练流水线，TensorAxiom 用通用物理基础模型冲击工业仿真的 30 项任务，英伟达仿真引擎底层出现中国方案——域 II 与域 IV 的竞争焦点已从“谁的模型分数高”转向“谁掌握物理数据管线、求解器与评测闭环”。学生侧的低门槛入口是数据格式、量纲与机理约束的工程化。"
     },
     {
-      "label": "主线二：具身进入模型+数据双轮驱动",
-      "text": "WALL-B用一套具身模型适配多种机器人，东阳光以8相机400Hz标准化采集千万帧灵巧操作数据，SIMON用编码Agent做运动合成自改进。域II的瓶颈正从“本体演示”转向跨本体迁移与高频灵巧数据飞轮。"
-    },
-    {
-      "label": "主线三：长上下文回到内存，规划重估不确定性",
-      "text": "StrideKV与Rosace同时指向推理系统的显存工作集、KV复用与多模型阶段调度，域I的竞争回到内存分层；TAMP则把工业机器人规划从“名义可行”推进到“感知-修复闭环的期望成本”，对应域IV的物理规划与数字孪生控制平面。"
+      "label": "主线二 · Agent 从“提示词手艺”走向 Harness 工程",
+      "text": "OpenAI 讨论 Persistent/Skydive/Dots 三种交互模式，ECC 把 skills/记忆/护栏沉淀成跨后端资产，Anthropic 内部已是数万 agent 承担生产，而 gpt-4o 下线与 ZipSRAdamW 删除 FP32 master copy 从“治理”“显存”两端给出同一答案：Agent 能长跑，靠的是可审计的运行时与每参数每字节的精算，而不是更长的提示词。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "Claude Opus 5.6/Sonnet 5.6宣称智能成本降约10倍，#DeClaude争议升温",
-      "source": "AI News / The Batch",
-      "category": "基础模型与成本",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
+      "title": "百度百舸补齐具身智能“数据基座+统一训练”：物理AI进入基建战",
+      "source": "机器之心/量子位",
+      "category": "具身智能 / 训练基础设施",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-22",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-23",
       "quickPick": true,
-      "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
-      "summary": "AI News 12月22日汇总，Claude Opus 5.6与Sonnet 5.6在智能水平和成本效率上达到SOTA，宣称单位智能成本下降约10倍；与此同时，#DeClaude争议聚焦Anthropic的预训练安全护栏，开发者对限制条款与透明度反弹。模型能力、价格与治理同时变化，将直接影响Agent编排和编程Agent的调用策略。",
-      "englishSummary": "AI News reports that Claude Opus 5.6 and Sonnet 5.6 deliver state-of-the-art intelligence with roughly a 10x drop in cost per unit of intelligence. At the same time, the #DeClaude controversy highlights developer pushback over Anthropic's pretraining safeguards. The shift reshapes agent orchestration economics and model governance.",
-      "problemSolved": "解决Agent应用推理成本高、模型选型难与治理条款不透明的问题，迫使团队重算调用预算与降级/重试策略。",
-      "anxietyFilter": "不必为每个版本焦虑；你只需理解“成本降10倍会扩大Agent可做任务边界，安全争议是产品治理问题”，会算调用预算就够。",
-      "actionMicroTask": "用10分钟把常用Agent流程的月调用量代入成本表，按降价10倍重算一次预算，并标出可增加的重试次数。",
-      "beginnerAnalogy": "像电费从每度10元降到1元：不是要你发电，而是重算哪些家电可以常开、哪些任务可以多跑几轮。",
+      "url": "https://www.qbitai.com/2026/12/519073.html",
+      "summary": "量子位 12 月 23 日报道，百度百舸面向物理AI规模化落地推出基础设施方案，从数据基座到统一训练打通具身模型流水线，目标是“让具身模型更快跑起来”，即压缩从采集数据到可部署策略的周期。报道强调具身模型的瓶颈不在单点算法，而在数据治理、异构算力调度与训练—评测闭环的工程整合能力。",
+      "englishSummary": "Baidu's Baige launched physical-AI infrastructure spanning a data foundation through unified training, aimed at shortening the loop from embodied data collection to deployable policies. The message: embodied-AI bottlenecks are engineering integration—data governance, heterogeneous compute scheduling, and training-eval loops—not any single algorithm.",
+      "problemSolved": "具身训练数据分散、算力调度割裂、训练-评测闭环漫长，小团队反复重复搭建脚手架。",
+      "anxietyFilter": "不必因为“又一个大厂基建”焦虑——你不需要会调度千卡集群，只要懂“数据→训练→评测”三段里哪段最耗时、怎么写一套统一数据格式，就够读懂这条信号。",
+      "actionMicroTask": "用 10 分钟把你自己项目的数据目录画成三段流水线（采集/清洗/喂训练），标出最耗时一段并写一句优化假设。",
+      "beginnerAnalogy": "盖楼前先修路、通水电：模型是装修，基础设施决定你能同时开工几个工种。",
       "beginnerSteps": [
-        "第1步：列出你一个Agent流程的日均调用次数与单次token量。",
-        "第2步：把单价按约1/10重算月成本，写出可新增的重试或并行次数。",
-        "第3步：在流程里加一条“成本上限+失败降级”规则。"
+        "把现有数据按“原始/清洗后/训练可分片”三类列成清单，统计每类体积与耗时。",
+        "定义一个最小统一元数据字段（时间戳、传感器、任务、标签来源）并套到全部数据上。",
+        "给评测环节写一个固定随机种子的可复现脚本，让每次训练都能自动出一张对照表。"
       ],
-      "industryImpact": "模型层价格继续下探会压缩“只会套壳API”的利润，价值向任务编排、评测、权限与行业工作流迁移；同时安全与透明度争议会催生Agent审计与合规工具。"
+      "industryImpact": "具身智能岗位正从“调参”迁向“数据管线 + 仿真评测”工程师；对自动化背景学生，域 II 的低门槛切入点是数据契约与评测脚本，而不是模型结构创新。"
     },
     {
       "id": "n2",
-      "title": "Cognition把AI编程Agent Devin带到iPhone和iPad",
-      "source": "AI News / The Batch",
-      "category": "编程Agent",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-22",
-      "quickPick": false,
-      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-      "summary": "Cognition将AI编程Agent Devin引入iPhone和iPad，开发者可在移动端委派编码任务、审阅Pull Request并合并代码，不必坐在电脑前。它把编程Agent从IDE内工具推向随时在线的异步协作者，也放大了移动端审阅、权限控制与合并风控的重要性。",
-      "englishSummary": "Cognition has brought its AI coding agent Devin to iPhone and iPad, letting developers delegate coding tasks, review pull requests, and merge code while away from their computers. The move turns coding agents into asynchronous collaborators and raises questions around mobile review and merge safety.",
-      "problemSolved": "解决开发者离开电脑后无法推进编码任务、PR审阅被阻塞的问题，把Agent协作入口扩展到移动端。",
-      "anxietyFilter": "不必担心“手机取代程序员”；这说明Agent入口在碎片化，核心仍是把任务拆清楚、验收标准写明白，懂PR流程就够。",
-      "actionMicroTask": "今天在手机备忘录写一个可委派给Agent的3步小任务：目标、验收标准、禁止改动项。",
-      "beginnerAnalogy": "像把“跑腿办手续”交给助理：你可以不在办公室，但委托单必须写清目标、边界和验收。",
-      "beginnerSteps": [
-        "第1步：选一个你能独立验收的小改动，写成不超过5行的任务单。",
-        "第2步：补充两条禁止项，例如不得改公共接口、不得新增依赖。",
-        "第3步：让Agent产出diff后，按验收标准逐条勾选。"
-      ],
-      "industryImpact": "编程Agent会进一步向异步任务平台演化，移动端成为任务分派与审批入口；企业需要更强的代码权限、审计与自动化测试来支撑“随时合并”。"
-    },
-    {
-      "id": "n3",
-      "title": "RadarAI ADE生态摘要：10个项目聚焦Agent编排与IDE内协作",
-      "source": "RadarAI",
-      "category": "Agent编排",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-22",
-      "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4849",
-      "summary": "RadarAI 12月22日ADE生态摘要覆盖Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro等10个项目，汇总约500条Issue/PR，焦点在Agent任务分发、IDE内编排、多Agent协作与可观测性。ADE正从单点编码助手演化为可管理多Agent工作流的开发环境。",
-      "englishSummary": "RadarAI's ADE ecosystem digest covers ten agent development environment projects and around 500 issues and pull requests. The focus is on task dispatch, in-IDE orchestration, multi-agent collaboration, and observability. ADEs are evolving from coding assistants into multi-agent workflow managers.",
-      "problemSolved": "解决多Agent协作缺乏统一任务分发、状态追踪与可观测性的问题，让Agent工作流可管理、可审计。",
-      "anxietyFilter": "不必追每个新ADE项目；记住一个判断：能拆任务、分派、回收结果与审计的才是Harness，学会画一张任务流图就够。",
-      "actionMicroTask": "画出你当前一个课程项目的“需求→子任务→验收→合并”四栏任务流，标出哪一步可交给Agent。",
-      "beginnerAnalogy": "像从单人工位升级到项目看板：工具变了，核心仍是分工、验收与追踪。",
-      "beginnerSteps": [
-        "第1步：把你的项目拆成不超过6个子任务，写清输入与产出。",
-        "第2步：在每一步标出“人做/Agent做/人验收”。",
-        "第3步：给Agent步骤加一条状态记录，例如待办、运行、失败、已验收。"
-      ],
-      "industryImpact": "ADE与CLI Agent会形成新的开发入口，竞争点从代码补全转向任务编排、权限与审计；中小团队可用Harness把多Agent嵌入现有DevOps流程。"
-    },
-    {
-      "id": "n4",
-      "title": "ECC登GitHub趋势：把Agent Harness做成性能优化系统",
-      "source": "GitHub Trending",
-      "category": "Harness",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-22",
-      "quickPick": true,
-      "url": "https://github.com/affaan-m/ECC",
-      "summary": "GitHub Trending项目affaan-m/ECC把Agent Harness做成性能优化系统，覆盖Skills、instincts、memory、安全与research-first开发，面向Claude Code、Codex、Opencode、Cursor等。其信号在于：Agent竞争从“模型能力”转向“上下文、记忆、权限与工具调用”的运行时工程，Harness层正在标准化。",
-      "englishSummary": "ECC, trending on GitHub, frames agent harnesses as a performance optimization system spanning skills, instincts, memory, security, and research-first development. It targets Claude Code, Codex, Opencode, Cursor, and similar agents. The signal is that runtime engineering around context, memory, permissions, and tool use is becoming standardized.",
-      "problemSolved": "解决Agent长任务稳定性差、上下文混乱、记忆不可控与工具权限过宽的问题。",
-      "anxietyFilter": "别被星标吓到；不必全装，只要理解Harness四件事：任务分解、上下文管理、工具白名单、结果验收，你的作业Agent就够用。",
-      "actionMicroTask": "给一个常用Agent补两条约束：工具白名单和每步验收标准，观察一次任务是否更稳。",
-      "beginnerAnalogy": "模型是发动机，Harness是变速箱、仪表盘和刹车；不是换发动机，而是先学会控车。",
-      "beginnerSteps": [
-        "第1步：列出Agent可用的3个工具，删掉与任务无关的工具。",
-        "第2步：为每一步写一条可检查的完成标准。",
-        "第3步：保留执行日志，失败时先查上下文与工具返回，而不是盲换模型。"
-      ],
-      "industryImpact": "Harness会成为企业Agent平台的标配层，带动评测、记忆、权限与可观测性工具；工科生从“会调模型”升级到“会设计受控运行时”更有议价权。"
-    },
-    {
-      "id": "n5",
-      "title": "StrideKV：用周期性复用KV Cache加速批量长上下文解码",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "推理存储",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-21",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.35527v1",
-      "summary": "arXiv 12月21日StrideKV研究批量长上下文解码中的检索式KV Cache复用：当查询变化不大时复用GPU工作集，仅在偏移显著时纠错；针对大batch下重复选择与加载瓶颈，提出周期性复用策略。论文指出60K上下文下检索可占关键路径77.1%，直指长上下文推理的内存搬运瓶颈。",
-      "englishSummary": "StrideKV studies batched long-context decoding with retrieval-based KV cache reuse. It periodically reuses a GPU-resident working set and triggers corrections only when query shifts are large. The paper notes retrieval can account for up to 77.1% of the critical path at 60K context, highlighting memory movement as the bottleneck.",
-      "problemSolved": "解决长上下文解码时KV Cache在CPU与GPU之间反复检索、搬运占满关键路径的问题。",
-      "anxietyFilter": "不必啃完整论文；记住“长上下文先卡内存搬运，不是卡算力”，理解工作集与复用两个词，就够看懂这类系统优化。",
-      "actionMicroTask": "跑Workshop 1脚本，把working_tokens从4096改到8192，观察显存变化并记录一句结论。",
-      "beginnerAnalogy": "像在图书馆写作：不必每次把整个书架搬来，只留当前几本书在工作台，定期换书即可。",
-      "beginnerSteps": [
-        "第1步：运行脚本得到全量KV与工作集显存差值。",
-        "第2步：把上下文长度改成60K与120K，观察全量KV线性增长。",
-        "第3步：写出“为什么复用能降低检索关键路径占比”的一句话解释。"
-      ],
-      "industryImpact": "长上下文推理优化会继续围绕KV分层、工作集驻留与复用调度展开，直接影响Agent长任务、代码库问答与文档分析的单位成本。"
-    },
-    {
-      "id": "n6",
-      "title": "Rosace：共享GPU上服务大量少步扩散模型的阶段化调度",
-      "source": "Hugging Face",
-      "category": "推理服务",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-18",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.32299",
-      "summary": "Hugging Face论文Rosace关注在共享GPU上服务大量少步扩散模型的调度问题：不同模型的VLM编码、DiT去噪、VAE解码阶段成本不均，突发需求下GPU显存又无法容纳所有模型副本。它探索按阶段适配GPU分配与驻留策略，以提升模型即服务平台的吞吐。",
-      "englishSummary": "Rosace examines how to serve many few-step diffusion models on shared GPUs. Model stages such as VLM encode, DiT denoise, and VAE decode have uneven costs, while bursty demand exceeds GPU memory for replicas. The work explores stage-aware GPU allocation and residency to improve model-as-a-service throughput.",
-      "problemSolved": "解决多模型共享GPU时显存装不下全部副本、突发请求下阶段成本不均导致吞吐下降的问题。",
-      "anxietyFilter": "不用学扩散模型细节；只需知道“多模型服务先算显存驻留与阶段成本”，看到GPU调度不再陌生即可。",
-      "actionMicroTask": "列出你所在实验室或课程的3个模型，估算每个模型权重显存，标出能否同时常驻一张卡。",
-      "beginnerAnalogy": "像共享厨房：不同菜占灶台时间不同，不能把所有半成品都摊开，要按工序排灶。",
-      "beginnerSteps": [
-        "第1步：写下3个模型参数量与精度，粗算权重显存。",
-        "第2步：标注每个模型是“常驻”还是“按需换入”。",
-        "第3步：为一个突发请求设计排队或降级规则。"
-      ],
-      "industryImpact": "模型即服务平台的竞争会更多取决于显存驻留、阶段调度与突发负载管理；推理框架与GPU池化工具将持续受益。"
-    },
-    {
-      "id": "n7",
-      "title": "自变量WALL-B：一套具身通用模型撑起三种机器人",
+      "title": "物原科技 TensorAxiom：通用物理基础模型在 30 项仿真任务达工业级精度",
       "source": "机器之心/量子位",
-      "category": "具身通用模型",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-22",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/518834.html",
-      "summary": "机器之心/量子位12月22日报道，自变量发布WALL-B具身通用模型，强调一套模型可支撑三种机器人形态并完成复杂任务，提出“模型决定硬件”的思路。信号在于具身智能从为每台机器人单独训练，转向通用模型加多形态本体适配，降低机器人落地与换型成本。",
-      "englishSummary": "QbitAI reports that 自变量 has introduced WALL-B, a general embodied model that supports three robot embodiments with one model stack. The message is that models may increasingly determine hardware form factors. The shift points from per-robot training toward general models plus embodiment adaptation.",
-      "problemSolved": "解决每类机器人重复训练、换本体迁移难、复杂任务泛化差的问题。",
-      "anxietyFilter": "不必焦虑“机器人马上通用”；抓住一个工程判断：通用模型仍要本体适配与安全闭环，懂传感器、动作空间与延迟预算就够。",
-      "actionMicroTask": "选一款机械臂，把它的自由度、控制频率、末端执行器写成三行本体卡，理解模型适配需要哪些接口。",
-      "beginnerAnalogy": "像同一套驾驶教练方法能教轿车和SUV：模型是教练，底盘和传感器是车，仍要分别调校。",
-      "beginnerSteps": [
-        "第1步：查一款机械臂的自由度、控制频率和末端接口。",
-        "第2步：写成“本体卡”，列出模型需要的观测与动作维度。",
-        "第3步：标出最可能延迟或失配的一个环节。"
-      ],
-      "industryImpact": "具身通用模型会降低跨本体迁移成本，推动机器人模块化与软件定义硬件；拥有真实任务数据和闭环安全能力的团队更具优势。"
-    },
-    {
-      "id": "n8",
-      "title": "东阳光推出灵巧操作“超清教材”：8相机400Hz采千万帧数据",
-      "source": "机器之心/量子位",
-      "category": "灵巧操作数据",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-22",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/518786.html",
-      "summary": "机器之心/量子位12月22日报道，东阳光未来实验室推出标准化灵巧操作“超清教材”，不用数据手套，用8台相机裸手采集，产出千万帧、400Hz灵巧操作数据。它直指具身智能最稀缺的高频手部操作数据，推动数据采集从手工作坊走向标准化、可复用数据集。",
-      "englishSummary": "QbitAI reports that 东阳光未来实验室 has launched a standardized high-definition dataset for dexterous manipulation. It uses eight cameras and glove-free hand capture to produce tens of millions of frames at 400Hz. The move targets the scarcity of high-frequency hand manipulation data and pushes collection toward standardized datasets.",
-      "problemSolved": "解决灵巧手数据采集成本高、手套干扰大、标准缺失与难以复用的问题。",
-      "anxietyFilter": "别被“千万帧”吓到；知道灵巧操作瓶颈是高频、多视角、可标注数据，理解帧率、同步、存储三件事就够，不必马上买设备。",
-      "actionMicroTask": "用手机慢动作拍一段30秒抓取动作，记录帧率与视角，写出还会缺哪两个视角。",
-      "beginnerAnalogy": "像给手部动作拍超清教学片：不是手套魔法，而是多机位高速摄影加标准化剪辑。",
-      "beginnerSteps": [
-        "第1步：用手机慢动作拍一段抓取，记录帧率和视角。",
-        "第2步：在纸上标出动作起始、接触、抬升三个关键时刻。",
-        "第3步：写出补拍还需要的视角和同步方式。"
-      ],
-      "industryImpact": "高频灵巧数据会成为具身模型的核心资产，带动工业相机、同步采集、存储与数据标注；标准化数据集也会降低中小团队训练灵巧策略的门槛。"
-    },
-    {
-      "id": "n9",
-      "title": "SIMON：用编码Agent自改进人形机器人运动合成",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "人形机器人",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-21",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.35514v1",
-      "summary": "arXiv 12月21日SIMON研究用编码Agent的推理、工具使用与持续学习能力，为人形机器人自改进运动合成：把高自由度全身动作写成可编辑代码，对比运动学参考与物理执行以发现失配，再把验证过的反思与技能蒸馏为可迁移上下文，无需更新权重。",
-      "englishSummary": "SIMON uses coding agents' reasoning, tool use, and continual learning for self-improving humanoid motion synthesis. High-DoF whole-body motions are represented as editable code, and kinematic references are compared with physical execution to find mismatches. Verified reflections and skills are distilled into transferable context without weight updates.",
-      "problemSolved": "解决人形机器人高自由度运动合成依赖专家调参、运动学与物理执行失配难定位的问题。",
-      "anxietyFilter": "不用急着复现人形机器人；抓住“代码化动作+物理执行校验+反思蒸馏”这条Agent闭环，理解它和普通编程Agent的差别就够。",
-      "actionMicroTask": "把一个简单动作（挥手或抓杯）写成5行伪代码动作序列，标出哪个关节或时间点最可能失配。",
-      "beginnerAnalogy": "像让编程助手写菜谱，再让厨师实际做一遍，把失败点记成下次备注，而不是重学厨艺。",
-      "beginnerSteps": [
-        "第1步：选一个简单动作，按时间写成5行动作序列。",
-        "第2步：标出最依赖物理执行的2个时间点。",
-        "第3步：为每个失配点写一条可验证的修正规则。"
-      ],
-      "industryImpact": "Agentic自改进会把运动合成、仿真校验与技能库连接起来，降低人形机器人调试成本；同时也要求更可靠的物理执行反馈与安全边界。"
-    },
-    {
-      "id": "n10",
-      "title": "可适应性感知TAMP：把不确定性纳入任务与运动规划",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "物理规划",
+      "category": "AI4MBSE / 物理基模",
       "domainId": "domain-4",
       "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-23",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/519067.html",
+      "summary": "量子位 12 月 23 日报道，物原科技发布 TensorAxiom，定位为面向工业仿真的通用物理基础模型，探索物理AI 新的 Scaling 方向，并称在 12 个领域的 30 项仿真任务中达到工业级精度。其思路是把分散的求解器与代理模型统一到一个可扩展物理基座，用数据与规模替代逐场景手工建模。",
+      "englishSummary": "Wuyuan Technology released TensorAxiom, a general-purpose physical foundation model for industrial simulation, reporting industrial-grade accuracy on 30 tasks across 12 domains. The claim is a new scaling direction for physical AI: one scalable physics backbone replaces per-scenario hand-built surrogates.",
+      "problemSolved": "工业仿真每个新场景都要重做代理模型、网格与求解配置，成本高且难以迁移复用。",
+      "anxietyFilter": "别被“通用物理基模”四个字吓住——工业现场仍需要懂边界条件与量纲的人。你只要搞清“物理约束怎么进模型（损失项/输入特征/数据增广）”这一层，后续所有这类论文都能读懂。",
+      "actionMicroTask": "挑一个你学过的方程（弹簧-阻尼或 RC 电路），列出 3 个可注入损失或输入特征的物理量并写进笔记。",
+      "beginnerAnalogy": "以前给每个病人单独配药，现在造一台“通用剂量仪”——但剂量单位与禁忌症仍得人来定。",
+      "beginnerSteps": [
+        "选一个你熟悉的机理方程，写出它的量纲与不变量。",
+        "把不变量写成一条惩罚项或一个输入特征，标注其量级与单位。",
+        "在极小样本（如 20 条）上对比“有无该约束”的误差，观察外推区间是否改善。"
+      ],
+      "industryImpact": "域 IV 的真正入口是“机理方程 + 量纲约束灌进数据驱动模型”，这正是自动化/控制专业学生相对纯 CS 的天然优势区。"
+    },
+    {
+      "id": "n3",
+      "title": "英伟达物理仿真引擎底层出现中国团队方案：求解器能力被主流引擎吸收",
+      "source": "机器之心/量子位",
+      "category": "物理仿真 / 底层算子",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-21",
+      "publishedAt": "2026-12-23",
       "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.35510v1",
-      "summary": "arXiv 12月21日提出“可适应性感知”的任务与运动规划TAMP，面向状态估计与动作结果不确定的机器人执行：不只找名义可行计划，而是在固定感知-修复策略下降低期望执行成本，兼顾容忍未决不确定性与纠正观测偏差。",
-      "englishSummary": "This arXiv paper proposes adaptability-aware task and motion planning under uncertain state estimates and action outcomes. Instead of seeking only nominally feasible plans, it minimizes expected execution cost under a fixed sensing-and-repair strategy. The idea jointly considers tolerating unresolved uncertainty and correcting observed deviations.",
-      "problemSolved": "解决真实机器人规划因感知噪声、执行偏差与修复失败而不可靠的问题，让规划评估从“可行”转向“期望成本”。",
-      "anxietyFilter": "不必为“不确定性数学”焦虑；记住工业落地不是追求一次规划完美，而是把感知、重规划、修复成本算进闭环，理解这个思路就够。",
-      "actionMicroTask": "给一个抓取任务写三个失败分支：没抓到、抓偏、滑落，各配一个10秒内的修复动作。",
-      "beginnerAnalogy": "像导航不只给最短路线，还要预估堵车、备选匝道和重新规划成本。",
+      "url": "https://www.qbitai.com/2026/12/518985.html",
+      "summary": "量子位 12 月 23 日报道称，英伟达物理仿真引擎底层模块中出现了中国团队的“冠军”级方案，指向国产物理仿真与高性能求解能力被国际主流引擎采纳。对工业界的含义是：仿真栈的话语权正从“谁会写整套引擎”转向“谁能交付更稳更快、可直接嵌入标准引擎的底层算子与求解器”。",
+      "englishSummary": "QbitAI reports a Chinese team's solution has entered the low-level layer of NVIDIA's physics simulation engine, signaling that domestic physics-solver and HPC work is being absorbed into mainstream engines. Leverage shifts from writing whole engines to delivering fast, robust, drop-in solvers and kernels.",
+      "problemSolved": "国产仿真成果难以进入国际主流引擎，缺少“被嵌入”的落地路径与分发渠道。",
+      "anxietyFilter": "这条不是让你去写物理引擎。你只需记住：能被“嵌进别人引擎”的底层算子与求解器才是硬通货，把一个求解过程封装成可复用模块，比追新框架值钱。",
+      "actionMicroTask": "把以前写过的一个数值脚本（RK4 或牛顿迭代皆可）改写成“输入—状态—输出”三段接口，让别人能一行调用。",
+      "beginnerAnalogy": "不是自己开餐厅，而是把独家酱料卖给全国连锁——被采纳才算赢。",
       "beginnerSteps": [
-        "第1步：写下一个抓取或装配任务的正常步骤。",
-        "第2步：列出三个失败分支，并各写一个修复动作。",
-        "第3步：按发生概率粗排优先级，标出最值得先加感知的分支。"
+        "找出你写过的最常用的一段数值代码，确认它的输入边界与收敛判据。",
+        "抽出函数签名：输入参数、内部状态、返回值与容差，去掉全局变量。",
+        "补一个最小自测（已知解析解的算例），让它可被他人一键验证。"
       ],
-      "industryImpact": "工业机器人落地会从单次规划走向感知-修复闭环，数字孪生需要承载失败分支与重规划评估；可靠性工程与物理规划能力会更值钱。"
+      "industryImpact": "数字孪生的护城河在确定性仿真与底层求解器；数值分析、时间步长与稳定性分析这些“老课”在域 IV 里直接变现。"
+    },
+    {
+      "id": "n4",
+      "title": "OpenAI 详解 Agentic Coding 三种交互模式：Persistent、Skydive、Dots",
+      "source": "AI News / The Batch",
+      "category": "编程Agent / 交互范式",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-23",
+      "quickPick": true,
+      "url": "https://latent.space/p/openai-agentic-modes/",
+      "summary": "Latent Space 12 月 23 日发布对 OpenAI 开发者体验负责人 Vaibhav Srivastav 的访谈，讨论 agentic coding 的三种新交互模式：Persistent（持久会话与长期上下文）、Skydive（一次性直下整包任务）、Dots（点状并行小任务）。共同内核是把“人类逐行审查”改为“人在关键节点做仲裁”，效率取决于任务颗粒度与审批点设计。",
+      "englishSummary": "Latent Space (Dec 23) interviews OpenAI's developer-experience lead on three agentic coding interaction modes: persistent long-running sessions, single-shot 'skydive' delegation, and 'dots' of parallel micro-tasks. The common thread: humans move from line-by-line review to checkpoint arbitration, so throughput depends on task granularity and approval-gate design.",
+      "problemSolved": "人机逐轮问答效率低，长任务易丢上下文，多任务并行时互相污染状态。",
+      "anxietyFilter": "不必记三种模式的名字——它们本质是同一件事：任务颗粒度与审批点怎么切。你只要掌握“把任务切成 5 分钟内可验收的小块 + 每块一个可判定条件”，就完全跟得上。",
+      "actionMicroTask": "把待办列 3 条，每条补一句“验收判定条件”（能自动判定更好），这就是你自己的任务路由表。",
+      "beginnerAnalogy": "从“你说一句我写一行”变成“你给验收标准，我整包交付，你抽查”——把点工换成承包。",
+      "beginnerSteps": [
+        "把当前任务拆成不超过 5 分钟可验证的子块，每块写一条通过/不通过判据。",
+        "给每个子块标注需要的上下文来源（文件、日志、数据），避免长上下文漂移。",
+        "只在一处设人工审批闸门（如合并前），其余子块允许自动重试。"
+      ],
+      "industryImpact": "域 III 的核心词变成持久上下文、任务路由与验收闸门；工科生做 Agent 编排的优势在“定义可判定验收”，这是自动化测试与闭环控制能力的直接迁移。"
+    },
+    {
+      "id": "n5",
+      "title": "TechCrunch：Anthropic 内部由数万 Agent 承担生产，人类在追赶",
+      "source": "AI News / The Batch",
+      "category": "组织智能 / Agent 治理",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-23",
+      "quickPick": false,
+      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "summary": "TechCrunch 12 月 23 日报道，据员工说法与两份由嵌入该前沿实验室的独立研究者完成的报告，Anthropic 内部已有数以万计的 agent 在实际承担工作，人类角色转向监督与追赶。这为“组织智能”提供了第一手样本：agent 已是生产单位，瓶颈转移到人类侧的审批、审计与目标对齐。",
+      "englishSummary": "TechCrunch (Dec 23) reports that Anthropic is operated by tens of thousands of internal agents while humans struggle to keep up, citing employees and two reports from embedded independent researchers. First-hand evidence that agents are already production units—the bottleneck migrates to human approval, auditing, and goal alignment.",
+      "problemSolved": "agent 数量一旦规模化，组织出现“人类看不见发生了什么”的治理真空与责任断层。",
+      "anxietyFilter": "不用焦虑“我是不是被替代”——这类组织最稀缺的是“会设计审计与审批流程的人”。你把一件事的可观测性（日志/状态/回滚）设计清楚，就是当下最吃香的角色。",
+      "actionMicroTask": "给最近一个脚本加 3 行日志：输入快照、关键中间态、退出原因，让它可被审计。",
+      "beginnerAnalogy": "车间上了 100 台自动机，关键岗位不是操作工，而是盯着仪表盘和联锁的人。",
+      "beginnerSteps": [
+        "列出你这个流程的 3 个关键中间状态，各写一行日志字段。",
+        "为每个状态定义“正常范围”和越界时的自动停机/回滚动作。",
+        "跑一个故意出错的对抗用例，确认日志能把责任点定位到具体一步。"
+      ],
+      "industryImpact": "组织智能的落地形态是“控制平面 + 审计日志 + 人类闸门”，与工业 PLC 的安全联锁思想高度同构——这是自动化学生最容易被低估的迁移优势。"
+    },
+    {
+      "id": "n6",
+      "title": "AI 基础设施周报：vLLM/SGLang/llama.cpp 六项目同日对比，焦点在 KV Cache 与调度",
+      "source": "RadarAI",
+      "category": "推理栈 / KV Cache",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-23",
+      "quickPick": false,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4868",
+      "summary": "RadarAI 12 月 23 日发布 AI Infrastructure Digest，横向对比 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目近期变更。看点集中在 KV Cache 管理、连续批处理与多后端适配：推理栈的差异化正从“支持多少模型”转向“给定显存下能塞进多少并发与多长上下文”。",
+      "englishSummary": "RadarAI's Dec 23 infrastructure digest compares recent changes in vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth. Differentiation is shifting from model coverage to KV-cache management, continuous batching and multi-backend adaptation—i.e., how many concurrent sessions and how much context fit inside a fixed VRAM budget.",
+      "problemSolved": "显存吃紧、并发掉队，选型时缺少同口径的横向对照，凭感觉换框架。",
+      "anxietyFilter": "不需要读六个项目源码。记住一句就够：显存 = 权重 + KV Cache + 激活，而 KV Cache 随“并发 × 上下文长度”线性增长——任何推理栈的取舍你都能自己推。",
+      "actionMicroTask": "用公式手算一次：KV 字节 ≈ 2 × 层数 × KV头数 × 头维 × 2(FP16) × 上下文长度 × 并发，代入你常用模型算具体 GB。",
+      "beginnerAnalogy": "餐馆翻台能力不只取决于后厨（权重），更取决于有多大等位区（KV Cache）。",
+      "beginnerSteps": [
+        "查你常用模型的层数、KV 头数与头维，写出单 token KV 字节数。",
+        "分别按并发 1 / 8 / 32 与上下文 4K / 32K 算出四格显存表。",
+        "用表判断你的瓶颈是并发还是上下文，再决定是否上量化 KV Cache 或做前缀复用。"
+      ],
+      "industryImpact": "域 I 的“内存墙”已从训练转到推理侧：HBM/CXL、量化 KV Cache、前缀缓存与存算一体的岗位需求，正来自这种并发×上下文的现实压力。"
+    },
+    {
+      "id": "n7",
+      "title": "提醒：gpt-4o 将于 1 月 14 日在 API 下线，硬编码默认模型的项目会静默失败",
+      "source": "RadarAI",
+      "category": "依赖治理 / 工程卫生",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
+      "publishedAt": "2026-12-23",
+      "quickPick": false,
+      "url": "https://github.com/duanyytop/agents-radar/issues/4869",
+      "summary": "RadarAI 12 月 23 日的 issue 指出，OpenAI 提供方默认使用 gpt-4o，而该模型将于 1 月 14 日在 API 下线，官方列出的替代是 gpt-6-luna；未显式设置模型名的项目届时会整体失败，其他厂商不受影响。issue 也提到代码已发送 max_completion_tokens，迁移成本主要在模型名与参数兼容性核对。",
+      "englishSummary": "A RadarAI issue (Dec 23) warns that gpt-4o—the default OpenAI model in many codebases—is removed from the API on January 14, with gpt-6-luna listed as the replacement. Projects that never set a model name will fail wholesale; other providers are unaffected. Migration cost is mostly model-name and parameter-compatibility checks.",
+      "problemSolved": "模型静默退役导致定时任务与流水线集体失败，且往往在生产时段才暴露。",
+      "anxietyFilter": "这不是技术难题，而是工程卫生问题。不用重学什么，只要接受“模型名永远是外部依赖”，把它抽成配置 + 启动自检，就彻底免疫。",
+      "actionMicroTask": "把项目里硬编码的 model 名抽成环境变量，并在启动时打印一行当前模型名与剩余寿命天数。",
+      "beginnerAnalogy": "像耗材换了型号：机器不会报警，只会一直出废品。",
+      "beginnerSteps": [
+        "全局搜索硬编码的模型字符串，全部替换为配置项或环境变量。",
+        "写一张“模型-下线日期”映射表，启动时比对当前日期。",
+        "准备一条降级链（主模型 → 备选模型），并跑一次强制降级的回归用例。"
+      ],
+      "industryImpact": "Agent 系统把外部模型当依赖，Harness 必须承担版本治理、降级与回归——这与工业里“器件停产与 BOM 替代管理”是同一套工程纪律。"
+    },
+    {
+      "id": "n8",
+      "title": "GitHub 热榜 ECC：给编码 Agent 装“技能+本能+记忆+安全”的 Harness 优化层",
+      "source": "GitHub Trending",
+      "category": "Agent Harness / 工程中间件",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-23",
+      "quickPick": false,
+      "url": "https://github.com/affaan-m/ECC",
+      "summary": "GitHub Trending 12 月 23 日收录 affaan-m/ECC（星标 32 万+），定位为 agent harness 的性能优化系统，覆盖 Skills、Instincts、Memory、Security 与 research-first 开发流程，面向 Claude Code、Codex、Opencode、Cursor 等多种后端。其价值是把“提示词手艺”沉淀成可复用、跨后端迁移的工程资产。",
+      "englishSummary": "GitHub Trending (Dec 23) features affaan-m/ECC, an agent-harness optimization system covering skills, instincts, memory, security and research-first workflows across Claude Code, Codex, Opencode and Cursor. Its value is turning prompt craft into reusable, cross-backend engineering assets.",
+      "problemSolved": "每个编码 agent 后端各写一套提示与规则，经验无法沉淀，换个工具就得重来。",
+      "anxietyFilter": "别急着整套照搬别人的 harness——它内核只有三层：能力（skills）、记忆（memory）、护栏（security）。你把自己的三层各写 10 行，就已赢过 90% 到处收提示词的人。",
+      "actionMicroTask": "新建一个 agent 规则文件，分三节写下：3 条你常做的操作、2 条项目事实、1 条绝对禁区。",
+      "beginnerAnalogy": "不是换更聪明的工人，而是给工人一份带安全联锁的作业指导书。",
+      "beginnerSteps": [
+        "把你最近反复对 agent 解释的 3 件事写成固定规则条目。",
+        "把项目里不会变的事实（目录结构、构建命令、数据路径）单独列一节。",
+        "写一条“绝对禁区”护栏（如禁止直接改生产配置），并试一次违规触发。"
+      ],
+      "industryImpact": "Harness 正在成为个人与团队的工程中间件，跨后端可移植性是新的护城河；把 SOP 与联锁思想写成机器可读规则，是工科生的天然主场。"
+    },
+    {
+      "id": "n9",
+      "title": "ZipSRAdamW：删掉 FP32 master copy，把 4-bit AdamW 常驻内存压到约 1 B/参数",
+      "source": "Hugging Face",
+      "category": "优化器显存 / 量化训练",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-19",
+      "quickPick": true,
+      "url": "https://huggingface.co/papers/2612.32866",
+      "summary": "Hugging Face 12 月 19 日论文指出，多数 4-bit AdamW 虽把优化器状态压到约 1.00/0.51 B/参数，却保留 4.0 B/参数的 FP32 master copy，使常驻内存停在 4.51–5.52 B/参数。ZipSRAdamW 通过 Emb32/LN32 保护、预条件空间随机舍入与单进程融合 Triton kernel，在稠密 2D 块上删除 master copy 并保留完整逐元素二阶矩，纯 Python+Triton、无 C++ 扩展，支持 CUDA 与 ROCm。",
+      "englishSummary": "A Hugging Face paper (Dec 19) shows most 4-bit AdamW variants shrink optimizer states to ~1 B/param but keep a 4 B/param FP32 master copy, leaving resident memory at 4.51–5.52 B/param. ZipSRAdamW removes the master copy on dense 2D blocks via Emb32/LN32 protection, preconditioner-space stochastic rounding and single-pass fused Triton kernels—pure Python and Triton, no C++ extensions, CUDA and ROCm.",
+      "problemSolved": "4-bit 优化器看似省内存，却被 FP32 master copy 卡住，长时训练仍然 OOM。",
+      "anxietyFilter": "你不必读 Triton kernel。只要掌握一句账：优化器 ≈ 两个矩 + master copy；把 master copy 这一项删掉，省下的就是能否在单卡上多放几层的关键。",
+      "actionMicroTask": "算一遍：参数量 × 5.0 B 与 × 1.0 B 差多少 GiB，写进笔记——这就是你的省内存天花板。",
+      "beginnerAnalogy": "把衣服真空压缩成 4-bit，却又背着一个装满原版衣服的大箱子（master copy）——省了个寂寞。",
+      "beginnerSteps": [
+        "写下你模型的参数规模，分别算出 8.0、5.0、1.0 B/参数的常驻 GiB。",
+        "确认哪些参数属于“稀疏嵌入/1D 归一化”，这些应保留高精度（对应 Emb32/LN32 思路）。",
+        "在你的训练脚本里打印 optimizer.state 的实际显存，核对是否与手算一致。"
+      ],
+      "industryImpact": "显存优化正从“量化权重”转向“量化优化器与状态”，与 KV Cache 压缩同源；HBM 受限使“每参数每字节”的精算能力成为域 I 的硬技能。"
+    },
+    {
+      "id": "n10",
+      "title": "arXiv：动作块的位置编码只看序号，忽略真实位移——生成式机器人策略的先验错位",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "VLA / 世界动作模型",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-22",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.37738v1",
+      "summary": "arXiv 12 月 22 日论文《Ordered Action Transport for Generative Robot Policies》指出，VLA 与世界动作模型一次生成一整块动作 token，这些 token 继承 RoPE，只用序列序号差表达彼此关系，却忽略了动作本身引起的运动幅度与方向。作者提出按动作诱导位移重新组织位置关系的 Ordered Action Transport，以改善生成式策略对动作序列的建模。",
+      "englishSummary": "An arXiv paper (Dec 22) argues that generative robot policies such as VLAs and world-action models emit action chunks whose tokens inherit RoPE, which encodes only index distance and ignores the motion those actions induce. The proposed Ordered Action Transport re-orders positional relations by action-induced displacement to improve action-sequence modeling.",
+      "problemSolved": "动作块里“相邻序号”不等于“小位移”，位置先验给错，导致精细动作抖动、收敛慢。",
+      "anxietyFilter": "别焦虑自己没在做 VLA——这条信号的真意是“先验设计错误比模型规模更致命”。你只要会问“我这个编码方式到底编码了哪个物理量”，就能一眼看出很多论文的改进空间。",
+      "actionMicroTask": "打开你熟悉的一个序列模型，写下它的位置编码到底编码了什么，并构造一个反例让它失真。",
+      "beginnerAnalogy": "给火车车厢编号，但车厢间距有的 10 米有的 1 毫米——只按编号算距离必然误判。",
+      "beginnerSteps": [
+        "写一段 5 步位移序列，其中含“小位移连续步”和“大跳变步”。",
+        "对比序号差与真实位移差，标出二者严重不一致的相邻对。",
+        "思考你会用哪个物理量（速度、加速度、位移）替代序号差作为位置先验。"
+      ],
+      "industryImpact": "域 II 的细粒度动作质量开始依赖动作空间的结构先验，这正是控制专业（时序、采样、离散化）能直接贡献的地方，而不只是堆数据。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. Agent Harness与编程Agent平台化",
+      "title": "01. Agent Harness · 持久化运行时与治理",
       "horizon": "3–12 个月",
-      "heatScore": 94,
-      "relatedNews": [
-        "Claude Opus 5.6成本降约10倍",
-        "RadarAI ADE生态摘要",
-        "ECC：Agent Harness性能优化"
-      ],
-      "coreLogic": "模型成本下降把瓶颈推向任务编排、上下文与记忆、权限和验收；ADE与CLI Agent从单点助手变成可管理多Agent工作流的开发环境，Harness层正在标准化。",
-      "beneficiaries": "企业Agent平台、代码托管与DevOps、可观测性与安全审计、云推理服务。",
-      "beginnerOpportunity": "从给一个小项目加“任务单+工具白名单+验收脚本”开始，比追新框架更值钱。"
-    },
-    {
-      "title": "02. 具身通用模型与灵巧操作数据飞轮",
-      "horizon": "6–18 个月",
       "heatScore": 93,
       "relatedNews": [
-        "WALL-B一套模型三种机器人",
-        "东阳光千万帧灵巧操作数据",
-        "SIMON自改进人形运动合成"
+        "OpenAI 详解 Agentic Coding 三种交互模式",
+        "Anthropic 内部数万 Agent 承担生产",
+        "ECC：Agent Harness 优化层登榜",
+        "gpt-4o 将于 1 月 14 日下线"
       ],
-      "coreLogic": "通用具身模型降低跨本体迁移成本，但高频灵巧数据仍是瓶颈；多相机裸手采集、标准化数据集与Agentic自改进运动合成共同推动数据飞轮。",
-      "beneficiaries": "机器人本体、工业相机与视觉、数据标注与存储、灵巧手与执行器、仿真平台。",
-      "beginnerOpportunity": "用手机多视角采集加简单标注做小数据集，练帧率同步与动作分段，比空谈VLA更接地气。"
+      "coreLogic": "Agent 的瓶颈从“模型会不会写”变成“运行时能不能长跑并被审计”：持久上下文、任务路由、审批闸门、模型依赖治理与安全护栏构成新的中间件层，跨后端可移植性成为差异化来源。",
+      "beneficiaries": "编码 Agent 工具链、Agent 可观测性与评测平台、权限与审计中间件、企业流程自动化集成商。",
+      "beginnerOpportunity": "从写一份自己的 agent 规则文件（skills/memory/security 三节）起步，再补一个启动自检脚本与模型降级链；把自动化里的联锁与 SIS 思想搬进 Agent 治理。"
     },
     {
-      "title": "03. 长上下文内存分层与多模型推理服务",
-      "horizon": "3–12 个月",
-      "heatScore": 90,
-      "relatedNews": [
-        "StrideKV周期性复用KV Cache",
-        "Rosace少步扩散模型服务"
-      ],
-      "coreLogic": "长上下文瓶颈从算力转向KV Cache搬运与GPU工作集；多模型服务平台要按阶段成本与突发需求调度显存驻留。内存分层与复用策略成为推理效率核心。",
-      "beneficiaries": "HBM与内存模组、推理框架、GPU池化、模型即服务、AI存储。",
-      "beginnerOpportunity": "学会估算KV Cache与权重显存，会读工作集和命中率指标，就能进入推理优化。"
-    },
-    {
-      "title": "04. 不确定性TAMP与工业控制平面",
+      "title": "02. 物理基础模型 · 工业仿真与数字孪生闭环",
       "horizon": "6–18 个月",
-      "heatScore": 86,
+      "heatScore": 88,
       "relatedNews": [
-        "Adaptability-Aware TAMP"
+        "TensorAxiom 在 30 项仿真任务达工业级精度",
+        "英伟达仿真引擎底层出现中国方案",
+        "百度百舸具身数据基座与统一训练"
       ],
-      "coreLogic": "工业机器人落地卡在感知噪声与执行偏差；规划从名义可行转向感知-修复闭环的期望成本，数字孪生需承载重规划与失败分支。",
-      "beneficiaries": "工业机器人、PLC与控制软件、数字孪生、视觉传感、仿真平台。",
-      "beginnerOpportunity": "给抓取或装配任务画失败分支和修复动作表，练不确定性与闭环思维。"
+      "coreLogic": "物理AI 的 Scaling 从“堆视频数据”走向“机理约束 + 可扩展求解”：通用物理基座替代逐场景代理模型，底层求解器以模块形式嵌入主流引擎，数据基座与统一训练决定迭代速度。",
+      "beneficiaries": "CAE/仿真软件与求解器、工业数字孪生集成、机理建模与代理模型服务、HPC 与 GPU 加速算子。",
+      "beginnerOpportunity": "把一门你学过的机理方程做成“带物理约束的小代理模型”，并封装成可复用接口；量纲分析、边界条件与数值稳定性是你的差异化壁垒。"
+    },
+    {
+      "title": "03. 每参数每字节 · 4-bit 优化器与 KV Cache 精算",
+      "horizon": "3–12 个月",
+      "heatScore": 85,
+      "relatedNews": [
+        "ZipSRAdamW 删除 FP32 master copy",
+        "vLLM/SGLang/llama.cpp 推理栈周报"
+      ],
+      "coreLogic": "HBM 受限下，训练与推理的内存优化同源：量化从权重延伸到优化器状态与 KV Cache，收益不再来自“模型小一点”，而来自对每一字节常驻内存的精细账本与融合 kernel 的实现质量。",
+      "beneficiaries": "HBM/CXL 存储、推理引擎与批处理调度、量化与 kernel 库、微调与长上下文服务。",
+      "beginnerOpportunity": "先做“手算派”：能算清一个模型的权重/KV/优化器三本账，再动手在单卡上跑一次 4-bit 微调并核对显存占用曲线。"
+    },
+    {
+      "title": "04. 动作空间先验 · VLA 与世界动作模型的细节红利",
+      "horizon": "6–18 个月",
+      "heatScore": 80,
+      "relatedNews": [
+        "Ordered Action Transport：动作块位置编码重构",
+        "百度百舸：具身模型更快跑起来"
+      ],
+      "coreLogic": "当模型规模与数据量趋同，生成式策略的差距转向“动作空间的表示与先验”：位置编码、动作分块、时空关系与闭环采样更贴合物理运动本身，带来低成本的精度与稳定性红利。",
+      "beneficiaries": "VLA/世界动作模型团队、机器人本体与运动控制、仿真评测基准与数据采集。",
+      "beginnerOpportunity": "在已有开源策略上只改一处先验（位置编码或动作分块步长），用固定随机种子做对照试验；控制背景的时序与离散化知识在这里直接产生增量。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "domainId": "domain-1",
-      "toolName": "微实验 01 · KV Cache工作集与显存占用8分钟测算",
-      "tag": "域I · 8分钟跑出直觉",
-      "problem": "长上下文推理为什么先卡在CPU/GPU搬运与显存，而不是卡在算力。",
-      "analogy": "像图书馆写作只留当前几本书在工作台，而不是每次搬整个书架。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# KV Cache工作集与复用节省估算\nseq_len = 60000\nlayers = 80\nkv_heads = 8\nhead_dim = 128\nbytes_per = 2  # FP16\nper_token_kv = 2 * layers * kv_heads * head_dim * bytes_per\nfull_gb = seq_len * per_token_kv / (1024**3)\nworking_tokens = 4096\nworking_gb = working_tokens * per_token_kv / (1024**3)\nreuse_ratio = 0.8\nretrieval_cost_saved = reuse_ratio * 0.771  # 论文报告检索可占关键路径77.1%\nprint(f'每token KV: {per_token_kv/1024:.1f} KB')\nprint(f'全量KV: {full_gb:.2f} GB, 工作集: {working_gb:.2f} GB')\nprint(f'复用80%时，可削减约 {retrieval_cost_saved*100:.1f}% 的关键路径检索开销')",
+      "domainId": "domain-3",
+      "toolName": "微实验 01 · 模型名自检与降级熔断：15 行 Python 让 Agent 不再静默失败",
+      "tag": "域III · 8分钟跑出直觉",
+      "problem": "模型被静默下线导致定时任务整体失败，且在错误的时间才暴露；硬编码模型名是最常见的工程债。",
+      "analogy": "像给设备耗材建一张“停产日期表”，开机先查表，过期自动切备选，而不是等出废品。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "# model_guard.py —— 启动前模型自检：过期自动剔除，禁止静默失败\nfrom datetime import date\nTODAY = date(2026, 12, 24)\nSUNSET = {\"gpt-4o\": date(2027, 1, 14), \"gpt-6-luna\": date(2027, 12, 31)}\nPREFER = [\"gpt-6-luna\", \"gpt-4o\"]\n\ndef pick():\n    for m in PREFER:\n        if TODAY < SUNSET[m]:\n            return m, (SUNSET[m] - TODAY).days\n    raise SystemExit(\"所有模型均已下线，请更新 PREFER / SUNSET\")\n\nif __name__ == \"__main__\":\n    model, left = pick()\n    print(f\"CHAT_MODEL={model}   # 剩余 {left} 天\")\n    print(f\"WARN: gpt-4o 将于 {SUNSET['gpt-4o']} 下线，禁止硬编码\")",
       "quiz": {
-        "question": "【15秒盲点快测】为什么StrideKV强调GPU工作集而不是把全量KV一直放GPU？",
+        "question": "【15秒盲点快测】gpt-4o 下线事件暴露的核心工程问题是？",
         "options": [
-          "A. GPU算力足够，无需缓存",
-          "B. 全量KV随上下文线性增长，显存装不下",
-          "C. 检索算法不需要GPU"
+          "A. 模型能力不足需要换更强的",
+          "B. 模型名是外部依赖，硬编码且无启动自检会静默失败",
+          "C. 需要把全部服务迁到本地开源模型"
         ],
         "answerIndex": 1,
-        "explanation": "全量KV随序列长度线性膨胀，必须分层并用工作集复用降低CPU/GPU搬运。"
+        "explanation": "下线是版本治理问题：模型名/版本属于外部依赖，必须配置化、带寿命表与启动自检，并准备降级链。"
       },
       "steps": [
-        "运行脚本，记录全量KV与工作集显存。",
-        "把working_tokens改为8192，观察工作集显存翻倍。",
-        "把bytes_per改为1，比较INT8与FP16的显存差异。"
+        "运行脚本，确认输出为 gpt-6-luna 且打印剩余天数。",
+        "把 SUNSET 里的 gpt-4o 日期改成 2026-12-01 再跑，观察是否自动跳过并给出提示。",
+        "把两者日期都改成过去日期，确认抛出明确退出信息而不是静默继续。"
       ],
-      "link": "https://arxiv.org/abs/2612.35527v1"
+      "link": "https://github.com/duanyytop/agents-radar/issues/4869"
     },
     {
       "id": "w2",
-      "domainId": "domain-2",
-      "toolName": "微实验 02 · 8相机400Hz灵巧操作数据带宽与存储估算",
-      "tag": "域II · 8分钟跑出直觉",
-      "problem": "高频多视角灵巧操作数据到底有多大，采集链路先卡带宽还是存储。",
-      "analogy": "像8台高速摄影机同时拍手部教学片，难的不是拍，而是同步、搬运和剪辑。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# 8相机×400Hz×60分钟数据规模快速估算\ncameras = 8\nfps = 400\nminutes = 60\nframes = cameras * fps * minutes * 60\npixels_per_frame = 1280 * 720\nbytes_per_pixel = 3  # RGB8\nraw_gb = frames * pixels_per_frame * bytes_per_pixel / (1024**3)\ncompressed_gb = raw_gb * 0.05  # 假设5%压缩率\nmb_per_sec = cameras * fps * pixels_per_frame * bytes_per_pixel / (1024**2)\nprint(f'总帧数: {frames:,}')\nprint(f'单秒原始数据: {mb_per_sec:.1f} MB/s')\nprint(f'原始RGB约: {raw_gb:.1f} GB, 压缩后约: {compressed_gb:.1f} GB')",
+      "domainId": "domain-1",
+      "toolName": "微实验 02 · 4-bit 优化器内存测算器：master copy 到底吃掉多少 GiB",
+      "tag": "域I · 8分钟跑出直觉",
+      "problem": "以为上了 4-bit 就能省 8 倍显存，实测常驻内存几乎没降，训练依旧 OOM。",
+      "analogy": "优化器常驻内存 = 两个矩 + 一份 FP32 原版副本；不删副本，量化只是自欺欺人。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "# mem_meter.py —— 优化器常驻内存测算（B/param）\n# 口径: 一阶+二阶矩 + 可选 FP32 master copy\n# 论文口径: FP32 AdamW 仅矩≈8.0 B/p; 4bit≈1.0 B/p 但 +4.0 master = 5.0 B/p\ndef bpp(bits=32, master=True):\n    return (bits / 8) * 2 + (4.0 if master else 0.0)\n\nCASES = [(\"AdamW FP32 (含master)\", dict(bits=32, master=True)),\n         (\"4-bit + FP32 master\", dict(bits=4, master=True)),\n         (\"4-bit 去 master (ZipSRAdamW)\", dict(bits=4, master=False))]\nP = 7e9  # 7B 参数\nfor name, kw in CASES:\n    v = bpp(**kw)\n    print(f\"{name:26s} {v:4.2f} B/param -> 7B 常驻 {P * v / 2**30:5.1f} GiB\")",
       "quiz": {
-        "question": "【15秒盲点快测】400Hz灵巧操作数据首先考验什么？",
+        "question": "【15秒盲点快测】4-bit AdamW 常驻内存仍卡在 4.5–5.5 B/参数，主要原因是？",
         "options": [
-          "A. 机械手电机转速",
-          "B. 多相机同步、采集带宽与存储",
-          "C. 文本标注速度"
+          "A. 一阶、二阶矩本身位数太高",
+          "B. 仍保留约 4 B/参数的 FP32 master copy",
+          "C. Triton kernel 的额外显存开销"
         ],
         "answerIndex": 1,
-        "explanation": "高频多相机先压采集链路的同步、带宽和存储，之后才谈模型训练。"
+        "explanation": "矩已压到约 1 B/参数，真正吃内存的是没删的 FP32 主权重副本；删掉它，常驻内存才从约 5 B/参数掉到约 1 B/参数。"
       },
       "steps": [
-        "运行脚本，记录单秒原始数据量。",
-        "把fps从400改为100，观察数据量变化。",
-        "增加一个深度通道，例如bytes_per_pixel加2，比较带宽增长。"
+        "运行脚本，记录三行输出（应约为 12.0 / 5.0 / 1.0 B/param）。",
+        "把 P 改成你自己的模型规模，算出“含 master / 去 master”的 GiB 差值。",
+        "把 master=True 改成 False，写下你能否因此把 batch size 提高几倍。"
       ],
-      "link": "https://www.qbitai.com/2026/12/518786.html"
+      "link": "https://huggingface.co/papers/2612.32866"
     },
     {
       "id": "w3",
-      "domainId": "domain-3",
-      "toolName": "微实验 03 · Agent Harness成功率与重试成本蒙特卡洛",
-      "tag": "域III · 8分钟跑出直觉",
-      "problem": "Agent任务加Harness后，成功率提升能否覆盖重试与调用成本。",
-      "analogy": "像给流水线加质检和返工工位：不是让单次更神，而是让整批交付更稳。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# Agent Harness重试与成本快速蒙特卡洛\nimport random, statistics\nrandom.seed(7)\ntasks = 1000\nsingle_success = 0.72\nretry = 2\nharness_success = 1 - (1 - single_success) ** (retry + 1)\ntoken_cost = 0.8  # 美元/任务\nretry_cost = token_cost * (1 + retry * (1 - single_success))\nsavings = []\nfor _ in range(1000):\n    base = tasks * single_success\n    improved = tasks * harness_success\n    savings.append((improved - base) * token_cost)\nprint(f'单次成功率: {single_success:.0%}, 三次内成功率: {harness_success:.0%}')\nprint(f'每任务期望成本(含重试): ${retry_cost:.2f}')\nprint(f'1000任务多完成约: {statistics.mean(savings)/token_cost:.0f} 个')\nprint(f'平均增益价值: ${statistics.mean(savings):.0f}')",
+      "domainId": "domain-2",
+      "toolName": "微实验 03 · 动作块位置编码体检：序号差 vs 真实位移差有多离谱",
+      "tag": "域II · 8分钟跑出直觉",
+      "problem": "动作块里相邻 token 的序号差恒为 1，但真实位移可差十几倍，位置先验与物理运动脱钩。",
+      "analogy": "只按车号算车厢距离，遇到“编号相邻但相隔 10 米、或编号远但间距 1 毫米”的情况就必然误判。",
+      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
+      "copyText": "# action_rope_check.py —— 动作块位置编码 vs 真实位移\nimport math\n\ndef rope_coef(i, j, theta=10000.0, dim=8):\n    d = abs(i - j)\n    return sum(math.cos(d * theta ** (-2 * k / dim)) for k in range(dim // 2)) / (dim // 2)\n\nactions = [0.00, 0.02, 0.30, 0.31, 0.33]  # 每一步沿 x 方向的位移(m)\nfor i in range(len(actions) - 1):\n    disp = abs(actions[i + 1] - actions[i])\n    print(f\"{i}->{i+1}: 位移={disp:.2f} m | RoPE系数={rope_coef(i, i+1):.3f}\")\n# 观察: 序号差恒为 1 => RoPE 关系完全相同，但真实位移相差 15 倍",
       "quiz": {
-        "question": "【15秒盲点快测】Harness最直接的可靠性杠杆是什么？",
+        "question": "【15秒盲点快测】为什么现有位置编码对生成式机器人策略的动作块不够用？",
         "options": [
-          "A. 换更大模型且不设验收",
-          "B. 可验证重试+上下文与工具约束",
-          "C. 只增加GitHub星标"
+          "A. 它只按序号差编码 token 关系，忽略动作本身引起的位移大小",
+          "B. 它无法处理超过 512 的序列长度",
+          "C. 它没有可训练参数，表达力不足"
         ],
-        "answerIndex": 1,
-        "explanation": "Harness的收益来自受控重试、上下文管理和工具约束，而不是盲换模型。"
+        "answerIndex": 0,
+        "explanation": "RoPE 度量的是“相隔多少步”，而动作语义关心“移动了多远/多快”；两者在动作块里严重不一致，先验错了比参数少更致命。"
       },
       "steps": [
-        "运行脚本，记录三次内成功率。",
-        "把single_success改为0.5，观察重试收益变化。",
-        "把retry改为4，比较成功率提升与成本上升。"
+        "运行脚本，确认所有相邻对的 RoPE 系数相同而位移不同。",
+        "把 actions 换成你自己的实际轨迹数据（归一化后），观察不一致最严重的相邻对。",
+        "写下你会替换的物理量（位移、速度或加速度），并说明它为什么更能反映动作语义。"
       ],
-      "link": "https://github.com/affaan-m/ECC"
-    },
-    {
-      "id": "w4",
-      "domainId": "domain-4",
-      "toolName": "微实验 04 · 不确定性TAMP重规划价值蒙特卡洛",
-      "tag": "域IV · 8分钟跑出直觉",
-      "problem": "固定计划与带感知修复的重规划，哪种在不确定执行下期望成本更低。",
-      "analogy": "像导航不只给最短路线，还要预估堵车、备选匝道和重新规划成本。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# 固定计划 vs 带感知修复的重规划价值\nimport random\nrandom.seed(3)\ntrials = 20000\nplan_success = 0.65\nrepair_success = 0.20\nadapt_success = 1 - (1 - plan_success) * (1 - repair_success)\nextra_cost = 0.15\nsavings = []\nfor _ in range(trials):\n    fixed_cost = plan_success * 1 + (1 - plan_success) * 3\n    adapt_cost = adapt_success * 1 + (1 - adapt_success) * 2 + extra_cost\n    savings.append(fixed_cost - adapt_cost)\nprint(f'固定计划成功率 {plan_success:.0%}, 感知修复后 {adapt_success:.0%}')\nprint(f'预计单任务成本节省: {sum(savings)/trials:.2f} 单位')",
-      "quiz": {
-        "question": "【15秒盲点快测】TAMP中adaptability-aware更强调什么？",
-        "options": [
-          "A. 只追求名义最短路径",
-          "B. 同时容忍未决不确定并修复观测偏差",
-          "C. 忽略感知噪声"
-        ],
-        "answerIndex": 1,
-        "explanation": "可适应性来自对未决不确定的容忍，以及对观测偏差的及时修复，而非名义可行。"
-      },
-      "steps": [
-        "运行脚本，记录感知修复后的成功率。",
-        "把repair_success改为0.1，观察成本节省变化。",
-        "把extra_cost改为0.5，判断重规划是否仍划算。"
-      ],
-      "link": "https://arxiv.org/abs/2612.35510v1"
+      "link": "https://arxiv.org/abs/2612.37738v1"
     }
   ]
 }
