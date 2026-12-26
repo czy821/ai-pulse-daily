@@ -1,178 +1,26 @@
 {
-  "editionDate": "2026-12-26",
-  "dailyFocusNote": "今天只跑域II‘世界模型延迟预算’微实验，其他融资、榜单新闻当背景，别被噪音带跑。",
+  "editionDate": "2026-12-27",
+  "dailyFocusNote": "今天只花12分钟做 PhysBarrier-WM 的 4-bit 量化抖动小实验，其余9条当背景信号扫一眼即可。",
   "editorialTakeaways": [
     {
-      "label": "主线一：Agent Harness 正在基础设施化",
-      "text": "腾讯云把模型、MCP、Agent 三网关合一，配合 RSIBench 与 ECC 的出现，说明多智能体竞争已从单点提示词转向可治理的 harness：统一入口、权限、记忆、评测与留出回归测试。对自动化学生，关键不是追某个 Agent 产品，而是把编排、审计和故障安全当作可测系统。"
+      "label": "主线一 · 具身策略转向“预测未来”",
+      "text": "受控对比中 WAM 在多数任务胜过同规模的 VLA，Motion World Models 把世界模型的输出对齐到“未来 RGB + 稠密运动 + 相对深度”可被控制器消费的量。域 II 的第一性需求正从“模仿动作”变成“短时动力学预测”，工业抓取、柔性装配的 Δt 预判可直接复用这套输出接口。"
     },
     {
-      "label": "主线二：物理AI从VLA单点走向“世界模型+端侧规划”",
-      "text": "WAM 受控对比显示世界动作模型在多数任务上优于 VLA，运动世界模型进一步把 RGB、像素运动与深度联合预测；同时 4B 端侧 Planner 强调断网可用。机器人控制正在形成“本地小规划+未来动态预测+实时控制器”的分层，工业现场会先在仿真与数字孪生中验证。"
+      "label": "主线二 · Agent 进入“可归因、可回归”时代",
+      "text": "RSIBench 把“Agent 能否改进自己的 harness”变成可测基准，openJiuwen 用轨迹归因替代盲目重试，n8n 的 Trending 说明可审计、可自托管的编排底座才是落地土壤。域 III 的价值不只在模型，而在 harness 版本管理、能力账本与 CI 回归——这也呼应了产业 AI 去中心化下“控制面比权重值钱”。"
+    },
+    {
+      "label": "主线三 · 成本曲线与治理不确定性并行",
+      "text": "DeepSeek 把图片检索压到千次 5 元，视觉检索从“自建 GPU 集群”变成按次计费的水电煤；Nvidia 一把手回归引发治理层面疑问，算力供给与价格波动应写进方案 B。而域 IV 的机会仍卡在“约束 + 验证闭环”：AI 进芯片与工业设计，瓶颈不是生成能力，而是能否把量纲、边界与验证反馈接回生成侧。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "腾讯云联合MiniMax优化20余项RL沙箱，强化学习训练再提速",
-      "source": "机器之心/量子位",
-      "category": "RL训练基建",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-25",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/519501.html",
-      "summary": "腾讯云与MiniMax联合完成20余项沙箱优化，针对大模型强化学习训练中的环境隔离、执行效率与资源调度做提速。消息在量子位12月25日发布，核心指向RL后训练基础设施：更快的并行采样与稳定沙箱可缩短训练迭代周期。它不直接改变模型算法，却会降低Agent与推理模型训练的工程门槛。",
-      "englishSummary": "Tencent Cloud and MiniMax report more than 20 sandbox optimizations to speed up large-model reinforcement-learning training. The work targets environment isolation, execution efficiency and resource scheduling, shortening iteration cycles for post-training. It is infrastructure-level progress rather than a new model algorithm.",
-      "problemSolved": "RL后训练中沙箱启动慢、环境隔离与并行采样调度开销大，拖慢迭代",
-      "anxietyFilter": "核心信号是训练基建效率在提升；不必焦虑没碰过RL平台，记住“沙箱隔离+并行采样”两个词就够。",
-      "actionMicroTask": "用10分钟查一次你常用推理/训练框架的issue，记录一个与并行环境或沙箱超时相关的问题。",
-      "beginnerAnalogy": "像给机器人训练场换了一条更快更稳的传送带：动作还是那些动作，但每轮试错不用再排队等场地。",
-      "beginnerSteps": [
-        "打开原文，圈出“沙箱”与“强化学习”两处关键词",
-        "在你熟悉的框架中搜一次 sandbox 或 parallel env",
-        "把“训练提速来自环境工程”记成一句话"
-      ],
-      "industryImpact": "RL后训练继续平台化，云厂商会围绕环境隔离、并行采样和成本计量形成新的算力服务层；自动化团队做机器人RL时也要把仿真沙箱当基础设施设计。"
-    },
-    {
-      "id": "n2",
-      "title": "腾讯云AI网关升级：模型、MCP与Agent三网关合一",
-      "source": "机器之心/量子位",
-      "category": "Agent治理",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-25",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/519436.html",
-      "summary": "腾讯云发布AI网关新版本，宣布把模型网关、MCP网关和Agent网关合一，云原生服务治理能力延伸到Agent时代。它试图在统一入口管理模型调用、MCP工具连接、Agent身份与流量策略，解决多模型、多工具接入后的可观测与治理问题。原文发布于12月25日。",
-      "englishSummary": "Tencent Cloud released a new AI Gateway that unifies model, MCP and Agent gateways, extending cloud-native service governance to the agent era. The unified entry point aims to manage model calls, MCP tool connections, agent identities and traffic policies. It signals that agent infrastructure is converging with API gateway governance.",
-      "problemSolved": "多模型、多MCP工具和多Agent接入后，鉴权、流量、审计与可观测分散",
-      "anxietyFilter": "信号是Agent网关开始“基础设施化”；不必焦虑没学过Service Mesh，先懂“统一入口做鉴权和审计”即可。",
-      "actionMicroTask": "画一张你项目的请求路径：用户→模型→工具→日志，用10分钟标出最该被网关接管的一跳。",
-      "beginnerAnalogy": "像给一座多入口工厂装总闸与监控室：模型、工具、Agent都要刷同一张门禁卡。",
-      "beginnerSteps": [
-        "列出你项目中模型、MCP、Agent三层的入口",
-        "给每个入口标注鉴权与日志现状",
-        "把“统一入口=可观测+可审计”写进架构笔记"
-      ],
-      "industryImpact": "Agent网关会与云原生治理合流，企业采用多智能体时先建控制面而非先堆Prompt；自动化系统也会把MCP连接器纳入权限与审计。"
-    },
-    {
-      "id": "n3",
-      "title": "范式智能开源4B端侧Planner：无网环境逼近云端机器人规划",
-      "source": "机器之心/量子位",
-      "category": "端侧机器人规划",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-25",
-      "quickPick": true,
-      "url": "https://www.qbitai.com/2026/12/519396.html",
-      "summary": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，团队称在无网环境可逼近GPT-6.3 Astra级机器人规划，并开源该端侧规划模型。消息强调较小参数模型在本地完成语言条件任务规划，减少对云端推理的依赖。需注意“逼近”为官方表述，仍应看真实任务基准。",
-      "englishSummary": "PhanthyMotus integrates Phai-E1, a 4B on-device planner, with the team claiming offline robot planning close to a GPT-6.3 Astra-level baseline. The model is open-sourced and targets local language-conditioned task planning without network dependence. The claim needs independent task benchmarks.",
-      "problemSolved": "机器人在断网或低时延场景难以依赖云端大模型做任务规划，端侧模型能力不足",
-      "anxietyFilter": "核心信号是规划模型继续缩小到端侧；别被“逼近某某”带节奏，懂“4B+本地规划+断网可用”即可。",
-      "actionMicroTask": "用12分钟写一个3行延迟预算：控制周期、规划耗时、允许回退动作，贴在项目笔记。",
-      "beginnerAnalogy": "像把导航仪从云端搬进车里：信号差时也能先规划下一段路，复杂路况再回云端确认。",
-      "beginnerSteps": [
-        "记下4B端侧Planner的输入与输出",
-        "估算你项目的端侧显存与延迟上限",
-        "列出3个必须本地完成的规划子任务"
-      ],
-      "industryImpact": "机器人端侧将出现“小规划模型+实时控制器”分层，减少云依赖并提升安全边界；工业现场会优先在本地做任务分解，再与上层数字孪生同步。"
-    },
-    {
-      "id": "n4",
-      "title": "马斯克收购德国公司，称需要“制造制造机器的机器”",
-      "source": "机器之心/量子位",
-      "category": "工业制造控制面",
-      "domainId": "domain-4",
-      "domainLabel": "域 IV · 认知数字孪生",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-25",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/519455.html",
-      "summary": "机器之心/量子位12月25日报道，马斯克罕见收购一家德国公司，并表述“需要制造制造机器的机器”。信息重点不在消费产品，而在制造装备与生产系统的再工业化能力：用自动化设备生产自动化设备，形成制造能力的自我复制。原文未展开交易金额与具体产线细节，属于方向性信号。",
-      "englishSummary": "Musk acquired a German company, with the stated rationale of needing 'machines that make machines.' The signal is strategic manufacturing capacity: automation equipment building further automation equipment. Deal details and production specifics were not disclosed in the item.",
-      "problemSolved": "先进制造产能与制造装备本身成为瓶颈，单靠终端产品扩产难以闭环",
-      "anxietyFilter": "这是产业资本信号，不是让你转行造设备；懂“制造机器的机器=工业自动化母机与产线控制”即可，不必焦虑。",
-      "actionMicroTask": "用10分钟在笔记中画一个“母机→产线→机器人”三级供给链，只画方框和箭头。",
-      "beginnerAnalogy": "不是多开一家面包店，而是买下做烤箱的工厂，让以后开新店不再等烤箱。",
-      "beginnerSteps": [
-        "在文中只提取收购与“制造机器”两个事实",
-        "查你熟悉的自动化设备属于哪一级供给",
-        "记录一个你所在专业能对接的工业控制点"
-      ],
-      "industryImpact": "制造装备与工业控制平面价值上升，数字孪生会从“展示”走向产线母机的快速复制与调试；自动化专业的机会在设备控制、产线仿真与机器人集成。"
-    },
-    {
-      "id": "n5",
-      "title": "OpenAI、Anthropic与Thinking Machines如何监督造模型的Agent",
-      "source": "AI News / The Batch",
-      "category": "Agent监督",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-24",
-      "quickPick": true,
-      "url": "https://latent.space/p/ainews-agent-oversight/",
-      "summary": "AINews 12月24日汇总指出，OpenAI的EIM-1、Anthropic与Thinking Machines正在探索如何监督参与下一代模型构建的Agent：包括权限分层、行为审查、人类接管与异常上报。核心不是让Agent更自主，而是给写代码、跑实验的Agent加监督回路，防止越权与错误累积。",
-      "englishSummary": "AINews summarizes how OpenAI's EIM-1, Anthropic and Thinking Machines supervise agents involved in building their next models. The focus is oversight: permission tiers, behavior review, human takeover and incident reporting. The signal is that agent supervision is becoming part of model-development operations.",
-      "problemSolved": "构建模型与代码的Agent可能越权、改坏环境或错误累积，缺少可审计监督回路",
-      "anxietyFilter": "别被“递归自我改进”吓到；核心信号只是Agent要加权限和日志，懂“最小权限+人类接管”就够。",
-      "actionMicroTask": "用12分钟给你当前的自动化脚本列3条权限边界：能读、能写、必须人工确认。",
-      "beginnerAnalogy": "像让实习生操作产线：可以调参数，但急停、改权限和发布必须有人签字。",
-      "beginnerSteps": [
-        "区分读操作、写操作、发布操作",
-        "给每类操作指定审批人或触发条件",
-        "把一条“异常即暂停”规则写进脚本"
-      ],
-      "industryImpact": "多智能体进入企业后将先补监督与审计层，AgentOps会像DevOps一样出现；自动化学生应把权限模型与故障安全作为Agent工程基本功。"
-    },
-    {
-      "id": "n6",
-      "title": "RSIBench：Agent能否改进自己的Harness？",
-      "source": "Hugging Face",
-      "category": "Harness自改进",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-23",
-      "quickPick": true,
-      "url": "https://huggingface.co/papers/2612.41450",
-      "summary": "RSIBench论文在Hugging Face发布，提出基准测试AI Agent能否改进自身harness——包括上下文、工具、反馈与流程配置——以及改进是否能泛化到未见任务。它把“递归自我改进”拉回到可测的harness工程问题：不是模型自己变聪明，而是外挂系统能否被Agent迭代和验证。",
-      "englishSummary": "RSIBench is a benchmark asking whether AI agents can improve their own harnesses—context, tools, feedback and workflow settings—and whether gains generalize to unseen tasks. It reframes recursive self-improvement as a measurable harness-engineering question. The emphasis is on verifiable gains, not autonomous model self-modification.",
-      "problemSolved": "Agent自改提示或工具链后是否真提升、能否泛化，缺少可复现基准",
-      "anxietyFilter": "核心是“harness可被系统评测”，不是AI马上自我进化；懂“改harness要过未见任务测试”即可。",
-      "actionMicroTask": "用10分钟给你的Agent提示或工具改动设一个留出任务，改动前后各跑一次记录通过率。",
-      "beginnerAnalogy": "像给赛车换悬挂：车手可以自己调，但必须上没跑过的赛道计时，才知道是真快还是只适应老路。",
-      "beginnerSteps": [
-        "固定一个不参与调参的留出任务",
-        "记录修改前后的通过率或步数",
-        "只保留通过留出验证的改动"
-      ],
-      "industryImpact": "Agent开发将从写Prompt转向可评测的harness迭代；企业会更重视留出基准与回归测试，自动化团队可用同一思路迭代产线Agent。"
-    },
-    {
-      "id": "n7",
-      "title": "受控对比：WAM在多数任务上胜过VLA",
+      "title": "受控对比揭示：世界动作模型（WAM）在多数任务上胜过 VLA",
       "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "世界动作模型",
+      "category": "具身智能 · 动作策略架构",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
@@ -181,254 +29,408 @@
       "publishedAt": "2026-12-24",
       "quickPick": true,
       "url": "https://arxiv.org/abs/2612.41454v1",
-      "summary": "arXiv论文对VLA与WAM做受控比较：用Qwen3-VL-8B和Wan2.2-TI2V-5B两个规模相近的预训练骨干，各配同设计638M参数流匹配动作专家，控制骨干、动作专家与数据差异。结果显示世界动作模型WAM在多数任务上优于VLA，说明动作预测与未来动态建模可能比单纯视觉语言到动作映射更有效。",
-      "englishSummary": "A controlled comparison pits vision-language-action models against world action models using comparable-scale backbones (Qwen3-VL-8B and Wan2.2-TI2V-5B) and identically designed 638M flow-matching action experts. WAMs outperform VLAs on most tasks. The result suggests future-dynamics modeling is a stronger inductive bias than direct VLA mapping.",
-      "problemSolved": "VLA与WAM比较常混杂骨干、动作专家和数据差异，结论不可比",
-      "anxietyFilter": "别急着判VLA死刑，信号是“受控对比下世界模型更有优势”；懂“看控制变量，不追单点榜单”即可。",
-      "actionMicroTask": "用12分钟画一张VLA与WAM的输入输出对照表，只写视觉、语言、动作、未来预测四列。",
-      "beginnerAnalogy": "一个像看到球就直接挥拍，一个像先在脑内播放球路再挥拍；这次受控比赛里后者多数回合更好。",
+      "summary": "研究者在同等规模骨干（Qwen3-VL-8B 与 Wan2.2 视频生成模型加冻结 UMT5 文本编码器）上，各配一个独立训练、结构完全相同的 6.38 亿参数流匹配动作专家，控制骨干、动作头与数据差异后做受控对比：世界动作模型（WAM）在大多数任务上优于 VLA。结论指向性能差距的来源不是规模，而是“预测未来动态”这一训练目标。",
+      "englishSummary": "A controlled comparison removes backbone and action-head confounds by pairing each pretrained backbone with an identically designed 638M flow-matching action expert. Under matched scale and data, the world action model (WAM) outperforms the VLA baseline on most tasks. The takeaway: predicting future dynamics, not raw scaling, is the main driver of manipulation performance.",
+      "problemSolved": "解决“做具身策略到底押 VLA 还是世界模型”的架构选型焦虑，把口头争论变成可复现的受控实验。",
+      "anxietyFilter": "信号是“预测未来动态”这条路走通了，噪音是“VLA 已死”；你只需懂一句：动作头相同、骨干同量级时，训练目标决定上限，不必现在就重写自己的项目。",
+      "actionMicroTask": "花 12 分钟读摘要与主对照表，把 VLA 与 WAM 的输入/输出张量形状写成 3 行对照笔记（不跑代码）。",
+      "beginnerAnalogy": "两个同水平的司机：一个只看后视镜（模仿动作），一个先在脑子里预演几秒路面再打方向盘（预测未来），后者在陌生弯道更稳。",
       "beginnerSteps": [
-        "写下VLA和WAM各自预测目标",
-        "圈出论文控制变量：骨干、专家参数、数据",
-        "在你的机器人任务里标出是否需要未来预测"
+        "打开论文页，先锁定“两边的动作专家参数量完全相同”这一句",
+        "记下两个训练目标的差别：VLA=预测下一动作，WAM=预测未来帧/动态",
+        "在自己的项目任务上写一句：如果我加一个未来帧预测损失，算力成本会涨多少"
       ],
-      "industryImpact": "具身智能可能从“视觉语言动作端到端”分化为世界模型+动作专家，训练与推理成本结构变化；工业机器人可先在仿真中验证未来动态预测的收益。"
+      "industryImpact": "若结论泛化成立，具身团队会从“堆 VLA 数据”转向“视频世界模型 + 轻动作头”；产线柔性装配、抓取滑移预判这类需要短时动力学推断的模块，可直接迁移这套思路。"
     },
     {
-      "id": "n8",
-      "title": "运动世界模型MWM：联合预测RGB、像素运动与深度",
+      "id": "n2",
+      "title": "RSIBench：Agent 能自己改好自己的 Harness 吗？评测基准上线",
       "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "机器人世界模型",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-24",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.41448v1",
-      "summary": "论文提出Motion World Models（MWM），用于语言条件机器人控制：仅以RGB观测和语言指令为条件，联合预测未来RGB帧、密集像素运动与相对深度。方法把预训练图文到视频扩散模型改造成“Motion Dreamer”，通过视图平铺融合多相机视角，为下游控制提供更几何化的未来表征。",
-      "englishSummary": "Motion World Models (MWM) predict future RGB frames, dense pixel motion and relative depth from RGB observations and language instructions. They adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer with view tiling for multi-camera inputs. The output is a geometry-aware future representation for robot control.",
-      "problemSolved": "机器人世界模型只看RGB未来，缺少运动与几何信息，控制可用性弱",
-      "anxietyFilter": "核心是“世界模型输出要带运动与几何”；不必焦虑扩散模型细节，知道RGB+运动+深度三件套即可。",
-      "actionMicroTask": "用10分钟在你项目的观测里补一列“未来3帧运动方向”，不写代码只列字段。",
-      "beginnerAnalogy": "像给司机看的不只是前方照片，还叠加了车流运动箭头和距离深度。",
-      "beginnerSteps": [
-        "列出当前机器人观测字段",
-        "加入未来运动与深度两个理想字段",
-        "标注哪些可在仿真中先获得"
-      ],
-      "industryImpact": "世界模型会从视频预测走向带几何约束的机器人控制中间件；仿真与数字孪生可提供运动与深度监督，降低真机试错。"
-    },
-    {
-      "id": "n9",
-      "title": "AI基建日报：vLLM、SGLang等六大项目跨项目对比",
-      "source": "RadarAI",
-      "category": "推理基础设施",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-25",
-      "quickPick": false,
-      "url": "https://github.com/duanyytop/agents-radar/issues/4903",
-      "summary": "RadarAI 12月25日AI Infrastructure Digest汇总vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth六个项目，并给出跨项目对比，覆盖推理部署、量化与本地运行生态。单期未突出单一重大版本，但这类日报的价值在于观察社区主线：推理引擎、服务封装与微调工具链持续分叉又互操作。",
-      "englishSummary": "RadarAI's AI Infrastructure Digest for Dec 25 covers vLLM, SGLang, llama.cpp, Ollama, LiteLLM and Unsloth in a cross-project comparison. It spans inference serving, quantization and local-runtime tooling. No single headline release dominates, but the digest is useful for tracking ecosystem convergence and divergence.",
-      "problemSolved": "推理与微调基础设施项目多、更新快，学生难判断该跟踪哪条主线",
-      "anxietyFilter": "这是趋势雷达不是必学清单；不必每个项目都学，懂“推理引擎、服务层、微调与量化层”三层分工即可。",
-      "actionMicroTask": "用10分钟从六个项目里选一个，只读其README的“What is”第一段并写一句定位。",
-      "beginnerAnalogy": "像看六家发动机厂的维修日报：不用会修所有发动机，先知道谁负责动力、谁负责油路。",
-      "beginnerSteps": [
-        "把六项目分到推理、服务、微调三类",
-        "查你环境里已用到的项目",
-        "给它写一条“我何时会需要它”"
-      ],
-      "industryImpact": "推理栈将继续模块化，企业会在vLLM、SGLang等引擎上叠LiteLLM式网关与量化微调；自动化工程师可先从本地推理部署切入，理解成本与时延。"
-    },
-    {
-      "id": "n10",
-      "title": "ECC登顶GitHub趋势：Agent Harness性能优化系统",
-      "source": "GitHub Trending",
-      "category": "Harness工程",
+      "category": "多智能体 · 自进化基准",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-24",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.41450v1",
+      "summary": "递归自我改进（RSI）依赖“系统改进自身并重复”的循环，而 harness 正是决定模型如何使用上下文、工具与反馈的那层。论文提出 RSIBench，系统检验三件事：今天的 Agent 改 harness 是否真有收益、收益能否泛化到未见任务、以及哪类 harness 改动真正有效，把“自我进化”从演示口号变成可量化对照。",
+      "englishSummary": "RSIBench formalizes recursive self-improvement at the harness layer: can agents edit their own context, tool and feedback plumbing and get real gains? It measures whether improvements generalize to unseen tasks and which harness changes actually help. The benchmark turns 'self-improving agents' into a measurable, falsifiable claim.",
+      "problemSolved": "解决“Agent 自我改进”缺少可信评测、演示好看但泛化不了的问题，为团队提供统一对照标准。",
+      "anxietyFilter": "信号是评测规范开始落地，噪音是“RSI 马上超人类”；你只需懂：harness 就是上下文 + 工具 + 反馈三件事，不必焦虑自己不会训模型。",
+      "actionMicroTask": "10 分钟：在笔记里列出你常用 Agent 的 3 个 harness 变量（工具数、上下文裁剪策略、重试次数），并挑 1 个准备 A/B。",
+      "beginnerAnalogy": "不是给厨师换大脑，而是先改厨房布局和出菜流程——流程改对了，同一个厨师立刻出菜更快。",
+      "beginnerSteps": [
+        "读摘要，把 RSIBench 的三个评测维度抄下来",
+        "把“harness”翻译成你自己项目里的 3 个配置项",
+        "选 1 个配置项，写明改前/改后各看哪 1 个指标"
+      ],
+      "industryImpact": "Harness 工程会成为落地岗位：企业平台会像做 CI 一样对 harness 做版本管理与“Agent 能力回归”，可观测性与评测工具链因此长期受益。"
+    },
+    {
+      "id": "n3",
+      "title": "PhysBarrier-WM：无除法多面体控制屏障 + 无状态抖动，治接触操作三重失效",
+      "source": "Hugging Face",
+      "category": "具身控制 · 安全屏障与在线世界模型",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-23",
       "quickPick": false,
-      "url": "https://github.com/affaan-m/ECC",
-      "summary": "ECC在GitHub Trending出现，自述为Agent Harness性能优化系统，整合技能、本能、记忆、安全与研究优先开发，面向Claude Code、Codex、Opencode、Cursor等。它反映社区正把模型外挂的上下文、记忆、工具与安全策略当成可复用工程层，而不是每次从零写提示词。原页星数约32.9万。",
-      "englishSummary": "ECC appears on GitHub Trending as an agent harness performance-optimization system combining skills, instincts, memory, security and research-first development for Claude Code, Codex, Opencode and Cursor. It reflects the rise of reusable harness layers around models. The repo lists roughly 329k stars.",
-      "problemSolved": "不同编程Agent重复造记忆、技能与安全外挂，难以复用和治理",
-      "anxietyFilter": "榜单星数不代表你必须全学；核心信号是harness成为可复用层，懂“技能+记忆+安全+评测”四件套就够。",
-      "actionMicroTask": "用12分钟打开README，只抄下它列出的harness模块名并分成“现在有用”和“以后再看”两列。",
-      "beginnerAnalogy": "像给不同品牌的电动车做一套通用底盘和护栏：车机不同，但安全、储物和导航可以复用。",
+      "url": "https://huggingface.co/papers/2612.41052",
+      "summary": "论文针对 GPU 并行控制接触丰富操作的三类耦合失效：规划器利用确定性 4-bit 量化台阶“凭空想象收益”、QP 滤波器因除法与 warp 分歧卡顿、固定模型的屏障在接触力/扭矩漂移时锁死。作者提出三层控制与安全屏障架构：无状态减法式对偶抖动消除 4-bit 偏差（不需可变 RNG 状态）、无除法求解器与结构保持的在线世界模型。",
+      "englishSummary": "PhysBarrier-WM targets three coupled failure modes in GPU-parallel control for contact-rich manipulation: quantization-induced reward hallucination, division-heavy QP stalls and warp divergence, and rigid barrier shields that lock up when contact wrenches shift. It combines stateless antithetic dithering, a division-free solver and a structure-preserving online world model in a three-layer safety architecture.",
+      "problemSolved": "解决“仿真里很好、真机上因量化台阶与求解器数值问题而崩”的低层工程痛点——这正是产线落地的真实卡口。",
+      "anxietyFilter": "信号是低层数值工程重新被重视，噪音是“要补全套控制理论”；你只需懂一条：4-bit 量化会产生台阶式伪梯度，规划器会把台阶误当坡道。",
+      "actionMicroTask": "12 分钟：用 numpy 把一条 sin 信号量化到 4-bit，再交替加减半格做对偶抖动，对比均值偏差与方差变化。",
+      "beginnerAnalogy": "4-bit 量化像只有 16 级台阶的楼梯，规划器误把台阶当斜坡；交替踩两级台阶，平均高度才回到真实平面。",
       "beginnerSteps": [
-        "读README的模块列表",
-        "选一个与你项目直接相关的模块",
-        "在现有脚本里只试一个最小配置项"
+        "读摘要，圈出三个失效模式的名字",
+        "把“无状态抖动”理解为：不存随机数状态也能消掉系统均值偏差",
+        "写下你自己控制器里可能出现的量化位宽与并行方式"
       ],
-      "industryImpact": "编程Agent竞争会从模型能力延伸到harness生态，记忆、权限与技能包形成标准件；自动化团队可将产线Agent的上下文与安全策略沉淀为内部harness。"
+      "industryImpact": "工业机械臂与灵巧手的瓶颈正从“模型不够大”转向“数值与算力对齐”，会做量化对齐、求解器稳健性与并行数值调试的工程师将非常抢手。"
+    },
+    {
+      "id": "n4",
+      "title": "千次调用仅 5 元：DeepSeek 开放图片搜索 API",
+      "source": "机器之心/量子位",
+      "category": "多模态检索 · 推理成本",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/519626.html",
+      "summary": "DeepSeek 开放图片搜索 API，支持以文搜图、以图搜图与局部区域搜索，主打极低成本（千次调用约 5 元）。它不仅压低了多模态检索的价格，也把视觉检索从“自建向量库 + GPU 集群”变成按次计费的接口能力，直接影响 RAG 知识库、缺陷图库检索这类场景的架构与预算选择。",
+      "englishSummary": "DeepSeek released an image-search API supporting text-to-image, image-to-image and region-level search at roughly 5 RMB per thousand calls. The pricing undercuts self-hosted visual retrieval pipelines and turns vision search into a metered utility. This reshapes architecture and budgeting for RAG, defect-image libraries and multimodal knowledge bases.",
+      "problemSolved": "解决“做视觉检索得先养一套向量库和 GPU”的门槛与成本问题，让小团队按次付费即可起步。",
+      "anxietyFilter": "信号是视觉检索变成水电煤，噪音是“又有人要失业”；你只需会算“千次调用成本 vs 自建单卡小时成本”这一道除法题。",
+      "actionMicroTask": "10 分钟：按 5 元/千次估算你手上 1 万张缺陷图的检索月成本，与 1 张消费级显卡 24 小时租用价对比并写下结论。",
+      "beginnerAnalogy": "以前要自己开自来水厂（向量库 + GPU），现在拧开龙头按升付费——不是不用懂水，而是要会算哪边更便宜。",
+      "beginnerSteps": [
+        "列出 3 个能用到以图搜图或局部搜索的产线场景",
+        "算清 1 万次调用的费用",
+        "判断你的项目该继续自建检索服务，还是改为调用"
+      ],
+      "industryImpact": "工业质检、备件识别、图纸检索可低成本接入视觉检索；向量索引与推理存储从“必须自建”走向“成本最优分层”，这是域 I 推理经济学的直接延伸。"
+    },
+    {
+      "id": "n5",
+      "title": "让 RSI 告别盲目试错：openJiuwen 让智能体轨迹能归因、会思考",
+      "source": "机器之心/量子位",
+      "category": "Agent · 轨迹归因与能力演进",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/519664.html",
+      "summary": "openJiuwen 面向递归自我改进（RSI）中的“盲目试错”问题，强调对智能体执行轨迹做精准归因：把成功与失败定位到具体步骤和能力短板，再据此驱动能力演进，而不是靠反复采样撞答案。方向是从“多跑几次”转向“每次都能解释为什么错”，让改进过程可复盘。",
+      "englishSummary": "openJiuwen attacks blind trial-and-error in recursive self-improvement by attributing agent failures to specific trajectory steps and capability gaps. Attribution then drives capability evolution instead of brute-force resampling. The shift is from 'retry more' to 'explain the failure'.",
+      "problemSolved": "解决智能体反复重试却不知道哪一步错了、改进无从下手的“调试黑洞”。",
+      "anxietyFilter": "信号是“可解释的失败定位”成为刚需，噪音是“框架又换一茬”；你只需掌握一个习惯：给每条轨迹标注第几步错、错在哪类能力。",
+      "actionMicroTask": "12 分钟：挑出你最近一次 Agent 失败日志，手写一张 3 列归因表（步骤号 / 能力标签 / 证据句）。",
+      "beginnerAnalogy": "球队输球后不看录像，只重赛一百次，永远不知道为什么丢球；归因就是把录像倒回具体那一脚。",
+      "beginnerSteps": [
+        "复制一段失败轨迹到笔记里",
+        "在出错的那一行标上能力标签（检索 / 规划 / 工具调用）",
+        "写出 1 句能复现该失败的输入"
+      ],
+      "industryImpact": "企业级 Agent 平台将普遍内建轨迹审计与“能力账本”；与 RSIBench 合起来看，“可归因 + 可回归”是把 Agent 从演示推进到流程系统的必经之路。"
+    },
+    {
+      "id": "n6",
+      "title": "“2027 年 AI+芯片会像 Vibe Coding 一样爆发”——对话北坡",
+      "source": "机器之心/量子位",
+      "category": "AI4EDA · 工业设计与验证闭环",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/519644.html",
+      "summary": "对话围绕 AI 进入芯片设计全链路展开：从规格与验证到布局布线，讨论数据壁垒、工具链集成与竞争格局，并预判 2027 年 AI+芯片会像 Vibe Coding 一样爆发。核心争议不在生成能力，而在能否闭环：设计约束、验证反馈与可复现数据三者缺一不可。",
+      "englishSummary": "The interview maps AI across the chip-design stack — specification, verification, place-and-route — and debates data moats, toolchain integration and competitive structure, predicting a 2027 inflection akin to 'vibe coding'. The bottleneck is not generation but closing the loop with hard constraints, verification feedback and reproducible data.",
+      "problemSolved": "讨论 AI 如何真正进入有强约束的工业设计流程——这正是“物理与工程约束下 AI 如何闭环”的共性问题。",
+      "anxietyFilter": "信号是 EDA 与工业设计侧正在长出新岗位，噪音是“两年内工程师全没了”；你只需懂：约束 + 验证反馈闭环，是 AI 进入工业的通行证。",
+      "actionMicroTask": "15 分钟：把一个你熟悉的机械或电气设计任务拆成 3 类约束（硬约束 / 可放宽 / 需验证），写成 3 行备忘。",
+      "beginnerAnalogy": "让 AI 写代码像让实习生写文档，改改就行；让它做布局布线像让它给飞机打孔——每一钻都要受限并被检验，所以闭环比文采重要。",
+      "beginnerSteps": [
+        "列出你专业里 1 个可被 AI 加速的设计环节",
+        "写明该环节的输出如何被验证（仿真 / 量测 / 规则检查）",
+        "标出这一环的数据从哪来、能不能复现"
+      ],
+      "industryImpact": "AI4MBSE 与数字孪生的真机会在于把约束与验证接到生成侧；自动化背景学生切 EDA、工控组态、数字孪生的“验证数据层”，比抢模型岗更现实。"
+    },
+    {
+      "id": "n7",
+      "title": "n8n 冲上 GitHub Trending：可视化 + 自定义代码的 Agent 工作流底座",
+      "source": "GitHub Trending",
+      "category": "Agent 编排 · 工作流自动化",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://github.com/n8n-io/n8n",
+      "summary": "n8n 是 Fair-code 的工作流自动化平台，原生具备 AI 能力，支持可视化搭建与自定义代码混用，可自托管或云端部署，并集成 400+ 服务；目前以约 21.5 万星登上 Trending。它受到关注说明一件事：Agent 编排的工程化落地正回归到可靠、可审计、可自托管的工作流范式。",
+      "englishSummary": "n8n combines visual building with custom code, native AI nodes, self-hosting and 400+ integrations, and is trending at roughly 215k stars. Its traction reflects a return to auditable, self-hostable workflow engines as the practical substrate for agent orchestration.",
+      "problemSolved": "解决 Agent 编排“既要可视化、又要能写代码、既要接系统、又要能私有化”的落地需求。",
+      "anxietyFilter": "信号是编排工具已经成熟，噪音是“工具越多越要纠结选型”；你只需会画一张三节点流程图（触发 → 处理 → 写回），不必焦虑学十套平台。",
+      "actionMicroTask": "12 分钟：在纸上或 n8n 画布复刻“设备告警 → 手册检索 → 写入工单”三节点流程，标出哪一步必须人工确认。",
+      "beginnerAnalogy": "把 Agent 编排当工业组态软件：图形连线保证可审计，脚本节点保留灵活性，像 PLC 逻辑加脚本引擎的合体。",
+      "beginnerSteps": [
+        "确定 1 个触发事件（告警 / 按钮 / 定时）",
+        "中间接 1 个检索或模型节点",
+        "末端写明写回目标与人工确认点"
+      ],
+      "industryImpact": "工业场景要的是可审计的自动化底座；自托管加代码节点让产线数据留在本地，是“组织智能”低门槛入厂的一条现实路径。"
+    },
+    {
+      "id": "n8",
+      "title": "黄仁勋重新掌舵 Nvidia：创始人神话的暗面与算力格局再洗牌",
+      "source": "AI News / The Batch",
+      "category": "算力格局 · 组织治理预警",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/格局预警",
+      "publishedAt": "2026-12-25",
+      "quickPick": false,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+      "summary": "评论认为，把黄仁勋重新放回 Nvidia 一把手位置是值得警惕的决定：创始人神话容易让治理与安全团队的声音被压过。文章也指出，他此前公开表达愿意回归，已经为这次安排埋下伏笔。硬件路线与产能决策高度集中于个人判断，会给下游算力供给与价格预期增添不确定性。",
+      "englishSummary": "The Verge argues that reinstalling Jensen Huang as Nvidia's CEO is a governance red flag, since the founder myth can drown out safety and engineering dissent. Huang's earlier post signaling willingness to return set the stage. Concentrating hardware-roadmap judgment in one person adds uncertainty to downstream compute supply and pricing.",
+      "problemSolved": "提醒读者关注算力供给背后的组织治理风险，而不是只盯 GPU 参数与股价。",
+      "anxietyFilter": "信号是算力格局确实存在组织层面的不确定性，噪音是“个人能决定一切”；你只需把算力成本当成波动项写进方案 B，不必去预测谁当 CEO。",
+      "actionMicroTask": "10 分钟：在你的项目方案里补一行“算力成本上涨 50% 时的备选”（降分辨率 / 换小模型 / 改批处理，选一）。",
+      "beginnerAnalogy": "像整条产线只有一个老师傅会调机：他状态好产能高，他一变产能就抖——所以要留一套备用工艺。",
+      "beginnerSteps": [
+        "写下你项目当前的 GPU 或 API 单价",
+        "假设涨价 50%，重算一次预算",
+        "选定一个降级备用方案并写进方案里"
+      ],
+      "industryImpact": "算力不确定性会加速“推理效率与内存层级”的工程投入（KV Cache 复用、量化、端侧推理），这与域 I 的长期主线高度一致。"
+    },
+    {
+      "id": "n9",
+      "title": "Motion World Models：预测未来 RGB + 稠密运动 + 相对深度的机器人语言控制",
+      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
+      "category": "具身智能 · 世界模型",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-24",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.41448v1",
+      "summary": "作者提出 Motion World Models（MWM）：把一个预训练图文生视频扩散模型改造成 Motion Dreamer，仅凭当前 RGB 观测与语言指令，联合预测未来帧、稠密像素运动与相对深度，并用视角拼接把多相机与三种模态融合到每一帧。预测得到的运动与几何信息再用于语言条件机器人控制，形成“先想象再行动”的闭环。",
+      "englishSummary": "Motion World Models adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer that jointly predicts future RGB, dense pixel motion and relative depth from RGB plus a language instruction. View tiling fuses multiple cameras and all modalities per frame. The imagined motion and geometry then condition robot control.",
+      "problemSolved": "解决世界模型只会生成“好看的视频”、却不输出可直接用于控制的运动与几何量的痛点。",
+      "anxietyFilter": "信号是“世界模型输出必须能被控制器消费”，噪音是“又要重训视频扩散模型”；你只需懂一条：输出里要带可测的几何量，否则控制接不上。",
+      "actionMicroTask": "12 分钟：在纸上画一张 3 帧 × 3 通道输出表（RGB / 运动 / 深度），标注哪一路进控制器、哪一路只做训练信号。",
+      "beginnerAnalogy": "不是给机器人放一段宣传片，而是给它一张“可执行的分镜”：画面 + 箭头（运动）+ 距离（深度）。",
+      "beginnerSteps": [
+        "列出你的任务里“我希望提前看到什么”",
+        "判断运动与深度哪个对你的控制更关键",
+        "写 1 句该输出进入控制器的接口描述"
+      ],
+      "industryImpact": "与 WAM 的受控结论互相印证：具身策略正从“模仿动作”转向“预测动力学”，工业抓取前的滑移与位姿预判是直接受益场景。"
+    },
+    {
+      "id": "n10",
+      "title": "产业 AI 下一站是去中心化：让每家企业拥有自己的智能",
+      "source": "机器之心/量子位",
+      "category": "产业AI · 企业控制平面",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://www.qbitai.com/2026/12/519504.html",
+      "summary": "Agnes AI 张毅泷在 MEET2027 分享提出，产业 AI 正走向去中心化：企业不再只调用统一的云端大模型，而是构建拥有自有数据、流程与智能体的“自己的智能”。落地关键是把智能体嵌进业务流程与系统控制面，而非堆演示；私有化、可审计与流程集成成为采购核心指标。",
+      "englishSummary": "Agnes AI's Zhang Yilong argues industrial AI is decentralizing: enterprises build their own intelligence over proprietary data, processes and agents rather than renting a single cloud model. The differentiator is embedding agents into business workflows and control planes, with private deployment and auditability driving procurement.",
+      "problemSolved": "回应“企业 AI 只能买通用模型”的焦虑，明确价值沉淀在企业自有流程与控制面而非模型权重。",
+      "anxietyFilter": "信号是“流程集成能力”比模型权重更值钱，噪音是“每家公司都要自研大模型”；你只需懂一条原则：让 Agent 先只读不写，远离会出事的系统边界。",
+      "actionMicroTask": "12 分钟：为目标场景画一张“数据 → 决策 → 执行”三栏图，标出 Agent 只可读、不可写的 1 条边界。",
+      "beginnerAnalogy": "买模型像买通用发动机，企业真正要的是能把发动机装进自家车里的变速箱与底盘——那部分才是差异化。",
+      "beginnerSteps": [
+        "列出 2 个你车间或实验室里的信息系统",
+        "指出哪一步只需查询、不需要执行",
+        "写出接入第一个“只读 Agent”的最小接口"
+      ],
+      "industryImpact": "工业 AI 的竞争焦点正从模型升级为“控制平面 + 数据资产”；数字孪生与 MBSE 团队天然掌握接口与约束，是 Agent 入厂的关键接口人。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 端侧世界模型与机器人规划",
-      "horizon": "3–12 个月",
-      "heatScore": 91,
-      "relatedNews": [
-        "范式智能开源4B端侧Planner：无网环境逼近云端机器人规划",
-        "受控对比：WAM在多数任务上胜过VLA",
-        "运动世界模型MWM：联合预测RGB、像素运动与深度"
-      ],
-      "coreLogic": "机器人规划正从云端大模型向端侧小模型与世界模型预测迁移，控制周期与断网可用性决定工程边界；WAM与运动世界模型提供未来几何表征。",
-      "beneficiaries": "端侧SoC、机器人控制器、仿真引擎、工业相机与IMU、轻量模型部署工具链",
-      "beginnerOpportunity": "用仿真器跑一个语言条件小任务，比较直接VLA与“预测未来3帧再动作”的延迟和成功率，先做延迟预算表。"
-    },
-    {
-      "title": "02. Agent Harness与监督控制面",
-      "horizon": "3–12 个月",
-      "heatScore": 93,
-      "relatedNews": [
-        "腾讯云AI网关升级：模型、MCP与Agent三网关合一",
-        "ECC登顶GitHub趋势：Agent Harness性能优化系统",
-        "RSIBench：Agent能否改进自己的Harness？"
-      ],
-      "coreLogic": "模型外挂的上下文、工具、记忆、权限和评测正收敛为harness与网关；RSIBench把自改进变成留出基准问题，企业先建控制面再堆智能体。",
-      "beneficiaries": "API网关与云原生治理、MCP工具生态、Agent评测、日志与安全审计",
-      "beginnerOpportunity": "给一个现有脚本加最小权限与留出任务回归测试，做一页harness分层图。"
-    },
-    {
-      "title": "03. RL训练与推理基础设施效率",
+      "title": "01. 世界动作模型（WAM）与视频世界模型接棒 VLA",
       "horizon": "6–18 个月",
-      "heatScore": 86,
+      "heatScore": 90,
       "relatedNews": [
-        "腾讯云联合MiniMax优化20余项RL沙箱，强化学习训练再提速",
-        "AI基建日报：vLLM、SGLang等六大项目跨项目对比"
+        "受控对比揭示：世界动作模型（WAM）在多数任务上胜过 VLA",
+        "Motion World Models：预测未来 RGB + 稠密运动 + 相对深度的机器人语言控制"
       ],
-      "coreLogic": "后训练RL的瓶颈从算法转向沙箱并行、环境隔离与推理服务成本；vLLM、SGLang等引擎和量化微调工具共同压低迭代成本。",
-      "beneficiaries": "云GPU、推理引擎、沙箱与容器安全、量化与微调工具",
-      "beginnerOpportunity": "在本地跑一个7B级模型量化推理，记录显存与首token延迟，理解训练与推理基础设施的差别。"
+      "coreLogic": "同规模骨干、同结构动作专家的受控对比把“架构之争”收敛为“训练目标之争”，而 MWM 这类工作进一步把未来帧、稠密运动与深度统一成控制器可消费的表征。“预测动力学”正在成为具身策略的默认起点，模仿动作退居为辅助信号。",
+      "beneficiaries": "视频生成底座与多模态骨干、流匹配动作专家、仿真与数据合成管线、工业相机与视触觉传感器、边缘推理算力（SoC/AI 加速卡）",
+      "beginnerOpportunity": "最低门槛切入是“给现成 VLA 加一路未来帧/运动预测辅助损失”，或本地跑通开源 WAM 推理 demo 并对照自己任务的 Δt 预测误差。"
     },
     {
-      "title": "04. 制造母机与工业控制平面",
-      "horizon": "6–18 个月",
-      "heatScore": 82,
+      "title": "02. Agent Harness 自进化、轨迹归因与可审计编排",
+      "horizon": "3–12 个月",
+      "heatScore": 87,
       "relatedNews": [
-        "马斯克收购德国公司，称需要“制造制造机器的机器”",
-        "腾讯云AI网关升级：模型、MCP与Agent三网关合一"
+        "RSIBench：Agent 能自己改好自己的 Harness 吗？评测基准上线",
+        "openJiuwen：让智能体轨迹能归因、会思考",
+        "n8n 冲上 GitHub Trending：可视化 + 自定义代码的 Agent 工作流底座"
       ],
-      "coreLogic": "制造装备本身成为扩产瓶颈，工业控制平面、产线仿真与设备数据闭环价值上升；AI网关与控制面思路会渗透到工业系统。",
-      "beneficiaries": "工业自动化设备、PLC与运动控制、数字孪生、产线仿真与机器人集成",
-      "beginnerOpportunity": "用开源PLC或仿真器搭一个“传感器→控制→执行”闭环，记录状态同步延迟，先理解控制平面。"
+      "coreLogic": "能力提升的主战场从“换更大模型”移到“harness 工程化”：改上下文、改工具、改反馈，然后用基准做回归与归因。可视化 + 可自托管的编排底座提供可审计的执行骨架，三者合起来构成 Agent 进流程系统的完整栈。",
+      "beneficiaries": "Agent 平台与编排引擎、评测/可观测性（evals、tracing）、CI 回归测试工具、私有化部署与权限审计",
+      "beginnerOpportunity": "用一个下午给自己的 Agent 建 20 条回归用例 + 一张 3 列归因表，就能获得与前沿评测同一口径的工程直觉。"
+    },
+    {
+      "title": "03. 接触丰富操作的安全屏障与并行数值稳健性",
+      "horizon": "6–18 个月",
+      "heatScore": 80,
+      "relatedNews": [
+        "PhysBarrier-WM：无除法多面体控制屏障 + 无状态抖动，治接触操作三重失效"
+      ],
+      "coreLogic": "落地产线的瓶颈正从“模型能力”下移到“数值能力”：4-bit 量化台阶、QP 求解器除法与 GPU warp 分歧、接触力漂移导致屏障锁死，三者耦合。用无状态抖动、无除法求解与结构保持的在线世界模型同时治住，说明“安全 + 实时 + 并行”必须联合设计。",
+      "beneficiaries": "灵巧手与力控末端执行器、实时 QP/MPC 求解器、GPU 并行仿真、量产质检与工艺调参",
+      "beginnerOpportunity": "把量化误差与求解器发散写成 20 行 numpy 小仿真，练“数值稳健性”语感，是自动化学生最容易见效的差异化技能。"
+    },
+    {
+      "title": "04. AI 进入芯片设计与工业控制平面（AI4EDA / AI4MBSE）",
+      "horizon": "6–18 个月",
+      "heatScore": 85,
+      "relatedNews": [
+        "“2027 年 AI+芯片会像 Vibe Coding 一样爆发”——对话北坡",
+        "产业 AI 下一站是去中心化：让每家企业拥有自己的智能"
+      ],
+      "coreLogic": "生成能力已不是瓶颈，瓶颈是“硬约束 + 验证反馈”能否闭环，以及数据能否复现；同时企业侧从租用通用模型转向自建智能，价值沉淀在流程与控制面。两条线合并意味着：谁掌握接口、约束与验证数据，谁握有 AI 入厂/入芯片的入口。",
+      "beneficiaries": "EDA 与验证工具链、数字孪生与 MBSE 平台、工控组态与边缘网关、工业数据治理与私有化部署",
+      "beginnerOpportunity": "从一个真实设计或工艺约束出发，把它写成机器可校验的规则并接上验证器，做成“约束到验证”的最小闭环，比追模型更硬核。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "domainId": "domain-1",
-      "toolName": "微实验 01 · KV Cache显存与RL并行成本估算",
-      "tag": "域I · 8分钟跑出直觉",
-      "problem": "不知道推理或RL环境的内存瓶颈究竟来自模型权重、上下文还是并行批次",
-      "analogy": "像算仓库能放多少托盘：上下文越长，缓存占的货架越多",
+      "domainId": "domain-2",
+      "toolName": "微实验 01 · 4-bit 量化台阶消偏：无状态对偶抖动实测",
+      "tag": "域II · 8分钟跑出直觉",
+      "problem": "GPU 并行接触操作中，4-bit 动作量化会把规划器骗到“假收益”上，需要一个不依赖可变随机状态的消偏手段。",
+      "analogy": "在 16 级台阶间交替上下踩半格，平均高度就回到真实平面。",
       "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# KV Cache 显存粗算：无需GPU\nbatch = 4\nseq = 8192\nlayers = 32\nheads = 8\nhead_dim = 128\nbytes_per = 2  # FP16\nkv_per_token = 2 * layers * heads * head_dim * bytes_per\ntotal_gb = batch * seq * kv_per_token / (1024**3)\nprint(f'KV Cache ≈ {total_gb:.2f} GB')\n# 把 seq 改成 32768，观察显存如何线性膨胀\n",
+      "copyText": "import numpy as np\nx = np.sin(np.linspace(0, 6.28, 2000))            # 连续动作指令\nstep = (x.max() - x.min()) / 15                   # 4-bit -> 16 级台阶\nq = lambda v: np.round((v - x.min()) / step) * step + x.min()\nhalf = step / 2\ndither = np.where(np.arange(len(x)) % 2 == 0, -half, half)   # 无状态对偶抖动\nbias_before = (q(x) - x).mean()\nbias_after = (q(x + dither) - x).mean()\nvar_before, var_after = (q(x) - x).var(), (q(x + dither) - x).var()\nprint(f'bias: {bias_before:+.5f} -> {bias_after:+.5f}')\nprint(f'var : {var_before:.3e} -> {var_after:.3e}')\nprint('结论: 抖动抵消均值偏差, 代价是方差上升, 且无需可变RNG状态')",
       "quiz": {
-        "question": "【15秒盲点快测】KV Cache显存随序列长度通常如何变化？",
+        "question": "【15秒盲点快测】在 4-bit 均匀量化输出上加“无状态对偶抖动”（±半格交替），主要代价是什么？",
         "options": [
-          "A. 随序列长度线性增长",
-          "B. 与序列长度无关",
-          "C. 随序列长度平方增长"
+          "A. 系统性均值偏差会重新出现",
+          "B. 输出方差上升，单步抖动更明显",
+          "C. 必须引入额外的可变 RNG 状态"
         ],
-        "answerIndex": 0,
-        "explanation": "每多一个token就多存对应的K/V向量，因此KV Cache随序列长度线性增长。"
+        "answerIndex": 1,
+        "explanation": "对偶抖动消掉的是确定性台阶带来的均值偏差，代价是把台阶换成零均值但方差更大的抖动；它恰恰不需要可变 RNG 状态（那才是它被称为“无状态”的原因）。"
       },
       "steps": [
-        "直接运行脚本，记下默认 seq=8192 的显存结果",
-        "把 seq 改为 32768，再运行并比较增量",
-        "把 batch 改为8，观察并行批次如何放大缓存"
+        "把量化位数改成 2 与 8，观察 bias 与 var 各自如何变化",
+        "把 dither 换成基于随机数发生器（有状态）的版本，对比均值收敛速度",
+        "写一句结论：在你的控制回路里，抖动应放在规划器之前还是之后"
       ],
-      "link": "https://www.qbitai.com/2026/12/519501.html"
+      "link": "https://huggingface.co/papers/2612.41052"
     },
     {
       "id": "w2",
-      "domainId": "domain-2",
-      "toolName": "微实验 02 · 端侧规划延迟预算表",
-      "tag": "域II · 8分钟跑出直觉",
-      "problem": "端侧规划模型看起来能跑，但可能一放进实时控制闭环就超时",
-      "analogy": "控制周期是红灯倒计时，规划耗时是过马路时间，超时就必须改走安全回退",
+      "domainId": "domain-1",
+      "toolName": "微实验 02 · 30 秒算清 KV Cache 显存与“每千次调用”成本",
+      "tag": "域I · 8分钟跑出直觉",
+      "problem": "多模态检索与长上下文推理的显存与调用成本算不清，无法判断该自建还是调用 API。",
+      "analogy": "把 KV Cache 当成每层每头的“记忆抽屉”：抽屉数 × 每屉格数 × 字节数，就是显存。",
       "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# 端侧机器人规划延迟预算\ncontrol_hz = 50          # 控制环频率\nplan_ms = 35.0           # 端侧规划耗时\nfallback_ms = 8.0        # 安全回退动作\nbudget_ms = 1000 / control_hz\nslack_ms = budget_ms - plan_ms - fallback_ms\nprint(f'控制周期 {budget_ms:.1f} ms, 余量 {slack_ms:.1f} ms')\nif slack_ms < 0:\n    print('超时：降低规划频率或改事件触发')\nelse:\n    print('可放入闭环，先用仿真验证')\n",
+      "copyText": "# KV Cache 显存 = 2(K,V) x 层数 x KV头数 x 头维 x 序列长 x batch x 字节数\ndef kv_gib(layers=32, kv_heads=8, head_dim=128, seq=8192, batch=1, bpe=2):\n    return 2*layers*kv_heads*head_dim*seq*batch*bpe / (1024**3)\n\nfor seq in (2048, 8192, 32768):\n    print(f'seq={seq:6d}  batch=1: {kv_gib(seq=seq):.2f} GiB  batch=8: {kv_gib(seq=seq, batch=8):.2f} GiB')\n\napi_per_1k = 5.0                 # DeepSeek 图片检索：元/千次\ngpu_hour = 3.5                   # 换成你查到的实际单价（元/卡·小时）\ncalls_per_hour = 3600 / 0.6      # 假设每请求 0.6 秒\nprint(f'API: {api_per_1k/1000:.4f} 元/次 | 自建: {gpu_hour/calls_per_hour:.4f} 元/次')\nprint('盈亏平衡调用量/小时 =', round(gpu_hour/api_per_1k*1000, 1))",
       "quiz": {
-        "question": "【15秒盲点快测】若控制周期20ms、端侧规划35ms，说明什么？",
+        "question": "【15秒盲点快测】把序列长度从 8K 提到 32K，KV Cache 显存如何变化？",
         "options": [
-          "A. 可以直接放进实时闭环",
-          "B. 超出实时预算，需要异步或分层",
-          "C. 规划越慢说明越准确"
+          "A. 约增加 4 倍",
+          "B. 只增加 2 倍，因为要存 K 和 V 两份",
+          "C. 不变，只是注意力计算量变大"
         ],
-        "answerIndex": 1,
-        "explanation": "规划耗时超过控制周期会阻塞实时控制，必须降频、异步或拆成慢规划与快回退。"
+        "answerIndex": 0,
+        "explanation": "KV Cache 与序列长度成正比，长度 4 倍即显存 4 倍；K、V 的因子 2 已经固定在公式里，不会随长度再翻倍。"
       },
       "steps": [
-        "运行脚本，记录默认50Hz下的余量",
-        "把 plan_ms 改为15，观察何时能进入闭环",
-        "把 fallback_ms 改为0，比较安全余量的变化"
+        "把 kv_heads 改成 32（MHA），看显存涨几倍，理解 GQA/MQA 的省显存原理",
+        "跑 seq=32768、batch=8，判断是否已经溢出你手头的卡",
+        "用盈亏平衡调用量写出你的结论：这个场景该自建还是调用 API"
       ],
-      "link": "https://www.qbitai.com/2026/12/519396.html"
+      "link": "https://www.qbitai.com/2026/12/519626.html"
     },
     {
       "id": "w3",
       "domainId": "domain-3",
-      "toolName": "微实验 03 · Agent Harness回归门禁最小模板",
+      "toolName": "微实验 03 · Harness 变更 A/B 归因跑分器（防回归）",
       "tag": "域III · 8分钟跑出直觉",
-      "problem": "Agent改动提示词或工具后看似变强，但可能只记住旧任务，无法泛化",
-      "analogy": "像赛车换悬挂后必须上未跑过的赛道计时，不能只跑熟悉的老路",
+      "problem": "改了 Agent 的工具数或上下文策略后成功率涨了，但不知道是真收益、噪声还是偷偷引入了回归。",
+      "analogy": "像给产线换夹具：既要看成材率，也要看节拍和废品类型有没有变坏。",
       "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# Harness 改动门禁：留出任务通过率\nbefore = [1, 0, 1, 1, 0]\nafter = [1, 1, 1, 1, 1]\nrate_before = sum(before) / len(before)\nrate_after = sum(after) / len(after)\nmin_gain = 0.10\nprint(f'改动前 {rate_before:.0%} → 改动后 {rate_after:.0%}')\nif rate_after >= 0.8 and rate_after - rate_before >= min_gain:\n    print('允许合并：留出任务达标且提升≥10%')\nelse:\n    print('退回：仅适应旧任务，禁止合并')\n",
+      "copyText": "# 逐任务记录两次 harness 变更结果，输出收益与回归\nbase = {'t1':1,'t2':0,'t3':1,'t4':0,'t5':1,'t6':0,'t7':1,'t8':0}\nnew  = {'t1':1,'t2':1,'t3':1,'t4':0,'t5':1,'t6':1,'t7':0,'t8':0}\nkeys = sorted(base)\np0 = sum(base[k] for k in keys) / len(keys)\np1 = sum(new[k]  for k in keys) / len(keys)\ngain    = [k for k in keys if new[k] > base[k]]\nregress = [k for k in keys if new[k] < base[k]]\nprint(f'pass@1: {p0:.2%} -> {p1:.2%}  delta={p1-p0:+.2%}')\nprint('gained:', gain, '| regressed:', regress)\nprint('结论: regressed 非空时先归因（步骤号+能力标签），再决定加保护还是回滚')",
       "quiz": {
-        "question": "【15秒盲点快测】为什么harness改动必须用留出任务验证？",
+        "question": "【15秒盲点快测】A/B 后 pass@1 从 50% 升到 62.5%，但有 1 个任务回归，正确做法是？",
         "options": [
-          "A. 防止改动只适配调参见过的旧任务",
-          "B. 让代码行数更短",
-          "C. 可以直接提升模型参数量"
+          "A. 直接合并，总均值已经提升了",
+          "B. 先归因该回归任务的步骤与能力标签，再决定是否加保护或回滚",
+          "C. 再加 10 个任务，直到均值差异更明显"
         ],
-        "answerIndex": 0,
-        "explanation": "留出任务用于检验泛化，防止harness改动只是记住旧样本而未真正提升能力。"
+        "answerIndex": 1,
+        "explanation": "RSIBench 类评测的关键是“改进能否泛化且不破坏已有能力”；先归因回归项才能判断是加保护还是回滚，否则均值提升可能掩盖了能力退化。"
       },
       "steps": [
-        "运行脚本，确认当前改动是否通过门禁",
-        "把 after 的最后一个1改成0，观察门禁是否退回",
-        "把 min_gain 改为0.2，体会阈值对合并决策的影响"
+        "把 base/new 换成你真实的 20 条任务逐条结果",
+        "对回归任务定位到具体步骤号与能力标签",
+        "给这个能力补一条回归用例，写进你的 CI 或检查清单"
       ],
-      "link": "https://huggingface.co/papers/2612.41450"
+      "link": "https://arxiv.org/abs/2612.41450v1"
     },
     {
       "id": "w4",
       "domainId": "domain-4",
-      "toolName": "微实验 04 · 数字孪生产线状态同步延迟测算",
+      "toolName": "微实验 04 · 设计约束机器可校验：量纲/边界/功率平衡闸门",
       "tag": "域IV · 8分钟跑出直觉",
-      "problem": "数字孪生接入产线后，端到端状态延迟可能超过控制周期却仍被误用于闭环",
-      "analogy": "像看直播视频指挥赛车：画面延迟超过弯道时间，就只能做慢规划不能紧急打方向",
+      "problem": "AI 进入工业设计时最大的坑是“看起来对但量纲或边界不合法”，需要一个最小可用的验证闭环。",
+      "analogy": "给生成结果配一把卡尺：约束就是卡尺，通不过就不许往下游走。",
       "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# 数字孪生产线：采样→网关→孪生的状态延迟\nsample_ms = 5\ngateway_ms = 12\ntwin_update_ms = 20\ne2e_ms = sample_ms + gateway_ms + twin_update_ms\ncontrol_cycle_ms = 50\nprint(f'端到端状态延迟 {e2e_ms} ms / 控制周期 {control_cycle_ms} ms')\nif e2e_ms > control_cycle_ms:\n    print('孪生滞后：只适合监控或慢规划，不能直接闭环')\nelse:\n    print('可做软闭环：先在仿真中加断线回退')\n",
+      "copyText": "# 最小约束闸门：边界 + 量纲 + 功率平衡（AI 输出必须过闸）\nai_out = {'stroke': 0.24, 'thrust': 210.0}          # 假设 AI 生成的设计参数\nspec  = {'stroke': (0.02, 0.30), 'thrust': (50.0, 300.0)}\nunits = {'stroke': 'm', 'thrust': 'N'}\nfails = []\nfor k, (lo, hi) in spec.items():\n    v = ai_out.get(k)\n    if v is None or not (lo <= v <= hi):\n        fails.append(f'{k}={v}{units[k]} 越界[{lo},{hi}]')\nP_req, tau, omega = 1200.0, ai_out['thrust'] * 0.02, 50.0   # P = tau * omega\nP_calc = tau * omega\nif abs(P_calc - P_req) / P_req > 0.05:\n    fails.append(f'功率 {P_calc:.0f}W 与需求 {P_req:.0f}W 偏差>5%')\nprint('PASS' if not fails else 'REJECT: ' + '; '.join(fails))\nprint('规则: 未通过约束的生成结果不进入下游仿真与制造环节')",
       "quiz": {
-        "question": "【15秒盲点快测】数字孪生端到端延迟大于控制周期时，应如何处理？",
+        "question": "【15秒盲点快测】为什么 AI 生成的工程设计结果要先过“量纲 + 边界”闸门，而不是直接送进仿真器？",
         "options": [
-          "A. 直接参与快速闭环控制",
-          "B. 限于监控与慢规划，不直接快速闭环",
-          "C. 只要缩短采样周期就一定能闭环"
+          "A. 因为仿真器运行太慢",
+          "B. 因为非法解会让优化/生成过程在非法空间里“刷分”，且错误会传播到下游",
+          "C. 因为量纲检查本身能提升模型的生成质量"
         ],
         "answerIndex": 1,
-        "explanation": "延迟大于控制周期会引入相位滞后，孪生更适合监控和慢规划，不能直接做快速闭环。"
+        "explanation": "量纲与边界检查是最便宜的验证闭环：先把非法解挡在门外，才不会污染优化目标与下游工艺，这也是 AI 进工业设计的共同前提。"
       },
       "steps": [
-        "运行脚本，记录默认端到端延迟",
-        "把 gateway_ms 改为40，观察是否触发滞后判断",
-        "把 control_cycle_ms 改为100，比较系统能否进入软闭环"
+        "把 ai_out 里的 stroke 改成 0.4，确认程序输出 REJECT 并打印越界原因",
+        "新增一条约束（例如材料应力或温升上限），验证闸门可扩展",
+        "把这个闸门封装成函数，接到你生成流程的输出端"
       ],
-      "link": "https://www.qbitai.com/2026/12/519455.html"
+      "link": "https://www.qbitai.com/2026/12/519644.html"
     }
   ]
 }
