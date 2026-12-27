@@ -1,22 +1,22 @@
 {
   "editionDate": "2026-12-28",
-  "dailyFocusNote": "今天只跑通1个AI+自动化微实验：用10行代码验一次ROS 2零拷贝或CBF安全滤波即可。",
+  "dailyFocusNote": "今天别追热点，只跑通1个AI+自动化微实验：ROS 2 零拷贝或控制护栏，20分钟即可。",
   "editorialTakeaways": [
     {
       "label": "主线一（AI+自动化/具身产线进展）",
-      "text": "今日信号集中在ROS 2高吞吐视觉通信、Open-RMF混合车队与机器人策略路线分化：VLA不再默认最优，WAM受控对比占优；人形叙事降温，工业先要可靠性与单位经济性。"
+      "text": "2026年末具身智能正从“炫技演示”回到工位交付：ROS 2 视觉管线开始细抠 DDS/零拷贝与 QoS，Open-RMF 混合车队把固定路径与 MAPF 放在同一交通管理器下，人形机器人则因成本与可靠性回退到轮式/专用形态。VLA 与 WAM 的受控对比也提示，动作世界建模可能比单纯堆视觉语言模型更接近机器人控制本质。"
     },
     {
       "label": "主线二（工业控制/数字孪生/底座趋势）",
-      "text": "AI控制器进入闭环的瓶颈转向鲁棒性继承认证与物理安全屏障；Agent Infra则从复杂Harness转向薄运行时，底层无KV缓存模型值得关注但需验证实时性。"
+      "text": "工业 AI 的真正门槛在可认证的鲁棒性与实时安全护栏：NN 控制器即使复现标称轨迹，也未必继承稳定裕度；GPU 并行接触操作还需处理量化阶梯、QP 除法和模型漂移。Agent Infra 侧则出现“删 Harness”趋势，多 Agent 与 RAG 不再默认加分，工程团队更看重真实工具闭环与可调试性。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "ROS 2工业视觉检测：DDS QoS与进程内零拷贝管道怎么选",
+      "title": "ROS 2 工业视觉管线选型：DDS QoS 与进程内零拷贝怎么取舍",
       "source": "IEEE Spectrum / The Robot Report",
-      "category": "AI+ROS2视觉",
+      "category": "AI+ROS 2 视觉检测",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
@@ -25,50 +25,50 @@
       "publishedAt": "2026-12-26",
       "quickPick": true,
       "url": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497",
-      "summary": "开源机器人社区讨论高吞吐工业视觉检测中的ROS 2架构选择：多路2K相机接入本地GPU推理节点，下游日志与告警节点消费结构化检测结果；焦点是进程内零拷贝与共享内存DDS（Iceoryx、CycloneDDS、Fast DDS）的取舍，以及QoS配置对延迟、丢帧和带宽的影响，强调同一边缘工作站内的生产部署经验。",
-      "englishSummary": "A robotics community thread examines ROS 2 architecture choices for high-throughput industrial visual inspection with multiple 2K cameras feeding a local GPU inference node. It focuses on intra-process zero-copy versus shared-memory DDS and the QoS trade-offs affecting latency, frame loss, and bandwidth in production edge deployments.",
-      "problemSolved": "解决多相机工业视觉在高带宽ROS 2节点间的拷贝开销、QoS不匹配与实时丢帧问题。",
-      "anxietyFilter": "先别追端到端大模型，DDS QoS与零拷贝才是产线视觉稳定性的硬门槛。",
-      "actionMicroTask": "画出你当前或目标视觉链路的节点图，标出相机、GPU推理、告警三段的QoS与是否同机共享内存。",
-      "beginnerAnalogy": "像给高速收费站划分ETC专用道：零拷贝是免停车通道，QoS是不同车型的通行规则。",
+      "summary": "Open Robotics 社区讨论工业视觉检测的 ROS 2 感知管线：多台 2K 相机接入本地 GPU 推理节点，下游日志与告警节点消费结构化检测消息。核心问题是如何在 intra-process zero-copy 与共享内存 DDS（Iceoryx/CycloneDDS/Fast DDS）之间取舍，并配置 QoS 以满足高吞吐、低延迟与丢帧策略。",
+      "englishSummary": "The ROS 2 community is comparing intra-process zero-copy with shared-memory DDS (Iceoryx/CycloneDDS/Fast DDS) for high-throughput industrial vision inspection pipelines. The key engineering question is how to configure QoS and backpressure so multiple 2K cameras and a local GPU inference node do not drown downstream logging and alert nodes.",
+      "problemSolved": "解决高带宽工业视觉节点在 ROS 2 中的拷贝开销、队列背压和 QoS 配置痛点，避免推理节点被序列化拖垮。",
+      "anxietyFilter": "不是新模型刷榜，而是产线视觉管线工程化细节；先把 DDS/零拷贝选型跑通，比追 VLA 更靠近落地。",
+      "actionMicroTask": "在本地用 2 个虚拟相机话题 + 1 个推理节点跑 5 分钟，对比默认 DDS 与 intra-process 的端到端延迟。",
+      "beginnerAnalogy": "像把相机照片从快递站送到检测台：零拷贝是同一仓库直接递手，DDS 是每张都重新打包发快递。",
       "beginnerSteps": [
-        "第1步 列出每路相机帧率、分辨率与推理延迟预算。",
-        "第2步 判断相机与推理是否同机，决定进程内零拷贝还是共享内存DDS。",
-        "第3步 给关键topic写下Reliability、Durability、History三项并做一次压测对比。"
+        "第1步：用 ROS 2 发布两个 2K 图像话题，确认推理节点能稳定订阅。",
+        "第2步：分别开启/关闭 intra-process，记录 5 分钟 p95 延迟与丢帧数。",
+        "第3步：把队列深度从 4 调到 16，观察背压策略对延迟和漏检的影响。"
       ],
-      "industryImpact": "ROS 2工业视觉从能跑走向可交付的关键在通信与内存路径治理，将推动边缘视觉节点标准化。"
+      "industryImpact": "工业视觉从“能检”走向“高吞吐稳定检”，ROS 2 中间件调优会成为产线集成商的核心交付能力。"
     },
     {
       "id": "n2",
-      "title": "Open-RMF下一代混合车队：固定路径与MAPF机器人共行",
+      "title": "Open-RMF 混合车队：固定路径 AMR 与 MAPF 机器人共用交通管理器",
       "source": "IEEE Spectrum / The Robot Report",
-      "category": "AI+多机调度",
+      "category": "AI+多机车队调度",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-25",
       "quickPick": false,
       "url": "https://discourse.openrobotics.org/t/hybrid-fleets-on-next-gen-open-rmf-combining-fixed-path-and-mapf-planned-robots-masters-thesis/61454",
-      "summary": "硕士论文项目拟在下一代Open-RMF上构建混合车队交通管理：固定路径机器人与MAPF自由规划机器人共享同一工业空间，由中央交通管理器统一调度；目标是兼顾可预测路径与动态重路由，评估吞吐、死锁与安全间距，并将实现开源。这反映工业物流正从单机导航竞争转向多机交通管理层竞争。",
-      "englishSummary": "A master's thesis project proposes hybrid fleet traffic management on next-gen Open-RMF, combining fixed-path robots and MAPF-planned robots in shared industrial spaces. The work aims to evaluate throughput, deadlock, and safety distances while releasing an open-source implementation.",
-      "problemSolved": "解决工业现场固定路径与自由路径移动机器人混行时的路权冲突、死锁和统一调度问题。",
-      "anxietyFilter": "多机调度不是多Agent聊天，而是路权、死锁和节拍的可验证工程。",
-      "actionMicroTask": "画一个3机器人混行路口，标出固定路径区与MAPF区域，找1个潜在死锁点。",
-      "beginnerAnalogy": "像机场同时管理廊桥固定滑行道和可临时改道的摆渡车，必须有统一塔台。",
+      "summary": "Open-RMF 社区提出硕士论文方向：在工业环境中构建混合车队交通管理，让必须沿固定路径行驶的 AMR 与可动态重规划的 MAPF AMR 共享同一空间，由中央交通管理器统一调度。目标是评估混合车队在死锁、让行与吞吐上的表现，并开源实现。",
+      "englishSummary": "A proposed Open-RMF thesis explores hybrid fleets where fixed-path AMRs and MAPF-planned AMRs share the same industrial space under one central traffic manager. The work aims to evaluate deadlocks, yielding behavior, and throughput, with an open-source implementation.",
+      "problemSolved": "解决工业现场固定路径与自由路径机器人混行时的冲突、死锁和统一调度问题。",
+      "anxietyFilter": "多机协同不是非得等“群体智能涌现”，先把路口让行和中央调度做对就能提升产线吞吐。",
+      "actionMicroTask": "画一个 6×6 网格，标出固定路径与 MAPF 路径的交叉点，写一条让行规则。",
+      "beginnerAnalogy": "像工厂里既有固定轨道小火车，又有可绕行的快递机器人，路口需要统一红绿灯。",
       "beginnerSteps": [
-        "第1步 划分固定路径区与自由导航区。",
-        "第2步 为交叉口定义路权、优先级与安全间距。",
-        "第3步 用Open-RMF仿真跑10次，统计等待时间与死锁。"
+        "第1步：用 Python 建一个 6×6 网格，分别放固定路径和自由路径机器人。",
+        "第2步：实现“冲突检测 + 优先级让行”两条规则，跑 100 步看是否死锁。",
+        "第3步：把让行规则换成 MAPF 重规划，对比 makespan 与等待次数。"
       ],
-      "industryImpact": "工业物流将从单机导航转向交通管理层竞争，Open-RMF生态或成为混合车队的事实接口。"
+      "industryImpact": "仓储与产线物流将从单一 AMR 调度走向混合车队编排，Open-RMF 生态的交通管理层价值上升。"
     },
     {
       "id": "n3",
-      "title": "人形机器人从双腿退一步：商业部署为何仍未规模化",
+      "title": "人形机器人“退一步”：双足不是具身落地的第一性原理",
       "source": "IEEE Spectrum / The Robot Report",
-      "category": "AI+人形机器人",
+      "category": "AI+具身产业化",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
@@ -77,74 +77,74 @@
       "publishedAt": "2026-12-24",
       "quickPick": true,
       "url": "https://www.ieee-ras.org/news/humanoid-robots-take-a-step-back-from-legs/",
-      "summary": "IEEE Spectrum评论指出，人形机器人虽以复制人类形态为承诺，但大规模商业部署仍未实现；成本、复杂度与可靠性使行业开始从双腿退一步，更多关注轮式或专用形态、受控场景与可交付任务。文章并非否定人形，而是提醒高调演示与规模化商业落地之间存在明显鸿沟，2026年更强调务实部署与单位经济性。",
-      "englishSummary": "IEEE Spectrum argues that humanoid robots have yet to reach large-scale commercial deployment because of cost, complexity, and reliability. The industry is stepping back from legs toward wheeled or task-specific forms and more pragmatic, economically viable deployments.",
-      "problemSolved": "帮助团队避免把人形演示误当产线可部署能力，聚焦任务闭环、成本与可靠性。",
-      "anxietyFilter": "人形进厂不是看后空翻，先看它能否连续8小时不中断、成本能否算过账。",
-      "actionMicroTask": "把你关注的一个人形演示拆成3个可量化指标：连续运行时长、换电或维护间隔、单任务节拍。",
-      "beginnerAnalogy": "像概念车很炫，但物流公司先买的是能省油、好维修的量产厢货。",
+      "summary": "IEEE RAS 文章指出，全尺寸人形机器人尽管演示吸睛，但受成本、复杂度与可靠性限制，尚未进入大规模商业部署；行业开始回退到轮式/半人形/专用形态，先解决可交付的工位任务。对具身智能而言，“腿”不是第一性原理，投资回报与场景闭环才是。",
+      "englishSummary": "IEEE RAS argues that full humanoid robots remain limited by cost, complexity, and reliability, with no large-scale commercial deployment yet. The industry is stepping back toward wheeled, semi-humanoid, and task-specific forms to deliver workstations first.",
+      "problemSolved": "纠正“人形=通用”的产业误区，帮助团队按工位价值选择轮式/双臂/专用机器人。",
+      "anxietyFilter": "人形退一步不是具身失败，而是产业从 Demo 转向 ROI；你学的 ROS 2/控制/视觉不会白费。",
+      "actionMicroTask": "列出你所在场景的 3 个工位，判断轮式双臂是否已足够，写下一句为什么不需要双足。",
+      "beginnerAnalogy": "不是所有搬运工都要会跑马拉松；先在车间把货搬稳，比先造两条腿更重要。",
       "beginnerSteps": [
-        "第1步 选一个目标工位写出节拍与良率要求。",
-        "第2步 对比双腿、轮式与专用机械臂的可靠性和成本。",
-        "第3步 列出一个演示能过、产线不过的风险点。"
+        "第1步：选 3 个真实工位，写下高度、负载、移动距离与地面条件。",
+        "第2步：用轮式双臂方案逐项核对，标出哪些任务必须双足。",
+        "第3步：把“必须双足”的任务再删一半，看是否仍能形成商业闭环。"
       ],
-      "industryImpact": "人形机器人产业短期从形态叙事转向场景叙事，轮式底盘加双臂与专用自动化将先吃到工业订单。"
+      "industryImpact": "具身智能投资将从“形态叙事”转向“工位交付”，轮式移动操作与专用末端短期更快落地。"
     },
     {
       "id": "n4",
-      "title": "受控对比：WAM在多数任务上击败VLA",
+      "title": "2026 机器人五大故事复盘：资本从“万能机器人”转向可交付工位",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "AI+机器人年度复盘",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-23",
+      "quickPick": false,
+      "url": "https://www.ieee-ras.org/news/the-top-5-robotics-stories-of-2026/",
+      "summary": "IEEE Spectrum 盘点 2026 年五大机器人故事，主线包括人形机器人热度回调、工业 AMR/移动操作落地、开源控制栈与基础模型进入真实场景、资本从“万能机器人”转向可交付工位。文章强调 2026 年比前几年更理性，但仍有大量资金押注机器人并不适合的任务。",
+      "englishSummary": "IEEE Spectrum reviews the top five robotics stories of 2026, highlighting a humanoid hype correction, industrial AMR and mobile manipulation deployment, and capital moving toward deliverable workstations. The year was more rational, but many bets still target tasks robots are not well suited for.",
+      "problemSolved": "帮助工程师识别年度产业主线，避免把媒体热度当成技术路线图。",
+      "anxietyFilter": "年度复盘的价值是校准预期：机器人不是万能，但工位级自动化仍有大量硬工程可做。",
+      "actionMicroTask": "把文章里的五大故事各写一句“对我所在行业意味着什么”，只写一句。",
+      "beginnerAnalogy": "像年终体检报告：不是告诉你明天会不会生病，而是告诉你哪几项指标在变。",
+      "beginnerSteps": [
+        "第1步：通读五大故事，标出与工业自动化直接相关的两条。",
+        "第2步：把“资本转向工位”翻译成你身边一个可验证的自动化需求。",
+        "第3步：判断该需求需要 ROS 2、PLC 还是视觉，选一个先做小样。"
+      ],
+      "industryImpact": "2027 年机器人竞争将更看重工位 ROI、可靠性与交付周期，而非单纯形态创新。"
+    },
+    {
+      "id": "n5",
+      "title": "WAM 在多数任务上胜过 VLA：受控对比给出具身策略新信号",
       "source": "arXiv (cs.RO / eess.SY)",
-      "category": "AI+世界动作模型",
+      "category": "AI+具身世界模型",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-24",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.41454v1",
-      "summary": "论文在受控条件下比较视觉-语言-动作模型VLA与世界动作模型WAM：分别用Qwen3-VL-8B与Wan2.2-TI2V-5B（冻结5.7B UMT5-XXL文本编码器）作为预训练骨干，并各自配相同设计的638M参数流匹配动作专家；控制骨干、动作专家和数据差异后，WAM在多数任务上优于VLA，挑战VLA是机器人默认路线的假设。",
-      "englishSummary": "The paper presents a controlled comparison of vision-language-action models and world action models using comparable pretrained backbones and identically designed flow-matching action experts. After controlling for backbone, action expert, and data differences, WAMs outperform VLAs on most tasks.",
-      "problemSolved": "厘清VLA与WAM的性能差异来源，避免机器人策略选型被不同骨干和数据混杂误导。",
-      "anxietyFilter": "别被VLA刷屏带节奏，架构路线仍在快速分叉，受控对比比单点演示更可信。",
-      "actionMicroTask": "在你关注的机器人任务上列出VLA与WAM各自需要的输入和推理时延预算。",
-      "beginnerAnalogy": "像比较两种厨师：一个先看懂菜谱再动手，一个先在脑子里预演视频再出手，要比就得用同一套食材和灶台。",
-      "beginnerSteps": [
-        "第1步 固定训练数据与动作专家规模。",
-        "第2步 分别记录成功率、推理延迟和失败模式。",
-        "第3步 至少做一次跨任务泛化测试再下结论。"
-      ],
-      "industryImpact": "机器人基础模型路线将更重视动作生成与世界预测的结合，VLA一家独大的叙事被打破。"
-    },
-    {
-      "id": "n5",
-      "title": "Motion World Models：用视频与运动预测做语言条件机器人控制",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "AI+世界模型控制",
-      "domainId": "domain-2",
-      "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-24",
       "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.41448v1",
-      "summary": "论文提出Motion World Models（MWMs），一种语言条件机器人控制框架，仅用RGB观测预测未来RGB帧、稠密像素运动与相对深度；方法把预训练图像-文本到视频扩散模型适配为Motion Dreamer，通过视角平铺融合多相机视角，并将预测运动与几何用于控制。它强调预测动作后果，而非直接端到端输出动作。",
-      "englishSummary": "Motion World Models introduce a language-conditioned robot control framework that predicts future RGB frames, dense pixel motion, and relative depth from RGB-only input. It adapts a pretrained image-text-to-video diffusion model into a Motion Dreamer and uses the predicted motion and geometry for control.",
-      "problemSolved": "为机器人控制提供可解释的未来运动与几何预测，提升复杂视角下的动作规划能力。",
-      "anxietyFilter": "世界模型不是万能仿真器，关键看预测能否闭环到真实控制并稳定收敛。",
-      "actionMicroTask": "用3行伪代码写出观测、预测未来运动、选动作、执行的闭环，并标出延迟瓶颈。",
-      "beginnerAnalogy": "像开车时先在脑中预演前车2秒轨迹，再决定打方向盘，而不是只背见弯就转。",
+      "url": "https://arxiv.org/abs/2612.41454v1",
+      "summary": "arXiv 论文在可比规模预训练骨干上做受控对比：Qwen3-VL-8B 与 Wan2.2-TI2V-5B（含冻结 5.7B UMT5-XXL 文本编码器），各自搭配独立训练的 638M 参数流匹配动作专家，比较 VLA 与世界动作模型 WAM。结果显示 WAM 在多数任务上优于 VLA，提示动作世界建模可能比纯视觉语言动作映射更适合机器人控制。",
+      "englishSummary": "A controlled comparison pairs comparable-scale backbones with identically designed 638M flow-matching action experts to compare VLA and world action models. WAM wins on most tasks, suggesting action-world modeling may be a stronger route for robot control than pure vision-language-action mapping.",
+      "problemSolved": "为具身策略选型提供受控证据：不是堆 VLM，而是世界动作建模和动作专家设计。",
+      "anxietyFilter": "VLA 不是唯一路线，WAM 也不是终局；关注受控对比方法，而不是单榜第一。",
+      "actionMicroTask": "把论文里的对比变量（骨干、动作专家、数据）抄成一张三列表，检查你当前方案是否公平对比。",
+      "beginnerAnalogy": "VLA 像看说明书直接做动作，WAM 像先在脑中预演动作后果再动手。",
       "beginnerSteps": [
-        "第1步 采集一段RGB与真实动作序列。",
-        "第2步 对比预测的运动和深度与真实变化。",
-        "第3步 把预测时延加入控制周期评估。"
+        "第1步：列出论文中保持不变的变量：动作专家规模、训练数据、评估任务。",
+        "第2步：把 Qwen3-VL 与 Wan2.2 两条路线各写一句适用场景。",
+        "第3步：在你自己的机器人任务里，先用 1 个动作专家做基线，再决定是否换骨干。"
       ],
-      "industryImpact": "世界模型可能成为机器人策略的内部仿真器，推动视觉预测与实时控制栈融合。"
+      "industryImpact": "具身策略研发将从“单一 VLA 叙事”走向多路线受控对比，世界模型与动作专家的工程价值上升。"
     },
     {
       "id": "n6",
-      "title": "神经网络控制器的多变量鲁棒性继承认证框架",
+      "title": "NN 控制器能模仿轨迹，不等于继承鲁棒稳定裕度",
       "source": "arXiv (cs.RO / eess.SY)",
       "category": "AI+控制安全认证",
       "domainId": "domain-4",
@@ -153,24 +153,24 @@
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-24",
-      "quickPick": false,
+      "quickPick": true,
       "url": "https://arxiv.org/abs/2612.41403v1",
-      "summary": "论文针对神经网络控制器提出训练后多变量鲁棒性继承认证框架。神经网络可模仿传统控制器标称闭环行为，但模仿不代表继承原反馈系统的鲁棒性；作者将单回路公式扩展到多输入多输出系统，推导输入与输出侧多回路平衡盘鲁棒性通道，用于冻结网络后的认证，为AI控制器进入工业闭环提供可验证安全边界。",
-      "englishSummary": "The paper proposes a post-training certification framework for multivariable robustness inheritance of neural network controllers. It extends a single-loop formulation to MIMO systems and derives input-side and output-side balanced-disk robustness channels for frozen networks.",
-      "problemSolved": "解决神经网络控制器行为像原控制器但鲁棒性未必继承的工业安全认证缺口。",
-      "anxietyFilter": "AI进控制回路不是跑个demo，鲁棒性证书和边界条件才是上岗证。",
-      "actionMicroTask": "把你手头一个PID或控制回路写成输入输出变量清单，标出必须被鲁棒性认证覆盖的扰动。",
-      "beginnerAnalogy": "像学徒动作再像老师傅，也要单独考安全操作证，不能默认继承师傅的应急能力。",
+      "summary": "论文提出神经网络控制器的多变量后训练鲁棒性继承认证框架：即使 NN 控制器能复现传统控制器的标称闭环行为，也不代表它继承了原反馈系统的鲁棒稳定裕度。作者将单回路平衡盘鲁棒性通道扩展到多输入多输出，并对冻结网络给出输入/输出侧多回路认证方法。",
+      "englishSummary": "The paper develops a post-training certification framework for multivariable robustness inheritance in neural network controllers. It shows that imitating nominal closed-loop behavior does not automatically preserve the original feedback system's robustness margins, and extends balanced-disk robustness channels to MIMO settings.",
+      "problemSolved": "解决“模仿轨迹≠鲁棒稳定”的工业控制认证缺口，为 NN 控制器上产线提供可审计的裕度证明。",
+      "anxietyFilter": "神经网络能跑通仿真不等于能上产线；认证与裕度才是控制工程师的护城河。",
+      "actionMicroTask": "在你熟悉的二阶对象上，把 PD 控制器换成 NN 近似，做 ±20% 增益扰动，记录峰值误差是否超限。",
+      "beginnerAnalogy": "学生模仿老师写字很像，不代表考试换题型还能及格；鲁棒性认证就是换题型测试。",
       "beginnerSteps": [
-        "第1步 固定神经网络控制器权重。",
-        "第2步 列出输入侧和输出侧扰动通道。",
-        "第3步 计算或仿真边界增益并对比传统控制器鲁棒裕度。"
+        "第1步：用二阶质量-阻尼对象跑 PD 标称闭环，记录峰值误差。",
+        "第2步：用线性缩放近似的 NN 控制器替换 PD，保持标称轨迹接近。",
+        "第3步：把对象增益改为 0.8/1.2/1.5 倍，比较 NN 与 PD 的峰值误差和稳定边界。"
       ],
-      "industryImpact": "AI控制器进入流程工业与运动控制前，认证与鲁棒性继承工具链将成为刚需。"
+      "industryImpact": "NN 控制器进入流程工业与运动控制前，必须补上多变量鲁棒性认证，功能安全软件会成为关键配套。"
     },
     {
       "id": "n7",
-      "title": "PhysBarrier-WM：接触操作的三层控制与安全屏障架构",
+      "title": "PhysBarrier-WM：GPU 并行接触操作的安全盾要处理量化、除法与漂移",
       "source": "AI 底座与前沿精选",
       "category": "AI+物理安全护栏",
       "domainId": "domain-2",
@@ -181,226 +181,238 @@
       "publishedAt": "2026-12-23",
       "quickPick": false,
       "url": "https://huggingface.co/papers/2612.41052",
-      "summary": "PhysBarrier-WM提出面向接触丰富操作的三层控制与安全屏障架构，针对GPU并行控制器的三类失效：4位量化阶梯导致规划器幻觉奖励、QP滤波器除法与线程发散卡顿、固定模型屏障在接触力变化时锁死。方法包含无除法多面体控制屏障、无状态对偶抖动去偏与结构保持在线世界模型，目标是让在线世界模型与安全滤波在接触操作中保持稳定。",
-      "englishSummary": "PhysBarrier-WM presents a three-layer control and safety-shield architecture for contact-rich manipulation on GPU-parallel controllers. It addresses quantization-induced reward hallucination, QP filtering stalls from divisions and divergence, and fixed-model barrier lockup under shifting contact wrenches.",
-      "problemSolved": "解决接触丰富机器人操作中在线世界模型与安全屏障的数值不稳定和模型漂移问题。",
-      "anxietyFilter": "接触操作的安全不是加个限位就完了，数值稳定与在线模型更新才是硬骨头。",
-      "actionMicroTask": "检查你的机器人控制循环里是否在QP或屏障计算中使用除法或动态分配，标出一个实时性风险点。",
-      "beginnerAnalogy": "像在冰面上推箱子，不仅要限速，还要防止导航算法被地面摩擦变化骗到。",
+      "summary": "PhysBarrier-WM 提出三层控制与安全盾架构，针对 GPU 并行接触丰富操作的三类失效：规划器利用 4-bit 量化阶梯幻觉奖励、QP 滤波器在除法与 warp 分歧下卡顿、固定模型屏障在接触力矩偏移时锁死。方法包括无状态减法对偶抖动、无除法多面体控制屏障与结构保持在线世界模型。",
+      "englishSummary": "PhysBarrier-WM proposes a three-layer control and safety-shield architecture for GPU-parallel contact-rich manipulation. It targets reward hallucination from 4-bit quantization staircases, QP filter stalls under divisions and warp divergence, and fixed-model barriers locking up when contact wrenches shift.",
+      "problemSolved": "解决接触操作中量化误差、QP 实时性和模型漂移导致安全盾失效的问题。",
+      "anxietyFilter": "安全护栏不是纸面概念，GPU 上的数值细节（量化/除法/漂移）会直接决定产线是否敢用。",
+      "actionMicroTask": "用 1D 质量块模型跑一次安全护栏，把量化步长从 0.1 调到 0.01，观察是否还越界。",
+      "beginnerAnalogy": "像给机械臂装防撞气囊，但气囊控制器自己不能被低精度计算和卡顿骗过去。",
       "beginnerSteps": [
-        "第1步 复现一个简单1D接触模型。",
-        "第2步 加入屏障约束观察接触力变化。",
-        "第3步 对比固定模型与在线更新模型的稳定性。"
+        "第1步：运行下面的 1D 安全护栏模板，确认最终位置不越过安全边界。",
+        "第2步：把上游策略输出乘以 1.5，观察护栏是否仍能提前制动。",
+        "第3步：把 dt 从 0.05 调到 0.01，记录安全边界附近的过冲变化。"
       ],
-      "industryImpact": "接触操作从实验室走向装配与打磨，需要安全屏障与在线世界模型协同，实时安全层将独立成栈。"
+      "industryImpact": "接触丰富操作要从仿真走向产线，安全盾必须同时处理实时性、数值精度与模型漂移。"
     },
     {
       "id": "n8",
-      "title": "Claude Code之父：多Agent未涌现，好框架都在狂删Harness",
+      "title": "openpilot：300+ 车型的端侧机器人操作系统，值得拆的闭环教材",
+      "source": "GitHub AI+自动化开源榜",
+      "category": "AI+机器人操作系统",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-27",
+      "quickPick": false,
+      "url": "https://github.com/commaai/openpilot",
+      "summary": "commaai/openpilot 是面向机器人的开源操作系统，目前可升级 300+ 车型的驾驶辅助系统，GitHub 星标约 6.7 万。项目把感知、规划、控制与车规接口封装成可复用的端侧实时栈，强调在真实道路上持续闭环验证，而非只做离线 Demo。",
+      "englishSummary": "commaai/openpilot is an open-source operating system for robotics that currently upgrades driver assistance on 300+ supported cars. It packages perception, planning, control, and vehicle interfaces into a reusable edge real-time stack validated through continuous on-road closed-loop testing.",
+      "problemSolved": "提供端侧实时机器人/驾驶栈的开源参考，帮助团队学习感知-规划-控制闭环与硬件在环部署。",
+      "anxietyFilter": "开源不等于直接上车，但它是学习端侧闭环工程的好教材；别只看星标，先看它的安全模型与测试方式。",
+      "actionMicroTask": "克隆 openpilot，只读它的 selfdrive/controls 目录，画出感知→规划→控制的 5 个模块数据流。",
+      "beginnerAnalogy": "像一套已经跑在 300 多款车上的“机器人驾照教材”，你可以拆开看每个科目怎么考。",
+      "beginnerSteps": [
+        "第1步：只读 controls 目录，找出横向/纵向控制的入口文件。",
+        "第2步：用 5 个方框画出 camera→perception→planner→control→car 的数据流。",
+        "第3步：把其中一个模块替换成你自己的 ROS 2 节点，先做离线回放。"
+      ],
+      "industryImpact": "端侧实时闭环栈的开源化会降低移动机器人/辅助驾驶的工程学习门槛，但车规安全仍需自建验证。"
+    },
+    {
+      "id": "n9",
+      "title": "GenericAgent：3300 行种子长出技能树，宣称 token 省 6 倍",
+      "source": "GitHub AI+自动化开源榜",
+      "category": "AI+Agent Harness",
+      "domainId": "domain-3",
+      "domainLabel": "域 III · 多智能体与Harness",
+      "readMinutes": 3,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://github.com/lsdefine/GenericAgent",
+      "summary": "lsdefine/GenericAgent 提出自演化 Agent：从约 3300 行种子代码生长技能树，宣称以 6 倍更少 token 实现完整系统控制。项目强调用更轻的 Harness 管理工具调用、记忆与技能扩展，而不是把多 Agent 框架堆得越来越重。",
+      "englishSummary": "lsdefine/GenericAgent proposes a self-evolving agent that grows a skill tree from a roughly 3.3K-line seed and claims full system control with 6x fewer tokens. It emphasizes a lighter harness for tool calls, memory, and skill expansion rather than stacking heavier multi-agent frameworks.",
+      "problemSolved": "解决 Agent 框架 token 消耗高、工具链臃肿、技能难复用的问题，探索轻量可演化 Harness。",
+      "anxietyFilter": "Agent 框架不是越复杂越强；能收敛 token、稳定工具调用的轻 Harness 才值得工程团队看。",
+      "actionMicroTask": "打开仓库 README，记录它的技能树新增一个技能需要改哪 3 个文件，不跑全量。",
+      "beginnerAnalogy": "像给机器人一本会自己长目录的工具手册，而不是每次都背完整套百科全书。",
+      "beginnerSteps": [
+        "第1步：在 README 里找到“seed/skill tree”相关说明，抄出目录结构。",
+        "第2步：选一个最小技能，记录新增它要改的文件与 token 预算。",
+        "第3步：用你现有 Agent 任务跑同一技能，对比 token 与成功率。"
+      ],
+      "industryImpact": "Agent Infra 可能从“多 Agent 编排”转向“轻 Harness + 可演化技能”，工程团队更关注可维护性。"
+    },
+    {
+      "id": "n10",
+      "title": "Claude Code 之父“暴论”：多 Agent 没涌现，好框架都在狂删 Harness",
       "source": "国内权威产经/工信动态",
-      "category": "Agent Infra / Harness",
+      "category": "AI+Agent工程化",
       "domainId": "domain-3",
       "domainLabel": "域 III · 多智能体与Harness",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-27",
-      "quickPick": false,
+      "quickPick": true,
       "url": "https://www.qbitai.com/2026/12/519770.html",
-      "summary": "量子位报道，Claude Code之父Boris等观点称多Agent并未如预期涌现，RAG在很多场景不如直接给纯文本，好的Agent框架正在狂删Harness，减少复杂编排层，让模型直接使用工具与文件系统；终极目标是尽可能简化甚至下架Claude Code。核心信号是工程级Agent基础设施从堆叠框架转向更薄、更可控的运行时与上下文管理。",
-      "englishSummary": "A report attributes to Claude Code's creator the view that multi-agent emergence has not materialized as expected and that RAG often underperforms plain text in current scenarios. The broader signal is that Agent infrastructure is moving from thick orchestration Harness layers toward thinner, more controllable runtimes and context management.",
-      "problemSolved": "解决Agent工程中过度编排、上下文管道复杂和调试困难的问题，回归简单可控的工具运行时。",
-      "anxietyFilter": "别被多Agent框架焦虑收割，能删抽象、能稳定跑工具链的薄Harness更值钱。",
-      "actionMicroTask": "列出你当前Agent项目里3个可删除的中间层，并评估直接给文件或命令访问是否更稳。",
-      "beginnerAnalogy": "像装修别一层层加吊顶，最后发现承重墙和电线才是关键，复杂吊顶反而挡维修。",
+      "summary": "量子位报道 Claude Code 之父观点：多 Agent 并未出现预期中的涌现收益，RAG 在不少工程场景不如直接把纯文本塞进上下文，好的 Agent 框架正在狂删 Harness、减少编排层。核心不是堆更多 Agent，而是让模型直接接触真实工具与文件系统，降低框架抽象损耗。",
+      "englishSummary": "QuantumBit reports the view attributed to the creator of Claude Code: multi-agent systems have not shown the expected emergent gains, and RAG is often inferior to putting plain text directly into context. Good agent frameworks are aggressively removing harness layers and letting models touch real tools and filesystems directly.",
+      "problemSolved": "纠正 Agent 工程中的过度编排：减少无效 RAG/多 Agent 层，提升可调试性与真实任务完成率。",
+      "anxietyFilter": "别被“多 Agent 编排”课程割韭菜；先学会删掉一层框架，让 Agent 直接调工具。",
+      "actionMicroTask": "把你现有 Agent 流程里的一层 RAG/多 Agent 编排删掉，用纯文本上下文跑同一个任务，对比成功率与 token。",
+      "beginnerAnalogy": "像修水管时先拆掉没用的转接头，水流反而更顺；Agent 框架也是越删越清。",
       "beginnerSteps": [
-        "第1步 画出Agent的上下文来源。",
-        "第2步 删掉只做转发的编排层。",
-        "第3步 用同一任务对比成功率与token和延迟。"
+        "第1步：画出现有 Agent 流程的所有层，标出哪层只是转发/拼装。",
+        "第2步：删掉一层 RAG 或多 Agent 路由，保留纯文本上下文重跑 10 个任务。",
+        "第3步：记录成功率、token、调试耗时三项，再决定是否保留删除。"
       ],
-      "industryImpact": "Agent Infra将从框架堆料转向薄运行时，工程团队更关注权限、上下文与可观测性。"
-    },
-    {
-      "id": "n9",
-      "title": "RWKV-7 Goose：无KV缓存、常数状态的推理存储路线",
-      "source": "GitHub AI+自动化开源榜",
-      "category": "推理存储/无KV缓存",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-25",
-      "quickPick": false,
-      "url": "https://github.com/BlinkDL/RWKV-LM",
-      "summary": "RWKV-LM开源项目更新到RWKV-7 Goose，将RNN的线性时间、常数空间与Transformer的并行训练结合；官方描述强调无KV-cache、无限上下文长度与免费句向量能力。对端侧与边缘推理而言，其常数显存状态有助于缓解长上下文KV缓存膨胀，但是否适合高实时控制仍取决于算子实现、精度与生态工具链。",
-      "englishSummary": "RWKV-LM has updated to RWKV-7 Goose, combining RNN-style linear-time constant-space inference with Transformer-style parallel training. Its no-KV-cache and long-context claims are relevant to edge inference memory pressure, but real-time control suitability still depends on kernels, precision, and tooling.",
-      "problemSolved": "缓解长上下文推理中的KV-cache显存与存储墙，为端侧和边缘部署提供常数状态选项。",
-      "anxietyFilter": "别把无KV缓存直接等同端侧实时控制，先看算子、延迟和精度闭环。",
-      "actionMicroTask": "用目标端侧设备显存上限，估算Transformer KV缓存1K和8K上下文占用，并与RWKV常数状态对比。",
-      "beginnerAnalogy": "像传统会议纪要每次都要翻全部记录，RWKV更像随身带一本不断压缩的摘要本，空间固定但考验摘要质量。",
-      "beginnerSteps": [
-        "第1步 查模型参数量与量化格式。",
-        "第2步 估算1K和8K上下文的KV显存。",
-        "第3步 对比RWKV状态显存与推理延迟。"
-      ],
-      "industryImpact": "若无KV缓存模型在端侧成熟，将推动边缘长上下文与低内存推理架构，但工业实时控制仍需严格验证。"
+      "industryImpact": "Agent 工程将从“堆框架”转向“减抽象、强工具、可观测”，Harness 设计能力比多 Agent 数量更重要。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 工业视觉与ROS 2实时通信栈",
+      "title": "01. 工业视觉 ROS 2 零拷贝与实时感知管线",
       "horizon": "3–18 个月",
       "heatScore": 92,
       "relatedNews": [
-        "ROS 2工业视觉检测：DDS QoS与进程内零拷贝管道怎么选",
-        "Motion World Models：用视频与运动预测做语言条件机器人控制"
+        "ROS 2 工业视觉管线选型：DDS QoS 与进程内零拷贝怎么取舍",
+        "openpilot：300+ 车型的端侧机器人操作系统"
       ],
-      "coreLogic": "多相机高带宽视觉把瓶颈从模型推理推向数据搬运与QoS治理；零拷贝、共享内存DDS和可观测QoS将成为工业边缘视觉节点的标准能力。",
-      "beneficiaries": "工业相机、边缘GPU、ROS 2中间件、实时操作系统、工业视觉软件集成商。",
-      "beginnerOpportunity": "先用Python做带宽与延迟预算，再在ROS 2中对比进程内零拷贝和共享内存DDS的压测结果。"
+      "coreLogic": "2K 多相机 + GPU 推理让 DDS 拷贝/序列化成为瓶颈；intra-process zero-copy、共享内存与 QoS 背压策略会从“优化项”变成产线视觉标配。",
+      "beneficiaries": "ROS 2 中间件（Fast DDS/CycloneDDS/Iceoryx）、边缘 GPU 模组、工业相机与视觉检测集成商。",
+      "beginnerOpportunity": "用 Python/ROS 2 搭 2 相机 + 1 推理节点，测量默认 DDS 与零拷贝的 p95 延迟，形成一页 benchmark。"
     },
     {
-      "title": "02. 机器人基础模型路线分化：VLA vs WAM",
-      "horizon": "3–18 个月",
-      "heatScore": 95,
-      "relatedNews": [
-        "受控对比：WAM在多数任务上击败VLA",
-        "Motion World Models：用视频与运动预测做语言条件机器人控制",
-        "PhysBarrier-WM：接触操作的三层控制与安全屏障架构"
-      ],
-      "coreLogic": "受控比较显示世界动作模型在多数任务上优于VLA，路线从单一VLA转向动作生成、世界预测与安全滤波的组合；接触操作还要求实时数值稳定。",
-      "beneficiaries": "视频生成模型、机器人策略公司、仿真数据平台、边缘推理芯片与实时控制栈。",
-      "beginnerOpportunity": "在仿真里复现一个抓取任务，分别记录动作生成时延、成功率和失败模式，建立自己的路线判断表。"
-    },
-    {
-      "title": "03. 多机器人混合交通管理Open-RMF",
+      "title": "02. 混合车队调度与多机协同",
       "horizon": "3–18 个月",
       "heatScore": 88,
       "relatedNews": [
-        "Open-RMF下一代混合车队：固定路径与MAPF机器人共行",
-        "人形机器人从双腿退一步：商业部署为何仍未规模化"
+        "Open-RMF 混合车队：固定路径 AMR 与 MAPF 机器人共用交通管理器",
+        "2026 机器人五大故事复盘：资本从“万能机器人”转向可交付工位"
       ],
-      "coreLogic": "工业现场同时需要固定路径的可预测性和MAPF的动态重路由，统一交通管理器将把多机调度从单机导航中独立出来。",
-      "beneficiaries": "AMR与AGV厂商、仓储物流集成商、调度软件、安全激光雷达与工业通信。",
-      "beginnerOpportunity": "用Open-RMF示例搭3车路口，统计等待时间、死锁和改道次数，形成可复现的调度实验。"
+      "coreLogic": "工业现场同时存在固定路径 AMR 与自由 MAPF AMR，统一交通管理器、死锁检测与优先级分配成为刚需；Open-RMF 生态从单一导航走向混合车队编排。",
+      "beneficiaries": "AMR 厂商、Open-RMF 集成商、WMS/MES 调度软件、仓储与产线物流。",
+      "beginnerOpportunity": "在 6×6 网格上写固定路径 + MAPF 让行仿真，记录 makespan 与等待次数，再迁移到 Open-RMF 示例。"
     },
     {
-      "title": "04. 工业控制安全认证与物理护栏",
+      "title": "03. 神经网络控制器的鲁棒性认证与安全护栏",
       "horizon": "3–18 个月",
       "heatScore": 90,
       "relatedNews": [
-        "神经网络控制器的多变量鲁棒性继承认证框架",
-        "PhysBarrier-WM：接触操作的三层控制与安全屏障架构",
-        "人形机器人从双腿退一步：商业部署为何仍未规模化"
+        "NN 控制器能模仿轨迹，不等于继承鲁棒稳定裕度",
+        "PhysBarrier-WM：GPU 并行接触操作的安全盾要处理量化、除法与漂移"
       ],
-      "coreLogic": "AI控制器进入闭环前必须证明鲁棒性继承，在线世界模型还需要无除法屏障与实时安全层；安全认证将从附加项变成产品准入条件。",
-      "beneficiaries": "功能安全、PLC与DCS、实时控制、控制屏障算法、工业认证服务。",
-      "beginnerOpportunity": "在单回路里加入限幅、变化率限制和看门狗，再做一次扰动测试，理解AI设定值安全包络。"
+      "coreLogic": "模仿学习/神经网络控制器进入闭环后，标称性能不等于稳定裕度；多变量鲁棒性认证、CBF 安全盾与在线世界模型将组成工业 AI 控制的安全平面。",
+      "beneficiaries": "工业控制安全认证、PLC/SCADA 集成商、机器人安全控制器、功能安全软件。",
+      "beginnerOpportunity": "用二阶对象做 PD vs NN 近似，跑 ±20% 增益扰动并画峰值误差曲线，理解“认证”不是论文词。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
       "domainId": "domain-2",
-      "toolName": "微实验 01 · ROS 2视觉链路零拷贝收益速算器",
+      "toolName": "微实验 01 · ROS 2 视觉管线零拷贝 vs DDS 拷贝延迟仿真",
       "tag": "AI+自动化 · 8分钟跑出直觉",
-      "problem": "多相机2K视觉检测在序列化与拷贝上吃掉边缘GPU时延预算。",
-      "analogy": "同机节点走零拷贝像把货物直接推过传送带，跨机DDS则要重新打包发货。",
+      "problem": "工业视觉节点不知道 DDS 序列化/拷贝抖动和队列背压会把 p95 延迟推到多高。",
+      "analogy": "同一仓库直接递手 vs 每张照片重新打包发快递，看谁先堵在检测台。",
       "promptLabel": "一键复制 · 可运行代码 / 确定性工程模板",
-      "copyText": "import numpy as np\nW,H,FPS,N=2048,1080,30,4\nframe_bytes=W*H\ngbps=N*FPS*frame_bytes/1e9\nbudget=1000/FPS\ninfer_ms=8.0\nfor name,copies,ser in [('intra_zero_copy',0,0.0),('shm_dds',1,0.4),('net_dds',2,1.2)]:\n    copy_ms=copies*0.35+ser\n    total=copy_ms+infer_ms\n    print(name, 'link_Gbps=', round(gbps*8,2), 'copy_ms=', round(copy_ms,2), 'ok=', total < budget*0.35)\n    # 0.35 为留出采集与后处理余量的经验阈值\n# 修改 N/FPS/copies 观察哪条链路先超预算",
+      "copyText": "import numpy as np\nrng = np.random.default_rng(7)\nN, copy_ms, infer_ms, qmax = 500, 1.2, 4.0, 8\narrivals = np.arange(N)*2.0 + rng.normal(0,0.2,N)\nq = []\nt = 0.0\nlat = []\nfor a in arrivals:\n    q.append(a)\n    if len(q) > qmax:\n        q.pop(0)          # 背压：丢最旧帧\n    t = max(t, a)\n    t += infer_ms\n    if rng.random() < 0.02:\n        t += copy_ms      # DDS 序列化/拷贝抖动\n    lat.append(t - q.pop(0))\nprint('p95_latency_ms=', round(float(np.percentile(lat, 95)), 2))",
       "quiz": {
-        "question": "【15秒盲点快测】相机与GPU推理节点同机时，进程内零拷贝主要消除哪项开销？",
+        "question": "【15秒盲点快测】在同一进程内用 intra-process zero-copy 替代 DDS 序列化拷贝，最先改善的是？",
         "options": [
-          "A. 图像采集曝光时间",
-          "B. 进程间序列化与数据拷贝",
-          "C. GPU推理计算量"
+          "A. 序列化/拷贝延迟与带宽占用",
+          "B. GPU 模型推理 FLOPs",
+          "C. 相机传感器分辨率"
         ],
-        "answerIndex": 1,
-        "explanation": "零拷贝减少复制与序列化，不改变曝光时间和推理算力。"
+        "answerIndex": 0,
+        "explanation": "零拷贝消除同进程的序列化与内存复制，不改变模型算力和相机物理分辨率。"
       },
       "steps": [
-        "第1步 运行代码，记录4路2K相机30fps下的链路Gbps和三种copy_ms。",
-        "第2步 把N改为8或FPS改为60，观察哪条链路先超过预算阈值。",
-        "第3步 把ser调大，判断何时必须改为共享内存DDS或拆分推理节点。"
+        "第1步：直接运行代码，记录 p95_latency_ms 基线。",
+        "第2步：把 qmax 从 8 改成 16，观察 p95 延迟是上升还是下降。",
+        "第3步：把 copy_ms 从 1.2 改成 0.2，验证 DDS 拷贝抖动对尾部延迟的贡献。"
       ],
       "link": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497"
     },
     {
       "id": "w2",
       "domainId": "domain-3",
-      "toolName": "微实验 02 · 混合车队路口路权冲突检查器",
+      "toolName": "微实验 02 · Open-RMF 混合车队路口让行最小仿真",
       "tag": "AI+自动化 · 8分钟跑出直觉",
-      "problem": "固定路径AGV与自由MAPF AMR共享路口时，容易形成循环等待。",
-      "analogy": "像十字路口没有红绿灯，四辆车都等对方先走就死锁。",
+      "problem": "固定路径 AMR 与 MAPF AMR 在交叉口冲突时，中央交通管理器如何让行才不死锁。",
+      "analogy": "固定轨道小火车与可绕行快递机器人共用路口，需要统一红绿灯。",
       "promptLabel": "一键复制 · 可运行代码 / 确定性工程模板",
-      "copyText": "import numpy as np\n# (机器人, 优先级, 路口节点, 是否固定路径)\nreqs=[('AGV1',1,'A',True),('AMR2',2,'A',False),('AMR3',3,'B',False),('AGV4',1,'B',True)]\ndef check(reqs):\n    locked=set(); plan={}\n    for name,prio,node,fixed in sorted(reqs,key=lambda r:(r[1], not r[3])):\n        if node in locked:\n            plan[name]='WAIT@'+node\n        else:\n            locked.add(node); plan[name]='GO@'+node\n    return plan\nprint(check(reqs))\n# 观察同一节点是否只出现一个GO，低优先级是否WAIT",
+      "copyText": "fixed=[(0,y) for y in range(2,6)]\nflex=[(x,3) for x in range(0,5)]\nfi=ri=0; t=waits=0\nwhile fi<len(fixed)-1 or ri<len(flex)-1:\n    fn=fixed[min(fi+1,len(fixed)-1)]\n    rn=flex[min(ri+1,len(flex)-1)]\n    f_block = fi<len(fixed)-1 and fn==flex[ri]\n    r_block = ri<len(flex)-1 and rn==fixed[fi]\n    if f_block:\n        waits+=1; ri += (ri<len(flex)-1)\n    elif r_block:\n        waits+=1; fi += (fi<len(fixed)-1)\n    else:\n        fi += (fi<len(fixed)-1); ri += (ri<len(flex)-1)\n    t+=1\nprint('steps=',t,'waits=',waits)",
       "quiz": {
-        "question": "【15秒盲点快测】混合车队路权检查中，优先级排序前必须检查什么？",
+        "question": "【15秒盲点快测】混合车队中，固定路径 AMR 与 MAPF AMR 共用路口时，中央交通管理器的首要职责是？",
         "options": [
-          "A. 车辆颜色是否统一",
-          "B. 同一节点或区域的占用是否冲突",
-          "C. 电池品牌是否一致"
+          "A. 让所有机器人随机行走",
+          "B. 检测冲突并分配让行/优先级",
+          "C. 只优化单台机器人的最高速度"
         ],
         "answerIndex": 1,
-        "explanation": "多机调度先保证空间占用互斥，再谈优先级和改道。"
+        "explanation": "混合车队的关键是统一冲突检测与让行分配，单机速度最大化会带来死锁和碰撞。"
       },
       "steps": [
-        "第1步 运行代码，确认节点A与B各只有一个GO。",
-        "第2步 把AMR2优先级改为0，重新运行观察谁获得路权。",
-        "第3步 增加第5辆同节点请求，记录WAIT机器人并到Open-RMF仿真中验证。"
+        "第1步：运行代码，记录 steps 与 waits 基线。",
+        "第2步：把 flex 起点从 (0,3) 改成 (0,2)，观察冲突次数是否变化。",
+        "第3步：把固定路径优先级改成“柔性机器人优先”，对比 waits 与是否死锁。"
       ],
       "link": "https://discourse.openrobotics.org/t/hybrid-fleets-on-next-gen-open-rmf-combining-fixed-path-and-mapf-planned-robots-masters-thesis/61454"
     },
     {
       "id": "w3",
       "domainId": "domain-4",
-      "toolName": "微实验 03 · PLC侧AI设定值安全钳位与变化率限制",
+      "toolName": "微实验 03 · NN 控制器鲁棒性继承：±20% 增益扰动测试",
       "tag": "AI+自动化 · 8分钟跑出直觉",
-      "problem": "AI优化器输出可能跳变或越界，直接写DCS或PLC设定值会冲击闭环。",
-      "analogy": "像给自动驾驶的油门加上限速器和防急踩，AI只能在安全包络内建议。",
+      "problem": "NN 控制器模仿标称 PD 轨迹后，对象增益漂移时峰值误差是否仍可控。",
+      "analogy": "学生模仿老师写字很像，但换题型考试未必及格；鲁棒性认证就是换题型。",
       "promptLabel": "一键复制 · 可运行代码 / 确定性工程模板",
-      "copyText": "FUNCTION_BLOCK AI_SP_GUARD\nVAR_INPUT\n  AI_SP, SP_MIN := 20.0, SP_MAX := 80.0, MAX_RATE := 2.0, DT := 0.1 : REAL;\n  WATCHDOG : BOOL := TRUE;\nEND_VAR\nVAR_OUTPUT\n  SAFE_SP : REAL; CLAMPED : BOOL;\nEND_VAR\nVAR last_sp : REAL := 50.0; END_VAR\nIF NOT WATCHDOG THEN\n  SAFE_SP := last_sp; CLAMPED := TRUE;\nELSE\n  SAFE_SP := LIMIT(SP_MIN, AI_SP, SP_MAX);\n  SAFE_SP := LIMIT(last_sp - MAX_RATE*DT, SAFE_SP, last_sp + MAX_RATE*DT);\n  CLAMPED := (SAFE_SP <> AI_SP);\n  last_sp := SAFE_SP;\nEND_IF;\nEND_FUNCTION_BLOCK",
+      "copyText": "import numpy as np\ndt = 0.05\nA = np.array([[1, dt], [0, 1-0.5*dt]])\nB = np.array([[0], [dt]])\ndef sim(kp, kd, scale=1.0):\n    x = np.array([[1.0], [0.0]])\n    peak = 0.0\n    for _ in range(200):\n        u = scale * (-kp*x[0,0] - kd*x[1,0])  # NN 近似控制器输出缩放\n        x = A @ x + B * u\n        peak = max(peak, abs(x[0,0]))\n    return peak\nnom = sim(4.0, 2.0, 1.0)\nfor s in [0.8, 1.2, 1.5]:\n    print('gain_scale=', s, 'peak=', round(sim(4.0,2.0,s),3))\nprint('nominal_peak=', round(nom,3))",
       "quiz": {
-        "question": "【15秒盲点快测】AI设定值先做LIMIT再做MAX_RATE限制，主要防止什么？",
+        "question": "【15秒盲点快测】神经网络控制器模仿了标称控制器的轨迹，是否自动继承其鲁棒稳定裕度？",
         "options": [
-          "A. 传感器噪声",
-          "B. 越界与阶跃冲击",
-          "C. 网络带宽不足"
+          "A. 是，轨迹像就代表鲁棒性相同",
+          "B. 否，需要后训练鲁棒性认证",
+          "C. 只要网络层数足够多就自动继承"
         ],
         "answerIndex": 1,
-        "explanation": "先限幅防越界，再限速防阶跃，两者叠加形成安全包络。"
+        "explanation": "行为模仿只约束标称轨迹，不保证多变量反馈系统的稳定裕度，需要专门认证。"
       },
       "steps": [
-        "第1步 给AI_SP阶跃到100，观察SAFE_SP最终钳位到80且每步变化不超过0.2。",
-        "第2步 把WATCHDOG置FALSE，观察输出保持last_sp并置CLAMPED为TRUE。",
-        "第3步 把MAX_RATE改为0.5，对比设定值响应时间与冲击变化。"
+        "第1步：运行代码，记录 nominal_peak 与三个 gain_scale 的峰值误差。",
+        "第2步：把 scale=1.5 的峰值误差与 1.0 对比，判断是否超过你的工程限值。",
+        "第3步：把 dt 从 0.05 改成 0.02，观察离散化对稳定边界的影响。"
       ],
       "link": "https://arxiv.org/abs/2612.41403v1"
     },
     {
       "id": "w4",
       "domainId": "domain-2",
-      "toolName": "微实验 04 · 1D控制屏障函数安全滤波器",
+      "toolName": "微实验 04 · 物理安全护栏：1D 质量块提前制动模板",
       "tag": "AI+自动化 · 8分钟跑出直觉",
-      "problem": "名义控制器朝障碍物加速时，安全屏障需最小修改控制量。",
-      "analogy": "像给机械臂末端加隐形弹簧墙，越接近边界越把速度往回推。",
+      "problem": "上游策略/神经网络输出把质量块推向安全边界时，安全护栏如何做最小干预制动。",
+      "analogy": "像给机械臂装防撞气囊，护栏在越界前提前接管速度。",
       "promptLabel": "一键复制 · 可运行代码 / 确定性工程模板",
-      "copyText": "import numpy as np\n# 1D质点x，安全边界x>=0；xdot=u\ndef cbf_filter(x, u_nom, u_max=2.0, alpha=2.0):\n    h=x-0.0\n    u_min=-alpha*h\n    u_safe=np.clip(u_nom, max(u_min,-u_max), u_max)\n    return u_safe, u_safe-u_nom\nx=-0.2\nfor step in range(5):\n    u,delta=cbf_filter(x,-1.0)\n    x=x+0.1*u\n    print(step, round(x,3), round(u,3), round(delta,3))\n# 改x=-0.05或alpha=4观察安全修正量",
+      "copyText": "import numpy as np\ndt=0.05; x=1.0; v=-1.0; x_min=0.0; alpha=4.0\nfor k in range(80):\n    u_nom = 0.5*x - 0.2*v          # 上游策略/神经网络输出\n    v_pred = v + u_nom*dt\n    x_pred = x + v_pred*dt\n    if x_pred < x_min + alpha*dt:  # 物理安全护栏：提前制动\n        v = max(v_pred, (x_min - x)/dt)\n    else:\n        v = v_pred\n    x += v*dt\nprint('final_x=', round(x,3), 'final_v=', round(v,3), 'safe=', x>=x_min-1e-6)",
       "quiz": {
-        "question": "【15秒盲点快测】CBF安全滤波器对名义控制量的核心处理是？",
+        "question": "【15秒盲点快测】物理安全护栏（CBF/安全盾）在控制链路中的核心作用是？",
         "options": [
-          "A. 完全替换为最大制动",
-          "B. 仅在违反安全约束时做最小修改",
-          "C. 随机扰动控制量"
+          "A. 替代所有感知传感器",
+          "B. 在策略输出越界时做最小干预，保持安全集约束",
+          "C. 提高相机图像分辨率"
         ],
         "answerIndex": 1,
-        "explanation": "CBF滤波器尽量保留名义控制，只在安全约束被触碰时做最小投影修正。"
+        "explanation": "安全盾是在策略输出不安全时做最小干预，保证状态不进入危险集，不替代感知。"
       },
       "steps": [
-        "第1步 运行代码，确认x从负值被推回安全边界附近且u为正。",
-        "第2步 把x改为-0.05，观察安全修正量delta减小。",
-        "第3步 把u_nom改为+1，确认安全滤波器不额外干预。"
+        "第1步：运行代码，确认 safe=True 且 final_x 不越过 x_min。",
+        "第2步：把 u_nom 的 0.5 改成 1.5，观察护栏是否仍能制动。",
+        "第3步：把 alpha 从 4.0 调到 1.0，记录安全边界附近的过冲变化。"
       ],
       "link": "https://huggingface.co/papers/2612.41052"
     }
