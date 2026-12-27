@@ -1,18 +1,14 @@
 """
-AI Pulse 07:00 — 每日多源抓取、时效过滤、个性化路径映射、20-30分钟阅读控时与全板块同步生成脚本
-信息源覆盖（6大源）：
-1. 机器之心 / 量子位 (RSS)
-2. RadarAI / Agents Radar (GitHub Issues API)
-3. GitHub Trending AI / Agent / Embodied / Memory Infra (GitHub Search API)
-4. Hugging Face Daily Papers (Official JSON API)
-5. arXiv cs.AI / cs.CL / cs.LG / cs.RO (Official Atom API)
-6. AI News / The Batch (AINews RSS + Latent Space + TechCrunch AI + The Verge AI，严格按发布时间倒序并过滤旧闻)
+AI Pulse 07:00 — AI+自动化与智能制造深度定制版（每日 07:00 权威多源抓取与控时分析脚本）
+信息源配比原则：≥70% AI+自动化/机器人/工业物理AI/数字孪生/控制工程，≤30% 算力内存与高信号Agent底层
 
-个性化定制方向（自动化/智能制造视角，不含高校升学内容、不输出繁杂行动计划）：
-- domain-1: 域 I · 算力与AI内存（HBM/CXL/KV Cache/推理存储栈/存算一体/Agent Memory）
-- domain-2: 域 II · 物理AI与具身（世界模型/VLA/灵巧手/视触觉/端侧控制/工业闭环）
-- domain-3: 域 III · 多智能体与Harness（MCP/A2A/Agent Harness/群体协作/开源Infra）
-- domain-4: 域 IV · 认知数字孪生与系统工程（AI4MBSE/数字孪生/工业控制平面/物理规划）
+6大权威信息渠道：
+1. IEEE Spectrum / The Robot Report (The Robot Report RSS + IEEE RAS Robotics News RSS)
+2. 工业自动化与 PLC/SCADA 前沿 (Automation World / Control Engineering / NVIDIA Robotics Blog RSS)
+3. GitHub AI+自动化开源榜 (聚焦 ros2 / robotics / embodied-ai / lerobot / digital-twin / industrial-ai / plc)
+4. arXiv (cs.RO / eess.SY) (机器人学 cs.RO + 系统与控制 eess.SY 为主，辅以 cs.AI/cs.LG)
+5. 国内权威产经/工信动态 (量子位 / 机器之心 RSS，优先筛选具身智能、智能制造、机器人与工业AI)
+6. AI 底座与前沿精选 (Hugging Face Daily Papers + AINews/The Batch，仅保留高信号底层突破)
 """
 
 import calendar
@@ -28,7 +24,7 @@ import requests
 from openai import OpenAI
 
 TIMEOUT = 20
-MAX_AGE_DAYS = 10  # 严格过滤超过 10 天的过时旧闻
+MAX_AGE_DAYS = 14
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -90,90 +86,50 @@ def fetch_rss(
     return items[:limit]
 
 
-def fetch_ai_news_sources(limit: int = 6) -> List[Dict[str, str]]:
-    """聚合 AI News / The Batch 方向最新资讯，按发布时间倒序去重并剔除旧闻。"""
+def fetch_robotics_authoritative(limit: int = 6) -> List[Dict[str, str]]:
+    """全球机器人与自动化权威媒体：The Robot Report + IEEE RAS + ROS Discourse。"""
     feeds = [
-        ("https://news.smol.ai/rss.xml", 4),
-        ("https://www.latent.space/feed", 3),
-        ("https://techcrunch.com/category/artificial-intelligence/feed/", 4),
-        ("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", 3),
+        ("https://www.therobotreport.com/feed/", 4),
+        ("https://www.ieee-ras.org/news_cat/ieee-spectrum/feed/", 3),
+        ("https://discourse.openrobotics.org/latest.rss", 3),
     ]
     pool: List[Dict[str, str]] = []
-    seen_urls = set()
-    for feed_url, per_limit in feeds:
-        for item in fetch_rss(feed_url, "AI News / The Batch", limit=per_limit, max_age_days=MAX_AGE_DAYS):
-            u = item.get("url", "")
-            if u and u not in seen_urls:
-                seen_urls.add(u)
+    seen = set()
+    for url, per_limit in feeds:
+        for item in fetch_rss(url, "IEEE Spectrum / The Robot Report", limit=per_limit):
+            if item["url"] and item["url"] not in seen:
+                seen.add(item["url"])
                 pool.append(item)
     pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
     return pool[:limit]
 
 
-def fetch_radar_ai(limit: int = 3) -> List[Dict[str, str]]:
-    items: List[Dict[str, str]] = []
-    try:
-        resp = requests.get(
-            "https://api.github.com/repos/duanyytop/agents-radar/issues",
-            params={"state": "open", "sort": "created", "direction": "desc", "per_page": limit},
-            headers={**HEADERS, "Accept": "application/vnd.github+json"},
-            timeout=TIMEOUT,
-        )
-        resp.raise_for_status()
-        for issue in resp.json()[:limit]:
-            items.append({
-                "source": "RadarAI",
-                "title": issue.get("title", "").strip(),
-                "summary": (issue.get("body") or "")[:500].strip(),
-                "url": issue.get("html_url", "").strip(),
-                "publishedAt": str(issue.get("created_at", ""))[:10]
-                or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            })
-    except Exception as exc:
-        print(f"[WARN] RadarAI fetch failed: {exc}", file=sys.stderr)
-    return items
+def fetch_industrial_automation(limit: int = 5) -> List[Dict[str, str]]:
+    """工业自动化、智能制造、PLC/SCADA 与物理AI平台（NVIDIA Robotics / Automation World）。"""
+    feeds = [
+        ("https://developer.nvidia.com/blog/category/robotics/feed/", 3),
+        ("https://www.automationworld.com/rss", 3),
+        ("https://www.controleng.com/feed/", 3),
+    ]
+    pool: List[Dict[str, str]] = []
+    seen = set()
+    for url, per_limit in feeds:
+        for item in fetch_rss(url, "工业自动化与 PLC/SCADA 前沿", limit=per_limit):
+            if item["url"] and item["url"] not in seen:
+                seen.add(item["url"])
+                pool.append(item)
+    pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+    return pool[:limit]
 
 
-def fetch_arxiv(limit: int = 8) -> List[Dict[str, str]]:
-    """覆盖 AI/CL/LG 及具身机器人 cs.RO，兼顾算法、记忆架构与物理AI方向。"""
-    url = (
-        "https://export.arxiv.org/api/query?"
-        "search_query=cat:cs.AI+OR+cat:cs.CL+OR+cat:cs.LG+OR+cat:cs.RO"
-        f"&sortBy=submittedDate&sortOrder=descending&max_results={limit}"
-    )
-    return fetch_rss(url, "arXiv (cs.AI/cs.CL/cs.LG)", limit=limit, max_age_days=14)
-
-
-def fetch_huggingface_papers(limit: int = 5) -> List[Dict[str, str]]:
-    items: List[Dict[str, str]] = []
-    try:
-        resp = requests.get("https://huggingface.co/api/daily_papers", headers=HEADERS, timeout=TIMEOUT)
-        resp.raise_for_status()
-        data = resp.json()
-        for row in data[:limit]:
-            paper = row.get("paper", {})
-            pid = paper.get("id", "")
-            items.append({
-                "source": "Hugging Face",
-                "title": paper.get("title", "").strip(),
-                "summary": paper.get("summary", "")[:500].strip(),
-                "url": f"https://huggingface.co/papers/{pid}" if pid else "https://huggingface.co/papers",
-                "publishedAt": str(row.get("publishedAt", ""))[:10]
-                or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            })
-    except Exception as exc:
-        print(f"[WARN] Hugging Face API failed: {exc}", file=sys.stderr)
-    return items
-
-
-def fetch_github_trending(limit: int = 6) -> List[Dict[str, str]]:
-    """兼顾 Agent Harness、AI Memory/KV Cache 与 Embodied/Robotics 开源热点。"""
+def fetch_github_ai_automation(limit: int = 7) -> List[Dict[str, str]]:
+    """GitHub AI+自动化开源榜：主抓机器人、ROS2、具身、数字孪生、工业控制，降低纯聊天Agent比重。"""
     items: List[Dict[str, str]] = []
     seen = set()
-    since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+    since = (datetime.now(timezone.utc) - timedelta(days=10)).strftime("%Y-%m-%d")
     queries = [
-        (f"ai-agent OR mcp OR agent-memory pushed:>={since}", 4),
-        (f"kv-cache OR embodied-ai OR world-model OR robotics-vla pushed:>={since}", 3),
+        (f"(ros2 OR robotics OR embodied-ai OR lerobot OR isaac-sim) pushed:>={since}", 4),
+        (f"(digital-twin OR industrial-ai OR plc OR control-systems OR kv-cache) pushed:>={since}", 3),
     ]
     for q, per_page in queries:
         try:
@@ -190,9 +146,9 @@ def fetch_github_trending(limit: int = 6) -> List[Dict[str, str]]:
                     continue
                 seen.add(url)
                 items.append({
-                    "source": "GitHub Trending",
+                    "source": "GitHub AI+自动化开源榜",
                     "title": f"{repo.get('full_name')} (★{repo.get('stargazers_count', 0)})",
-                    "summary": (repo.get("description") or "AI open-source repository")[:400],
+                    "summary": (repo.get("description") or "Open-source AI + Automation / Robotics project")[:400],
                     "url": url,
                     "publishedAt": str(repo.get("pushed_at", ""))[:10],
                 })
@@ -201,15 +157,56 @@ def fetch_github_trending(limit: int = 6) -> List[Dict[str, str]]:
     return items[:limit]
 
 
+def fetch_arxiv_robotics_control(limit: int = 8) -> List[Dict[str, str]]:
+    """以机器人学 cs.RO 与系统控制 eess.SY 为绝对主源。"""
+    url = (
+        "https://export.arxiv.org/api/query?"
+        "search_query=cat:cs.RO+OR+cat:eess.SY"
+        f"&sortBy=submittedDate&sortOrder=descending&max_results={limit}"
+    )
+    return fetch_rss(url, "arXiv (cs.RO / eess.SY)", limit=limit, max_age_days=14)
+
+
+def fetch_cn_industrial_ai(limit: int = 6) -> List[Dict[str, str]]:
+    """国内权威科技与智能制造产经源，供 LLM 优先筛选具身智能、机器人量产与工业AI动态。"""
+    pool: List[Dict[str, str]] = []
+    pool.extend(fetch_rss("https://www.qbitai.com/feed", "国内权威产经/工信动态", limit=4))
+    pool.extend(fetch_rss("https://www.jiqizhixin.com/rss", "国内权威产经/工信动态", limit=4))
+    pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+    return pool[:limit]
+
+
+def fetch_ai_foundation_select(limit: int = 4) -> List[Dict[str, str]]:
+    """精简 AI 底座渠道（仅保留 20-25% 配额给算力内存、多模态3D与高信号工程突破）。"""
+    items: List[Dict[str, str]] = []
+    try:
+        resp = requests.get("https://huggingface.co/api/daily_papers", headers=HEADERS, timeout=TIMEOUT)
+        resp.raise_for_status()
+        for row in resp.json()[:3]:
+            paper = row.get("paper", {})
+            pid = paper.get("id", "")
+            items.append({
+                "source": "AI 底座与前沿精选",
+                "title": paper.get("title", "").strip(),
+                "summary": paper.get("summary", "")[:450].strip(),
+                "url": f"https://huggingface.co/papers/{pid}" if pid else "https://huggingface.co/papers",
+                "publishedAt": str(row.get("publishedAt", ""))[:10]
+                or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            })
+    except Exception as exc:
+        print(f"[WARN] Hugging Face API failed: {exc}", file=sys.stderr)
+    items.extend(fetch_rss("https://news.smol.ai/rss.xml", "AI 底座与前沿精选", limit=2))
+    return items[:limit]
+
+
 def collect_all_sources() -> List[Dict[str, str]]:
     raw: List[Dict[str, str]] = []
-    raw.extend(fetch_rss("https://www.qbitai.com/feed", "机器之心/量子位", limit=6))
-    raw.extend(fetch_rss("https://www.jiqizhixin.com/rss", "机器之心/量子位", limit=4))
-    raw.extend(fetch_ai_news_sources(limit=6))
-    raw.extend(fetch_radar_ai(limit=3))
-    raw.extend(fetch_github_trending(limit=6))
-    raw.extend(fetch_huggingface_papers(limit=5))
-    raw.extend(fetch_arxiv(limit=8))
+    raw.extend(fetch_robotics_authoritative(limit=6))
+    raw.extend(fetch_industrial_automation(limit=5))
+    raw.extend(fetch_github_ai_automation(limit=7))
+    raw.extend(fetch_arxiv_robotics_control(limit=8))
+    raw.extend(fetch_cn_industrial_ai(limit=6))
+    raw.extend(fetch_ai_foundation_select(limit=4))
     return [item for item in raw if item.get("title") and item.get("url")]
 
 
@@ -233,37 +230,36 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
     cn_tz = timezone(timedelta(hours=8))
     now_cn = datetime.now(cn_tz)
     today_iso = now_cn.strftime("%Y-%m-%d")
-    today_label = now_cn.strftime("%Y年%m月%d日 · 早间 07:00 已完成6源聚合")
+    today_label = now_cn.strftime("%Y年%m月%d日 · 早间 07:00 已完成AI+自动化6源聚合")
 
-    system_prompt = f"""你是 AI Pulse 07:00 主编（当前日期：{today_iso}），服务对象是自动化与智能制造背景的在校工科生。请从原始多源资讯中去重、筛选出 9-10 条最高信号价值的**最新**条目，并与四大核心产业路径深度结合，同步生成「主编核心研判」「产业前瞻」「小白上手工坊」与「今日反焦虑定心丸」，严格满足：
-1. **严格时效优先**：优先选用近 72 小时至 7 天内发布的最新资讯，严禁收录超过 14 天的过时旧闻，publishedAt 必须如实保留 YYYY-MM-DD；
-2. **控时 20–30 分钟**：所有 items 的 readMinutes（每篇 2 或 3 分钟）总和必须严格控制在 22 到 28 分钟之间；
-3. **6 大信息源平衡**：尽量覆盖 6 大源（机器之心/量子位、RadarAI、GitHub Trending、Hugging Face、arXiv (cs.AI/cs.CL/cs.LG)、AI News / The Batch）；
-4. **四大发展路径深度映射（不涉及高校升学内容，不堆砌冗长行动计划）**：
-   每条 item 必须归入最匹配的 domainId：
-   - "domain-1" → "域 I · 算力与AI内存"（HBM/CXL/KV Cache/推理存储/存算一体/Agent Memory）
-   - "domain-2" → "域 II · 物理AI与具身"（世界模型/VLA/灵巧手/视触觉/机器人端侧/工业闭环）
-   - "domain-3" → "域 III · 多智能体与Harness"（MCP/A2A/Agent编排/编程Agent/组织智能）
-   - "domain-4" → "域 IV · 认知数字孪生"（AI4MBSE/数字孪生/物理规划/工业控制平面）
-5. **反焦虑 + 极简知行合一**：
-   - 每条 item 必须提供 `anxietyFilter`（一句话定心丸：明确区分核心信号 vs 焦虑噪音，告诉学生“懂什么就够、不必慌什么”）；
-   - 每条 item 必须提供 `actionMicroTask`（1个 10–15 分钟能立刻完成的极简微动作，避免冗长多周计划）；
-   - 顶层 `dailyFocusNote` 给出一句今日反焦虑聚焦建议（例如今天只需挑哪1条动手即可）。
-6. 每条 items 和 workshops 必须严格保留原始 url，不可捏造链接；
-7. 仅输出合法 JSON，严格遵循以下结构：
+    system_prompt = f"""你是 AI Pulse 07:00 主编（当前日期：{today_iso}），核心服务对象是聚焦「AI+自动化 / 智能制造 / 机器人 / 工业物理AI」的工科生。请从原始多源资讯中去重、筛选出 9-10 条最高信号价值的**最新**条目，并同步生成「主编核心研判」「产业前瞻」「硬核微实验工坊」与「反焦虑聚焦」，严格遵守以下配比与规范：
+1. **AI+自动化高权重配比（核心要求）**：
+   - **7–8 条（≥70%）必须聚焦 AI+自动化产业结合**：机器人与具身智能量产、ROS 2 / 开源移动操作与控制栈、工业 AI / PLC / SCADA / 流程工业数字孪生、闭环控制与端侧实时物理 AI；
+   - **仅保留 1–2 条（≤25%）给底层算力/AI内存或真正影响工程研发的 Agent Infra 突破**，严禁泛娱乐、纯聊天套壳大模型或无落地价值的 Agent 刷榜噪音！
+2. **严格时效优先**：优先选用近 72 小时至 10 天内发布的最新资讯，publishedAt 必须如实保留 YYYY-MM-DD；
+3. **控时 20–30 分钟**：所有 items 的 readMinutes（2 或 3 分钟）总和严格控制在 22 到 28 分钟之间；
+4. **四大发展路径映射（不含高校升学内容、不输出冗长行动计划）**：
+   - "domain-2" → "域 II · 物理AI与具身"（机器人/ROS2/VLA/灵巧手/产线具身/端侧实时控制）
+   - "domain-4" → "域 IV · 认知数字孪生"（AI+PLC/SCADA、流程工业数字孪生、AI4MBSE、工业安全控制平面）
+   - "domain-1" → "域 I · 算力与AI内存"（AI内存墙、端侧智算模组、存算一体、推理存储）
+   - "domain-3" → "域 III · 多智能体与Harness"（多机群智协作、工程级 Agent Harness）
+5. **硬核微实验工坊（workshops，4 个）**：
+   - 严禁生成空洞的“请帮我解释概念”式聊天提示词！
+   - 每个工坊必须提供 **10–18 行可直接运行的 Python / NumPy / Structured Text (ST) 代码或确定性工程模板** + **1 道 15 秒工程盲点快测单选题 (`quiz`)** + **3 步改参/运行产出验证**，且至少 3 个工坊直接对应 AI+自动化（机器人坐标/控制、PLC/SCADA、物理安全护栏/数字孪生）。
+6. 严格保留原始 url，不可捏造链接；仅输出合法 JSON，严格遵循以下结构：
 {{
   "editionDate": "字符串",
-  "dailyFocusNote": "今日反焦虑聚焦建议（50字以内：告诉学生今天只做哪1件微动作，其余当背景信号即可）",
+  "dailyFocusNote": "今日反焦虑聚焦建议（50字以内：强调今天只跑通1个AI+自动化微实验即可）",
   "editorialTakeaways": [
-    {{"label": "主线一（简短主题）", "text": "基于今日资讯与4大产业路径的研判说明"}},
-    {{"label": "主线二（简短主题）", "text": "基于今日资讯与4大产业路径的研判说明"}}
+    {{"label": "主线一（AI+自动化/具身产线进展）", "text": "基于今日资讯的研判说明"}},
+    {{"label": "主线二（工业控制/数字孪生/底座趋势）", "text": "基于今日资讯的研判说明"}}
   ],
   "items": [
     {{
       "id": "n1",
       "title": "中文标题",
       "source": "6大源标准名称之一",
-      "category": "简短领域标签",
+      "category": "简短AI+细分标签（如 AI+具身量产 / AI+PLC控制 / AI+数字孪生）",
       "domainId": "domain-1 | domain-2 | domain-3 | domain-4",
       "domainLabel": "域 I · 算力与AI内存 | 域 II · 物理AI与具身 | 域 III · 多智能体与Harness | 域 IV · 认知数字孪生",
       "readMinutes": 3,
@@ -274,42 +270,42 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
       "url": "原始URL",
       "summary": "100-140字中文事实摘要",
       "englishSummary": "2-3 sentences concise English executive summary covering the core facts and impact",
-      "problemSolved": "解决什么痛点",
-      "anxietyFilter": "一句话反焦虑定心丸：分清信号与噪音，告诉学生不必慌什么、掌握哪一点就够",
-      "actionMicroTask": "今天10-15分钟知行合一微动作（仅1个具体动作，简洁可执行）",
+      "problemSolved": "解决什么工业/自动化真实痛点",
+      "anxietyFilter": "一句话反焦虑定心丸：分清产业真信号与媒体泡沫",
+      "actionMicroTask": "今天10-15分钟知行合一微动作（仅1个具体动作）",
       "beginnerAnalogy": "通俗类比",
       "beginnerSteps": ["第1步...", "第2步...", "第3步..."],
-      "industryImpact": "未来产业影响与对自动化/AI路径的启发"
+      "industryImpact": "对自动化与AI+产业的长期影响"
     }}
   ],
   "foresightTracks": [
     {{
       "title": "01. 赛道名称",
-      "horizon": "3–12 个月 / 6–18 个月",
-      "heatScore": 92,
+      "horizon": "3–18 个月",
+      "heatScore": 95,
       "relatedNews": ["今日关联新闻短标题1", "今日关联新闻短标题2"],
       "coreLogic": "核心演进逻辑",
       "beneficiaries": "强相关受益产业链",
-      "beginnerOpportunity": "工科生/开发者低门槛切入建议"
+      "beginnerOpportunity": "自动化/工科生低门槛切入建议"
     }}
   ],
   "workshops": [
     {{
       "id": "w1",
       "domainId": "domain-1 | domain-2 | domain-3 | domain-4",
-      "toolName": "微实验 01 · 可运行的硬核工程实验名称（拒绝空洞聊天提示词）",
-      "tag": "域I/II/III/IV · 8分钟跑出直觉",
+      "toolName": "微实验 01 · 可运行的硬核工程实验名称",
+      "tag": "AI+自动化 · 8分钟跑出直觉",
       "problem": "解决什么真实工程痛点",
       "analogy": "核心机制一句话说明",
-      "promptLabel": "一键复制 · 可运行 Python 脚本 / 确定性工程模板",
-      "copyText": "10-18行可直接运行的 Python 测算/仿真代码、命令或标准 Markdown 工程资产模板（禁止生成泛泛的聊天问答题）",
+      "promptLabel": "一键复制 · 可运行代码 / 确定性工程模板",
+      "copyText": "10-18行可直接运行的 Python/ST 代码或标准工程模板",
       "quiz": {{
-        "question": "【15秒盲点快测】针对该技术底层原理的 1 道工程直觉单选题",
+        "question": "【15秒盲点快测】针对底层工程原理的单选题",
         "options": ["A. 选项1", "B. 选项2", "C. 选项3"],
         "answerIndex": 0,
-        "explanation": "一句话硬核解析为什么选这一项"
+        "explanation": "一句话硬核解析"
       }},
-      "steps": ["产出验证步骤1（改参数/运行验证）", "产出验证步骤2", "产出验证步骤3"],
+      "steps": ["产出验证步骤1", "产出验证步骤2", "产出验证步骤3"],
       "link": "对应今日资讯的原始URL"
     }}
   ]
@@ -337,7 +333,7 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
 
 def main() -> None:
     raw_items = collect_all_sources()
-    print(f"[INFO] Collected {len(raw_items)} fresh raw items from sources.")
+    print(f"[INFO] Collected {len(raw_items)} fresh raw items from AI+Automation sources.")
     if not raw_items:
         raise RuntimeError("No items fetched from any source.")
 
