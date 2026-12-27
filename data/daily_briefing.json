@@ -1,436 +1,436 @@
 {
-  "editionDate": "2026-12-27",
-  "dailyFocusNote": "今天只花12分钟做 PhysBarrier-WM 的 4-bit 量化抖动小实验，其余9条当背景信号扫一眼即可。",
+  "editionDate": "2026年12月28日 · 早间 07:00 已完成AI+自动化6源聚合",
+  "dailyFocusNote": "今日 90% 聚焦「AI+自动化/具身/工业控制/数字孪生」，彻底过滤纯聊天大模型噪音。挑 1 个与你主路径相关的微实验跑通即可。",
   "editorialTakeaways": [
     {
-      "label": "主线一 · 具身策略转向“预测未来”",
-      "text": "受控对比中 WAM 在多数任务胜过同规模的 VLA，Motion World Models 把世界模型的输出对齐到“未来 RGB + 稠密运动 + 相对深度”可被控制器消费的量。域 II 的第一性需求正从“模仿动作”变成“短时动力学预测”，工业抓取、柔性装配的 Δt 预判可直接复用这套输出接口。"
+      "label": "主线一（AI+机器人步入“算经济账”与开源闭环期）",
+      "text": "赛迪研究院披露 2026 我国人形机器人出货占全球九成以上、全年产量破 10 万台；The Robot Report 指出工业客户要求 16 个月内回本，GitHub 开源双臂平台 OpenAMRobot 2.0 与 arXiv 实时闭环 Code-as-Policies 正加速产线落地。"
     },
     {
-      "label": "主线二 · Agent 进入“可归因、可回归”时代",
-      "text": "RSIBench 把“Agent 能否改进自己的 harness”变成可测基准，openJiuwen 用轨迹归因替代盲目重试，n8n 的 Trending 说明可审计、可自托管的编排底座才是落地土壤。域 III 的价值不只在模型，而在 harness 版本管理、能力账本与 CI 回归——这也呼应了产业 AI 去中心化下“控制面比权重值钱”。"
-    },
-    {
-      "label": "主线三 · 成本曲线与治理不确定性并行",
-      "text": "DeepSeek 把图片检索压到千次 5 元，视觉检索从“自建 GPU 集群”变成按次计费的水电煤；Nvidia 一把手回归引发治理层面疑问，算力供给与价格波动应写进方案 B。而域 IV 的机会仍卡在“约束 + 验证闭环”：AI 进芯片与工业设计，瓶颈不是生成能力，而是能否把量纲、边界与验证反馈接回生成侧。"
+      "label": "主线二（AI+PLC/SCADA 与受治理控制平面成工业刚需）",
+      "text": "工业一线实测证实 AI 生成结构化文本（ST）与仿真测试矩阵已能真实赋能 PLC/SCADA；arXiv eess.SY 最新论文强调从概率机器学习迈向“受治理工业控制动作”与流程工业数字孪生。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "受控对比揭示：世界动作模型（WAM）在多数任务上胜过 VLA",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "具身智能 · 动作策略架构",
+      "title": "赛迪研究院《2027具身智能展望》：2026 我国人形机器人出货占全球九成以上、产量破 10 万台",
+      "source": "国内权威产经/工信动态",
+      "category": "AI+具身量产",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-24",
+      "publishedAt": "2026-12-26",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.41454v1",
-      "summary": "研究者在同等规模骨干（Qwen3-VL-8B 与 Wan2.2 视频生成模型加冻结 UMT5 文本编码器）上，各配一个独立训练、结构完全相同的 6.38 亿参数流匹配动作专家，控制骨干、动作头与数据差异后做受控对比：世界动作模型（WAM）在大多数任务上优于 VLA。结论指向性能差距的来源不是规模，而是“预测未来动态”这一训练目标。",
-      "englishSummary": "A controlled comparison removes backbone and action-head confounds by pairing each pretrained backbone with an identically designed 638M flow-matching action expert. Under matched scale and data, the world action model (WAM) outperforms the VLA baseline on most tasks. The takeaway: predicting future dynamics, not raw scaling, is the main driver of manipulation performance.",
-      "problemSolved": "解决“做具身策略到底押 VLA 还是世界模型”的架构选型焦虑，把口头争论变成可复现的受控实验。",
-      "anxietyFilter": "信号是“预测未来动态”这条路走通了，噪音是“VLA 已死”；你只需懂一句：动作头相同、骨干同量级时，训练目标决定上限，不必现在就重写自己的项目。",
-      "actionMicroTask": "花 12 分钟读摘要与主对照表，把 VLA 与 WAM 的输入/输出张量形状写成 3 行对照笔记（不跑代码）。",
-      "beginnerAnalogy": "两个同水平的司机：一个只看后视镜（模仿动作），一个先在脑子里预演几秒路面再打方向盘（预测未来），后者在陌生弯道更稳。",
+      "url": "https://m.gmw.cn/2026-12/26/content_1304598560.htm",
+      "summary": "中国电子信息产业发展研究院（赛迪研究院）发布最新报告：2026 年上半年我国人形机器人整机产品已超 400 款、产量超 4 万台，预计全年突破 10 万台，出货量占全球九成以上；前 9 个月智能仿生机器人出口近 1.7 万台（14.17 亿元）。报告明确指出，2027 年具身智能将全面进入“算经济账”新阶段，工业制造与仓储物流有望率先实现盈利。",
+      "englishSummary": "CCID's 2027 Embodied AI Outlook reports that China accounted for over 90% of global humanoid robot shipments in 2026, with annual production projected to surpass 100,000 units. Industrial manufacturing and warehouse logistics are poised to lead commercial profitability as the sector enters its ROI-driven phase in 2027.",
+      "problemSolved": "用工信部直属智库的一手产线与出口数据，证明具身智能已跨过“概念炒作期”，正在国内形成全球最密集的伺服、减速器、传感器与系统集成岗位需求。",
+      "anxietyFilter": "定心丸：2027 进入“算经济账”阶段后，真正吃香的不是只会写 PPT 或调聊天 API 的人，而是懂伺服驱动、产线节拍、视觉定位与闭环控制的自动化工程师。",
+      "actionMicroTask": "记下这份核心产业坐标：2026 年中国产量破 10 万台，2027 工业制造与仓储物流率先算经济账——这是你选择自动化+AI 赛道的硬底气。",
+      "beginnerAnalogy": "就像 2020 年后的中国新能源汽车产业链：当出货量占全球九成、核心零部件全面国产化时，整条供应链的工程师红利才刚刚开始。",
       "beginnerSteps": [
-        "打开论文页，先锁定“两边的动作专家参数量完全相同”这一句",
-        "记下两个训练目标的差别：VLA=预测下一动作，WAM=预测未来帧/动态",
-        "在自己的项目任务上写一句：如果我加一个未来帧预测损失，算力成本会涨多少"
+        "关注报告点名的三大国产化关键零部件：伺服电机、精密减速器、力/触觉传感器。",
+        "理解“演示场景”与“真实工业产线算经济账”的本质区别：稳定性、节拍与维护成本。",
+        "结合本页「发展路径」中的路径 A（工业与特种物理AI闭环）锚定自己的核心能力栈。"
       ],
-      "industryImpact": "若结论泛化成立，具身团队会从“堆 VLA 数据”转向“视频世界模型 + 轻动作头”；产线柔性装配、抓取滑移预判这类需要短时动力学推断的模块，可直接迁移这套思路。"
+      "industryImpact": "直接验证了国内自动化与智能制造毕业生面临的是“全球最大物理 AI 供应链主场”，工业制造与仓储物流将成为 2027 年最先大规模招人的落地场景。"
     },
     {
       "id": "n2",
-      "title": "RSIBench：Agent 能自己改好自己的 Harness 吗？评测基准上线",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "多智能体 · 自进化基准",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
+      "title": "GitHub 开源双臂移动操作机器人 OpenAMRobot 2.0 正式发布：全栈打通 ROS 2 + Isaac Sim + VLA + STM32",
+      "source": "GitHub AI+自动化开源榜",
+      "category": "AI+ROS2开源栈",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-24",
+      "publishedAt": "2026-12-18",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.41450v1",
-      "summary": "递归自我改进（RSI）依赖“系统改进自身并重复”的循环，而 harness 正是决定模型如何使用上下文、工具与反馈的那层。论文提出 RSIBench，系统检验三件事：今天的 Agent 改 harness 是否真有收益、收益能否泛化到未见任务、以及哪类 harness 改动真正有效，把“自我进化”从演示口号变成可量化对照。",
-      "englishSummary": "RSIBench formalizes recursive self-improvement at the harness layer: can agents edit their own context, tool and feedback plumbing and get real gains? It measures whether improvements generalize to unseen tasks and which harness changes actually help. The benchmark turns 'self-improving agents' into a measurable, falsifiable claim.",
-      "problemSolved": "解决“Agent 自我改进”缺少可信评测、演示好看但泛化不了的问题，为团队提供统一对照标准。",
-      "anxietyFilter": "信号是评测规范开始落地，噪音是“RSI 马上超人类”；你只需懂：harness 就是上下文 + 工具 + 反馈三件事，不必焦虑自己不会训模型。",
-      "actionMicroTask": "10 分钟：在笔记里列出你常用 Agent 的 3 个 harness 变量（工具数、上下文裁剪策略、重试次数），并挑 1 个准备 A/B。",
-      "beginnerAnalogy": "不是给厨师换大脑，而是先改厨房布局和出菜流程——流程改对了，同一个厨师立刻出菜更快。",
+      "url": "https://github.com/openAMRobot",
+      "summary": "开源双臂移动操作机器人项目 OpenAMRobot 正式发布 v2.0.0 全套软硬件与固件包。其软件栈完整覆盖 ROS 2 Jazzy、Nav2 导航、MoveIt 2 双臂规划、ros2_control、Gazebo/MuJoCo/Isaac Sim 仿真数字孪生、LeRobot 与 NVIDIA GR00T VLA 策略，底层更开源了 STM32 + CANopen + micro-ROS 嵌入式固件与 CAD/URDF，直接在笔记本即可启动全机仿真。",
+      "englishSummary": "OpenAMRobot 2.0 released its full open-source dual-arm mobile manipulator stack spanning ROS 2 Jazzy, Nav2, MoveIt 2, Isaac Sim/MuJoCo digital twins, LeRobot/GR00T VLA policies, and STM32/CANopen/micro-ROS firmware—enabling laptop-based simulation and real PR contributions.",
+      "problemSolved": "打破了“AI 开源榜全是聊天 Agent，自动化学生找不到真正贴合机电软一体化与机器人全栈的顶级开源项目”的痛点。",
+      "anxietyFilter": "定心丸：没钱买几十万的真机完全不影响成长！OpenAMRobot 2.0 在普通笔记本上就能跑全机数字孪生，从 ROS 2 接口、仿真或嵌入式固件任选 1 个模块切入就能攒出硬核履历。",
+      "actionMicroTask": "打开 OpenAMRobot GitHub 主页花 10 分钟看它的 10 大技术模块拆分图（仿真/VLA/MoveIt2/Nav2/STM32固件），收藏为你最值得长期追踪的开源仓库。",
+      "beginnerAnalogy": "相当于机器人界的“开源安卓 + 开源整车图纸”：从大脑 VLA、脊髓 ROS 2 到神经 STM32/CAN 总线全部透明公开。",
       "beginnerSteps": [
-        "读摘要，把 RSIBench 的三个评测维度抄下来",
-        "把“harness”翻译成你自己项目里的 3 个配置项",
-        "选 1 个配置项，写明改前/改后各看哪 1 个指标"
+        "浏览仓库模块清单，定位你最熟悉的一环（如 Nav2 导航、MoveIt 2 规划或 STM32/CAN 固件）。",
+        "重点看其“软件限速 1.5 m/s + 安全层 + 数字孪生先行”的工业级工程规范。",
+        "去「小白上手工坊」跑通微实验 02，掌握视觉坐标到机械臂基座变换的核心数学。"
       ],
-      "industryImpact": "Harness 工程会成为落地岗位：企业平台会像做 CI 一样对 harness 做版本管理与“Agent 能力回归”，可观测性与评测工具链因此长期受益。"
+      "industryImpact": "标志着开源社区重心正从纯软件 LLM 应用加速向“具身 + ROS 2 + 嵌入式机电全栈”迁移，成为自动化学生积累开源 PR 与工程作品集的黄金标的。"
     },
     {
       "id": "n3",
-      "title": "PhysBarrier-WM：无除法多面体控制屏障 + 无状态抖动，治接触操作三重失效",
-      "source": "Hugging Face",
-      "category": "具身控制 · 安全屏障与在线世界模型",
+      "title": "The Robot Report《2026 机器人年度复盘》：工业客户要求 16 个月内回本，安全与可预测性成生死线",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "AI+机器人产经",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-23",
-      "quickPick": false,
-      "url": "https://huggingface.co/papers/2612.41052",
-      "summary": "论文针对 GPU 并行控制接触丰富操作的三类耦合失效：规划器利用确定性 4-bit 量化台阶“凭空想象收益”、QP 滤波器因除法与 warp 分歧卡顿、固定模型的屏障在接触力/扭矩漂移时锁死。作者提出三层控制与安全屏障架构：无状态减法式对偶抖动消除 4-bit 偏差（不需可变 RNG 状态）、无除法求解器与结构保持的在线世界模型。",
-      "englishSummary": "PhysBarrier-WM targets three coupled failure modes in GPU-parallel control for contact-rich manipulation: quantization-induced reward hallucination, division-heavy QP stalls and warp divergence, and rigid barrier shields that lock up when contact wrenches shift. It combines stateless antithetic dithering, a division-free solver and a structure-preserving online world model in a three-layer safety architecture.",
-      "problemSolved": "解决“仿真里很好、真机上因量化台阶与求解器数值问题而崩”的低层工程痛点——这正是产线落地的真实卡口。",
-      "anxietyFilter": "信号是低层数值工程重新被重视，噪音是“要补全套控制理论”；你只需懂一条：4-bit 量化会产生台阶式伪梯度，规划器会把台阶误当坡道。",
-      "actionMicroTask": "12 分钟：用 numpy 把一条 sin 信号量化到 4-bit，再交替加减半格做对偶抖动，对比均值偏差与方差变化。",
-      "beginnerAnalogy": "4-bit 量化像只有 16 级台阶的楼梯，规划器误把台阶当斜坡；交替踩两级台阶，平均高度才回到真实平面。",
+      "readMinutes": 3,
+      "signal": "alert",
+      "signalLabel": "🔴 落地/ROI 预警",
+      "publishedAt": "2026-12-22",
+      "quickPick": true,
+      "url": "https://www.therobotreport.com/the-2026-robotics-year-in-review/",
+      "summary": "全球顶级机器人产业媒体 The Robot Report 发布 2026 年度复盘与行业展望：物理 AI（如 Gemini Robotics 2、NVIDIA GR00T、Microsoft Rho-alpha）已从外挂工具变为机器人底层基座，但行业同时面临严峻的“泡沫与落地落差”。工业买家普遍要求机器人项目在 16 个月内收回投资（制造业更严苛），且必须无缝融入现有产线、满足严格的安全与可预测性标准。",
+      "englishSummary": "The Robot Report's 2026 Year in Review underscores that while physical AI foundation models are now core to robotics, industrial buyers demand an average 16-month ROI payback, seamless brownfield integration, and strict safety and predictability guarantees.",
+      "problemSolved": "用全球一线工业买家的真实采购红线（16 个月 ROI、既有产线无缝集成、可预测安全），戳破纯炫技视频带来的行业认知偏差。",
+      "anxietyFilter": "定心丸：媒体天天吹人形机器人取代一切，但真实工厂最看重的是「可预测性 + 安全标准 + 16个月回本」。懂工业现场约束的自动化人，永远比纯算法炫技者更受企业欢迎。",
+      "actionMicroTask": "记住工业落地的三大硬指标：「安全合规 / 行为可预测 / 16个月内回本」，以后评估任何 AI+机器人项目直接用这三把尺子量。",
+      "beginnerAnalogy": "就像工厂买数控机床，老板不在乎它能不能表演翻跟头，只在乎它能不能 24 小时不出错、不出安全事故、一年多把本钱赚回来。",
       "beginnerSteps": [
-        "读摘要，圈出三个失效模式的名字",
-        "把“无状态抖动”理解为：不存随机数状态也能消掉系统均值偏差",
-        "写下你自己控制器里可能出现的量化位宽与并行方式"
+        "对比消费级 AI（容忍幻觉）与工业级物理 AI（零容忍安全事故、强约束 ROI）的工程差异。",
+        "理解“移动操作机器人（Mobile Manipulation）”为何被行业视为未来 2 年比纯双足人形更快回本的务实形态。",
+        "在课程设计或项目路演中主动加入“安全护栏”与“经济性/节拍估算”，立刻拉开专业度。"
       ],
-      "industryImpact": "工业机械臂与灵巧手的瓶颈正从“模型不够大”转向“数值与算力对齐”，会做量化对齐、求解器稳健性与并行数值调试的工程师将非常抢手。"
+      "industryImpact": "加速行业洗牌：无法融入现有工厂基础设施（Brownfield Integration）的纯演示方案将被淘汰，复合型“AI + 工业集成 + 功能安全”人才身价倍增。"
     },
     {
       "id": "n4",
-      "title": "千次调用仅 5 元：DeepSeek 开放图片搜索 API",
-      "source": "机器之心/量子位",
-      "category": "多模态检索 · 推理成本",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 2,
+      "title": "2026 工业一线实测《AI for PLC & SCADA》：揭秘真正跑通产线的 6 种 AI 工程工作流",
+      "source": "工业自动化与 PLC/SCADA 前沿",
+      "category": "AI+PLC/SCADA",
+      "domainId": "domain-4",
+      "domainLabel": "域 IV · 认知数字孪生",
+      "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-26",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/519626.html",
-      "summary": "DeepSeek 开放图片搜索 API，支持以文搜图、以图搜图与局部区域搜索，主打极低成本（千次调用约 5 元）。它不仅压低了多模态检索的价格，也把视觉检索从“自建向量库 + GPU 集群”变成按次计费的接口能力，直接影响 RAG 知识库、缺陷图库检索这类场景的架构与预算选择。",
-      "englishSummary": "DeepSeek released an image-search API supporting text-to-image, image-to-image and region-level search at roughly 5 RMB per thousand calls. The pricing undercuts self-hosted visual retrieval pipelines and turns vision search into a metered utility. This reshapes architecture and budgeting for RAG, defect-image libraries and multimodal knowledge bases.",
-      "problemSolved": "解决“做视觉检索得先养一套向量库和 GPU”的门槛与成本问题，让小团队按次付费即可起步。",
-      "anxietyFilter": "信号是视觉检索变成水电煤，噪音是“又有人要失业”；你只需会算“千次调用成本 vs 自建单卡小时成本”这一道除法题。",
-      "actionMicroTask": "10 分钟：按 5 元/千次估算你手上 1 万张缺陷图的检索月成本，与 1 张消费级显卡 24 小时租用价对比并写下结论。",
-      "beginnerAnalogy": "以前要自己开自来水厂（向量库 + GPU），现在拧开龙头按升付费——不是不用懂水，而是要会算哪边更便宜。",
+      "publishedAt": "2026-12-05",
+      "quickPick": true,
+      "url": "https://www.ignitionaiskills.com/blog/ai-for-plc-and-scada-programming",
+      "summary": "工业自动化一线实战报告深度测评了 2026 年 AI 介入 PLC 编程与 Ignition SCADA 开发的真实边界：AI 已能高效完成“可被仿真器验证的小粒度任务”，但必须遵循 6 条铁律——优先让 AI 生成结构化文本（Structured Text, ST）而非梯形图、基于导出的 L5X 文本做增量修改、先写仿真测试矩阵再在仿真网关验证、用 AI 批量注释祖传 PLC 代码并反查设备手册。",
+      "englishSummary": "A hands-on 2026 industrial engineering guide details six proven AI workflows for PLC and SCADA systems: targeting Structured Text (ST) over ladder logic, editing exported L5X files, writing emulator test matrices first, and documenting legacy plant code against test gateways.",
+      "problemSolved": "精准回答了自动化学生最关心的现实问题：“AI 到底怎么用在 PLC/SCADA 工业控制里？哪些地方靠谱、哪些地方绝对不能瞎用？”",
+      "anxietyFilter": "定心丸：AI 不会消灭 PLC/自动化工程师，但它会淘汰只会手画简单梯形图的人。学会用 AI 生成 ST 代码 + 写仿真测试矩阵，你的工程交付效率直接翻 5 倍。",
+      "actionMicroTask": "去「小白上手工坊」完成全新的微实验 01：亲手读懂并检验一段 AI 生成的工业 PLC 结构化文本（ST）急停联锁逻辑！",
+      "beginnerAnalogy": "以前老师傅一行行手画电路梯形图，现在你让 AI 用标准结构化文本（ST）快速写出控制模块，再用虚拟仿真器跑完 100 种故障边界测试后才下发真机。",
       "beginnerSteps": [
-        "列出 3 个能用到以图搜图或局部搜索的产线场景",
-        "算清 1 万次调用的费用",
-        "判断你的项目该继续自建检索服务，还是改为调用"
+        "记住核心工程原则：对 AI 而言，结构化文本（ST / L5X XML）比图形化梯形图准确率高一个数量级。",
+        "养成“测试矩阵先行（Test Matrix First）”习惯：先定义急停、传感器断线、过载等边界用例，再让 AI 写控制代码。",
+        "把这套思路直接用到你的《PLC原理》或《工业控制》实验课里，立刻实现知行合一。"
       ],
-      "industryImpact": "工业质检、备件识别、图纸检索可低成本接入视觉检索；向量索引与推理存储从“必须自建”走向“成本最优分层”，这是域 I 推理经济学的直接延伸。"
+      "industryImpact": "西门子（SPS 2026 展示 AI 自主生产组合）、罗克韦尔与 Ignition 生态正全面推进“AI 辅助工业编程 + 虚拟调试”，懂 ST/SCADA 又懂 AI 工作流的工程师将成工厂数字化主力。"
     },
     {
       "id": "n5",
-      "title": "让 RSI 告别盲目试错：openJiuwen 让智能体轨迹能归因、会思考",
-      "source": "机器之心/量子位",
-      "category": "Agent · 轨迹归因与能力演进",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-26",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/519664.html",
-      "summary": "openJiuwen 面向递归自我改进（RSI）中的“盲目试错”问题，强调对智能体执行轨迹做精准归因：把成功与失败定位到具体步骤和能力短板，再据此驱动能力演进，而不是靠反复采样撞答案。方向是从“多跑几次”转向“每次都能解释为什么错”，让改进过程可复盘。",
-      "englishSummary": "openJiuwen attacks blind trial-and-error in recursive self-improvement by attributing agent failures to specific trajectory steps and capability gaps. Attribution then drives capability evolution instead of brute-force resampling. The shift is from 'retry more' to 'explain the failure'.",
-      "problemSolved": "解决智能体反复重试却不知道哪一步错了、改进无从下手的“调试黑洞”。",
-      "anxietyFilter": "信号是“可解释的失败定位”成为刚需，噪音是“框架又换一茬”；你只需掌握一个习惯：给每条轨迹标注第几步错、错在哪类能力。",
-      "actionMicroTask": "12 分钟：挑出你最近一次 Agent 失败日志，手写一张 3 列归因表（步骤号 / 能力标签 / 证据句）。",
-      "beginnerAnalogy": "球队输球后不看录像，只重赛一百次，永远不知道为什么丢球；归因就是把录像倒回具体那一脚。",
-      "beginnerSteps": [
-        "复制一段失败轨迹到笔记里",
-        "在出错的那一行标上能力标签（检索 / 规划 / 工具调用）",
-        "写出 1 句能复现该失败的输入"
-      ],
-      "industryImpact": "企业级 Agent 平台将普遍内建轨迹审计与“能力账本”；与 RSIBench 合起来看，“可归因 + 可回归”是把 Agent 从演示推进到流程系统的必经之路。"
-    },
-    {
-      "id": "n6",
-      "title": "“2027 年 AI+芯片会像 Vibe Coding 一样爆发”——对话北坡",
-      "source": "机器之心/量子位",
-      "category": "AI4EDA · 工业设计与验证闭环",
+      "title": "arXiv:2612.35342（cs.RO / eess.SY）：从概率机器学习迈向“受治理的工业控制动作（Governed Action）”",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "AI+控制治理",
       "domainId": "domain-4",
       "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-26",
-      "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/519644.html",
-      "summary": "对话围绕 AI 进入芯片设计全链路展开：从规格与验证到布局布线，讨论数据壁垒、工具链集成与竞争格局，并预判 2027 年 AI+芯片会像 Vibe Coding 一样爆发。核心争议不在生成能力，而在能否闭环：设计约束、验证反馈与可复现数据三者缺一不可。",
-      "englishSummary": "The interview maps AI across the chip-design stack — specification, verification, place-and-route — and debates data moats, toolchain integration and competitive structure, predicting a 2027 inflection akin to 'vibe coding'. The bottleneck is not generation but closing the loop with hard constraints, verification feedback and reproducible data.",
-      "problemSolved": "讨论 AI 如何真正进入有强约束的工业设计流程——这正是“物理与工程约束下 AI 如何闭环”的共性问题。",
-      "anxietyFilter": "信号是 EDA 与工业设计侧正在长出新岗位，噪音是“两年内工程师全没了”；你只需懂：约束 + 验证反馈闭环，是 AI 进入工业的通行证。",
-      "actionMicroTask": "15 分钟：把一个你熟悉的机械或电气设计任务拆成 3 类约束（硬约束 / 可放宽 / 需验证），写成 3 行备忘。",
-      "beginnerAnalogy": "让 AI 写代码像让实习生写文档，改改就行；让它做布局布线像让它给飞机打孔——每一钻都要受限并被检验，所以闭环比文采重要。",
+      "publishedAt": "2026-12-21",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.35342",
+      "summary": "横跨机器人学（cs.RO）与系统控制（eess.SY）的最新论文《From AI/Machine Learning to Governed Action》系统探讨了工业物理系统部署 AI 的核心难题：如何把具有概率不确定性的机器学习输出，转化为具备显式安全边界、可审计责任链与实时控制稳定性的“受治理动作（Governed Action）”。",
+      "englishSummary": "Bridging cs.RO and eess.SY, arXiv:2612.35342 presents a systems-engineering framework for transitioning probabilistic AI/ML outputs into 'governed action' with explicit safety envelopes, auditability, and control-theoretic guarantees.",
+      "problemSolved": "填补了“AI 论文只看平均成功率 95%”与“工业控制系统要求 99.999% 不出安全事故”之间的理论与架构鸿沟。",
+      "anxietyFilter": "定心丸：控制理论（李雅普诺夫稳定、控制障碍函数 CBF、安全边界约束）非但没过时，反而是给 AI 兜底的“最高级护城河”，纯 CS 背景极难跨界补齐。",
+      "actionMicroTask": "打开「小白上手工坊」微实验 04，亲手运行 14 行 Python 物理安全护栏（Safety Gate），体会“受治理动作”的工程落地形态。",
+      "beginnerAnalogy": "AI 是极具创造力的副驾驶，而“受治理动作（Governed Action）”就是飞机上的飞控包线保护系统——无论副驾驶怎么推杆，绝不允许飞机失速或超载解体。",
       "beginnerSteps": [
-        "列出你专业里 1 个可被 AI 加速的设计环节",
-        "写明该环节的输出如何被验证（仿真 / 量测 / 规则检查）",
-        "标出这一环的数据从哪来、能不能复现"
+        "区分「开环预测（AI 给建议）」与「受治理闭环动作（经安全包线校验后驱动执行器）」。",
+        "了解自动化专业课与 AI 的黄金结合点：控制障碍函数（CBF）、模型预测控制（MPC）与安全护栏。",
+        "将“Governed Action / Safety Envelope”作为你未来做工业 AI 项目的核心架构卖点。"
       ],
-      "industryImpact": "AI4MBSE 与数字孪生的真机会在于把约束与验证接到生成侧；自动化背景学生切 EDA、工控组态、数字孪生的“验证数据层”，比抢模型岗更现实。"
+      "industryImpact": "为域 IV（认知数字孪生与系统工程）及交叉蓝海 Alpha（具身认知数字孪生）提供了坚实的控制论底座，推动航空、化工、半导体产线安全引入 AI。"
+    },
+    {
+      "id": "n6",
+      "title": "arXiv:2612.26639（cs.RO）：实时闭环 Code-as-Policies，让机器人代码策略告别“开环盲走”",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "AI+实时闭环",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 3,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-16",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.26639",
+      "summary": "最新机器人学论文《Scaling Real-Time and Closed-Loop Code-as-Policies》攻克了传统大模型生成机器人控制代码“只能开环顺序执行、环境一动就失败”的顽疾。通过将代码策略与高频状态反馈解耦并规模化扩展，系统能在物体位移或外力扰动时实时闭环重规划，兼具代码的可解释性与闭环控制的鲁棒性。",
+      "englishSummary": "arXiv:2612.26639 scales Code-as-Policies from brittle open-loop scripts into real-time closed-loop robot control, combining interpretable executable code generation with continuous feedback for robust disturbance recovery.",
+      "problemSolved": "解决了端到端黑盒 VLA 难调试、而传统 LLM 生成控制代码又无法响应实时环境扰动的两难问题。",
+      "anxietyFilter": "定心丸：把大模型当成“可解释代码策略生成器”+ 用经典反馈控制做“实时闭环”，比盲目从零训练百亿参数 VLA 更容易在本科阶段做出惊艳作品。",
+      "actionMicroTask": "记住这个高性价比技术范式：「可执行代码策略（透明易调试）+ 高频传感器反馈闭环（抗扰动）」。",
+      "beginnerAnalogy": "以前的 AI 给机器人写死一份“往前走 3 步→伸手抓”的剧本（物体挪了 5 厘米就抓空）；现在它写的是带 `while` 反馈循环的实时控制程序，物体一动机械臂立刻跟着纠偏。",
+      "beginnerSteps": [
+        "打开 arXiv 摘要页，关注其如何把高层代码生成与底层实时控制回路解耦。",
+        "思考如何用 Python/ROS 2 在仿真里写一个带视觉误差反馈的闭环抓取循环。",
+        "对比端到端 VLA 与闭环 Code-as-Policies 的适用场景：前者擅长复杂柔性操作，后者擅长结构化工业任务。"
+      ],
+      "industryImpact": "为工业机器人快速换产（柔性制造）提供了极佳的中间路线：既拥有大模型的泛化编程效率，又保留了工业现场最看重的代码可审计性与闭环稳定性。"
     },
     {
       "id": "n7",
-      "title": "n8n 冲上 GitHub Trending：可视化 + 自定义代码的 Agent 工作流底座",
-      "source": "GitHub Trending",
-      "category": "Agent 编排 · 工作流自动化",
-      "domainId": "domain-3",
-      "domainLabel": "域 III · 多智能体与Harness",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-26",
-      "quickPick": false,
-      "url": "https://github.com/n8n-io/n8n",
-      "summary": "n8n 是 Fair-code 的工作流自动化平台，原生具备 AI 能力，支持可视化搭建与自定义代码混用，可自托管或云端部署，并集成 400+ 服务；目前以约 21.5 万星登上 Trending。它受到关注说明一件事：Agent 编排的工程化落地正回归到可靠、可审计、可自托管的工作流范式。",
-      "englishSummary": "n8n combines visual building with custom code, native AI nodes, self-hosting and 400+ integrations, and is trending at roughly 215k stars. Its traction reflects a return to auditable, self-hostable workflow engines as the practical substrate for agent orchestration.",
-      "problemSolved": "解决 Agent 编排“既要可视化、又要能写代码、既要接系统、又要能私有化”的落地需求。",
-      "anxietyFilter": "信号是编排工具已经成熟，噪音是“工具越多越要纠结选型”；你只需会画一张三节点流程图（触发 → 处理 → 写回），不必焦虑学十套平台。",
-      "actionMicroTask": "12 分钟：在纸上或 n8n 画布复刻“设备告警 → 手册检索 → 写入工单”三节点流程，标出哪一步必须人工确认。",
-      "beginnerAnalogy": "把 Agent 编排当工业组态软件：图形连线保证可审计，脚本节点保留灵活性，像 PLC 逻辑加脚本引擎的合体。",
-      "beginnerSteps": [
-        "确定 1 个触发事件（告警 / 按钮 / 定时）",
-        "中间接 1 个检索或模型节点",
-        "末端写明写回目标与人工确认点"
-      ],
-      "industryImpact": "工业场景要的是可审计的自动化底座；自托管加代码节点让产线数据留在本地，是“组织智能”低门槛入厂的一条现实路径。"
-    },
-    {
-      "id": "n8",
-      "title": "黄仁勋重新掌舵 Nvidia：创始人神话的暗面与算力格局再洗牌",
-      "source": "AI News / The Batch",
-      "category": "算力格局 · 组织治理预警",
-      "domainId": "domain-1",
-      "domainLabel": "域 I · 算力与AI内存",
-      "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/格局预警",
-      "publishedAt": "2026-12-25",
-      "quickPick": false,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-      "summary": "评论认为，把黄仁勋重新放回 Nvidia 一把手位置是值得警惕的决定：创始人神话容易让治理与安全团队的声音被压过。文章也指出，他此前公开表达愿意回归，已经为这次安排埋下伏笔。硬件路线与产能决策高度集中于个人判断，会给下游算力供给与价格预期增添不确定性。",
-      "englishSummary": "The Verge argues that reinstalling Jensen Huang as Nvidia's CEO is a governance red flag, since the founder myth can drown out safety and engineering dissent. Huang's earlier post signaling willingness to return set the stage. Concentrating hardware-roadmap judgment in one person adds uncertainty to downstream compute supply and pricing.",
-      "problemSolved": "提醒读者关注算力供给背后的组织治理风险，而不是只盯 GPU 参数与股价。",
-      "anxietyFilter": "信号是算力格局确实存在组织层面的不确定性，噪音是“个人能决定一切”；你只需把算力成本当成波动项写进方案 B，不必去预测谁当 CEO。",
-      "actionMicroTask": "10 分钟：在你的项目方案里补一行“算力成本上涨 50% 时的备选”（降分辨率 / 换小模型 / 改批处理，选一）。",
-      "beginnerAnalogy": "像整条产线只有一个老师傅会调机：他状态好产能高，他一变产能就抖——所以要留一套备用工艺。",
-      "beginnerSteps": [
-        "写下你项目当前的 GPU 或 API 单价",
-        "假设涨价 50%，重算一次预算",
-        "选定一个降级备用方案并写进方案里"
-      ],
-      "industryImpact": "算力不确定性会加速“推理效率与内存层级”的工程投入（KV Cache 复用、量化、端侧推理），这与域 I 的长期主线高度一致。"
-    },
-    {
-      "id": "n9",
-      "title": "Motion World Models：预测未来 RGB + 稠密运动 + 相对深度的机器人语言控制",
-      "source": "arXiv (cs.AI/cs.CL/cs.LG)",
-      "category": "具身智能 · 世界模型",
+      "title": "F-Prime 2026 机器人投资年报：全年融资创纪录达 600 亿美元，垂直工业机器人占超 250 亿美元",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "AI+垂直工业资本",
       "domainId": "domain-2",
       "domainLabel": "域 II · 物理AI与具身",
       "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-24",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.41448v1",
-      "summary": "作者提出 Motion World Models（MWM）：把一个预训练图文生视频扩散模型改造成 Motion Dreamer，仅凭当前 RGB 观测与语言指令，联合预测未来帧、稠密像素运动与相对深度，并用视角拼接把多相机与三种模态融合到每一帧。预测得到的运动与几何信息再用于语言条件机器人控制，形成“先想象再行动”的闭环。",
-      "englishSummary": "Motion World Models adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer that jointly predicts future RGB, dense pixel motion and relative depth from RGB plus a language instruction. View tiling fuses multiple cameras and all modalities per frame. The imagined motion and geometry then condition robot control.",
-      "problemSolved": "解决世界模型只会生成“好看的视频”、却不输出可直接用于控制的运动与几何量的痛点。",
-      "anxietyFilter": "信号是“世界模型输出必须能被控制器消费”，噪音是“又要重训视频扩散模型”；你只需懂一条：输出里要带可测的几何量，否则控制接不上。",
-      "actionMicroTask": "12 分钟：在纸上画一张 3 帧 × 3 通道输出表（RGB / 运动 / 深度），标注哪一路进控制器、哪一路只做训练信号。",
-      "beginnerAnalogy": "不是给机器人放一段宣传片，而是给它一张“可执行的分镜”：画面 + 箭头（运动）+ 距离（深度）。",
+      "signal": "opportunity",
+      "signalLabel": "🟢 产业资金信号",
+      "publishedAt": "2026-12-17",
+      "quickPick": true,
+      "url": "https://www.therobotreport.com/the-best-of-times-the-worst-of-times-robotics-investing-in-2026/",
+      "summary": "知名科技风投 F-Prime Capital 发布 2026 机器人投融资年度分析：全球机器人全年融资创历史新高达到 600 亿美元。其中，垂直行业专用机器人（国防、特种巡检、工业制造等）以超 250 亿美元稳居最大板块（如 Gecko Robotics 拿下 3 亿美元大单）；通用人形与机器人基础模型全年融资 73 亿美元（较 2022 年暴涨 36 倍），波士顿动力 Atlas 也已开启非汽车行业首测。",
+      "englishSummary": "F-Prime Capital reports a record $60B in global robotics funding in 2026. Vertical industrial and specialized robotics led all categories at over $25B, while general-purpose humanoids and foundation models reached $7.3B—highlighting where real commercial budgets flow.",
+      "problemSolved": "用真金白银的 600 亿美元融资结构打破“只有人形机器人才是未来”的误区，指明垂直特种与工业机器人是体量更大、商业化更稳的基本盘。",
+      "anxietyFilter": "定心丸：垂直工业与特种机器人吸金超 250 亿美元（是人形的 3.4 倍）！无论是特种巡检、工业装配还是移动底盘，都有海量高薪机会，不必挤破头只盯人形赛道。",
+      "actionMicroTask": "记住这组反焦虑融资对比：垂直特种/工业机器人 $25B+ vs 通用人形 $7.3B——深耕细分工业场景同样是顶级蓝海。",
+      "beginnerAnalogy": "人形机器人像是万众瞩目的全能明星，而垂直工业/特种机器人像是闷声发大财的各行业隐形冠军，掌握着最大块的真实订单。",
       "beginnerSteps": [
-        "列出你的任务里“我希望提前看到什么”",
-        "判断运动与深度哪个对你的控制更关键",
-        "写 1 句该输出进入控制器的接口描述"
+        "了解垂直工业机器人的高价值方向：工业无损检测/巡检、半导体 AMHS、焊接喷涂与特种物流。",
+        "观察波士顿动力给 Atlas 加装轮子测试全身控制的务实趋势——工业落地永远是实用主义优先。",
+        "在「产业前瞻」的长期坐标系中对比赛道 2A（前沿算法）与 2B（工业特种闭环）的差异。"
       ],
-      "industryImpact": "与 WAM 的受控结论互相印证：具身策略正从“模仿动作”转向“预测动力学”，工业抓取前的滑移与位姿预判是直接受益场景。"
+      "industryImpact": "确认了全球资本正大举押注“物理 AI × 垂直工业”，为自动化背景学生提供了比纯软件互联网更宽广、更抗周期的职业大盘。"
     },
     {
-      "id": "n10",
-      "title": "产业 AI 下一站是去中心化：让每家企业拥有自己的智能",
-      "source": "机器之心/量子位",
-      "category": "产业AI · 企业控制平面",
+      "id": "n8",
+      "title": "arXiv:2612.27644（eess.SY）：流程工业数字孪生五大互联底座——数据、物理、决策、可视化与在线推理",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "AI+流程数字孪生",
       "domainId": "domain-4",
       "domainLabel": "域 IV · 认知数字孪生",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-26",
+      "publishedAt": "2026-12-16",
       "quickPick": false,
-      "url": "https://www.qbitai.com/2026/12/519504.html",
-      "summary": "Agnes AI 张毅泷在 MEET2027 分享提出，产业 AI 正走向去中心化：企业不再只调用统一的云端大模型，而是构建拥有自有数据、流程与智能体的“自己的智能”。落地关键是把智能体嵌进业务流程与系统控制面，而非堆演示；私有化、可审计与流程集成成为采购核心指标。",
-      "englishSummary": "Agnes AI's Zhang Yilong argues industrial AI is decentralizing: enterprises build their own intelligence over proprietary data, processes and agents rather than renting a single cloud model. The differentiator is embedding agents into business workflows and control planes, with private deployment and auditability driving procurement.",
-      "problemSolved": "回应“企业 AI 只能买通用模型”的焦虑，明确价值沉淀在企业自有流程与控制面而非模型权重。",
-      "anxietyFilter": "信号是“流程集成能力”比模型权重更值钱，噪音是“每家公司都要自研大模型”；你只需懂一条原则：让 Agent 先只读不写，远离会出事的系统边界。",
-      "actionMicroTask": "12 分钟：为目标场景画一张“数据 → 决策 → 执行”三栏图，标出 Agent 只可读、不可写的 1 条边界。",
-      "beginnerAnalogy": "买模型像买通用发动机，企业真正要的是能把发动机装进自家车里的变速箱与底盘——那部分才是差异化。",
+      "url": "https://arxiv.org/abs/2612.27644",
+      "summary": "系统与控制（eess.SY）最新综述系统梳理了化工与流程工业中数字孪生的核心架构，明确将其解构为五大互联支柱：实时传感数据（Data）、第一性原理物理方程（Physics）、优化决策引擎（Decisions）、人机可视化（Visualization）与在线统计/AI 推理（Inference），为传统过程控制升级为认知数字孪生提供标准蓝图。",
+      "englishSummary": "Published in eess.SY, arXiv:2612.27644 maps the five interconnected pillars of industrial digital twins—data, physics, decisions, visualization, and online inference—providing a rigorous blueprint for upgrading process automation.",
+      "problemSolved": "厘清了工业界常被滥用的“数字孪生”概念——它绝不是做个酷炫 3D 动画大屏，而是把物理方程、实时传感与 AI 在线推理拧成闭环决策引擎。",
+      "anxietyFilter": "定心丸：很多大厂外包做的 3D 可视化只是“数字壳子”，真正值钱的是把机理建模（物理方程）与 AI 推理结合的内核——这正是自动化过程控制专业的核心优势。",
+      "actionMicroTask": "记住真数字孪生的 5 大支柱：「数据 + 物理机理 + 决策优化 + 可视化 + 在线推理」，缺了物理和决策就不是真孪生。",
+      "beginnerAnalogy": "3D 大屏只是汽车的仪表盘外壳，真数字孪生是在后台实时同步运行一台一模一样的虚拟发动机，提前 10 分钟算出会不会过热并自动调优油门。",
       "beginnerSteps": [
-        "列出 2 个你车间或实验室里的信息系统",
-        "指出哪一步只需查询、不需要执行",
-        "写出接入第一个“只读 Agent”的最小接口"
+        "辨别“3D 展示大屏”与“机理+AI 驱动的闭环数字孪生”的本质价值差距。",
+        "思考如何把课程里的微分方程/传递函数仿真与实时传感器数据结合。",
+        "关注域 IV（AI4MBSE × 认知数字孪生）在新能源、化工、半导体洁净室的长期复利。"
       ],
-      "industryImpact": "工业 AI 的竞争焦点正从模型升级为“控制平面 + 数据资产”；数字孪生与 MBSE 团队天然掌握接口与约束，是 Agent 入厂的关键接口人。"
+      "industryImpact": "推动过程自动化（化工、电力、冶金、新能源电池产线）从传统的单回路 PID 迈向“物理机理 + AI 推理”的全局优化自治工厂。"
+    },
+    {
+      "id": "n9",
+      "title": "IEEE Spectrum 聚焦具身进厂与高频控制：TARSBOT 推动具身 AI 从演示走向工厂车间",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "AI+工厂具身",
+      "domainId": "domain-2",
+      "domainLabel": "域 II · 物理AI与具身",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-15",
+      "quickPick": true,
+      "url": "https://www.ieee-ras.org/news_cat/ieee-spectrum/",
+      "summary": "IEEE 机器人与自动化学会（IEEE RAS）与 IEEE Spectrum 最新专题连续聚焦物理 AI 两大硬核突破：一是 TARSBOT 如何将具身智能从实验室演示推进到真实工厂车间作业，二是人形乒乓球机器人在毫秒级视觉追踪与高频全身动态控制上的里程碑，凸显“实时控制 + 具身策略”的双轮驱动。",
+      "englishSummary": "IEEE Spectrum and IEEE RAS spotlight two pivotal physical AI advances: TARSBOT transitioning embodied AI from lab demos onto real factory floors, and high-frequency dynamic whole-body control breakthroughs demonstrated by humanoid ping-pong robots.",
+      "problemSolved": "展示国际顶级学术与工程组织（IEEE RAS）真正认可的前沿方向——高频动态控制与真实工厂落地，而非社交媒体的剪辑特效。",
+      "anxietyFilter": "定心丸：把 IEEE Spectrum Robotics 与 The Robot Report 纳入你的日常视野后，你会立刻建立起“国际一流自动化工程师的审美品味”，自动免疫国内自媒体贩卖焦虑。",
+      "actionMicroTask": "收藏 IEEE RAS News 频道链接，养成每周扫一眼国际顶级机器人学会动态的习惯。",
+      "beginnerAnalogy": "乒乓球机器人要在 0.3 秒内预测球路并挥拍击回，这考验的是“视觉预测 + 实时动力学控制”的极限协同，和产线高速分拣/装配一脉相承。",
+      "beginnerSteps": [
+        "点击查看 IEEE RAS 汇总的 IEEE Spectrum 最新机器人专题列表。",
+        "重点体会“高速动态控制（如击球/防摔）”与“工厂长程稳定作业”两类核心技术挑战。",
+        "理解为什么端侧低延迟计算与高频控制环路是未来 5 年的硬通货。"
+      ],
+      "industryImpact": "标志着国际机器人学界与工业界正在“高频实时控制 + 工厂长程作业”上全面合流，直接拉动控制算法、嵌入式实时系统与机电一体化人才需求。"
+    },
+    {
+      "id": "n10",
+      "title": "【AI底座精选】MiniMax 开源 MFlashKV（MIT）：把长程推理 KV Cache 卸载至低成本 SSD，兼容昇腾 950",
+      "source": "AI 底座与前沿精选",
+      "category": "AI内存与算力底座",
+      "domainId": "domain-1",
+      "domainLabel": "域 I · 算力与AI内存",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 底座精选",
+      "publishedAt": "2026-12-08",
+      "quickPick": false,
+      "url": "https://pasqualepillitteri.it/en/news/40352/minimax-mflashkv-ssd-kv-cache-ai",
+      "summary": "在精简纯大模型资讯后，我们仅保留真正决定物理 AI 与长程 Agent 成本上限的底层突破：MiniMax 以 MIT 协议开源 MFlashKV，通过异步预取将昂贵 HBM 中的 KV Cache 卸载至低成本 SSD，同时兼容 Nvidia Hopper+ 与华为昇腾 950，为边缘/工业本地化部署长记忆模型提供高性价比范式。",
+      "englishSummary": "Curated from the AI foundation layer: MiniMax open-sourced MFlashKV (MIT), offloading KV caches from expensive HBM to SSDs across Nvidia Hopper+ and Huawei Ascend 950—directly lowering hardware costs for long-horizon industrial and edge AI deployments.",
+      "problemSolved": "解决本地化/边缘工业大脑运行长记忆多模态模型时“显存太贵买不起、上下文一长就 OOM”的底层硬件瓶颈。",
+      "anxietyFilter": "定心丸：大模型和 Agent 领域每天几百条新闻，你不需要追！只需保留像 MFlashKV 这样真正改变“显存/算力/部署成本”的 10% 底座级信号即可。",
+      "actionMicroTask": "如果你对域 I（底层算力与存储）感兴趣，去「小白上手工坊」微实验 04 跑一遍 12 行 Python KV Cache 显存测算脚本。",
+      "beginnerAnalogy": "工厂本地服务器买不起几十万的高端 HBM 显卡，MFlashKV 就像给它配了一个“高速 SSD 外挂显存池”，用极低成本跑起超长记忆模型。",
+      "beginnerSteps": [
+        "理解大模型推理的“内存墙”瓶颈同样制约着机器人端侧与工厂本地化部署。",
+        "记住其核心思想：热数据留 HBM、冷数据异步卸载到 SSD。",
+        "保持 80% 精力在 AI+自动化主航道，仅用 10–20% 精力追踪此类高信号底座突破。"
+      ],
+      "industryImpact": "国产算力（昇腾 950）与开源推理存储栈的成熟，正在加速高性价比工业私有化 AI 与端边云协同大脑在制造企业的普及。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 世界动作模型（WAM）与视频世界模型接棒 VLA",
-      "horizon": "6–18 个月",
-      "heatScore": 90,
+      "title": "01. 具身智能量产与“16个月回本”工业落地（AI+机器人）",
+      "horizon": "3–18 个月 · 算经济账拐点",
+      "heatScore": 97,
       "relatedNews": [
-        "受控对比揭示：世界动作模型（WAM）在多数任务上胜过 VLA",
-        "Motion World Models：预测未来 RGB + 稠密运动 + 相对深度的机器人语言控制"
+        "2026我国人形出货占全球九成",
+        "The Robot Report 16个月ROI红线",
+        "TARSBOT具身进厂"
       ],
-      "coreLogic": "同规模骨干、同结构动作专家的受控对比把“架构之争”收敛为“训练目标之争”，而 MWM 这类工作进一步把未来帧、稠密运动与深度统一成控制器可消费的表征。“预测动力学”正在成为具身策略的默认起点，模仿动作退居为辅助信号。",
-      "beneficiaries": "视频生成底座与多模态骨干、流匹配动作专家、仿真与数据合成管线、工业相机与视触觉传感器、边缘推理算力（SoC/AI 加速卡）",
-      "beginnerOpportunity": "最低门槛切入是“给现成 VLA 加一路未来帧/运动预测辅助损失”，或本地跑通开源 WAM 推理 demo 并对照自己任务的 Δt 预测误差。"
+      "coreLogic": "2026 年中国人形机器人产量破 10 万台、全球机器人融资达 600 亿美元（垂直工业占超 250 亿）。2027 年行业全面转向“算经济账”，移动操作与垂直工业场景率先盈利。",
+      "beneficiaries": "伺服电机、精密减速器、视触觉传感器、移动双臂操作平台（Mobile Manipulation）与工业产线系统集成商。",
+      "beginnerOpportunity": "自动化专业最强主战场！跳过纯演示视频焦虑，从 ROS 2 + 开源双臂仿真（OpenAMRobot 2.0）+ 工业节拍/安全闭环切入。"
     },
     {
-      "title": "02. Agent Harness 自进化、轨迹归因与可审计编排",
-      "horizon": "3–12 个月",
-      "heatScore": 87,
+      "title": "02. AI+PLC / SCADA 虚拟调试与自主产线（AI+工业控制）",
+      "horizon": "3–12 个月 · 产线提效普及",
+      "heatScore": 94,
       "relatedNews": [
-        "RSIBench：Agent 能自己改好自己的 Harness 吗？评测基准上线",
-        "openJiuwen：让智能体轨迹能归因、会思考",
-        "n8n 冲上 GitHub Trending：可视化 + 自定义代码的 Agent 工作流底座"
+        "AI for PLC/SCADA 6大实战工作流",
+        "西门子SPS 2026自主生产",
+        "实时闭环Code-as-Policies"
       ],
-      "coreLogic": "能力提升的主战场从“换更大模型”移到“harness 工程化”：改上下文、改工具、改反馈，然后用基准做回归与归因。可视化 + 可自托管的编排底座提供可审计的执行骨架，三者合起来构成 Agent 进流程系统的完整栈。",
-      "beneficiaries": "Agent 平台与编排引擎、评测/可观测性（evals、tracing）、CI 回归测试工具、私有化部署与权限审计",
-      "beginnerOpportunity": "用一个下午给自己的 Agent 建 20 条回归用例 + 一张 3 列归因表，就能获得与前沿评测同一口径的工程直觉。"
+      "coreLogic": "工业一线证实 AI 介入控制编程的最佳切口不是画梯形图，而是“生成结构化文本（ST）/ L5X + 仿真测试矩阵先行 + 闭环策略代码”，让柔性产线换产速度倍增。",
+      "beneficiaries": "工业 PLC/SCADA 软件生态（西门子/罗克韦尔/Ignition）、虚拟调试仿真平台、工业软件工程服务商。",
+      "beginnerOpportunity": "把《PLC/自动控制》专业课升级为「ST 结构化文本 + 仿真测试矩阵 + AI 辅助代码生成」，直接具备头部制造企业最紧缺的复合工程力。"
     },
     {
-      "title": "03. 接触丰富操作的安全屏障与并行数值稳健性",
-      "horizon": "6–18 个月",
-      "heatScore": 80,
+      "title": "03. 受治理工业控制平面与机理数字孪生（AI+系统工程）",
+      "horizon": "6–24 个月 · 极度反内卷蓝海",
+      "heatScore": 92,
       "relatedNews": [
-        "PhysBarrier-WM：无除法多面体控制屏障 + 无状态抖动，治接触操作三重失效"
+        "arXiv受治理动作Governed Action",
+        "eess.SY流程工业数字孪生5支柱",
+        "工业安全包线保护"
       ],
-      "coreLogic": "落地产线的瓶颈正从“模型能力”下移到“数值能力”：4-bit 量化台阶、QP 求解器除法与 GPU warp 分歧、接触力漂移导致屏障锁死，三者耦合。用无状态抖动、无除法求解与结构保持的在线世界模型同时治住，说明“安全 + 实时 + 并行”必须联合设计。",
-      "beneficiaries": "灵巧手与力控末端执行器、实时 QP/MPC 求解器、GPU 并行仿真、量产质检与工艺调参",
-      "beginnerOpportunity": "把量化误差与求解器发散写成 20 行 numpy 小仿真，练“数值稳健性”语感，是自动化学生最容易见效的差异化技能。"
+      "coreLogic": "高危/高价值工业现场绝不允许概率型 AI 黑盒直控电机，必须以「物理机理模型 + 安全包线护栏（CBF/Safety Gate）+ 实时在线推理」构建受治理的认知数字孪生。",
+      "beneficiaries": "流程工业（化工/新能源/半导体）数字孪生软件、功能安全控制平面、AI4MBSE 系统架构工具链。",
+      "beginnerOpportunity": "护城河高达 93.5 分且纯 CS 极难跨界！用控制理论与物理约束为 AI 兜底，走高确定性的工业系统架构师路线。"
     },
     {
-      "title": "04. AI 进入芯片设计与工业控制平面（AI4EDA / AI4MBSE）",
-      "horizon": "6–18 个月",
-      "heatScore": 85,
+      "title": "04. 端边云推理存储与国产算力底座（精简底座精选）",
+      "horizon": "3–18 个月 · 成本决定上限",
+      "heatScore": 88,
       "relatedNews": [
-        "“2027 年 AI+芯片会像 Vibe Coding 一样爆发”——对话北坡",
-        "产业 AI 下一站是去中心化：让每家企业拥有自己的智能"
+        "MiniMax开源MFlashKV兼容昇腾950",
+        "Deloitte预警AI内存紧缺",
+        "端侧多模态智算模组"
       ],
-      "coreLogic": "生成能力已不是瓶颈，瓶颈是“硬约束 + 验证反馈”能否闭环，以及数据能否复现；同时企业侧从租用通用模型转向自建智能，价值沉淀在流程与控制面。两条线合并意味着：谁掌握接口、约束与验证数据，谁握有 AI 入厂/入芯片的入口。",
-      "beneficiaries": "EDA 与验证工具链、数字孪生与 MBSE 平台、工控组态与边缘网关、工业数据治理与私有化部署",
-      "beginnerOpportunity": "从一个真实设计或工艺约束出发，把它写成机器可校验的规则并接上验证器，做成“约束到验证”的最小闭环，比追模型更硬核。"
+      "coreLogic": "工厂本地化与机器人端侧部署同样受制于显存成本与功耗；SSD 分层卸载 KV Cache、INT4 量化与国产算力软硬协同正打破“部署太贵”的硬件瓶颈。",
+      "beneficiaries": "端侧智算模组、企业级 eSSD/CXL 内存池化、国产 AI 芯片生态与轻量级推理引擎。",
+      "beginnerOpportunity": "无需追逐每天的新大模型发布，只盯紧“如何把模型塞进低成本端侧/工控机实时跑起来”这一核心工程命题。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
-      "domainId": "domain-2",
-      "toolName": "微实验 01 · 4-bit 量化台阶消偏：无状态对偶抖动实测",
-      "tag": "域II · 8分钟跑出直觉",
-      "problem": "GPU 并行接触操作中，4-bit 动作量化会把规划器骗到“假收益”上，需要一个不依赖可变随机状态的消偏手段。",
-      "analogy": "在 16 级台阶间交替上下踩半格，平均高度就回到真实平面。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "import numpy as np\nx = np.sin(np.linspace(0, 6.28, 2000))            # 连续动作指令\nstep = (x.max() - x.min()) / 15                   # 4-bit -> 16 级台阶\nq = lambda v: np.round((v - x.min()) / step) * step + x.min()\nhalf = step / 2\ndither = np.where(np.arange(len(x)) % 2 == 0, -half, half)   # 无状态对偶抖动\nbias_before = (q(x) - x).mean()\nbias_after = (q(x + dither) - x).mean()\nvar_before, var_after = (q(x) - x).var(), (q(x + dither) - x).var()\nprint(f'bias: {bias_before:+.5f} -> {bias_after:+.5f}')\nprint(f'var : {var_before:.3e} -> {var_after:.3e}')\nprint('结论: 抖动抵消均值偏差, 代价是方差上升, 且无需可变RNG状态')",
+      "domainId": "domain-4",
+      "toolName": "微实验 01 · AI+PLC 结构化文本（ST）急停联锁与故障仿真（工业实战）",
+      "tag": "AI+PLC控制 · 6分钟掌握工业ST规范",
+      "problem": "很多学生只会画简单梯形图，不知道 2026 工业一线如何用 AI 写结构化文本（ST）并先用测试矩阵排雷。",
+      "analogy": "一段标准 IEC 61131-3 结构化文本（ST）电机启停+急停+过载联锁模块：看懂“安全优先（Fail-Safe）”写法，再过 15 秒盲点自测。",
+      "promptLabel": "一键复制 · 标准 PLC 结构化文本 (ST) 联锁模块 + 测试矩阵",
+      "copyText": "(* IEC 61131-3 Structured Text: 产线传送带安全启停联锁 *)\nPROGRAM Conveyor_Interlock\nVAR_INPUT\n    StartBtn, StopBtn, EStop_NC, Overload_Fault : BOOL; (* EStop_NC 常闭触点: FALSE=触发急停 *)\nEND_VAR\nVAR_OUTPUT\n    Motor_Run, Alarm_Lamp : BOOL;\nEND_VAR\n(* 铁律: 急停(常闭断开)或过载故障具有最高优先级，必须强制切断输出 *)\nIF (NOT EStop_NC) OR Overload_Fault THEN\n    Motor_Run  := FALSE;\n    Alarm_Lamp := TRUE;\nELSE\n    Alarm_Lamp := FALSE;\n    Motor_Run  := (StartBtn OR Motor_Run) AND (NOT StopBtn);\nEND_IF;\nEND_PROGRAM",
       "quiz": {
-        "question": "【15秒盲点快测】在 4-bit 均匀量化输出上加“无状态对偶抖动”（±半格交替），主要代价是什么？",
+        "question": "【15秒盲点快测】在工业 PLC 编程中，为什么急停按钮（EStop_NC）硬件和 ST 逻辑普遍采用“常闭触点（FALSE 表示触发急停）”而不是常开触点？",
         "options": [
-          "A. 系统性均值偏差会重新出现",
-          "B. 输出方差上升，单步抖动更明显",
-          "C. 必须引入额外的可变 RNG 状态"
+          "A. 实现故障安全（Fail-Safe）：一旦急停线路断线或掉电，输入自动变为 FALSE，系统立刻停机保护",
+          "B. 因为 PLC 芯片只能读取 FALSE 信号",
+          "C. 为了让 AI 生成代码时少写一行 IF 语句"
         ],
-        "answerIndex": 1,
-        "explanation": "对偶抖动消掉的是确定性台阶带来的均值偏差，代价是把台阶换成零均值但方差更大的抖动；它恰恰不需要可变 RNG 状态（那才是它被称为“无状态”的原因）。"
+        "answerIndex": 0,
+        "explanation": "非常专业！这是工业自动化的核心安全铁律（Fail-Safe）：常闭设计保证线路松脱、老鼠咬断线或传感器失电时，PLC 立即判定为急停并停机，绝不会出现“线断了还停不下来”的致命事故。"
       },
       "steps": [
-        "把量化位数改成 2 与 8，观察 bias 与 var 各自如何变化",
-        "把 dither 换成基于随机数发生器（有状态）的版本，对比均值收敛速度",
-        "写一句结论：在你的控制回路里，抖动应放在规划器之前还是之后"
+        "逐行核对上方 ST 逻辑，确认当 `StartBtn=TRUE` 与 `EStop_NC=FALSE` 同时出现时，`Motor_Run` 是否强制为 `FALSE`。",
+        "动手写 3 行仿真测试矩阵用例：① 正常启动自锁 ② 断线急停（EStop_NC=FALSE）③ 过载复位前禁止重启。",
+        "答对上方 15 秒盲点快测，记住工业一线原则：「让 AI 写 ST 而非梯形图 + 永远先写安全测试矩阵」。"
       ],
-      "link": "https://huggingface.co/papers/2612.41052"
+      "link": "https://www.ignitionaiskills.com/blog/ai-for-plc-and-scada-programming"
     },
     {
       "id": "w2",
-      "domainId": "domain-1",
-      "toolName": "微实验 02 · 30 秒算清 KV Cache 显存与“每千次调用”成本",
-      "tag": "域I · 8分钟跑出直觉",
-      "problem": "多模态检索与长上下文推理的显存与调用成本算不清，无法判断该自建还是调用 API。",
-      "analogy": "把 KV Cache 当成每层每头的“记忆抽屉”：抽屉数 × 每屉格数 × 字节数，就是显存。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# KV Cache 显存 = 2(K,V) x 层数 x KV头数 x 头维 x 序列长 x batch x 字节数\ndef kv_gib(layers=32, kv_heads=8, head_dim=128, seq=8192, batch=1, bpe=2):\n    return 2*layers*kv_heads*head_dim*seq*batch*bpe / (1024**3)\n\nfor seq in (2048, 8192, 32768):\n    print(f'seq={seq:6d}  batch=1: {kv_gib(seq=seq):.2f} GiB  batch=8: {kv_gib(seq=seq, batch=8):.2f} GiB')\n\napi_per_1k = 5.0                 # DeepSeek 图片检索：元/千次\ngpu_hour = 3.5                   # 换成你查到的实际单价（元/卡·小时）\ncalls_per_hour = 3600 / 0.6      # 假设每请求 0.6 秒\nprint(f'API: {api_per_1k/1000:.4f} 元/次 | 自建: {gpu_hour/calls_per_hour:.4f} 元/次')\nprint('盈亏平衡调用量/小时 =', round(gpu_hour/api_per_1k*1000, 1))",
+      "domainId": "domain-2",
+      "toolName": "微实验 02 · OpenAMRobot 风格：3D 视觉目标 → 机械臂基座坐标变换（NumPy）",
+      "tag": "AI+ROS2具身 · 零硬件打通“眼→手”链路",
+      "problem": "看了 OpenAMRobot 2.0 与 3D 视觉模型新闻，却不知道相机系 3D 坐标怎么变成机械臂能执行的基座坐标与安全可达校验。",
+      "analogy": "用 15 行标准齐次变换矩阵（手眼标定外参），亲手把视觉输出点映射到机械臂基座系并做臂展红线校验。",
+      "promptLabel": "一键复制 · 直接运行 `python hand_eye_demo.py`",
+      "copyText": "import numpy as np\n\n# 1. 3D 视觉模型输出的物体在相机坐标系下的位置 (单位: 米)\np_cam = np.array([0.15, -0.08, 0.52, 1.0])\n# 2. 手眼标定外参矩阵 T_base_cam (相机相对机械臂基座的旋转+平移)\nT_base_cam = np.array([\n    [ 0.0,  0.0, 1.0, 0.20],\n    [-1.0,  0.0, 0.0, 0.05],\n    [ 0.0, -1.0, 0.0, 0.65],\n    [ 0.0,  0.0, 0.0, 1.00]\n])\np_base = (T_base_cam @ p_cam)[:3]\nreach = np.linalg.norm(p_base)\nprint('机械臂基座目标坐标 (x,y,z):', np.round(p_base, 3))\nprint('可达性安全检查 (臂展<=0.85m):', 'PASS 可执行IK' if reach <= 0.85 else 'BLOCK 超出工作空间')",
       "quiz": {
-        "question": "【15秒盲点快测】把序列长度从 8K 提到 32K，KV Cache 显存如何变化？",
+        "question": "【15秒盲点快测】在 OpenAMRobot 2.0 这类 ROS 2 双臂移动操作机器人中，为什么 3D 视觉规划（5–10Hz）必须与底层力/运动控制（500Hz–1kHz）分层解耦？",
         "options": [
-          "A. 约增加 4 倍",
-          "B. 只增加 2 倍，因为要存 K 和 V 两份",
-          "C. 不变，只是注意力计算量变大"
+          "A. 因为视觉大模型算得太快，电机处理不过来",
+          "B. 因为接触瞬间存在毫米级标定误差、打滑与外力扰动，必须靠高频底层闭环毫秒级纠偏保证稳定",
+          "C. 因为 ROS 2 不支持在同一个项目里同时运行视觉和控制"
         ],
-        "answerIndex": 0,
-        "explanation": "KV Cache 与序列长度成正比，长度 4 倍即显存 4 倍；K、V 的因子 2 已经固定在公式里，不会随长度再翻倍。"
+        "answerIndex": 1,
+        "explanation": "精准命中！高层视觉/VLA 负责语义与粗轨迹（低频），底层 ros2_control / STM32 / 力控闭环负责毫秒级抗扰与防碰撞（高频），这正是自动化控制的核心壁垒。"
       },
       "steps": [
-        "把 kv_heads 改成 32（MHA），看显存涨几倍，理解 GQA/MQA 的省显存原理",
-        "跑 seq=32768、batch=8，判断是否已经溢出你手头的卡",
-        "用盈亏平衡调用量写出你的结论：这个场景该自建还是调用 API"
+        "运行上方 NumPy 脚本，观察 `p_cam` 通过 `T_base_cam` 矩阵映射到机械臂基座系 `p_base` 的结果。",
+        "将 `p_cam` 的深度 `0.52` 改为 `0.95`，验证脚本自动触发 `BLOCK 超出工作空间` 保护。",
+        "答对上方快测题，彻底建立「低频 AI 大脑 + 高频控制小脑」的系统分层直觉。"
       ],
-      "link": "https://www.qbitai.com/2026/12/519626.html"
+      "link": "https://github.com/openAMRobot"
     },
     {
       "id": "w3",
-      "domainId": "domain-3",
-      "toolName": "微实验 03 · Harness 变更 A/B 归因跑分器（防回归）",
-      "tag": "域III · 8分钟跑出直觉",
-      "problem": "改了 Agent 的工具数或上下文策略后成功率涨了，但不知道是真收益、噪声还是偷偷引入了回归。",
-      "analogy": "像给产线换夹具：既要看成材率，也要看节拍和废品类型有没有变坏。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# 逐任务记录两次 harness 变更结果，输出收益与回归\nbase = {'t1':1,'t2':0,'t3':1,'t4':0,'t5':1,'t6':0,'t7':1,'t8':0}\nnew  = {'t1':1,'t2':1,'t3':1,'t4':0,'t5':1,'t6':1,'t7':0,'t8':0}\nkeys = sorted(base)\np0 = sum(base[k] for k in keys) / len(keys)\np1 = sum(new[k]  for k in keys) / len(keys)\ngain    = [k for k in keys if new[k] > base[k]]\nregress = [k for k in keys if new[k] < base[k]]\nprint(f'pass@1: {p0:.2%} -> {p1:.2%}  delta={p1-p0:+.2%}')\nprint('gained:', gain, '| regressed:', regress)\nprint('结论: regressed 非空时先归因（步骤号+能力标签），再决定加保护还是回滚')",
+      "domainId": "domain-4",
+      "toolName": "微实验 03 · Governed Action：工业物理安全护栏（Safety Gate）拦截器",
+      "tag": "AI+控制治理 · 6分钟体验安全包线保护",
+      "problem": "读完 arXiv:2612.35342《Governed Action》，如何把“概率型 AI 输出不能直控电机”落成一段真实可运行的安全拦截代码？",
+      "analogy": "14 行 Python 写一个迷你安全控制平面：大模型输出高层意图后，必须过速度、力矩与碰撞禁区三重物理审计才放行。",
+      "promptLabel": "一键复制 · 直接运行 `python safety_gate.py`",
+      "copyText": "def physics_safety_gate(intent: dict) -> tuple[bool, str]:\n    # 来自数字孪生与设备安全规范的确定性物理红线\n    MAX_VEL, MAX_TORQUE = 1.5, 35.0  # OpenAMRobot 2.0 软限速 1.5m/s, 35N·m\n    if intent['velocity'] > MAX_VEL:\n        return False, f\"REJECT: 速度 {intent['velocity']}m/s 超出安全红线 {MAX_VEL}m/s\"\n    if intent['torque'] > MAX_TORQUE:\n        return False, f\"REJECT: 力矩 {intent['torque']}N·m 超出过载保护 {MAX_TORQUE}N·m\"\n    if intent.get('in_no_go_zone', False):\n        return False, 'REJECT: 轨迹侵入碰撞禁区，已拦截并写入审计日志'\n    return True, 'ALLOW: 通过物理安全包线校验，下发至底层 1kHz 控制器'\n\nllm_cmd = {'action': 'move_arm', 'velocity': 1.8, 'torque': 22.0, 'in_no_go_zone': False}\nprint(physics_safety_gate(llm_cmd))",
       "quiz": {
-        "question": "【15秒盲点快测】A/B 后 pass@1 从 50% 升到 62.5%，但有 1 个任务回归，正确做法是？",
+        "question": "【15秒盲点快测】在工业现场部署 AI 时，为什么必须用确定性的物理安全护栏（Governed Action / Safety Envelope）包裹概率型 AI 模型？",
         "options": [
-          "A. 直接合并，总均值已经提升了",
-          "B. 先归因该回归任务的步骤与能力标签，再决定是否加保护或回滚",
-          "C. 再加 10 个任务，直到均值差异更明显"
+          "A. 因为大模型是概率生成，即使 99% 准确，剩下 1% 的幻觉动作在物理世界也会造成撞机或人身伤害",
+          "B. 因为工业设备无法解析 Python 字典",
+          "C. 因为有了安全护栏就不再需要任何物理急停按钮"
         ],
-        "answerIndex": 1,
-        "explanation": "RSIBench 类评测的关键是“改进能否泛化且不破坏已有能力”；先归因回归项才能判断是加保护还是回滚，否则均值提升可能掩盖了能力退化。"
+        "answerIndex": 0,
+        "explanation": "一针见血！消费软件出错大不了刷新页面，物理世界出错就是撞机与停产事故。用确定性控制包线兜底概率型 AI，是域 IV（护城河 93.5）不可替代的价值所在。"
       },
       "steps": [
-        "把 base/new 换成你真实的 20 条任务逐条结果",
-        "对回归任务定位到具体步骤号与能力标签",
-        "给这个能力补一条回归用例，写进你的 CI 或检查清单"
+        "运行上方脚本，观察超速指令 `velocity: 1.8` 被安全护栏直接拦截并输出审计原因。",
+        "将 `velocity` 改为 `0.9`、`in_no_go_zone` 改为 `True`，测试禁区碰撞拦截分支。",
+        "答对上方快测题，把「确定性安全包线包裹概率 AI」记为你的自动化系统设计铁律。"
       ],
-      "link": "https://arxiv.org/abs/2612.41450v1"
+      "link": "https://arxiv.org/abs/2612.35342"
     },
     {
       "id": "w4",
-      "domainId": "domain-4",
-      "toolName": "微实验 04 · 设计约束机器可校验：量纲/边界/功率平衡闸门",
-      "tag": "域IV · 8分钟跑出直觉",
-      "problem": "AI 进入工业设计时最大的坑是“看起来对但量纲或边界不合法”，需要一个最小可用的验证闭环。",
-      "analogy": "给生成结果配一把卡尺：约束就是卡尺，通不过就不许往下游走。",
-      "promptLabel": "一键复制 · 可运行 Python 脚本",
-      "copyText": "# 最小约束闸门：边界 + 量纲 + 功率平衡（AI 输出必须过闸）\nai_out = {'stroke': 0.24, 'thrust': 210.0}          # 假设 AI 生成的设计参数\nspec  = {'stroke': (0.02, 0.30), 'thrust': (50.0, 300.0)}\nunits = {'stroke': 'm', 'thrust': 'N'}\nfails = []\nfor k, (lo, hi) in spec.items():\n    v = ai_out.get(k)\n    if v is None or not (lo <= v <= hi):\n        fails.append(f'{k}={v}{units[k]} 越界[{lo},{hi}]')\nP_req, tau, omega = 1200.0, ai_out['thrust'] * 0.02, 50.0   # P = tau * omega\nP_calc = tau * omega\nif abs(P_calc - P_req) / P_req > 0.05:\n    fails.append(f'功率 {P_calc:.0f}W 与需求 {P_req:.0f}W 偏差>5%')\nprint('PASS' if not fails else 'REJECT: ' + '; '.join(fails))\nprint('规则: 未通过约束的生成结果不进入下游仿真与制造环节')",
+      "domainId": "domain-1",
+      "toolName": "微实验 04 · 边缘/本地部署 KV Cache 显存墙与 SSD 卸载测算器（Python）",
+      "tag": "域 I 底座精选 · 5分钟算清本地部署账",
+      "problem": "工厂私有化或边缘工控机想部署长记忆大模型，怎么一眼算出需要多大显存、何时必须像 MFlashKV 一样卸载到 SSD？",
+      "analogy": "10 行真实 Python 显存公式：改 1 个并发数或量化位宽，立刻看到本地单卡在哪一刻 OOM。",
+      "promptLabel": "一键复制 · 直接运行 `python kv_calc.py`",
+      "copyText": "def kv_gb(layers=80, kv_heads=8, head_dim=128, seq=131072, batch=16, bytes_per_elem=2):\n    # 公式: 2(K&V) * 层数 * KV头数 * 维度 * 序列长度 * 并发 * 字节数\n    return (2 * layers * kv_heads * head_dim * seq * batch * bytes_per_elem) / (1024**3)\n\nprint(f'70B模型 128K×16并发 FP16 KV Cache: {kv_gb(bytes_per_elem=2):.1f} GB  <-- 单卡80GB直接OOM!')\nprint(f'切换 INT4 量化后 KV Cache:          {kv_gb(bytes_per_elem=0.5):.1f} GB  <-- 压缩4倍')\nprint(f'开启 MFlashKV 卸载90%冷KV至SSD:     {kv_gb(bytes_per_elem=2)*0.1:.1f} GB  <-- 工控机也能扛住')",
       "quiz": {
-        "question": "【15秒盲点快测】为什么 AI 生成的工程设计结果要先过“量纲 + 边界”闸门，而不是直接送进仿真器？",
+        "question": "【15秒盲点快测】在大模型长上下文（如 128K）本地推理中，为什么 Decode 阶段往往卡在内存带宽而不是 GPU 算力？",
         "options": [
-          "A. 因为仿真器运行太慢",
-          "B. 因为非法解会让优化/生成过程在非法空间里“刷分”，且错误会传播到下游",
-          "C. 因为量纲检查本身能提升模型的生成质量"
+          "A. 因为每生成一个新 Token 都要把整段历史 KV Cache 从显存搬运进计算单元，算术强度极低",
+          "B. 因为 GPU 不支持超过 32K 长度的矩阵乘法",
+          "C. 因为 SSD 读取速度比 HBM 更快"
         ],
-        "answerIndex": 1,
-        "explanation": "量纲与边界检查是最便宜的验证闭环：先把非法解挡在门外，才不会污染优化目标与下游工艺，这也是 AI 进工业设计的共同前提。"
+        "answerIndex": 0,
+        "explanation": "答对！Decode 阶段逐 Token 读取全量历史 KV Cache，导致约 70% 时间卡在内存带宽，这也是 MFlashKV 卸载与 INT4 量化成为边缘/本地化部署刚需的根本原因。"
       },
       "steps": [
-        "把 ai_out 里的 stroke 改成 0.4，确认程序输出 REJECT 并打印越界原因",
-        "新增一条约束（例如材料应力或温升上限），验证闸门可扩展",
-        "把这个闸门封装成函数，接到你生成流程的输出端"
+        "运行上方 Python 脚本，记录 FP16 vs INT4 与 SSD 卸载的显存占用差距。",
+        "把 `seq=131072` 改成工厂常见多轮巡检日志长度 `32768`，测算单张 24GB 消费卡能扛住多少并发。",
+        "答对上方快测题，用极少精力吃透 AI 底层硬件的核心约束。"
       ],
-      "link": "https://www.qbitai.com/2026/12/519644.html"
+      "link": "https://pasqualepillitteri.it/en/news/40352/minimax-mflashkv-ssd-kv-cache-ai"
     }
   ]
 }
