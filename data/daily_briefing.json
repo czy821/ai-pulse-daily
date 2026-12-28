@@ -1,204 +1,208 @@
 {
   "editionDate": "2026-12-29",
-  "dailyFocusNote": "别贪多：今天只把 CBF 安全过滤器（微实验01）跑通并读懂 min h，这 8 分钟就值回票价。",
+  "dailyFocusNote": "别三线齐发：今天只挑一个战区跑透1个微实验，把延迟、裕度或削峰量算准，其余留到明天。",
   "editorialTakeaways": [
     {
       "label": "主线一（Sim2Real安全 / 具身现场）",
-      "text": "今天 arXiv 出现两条互补信号：一是神经控制器的多变量鲁棒性继承认证（把模仿学习送上安全评审桌），二是 RUA-R1 跨异构仿真器在线 RL 规模化（把泛化从“加扰动噪声”升级为“换物理模型”）。产业侧 IEEE RAS/Locus 把话说透：双腿人形尚未规模化，2027 年的胜负手是车队可靠性、安全距离与 16 个月回本。工程含义很清晰——认证证书 + 确定性数据面（ROS 2 零拷贝/QoS）+ 1kHz 力控，才是能被签字的组合。"
+      "text": "今日arXiv集中暴露一个共识转向：从「刷任务成功率」转向「可证明的物理可靠性」——神经网络控制器需要鲁棒性继承认证，长时程操作需要物理接地断言，双臂灵巧操作开始用可复用技能基元解耦多关节耦合；同时IEEE RAS提醒人形形态不自动带来ROI，产线落地回归轮式/少自由度与实际节拍。工科生今天的护城河是验证与接触建模，而不是再训一个更大的策略模型。"
     },
     {
       "label": "主线二（AI算力电力 / 微网与算电协同）",
-      "text": "PPL×Camus 的数据中心柔性互联、Vistra×亚马逊 960MW SMR、DOE 外国电网设备草案规则与 POWER 对 2027 speed-to-power“对撞”的预警，指向同一结论：硬约束已从电价变成容量、交期与合规。设计侧对应动作是把 800V HVDC/SST 的效率与动态响应、BESS 削峰能量吞吐、可中断负荷协议作为一个联合优化来算，而不是采购、配电、并网三拨人分头行动。"
+      "text": "电力侧信号比模型侧更硬：PPL×Camus 用柔性并网换「通电速度」，Vistra×亚马逊把960MW SMR 与1.2GW核电净计量直供推上台面，PJM容量市场成为算力扩张的真实闸门；但DOE外国电网设备规则草案细节未定，变压器/开关柜/HVDC阀的合规与交期正在变成隐性红线。算力扩张的瓶颈已从芯片移到并网排期与容量价格。"
+    },
+    {
+      "label": "主线三（产线数据面与混合关键级边界）",
+      "text": "ROS 2 产线视觉管线之争（进程内零拷贝 vs Iceoryx/CycloneDDS 共享内存 + QoS 契约）说明：多路2K相机的瓶颈不是算法而是数据面拷贝。与混合关键级可调度性分析、CBF安全壳、1kHz 伺服延迟上限一起，构成「AI 进产线」必须补上的四块底层工程地板。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "神经控制器后训练鲁棒性继承认证：多变量平衡圆盘通道给出“证书”",
+      "title": "神经网络控制器多变量鲁棒性继承认证：模仿闭环行为≠继承稳定裕度",
       "source": "arXiv (cs.RO / eess.SY)",
-      "category": "神经控制器认证",
+      "category": "鲁棒性认证 / 可验证AI控制",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 3,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-24",
-      "quickPick": true,
+      "quickPick": false,
       "url": "https://arxiv.org/abs/2612.41403v1",
-      "summary": "该工作直面一个尴尬事实：神经网络控制器可以精确复现传统控制器的标称闭环行为，但行为模仿不等于鲁棒性继承。作者把既有单回路公式扩展到多变量多回路，为冻结的神经控制器推导输入侧与输出侧的平衡圆盘（balanced-disk）鲁棒性通道，形成后训练认证框架，用来量化相位/增益裕度相对原反馈系统的退化程度。它交付的不是精度提升，而是一份可提交安全评审的裕度证书。",
-      "englishSummary": "Neural controllers can imitate a nominal closed loop accurately yet silently lose the robustness margins of the original feedback system. This paper extends a single-loop formulation to multivariable, multiloop balanced-disk robustness channels for frozen neural controllers, yielding a post-training certification framework for robustness inheritance. The deliverable is a margin certificate rather than an accuracy number.",
-      "problemSolved": "模仿学习接管闭环后缺少可量化的鲁棒性证明，功能安全评审拿不到相位/增益裕度证据，导致 NN 控制器卡在“demo 可用、产线不批”。",
-      "anxietyFilter": "能写出认证判据的人远比会调用模型的人稀缺——推一遍圆盘裕度通道，你就站到了“签字侧”。",
-      "actionMicroTask": "对 2×2 回路随手写一个 L(jω)，在 3 组不确定性增益下计算平衡圆盘半径，记录退化最严重的频段。",
-      "beginnerAnalogy": "实习生照着菜谱做菜，味道像老师傅不等于量具准；认证就是先给他配一套量具再上岗。",
+      "summary": "论文指出：神经网络控制器即使精确复现传统控制器的标称闭环轨迹，也不保证继承原反馈系统的鲁棒性裕度。作者把此前单回路判据扩展为输入侧与输出侧的多回路平衡盘（balanced-disk）鲁棒性通道，对冻结的神经网络模型做后训练认证，无需重训即可给出多变量稳定裕度的继承结论，填补NN替代PID/MPC后的安全证据缺口。",
+      "englishSummary": "Neural controllers can imitate nominal closed-loop behavior yet silently lose the robustness margins of the original feedback design. This work extends a single-loop criterion into input/output multiloop balanced-disk robustness channels, providing post-training certification of multivariable robustness inheritance for frozen networks.",
+      "problemSolved": "用NN替掉PID/MPC后无法证明「安全裕度还在」，认证与功能安全证据链断裂，导致NN控制器进不了安全关键回路。",
+      "anxietyFilter": "最值钱的能力是「把AI控制器证明到能签字」，而不是再堆一层更大的网络。",
+      "actionMicroTask": "今天花10分钟，给在跑的一条控制回路写下标称指标+鲁棒裕度两个数字，并标注NN替换后缺失的那一步验证。",
+      "beginnerAnalogy": "换了个开得很稳的司机，却没检查他雨天过弯会不会翻车——轨迹对了，裕度未必对。",
       "beginnerSteps": [
-        "复习经典多回路盘形裕度：以 min|det(I+L(jω))| 或 σ̄ 距离定义鲁棒性半径",
-        "把冻结 NN 控制器逐频点算出 L(jω)，取全频段最小圆盘半径",
-        "与原始线性控制器同频点对比，标出裕度退化超过 20% 的频段"
+        "写下原控制器的幅值裕度、相位裕度与穿越频率",
+        "标出被NN替换后裕度未知的那条回路",
+        "按平衡盘/M-Δ思路列出必须实测的输入输出通道"
       ],
-      "industryImpact": "让神经控制器在混合关键级系统里拿到“接管许可”，是 Sim2Real 从演示走向 ISO/IEC 61508 体系内量产的必经闸门。"
+      "industryImpact": "伺服、机器人与功能安全认证（IEC 61508 / ISO 10218）长期卡在「AI不可验证」上；认证方法学成熟之日，就是NN控制器能规模化卖进安全关键工位之时。"
     },
     {
       "id": "n2",
-      "title": "RUA-R1：跨异构仿真器在线强化学习，机器人操作智能体靠“换物理模型”换泛化",
+      "title": "RUA-R1：跨异构仿真器在线强化学习，把Sim2Real泛化写进训练配方",
       "source": "arXiv (cs.RO / eess.SY)",
-      "category": "跨仿真器 Sim2Real",
+      "category": "跨仿真器Sim2Real",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-24",
-      "quickPick": false,
+      "quickPick": true,
       "url": "https://arxiv.org/abs/2612.41437v1",
-      "summary": "RUA-R1 从 Qwen3.8-27B 出发，仅靠在线强化学习（无需昂贵教师示教）训练通用“机器人使用智能体”。作者指出单仿真器内扩任务始终共享同一物理模型，而跨仿真器训练会引入外观、动力学与本体的多重差异，使探索与训练变难，但也正是泛化的来源。这为“域随机化应体现为跨物理模型而非图像加噪”的路线补上了规模化证据。",
-      "englishSummary": "RUA-R1 trains a generalist robot-use agent from Qwen3.8-27B using online RL alone, without costly teacher demonstrations. The key move is scaling tasks across heterogeneous simulators, accepting the appearance, dynamics and embodiment mismatch that complicates exploration in exchange for generalization. It is scale evidence for the 'domain randomization means swapping physics models, not adding image noise' school.",
-      "problemSolved": "策略在单一仿真器里过拟合同一物理模型，上线后遇到摩擦、质量、执行延迟差异即失效。",
-      "anxietyFilter": "域随机化的本质是跨物理模型迁移；把仿真参数摸清的人，比换更大基座的人更难被替代。",
-      "actionMicroTask": "列出你手上仿真器的摩擦、质量、控制延迟 3 个参数，各做 ±30% 扰动，跑同一策略记录成功率。",
-      "beginnerAnalogy": "在一家驾校练再久也只熟悉那一辆车，换三辆车考出来才是真会开。",
+      "summary": "RUA-R1 以 Qwen3.8-27B 为起点，仅用在线强化学习训练通用机器人操作智能体（robot-use agents），不依赖昂贵教师示教。作者刻意把训练分散到多个异构仿真器上，暴露外观、动力学与本体形态差异以提升真机泛化；论文同时指出跨仿真器探索不一致会显著抬高训练复杂度，是本方法的主要代价。",
+      "englishSummary": "RUA-R1 trains a generalist robot-use agent from Qwen3.8-27B with online reinforcement learning only, avoiding costly teacher demonstrations. By spreading training across heterogeneous simulators it injects appearance, dynamics and embodiment variation to improve real-world generalization, while exposing the cost of inconsistent exploration across simulators.",
+      "problemSolved": "单仿真器过拟合一个物理模型导致真机迁移掉点，跨仿真训练又难收敛、探索不一致。",
+      "anxietyFilter": "Sim2Real的门票是「域随机化设计能力」，这是可练的手艺，不是算力竞赛。",
+      "actionMicroTask": "今天在仿真里加一个域随机化开关（摩擦或质量±30%），跑一轮对比，记录成功率变化与最敏感参数。",
+      "beginnerAnalogy": "不在同一个球馆反复练，而是换球馆、换球、换地板练——真比赛才不懵。",
       "beginnerSteps": [
-        "在 MuJoCo/Genesis 中定位 3 个关键物理参数并写入配置",
-        "用脚本做 ±30% 拉丁超立方采样，各跑 20 回合成功率",
-        "画出参数-成功率曲线，找出对策略最致命的那个参数"
+        "在仿真里定位摩擦/质量/关节阻尼三个物理参数",
+        "对其中一个加±30%随机化，跑同一批任务",
+        "对比原始成功率，锁定最敏感的那个参数"
       ],
-      "industryImpact": "把 Sim2Real 从“调随机化范围”推进到“多物理引擎联合训练”，为产线换型后的快速再训练提供方法。"
+      "industryImpact": "产线多机型混线是常态，跨仿真器/跨本体训练一旦收敛，同一套策略可覆盖不同机器人型号，显著摊薄调试成本。"
     },
     {
       "id": "n3",
-      "title": "产线 ROS 2 视觉检测节点：DDS QoS 与进程内零拷贝该怎么选",
+      "title": "ROS 2 产线视觉管线架构之争：进程内零拷贝 vs 共享内存DDS（Iceoryx/CycloneDDS）",
       "source": "工业功能安全与标准前沿",
-      "category": "确定性数据面",
+      "category": "混合关键级数据面 / QoS",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-26",
-      "quickPick": false,
+      "quickPick": true,
       "url": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497",
-      "summary": "针对多路 2K 相机输入同一 GPU 推理节点（缺陷检测+OCR）、下游记录与告警节点消费结构化消息的产线流水线，社区讨论两个架构抉择：进程内零拷贝与共享内存 DDS（Iceoryx/CycloneDDS/Fast DDS）如何取舍，以及高吞吐场景下 QoS 配置（best-effort/reliable、queue depth、deadline）如何决定丢帧与延迟抖动，直接影响检测节拍与安全链路的确定性。",
-      "englishSummary": "A production ROS 2 vision pipeline question: multiple 2K cameras feeding one GPU inference node with downstream logging and alert nodes. The two architecture decisions are intra-process zero-copy versus shared-memory DDS (Iceoryx/CycloneDDS/Fast DDS), and how QoS settings such as best-effort vs reliable, queue depth and deadlines drive frame drops and latency jitter.",
-      "problemSolved": "高带宽视觉流下中间件拷贝与 QoS 选型错误，造成丢帧与不可预测的延迟抖动，安全链路拿不到可复现的时序。",
-      "anxietyFilter": "机器人工程师真正的护城河是时序与零拷贝这类底层确定性能力，而不是再包一层推理 API。",
-      "actionMicroTask": "把自己节点上图像/检测话题改成 best_effort + depth=1，用 ros2 topic hz 对比延迟抖动前后差值。",
-      "beginnerAnalogy": "零拷贝是把货箱直接推给下一个人，跨进程 DDS 拷贝是每站都拆箱重新装箱。",
+      "summary": "社区讨论面向多台2K相机+本地GPU缺陷检测/OCR节点的工业检测管线：相机驱动与推理同机时应选进程内零拷贝，还是跨进程共享内存DDS（Iceoryx / CycloneDDS / FastDDS）；以及QoS如何配置（reliability、durability、history、deadline）才能既保证告警不丢，又不让带宽与CPU被拷贝吃满。",
+      "englishSummary": "Practitioners debate a production ROS 2 inspection pipeline where several 2K cameras feed a local GPU defect-detection/OCR node. The core question is intra-process zero-copy versus shared-memory DDS (Iceoryx, CycloneDDS, Fast DDS), plus how to set QoS so alerts are never dropped without saturating bandwidth and CPU.",
+      "problemSolved": "高带宽视觉数据在ROS 2里多次拷贝导致CPU满载、延迟抖动与告警丢帧，且不同QoS配置使行为不可预期。",
+      "anxietyFilter": "真正的壁垒是把数据面压到零拷贝、把QoS契约写成可验收指标。",
+      "actionMicroTask": "今天用 ros2 topic hz / ros2 topic delay 测出你最大的一个话题的实测带宽与丢帧数，并抄下它的QoS配置。",
+      "beginnerAnalogy": "车间搬零件，是每道工序重新装箱（拷贝），还是同一条传送带直接推过去（零拷贝）。",
       "beginnerSteps": [
-        "用 ros2 topic info --verbose 记录当前 QoS（可靠性、depth、deadline）",
-        "同进程改零拷贝组件，跨机改共享内存，各测一次 60s 抖动分布",
-        "把丢帧率与 p99 延迟做成表格，作为选型依据"
+        "列出管线里字节数最大的3个话题",
+        "记录它们的QoS（reliability/durability/history）与实测带宽",
+        "判断哪些节点可合并进同一composable容器走zero-copy"
       ],
-      "industryImpact": "确定性数据面是 1kHz 控制环与高吞吐视觉检测共存的底座，决定产线能否把视觉节点纳入功能安全论证范围。"
+      "industryImpact": "产线视觉检测从「能跑」到「跑得稳」的分水岭在数据面；掌握zero-copy与QoS契约的工程师，是AI检测真正上线量产的稀缺角色。"
     },
     {
       "id": "n4",
-      "title": "PPL 与 Camus Energy 合作：数据中心柔性互联成为 speed-to-power 杠杆",
+      "title": "PPL 与 Camus Energy 合作柔性并网：用可调负荷给数据中心换「通电速度」",
       "source": "AI算力电力与微网权威",
-      "category": "算电协同/柔性并网",
+      "category": "柔性并网 / 算电协同",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-23",
-      "quickPick": true,
+      "quickPick": false,
       "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
-      "summary": "电力公司 PPL 与 Camus Energy 合作，为数据中心提供柔性互联（flexible interconnection）方案：用算力侧可调负荷与实时调度能力，换取更快并网与更低的前期输电扩建门槛。Camus 联合创始人兼 CEO Astrid Atkinson 称这是数据中心“speed to power”的关键杠杆——把“等变压器五年”改写成“签一份可调/可中断容量协议”。",
-      "englishSummary": "Utility PPL is partnering with Camus Energy on flexible interconnection for data centers, trading compute-side load flexibility and real-time dispatch against faster interconnection and lower upfront transmission buildout. Camus's CEO calls it a key speed-to-power lever for data centers. The model converts an equipment-lead-time bottleneck into a contractual flexibility arrangement.",
-      "problemSolved": "数据中心并网排队三到五年、输电扩建跟不上算力上电节奏，装机容量被审批与设备交期锁死。",
-      "anxietyFilter": "能把负荷曲线写成合约参数的人，才配谈算电协同；这是调度与电气工程的真活。",
-      "actionMicroTask": "用 20 行脚本：给定 100MW 负荷与允许年削减小时数，算出柔性互联下的可并网容量与等效年供电量。",
-      "beginnerAnalogy": "不给你修新高速，但给你一条可以临时降速的应急车道。",
+      "summary": "美国公用事业PPL与Camus Energy合作推出面向数据中心的柔性并网（flexible interconnection）方案，把数据中心的柔性可调负荷与储能纳入配网侧协调调度，被定位为缩短「speed to power」等待时间的关键杠杆。Camus联合创始人Astrid Atkinson表示，柔性并网是让大型中心更快接通电源的核心手段。",
+      "englishSummary": "PPL and Camus Energy are partnering on flexible interconnection for data centers, coordinating flexible load and storage with distribution-level operations to shorten time-to-power. Camus's CEO frames interconnection flexibility as a key lever for getting large data-center loads energized faster.",
+      "problemSolved": "数据中心并网排队动辄数年，配网硬容量不足又缺乏可调负荷协调机制，导致算力产能闲置。",
+      "anxietyFilter": "会算「柔性可调量」的电气工程师，是并网谈判桌上唯一能定方案的人。",
+      "actionMicroTask": "今天用一条负荷曲线，把一个50MW园区压出10%柔性可调量，算出需要多少MW功率与多少kWh电量。",
+      "beginnerAnalogy": "不靠多修一条高速，而是让车队错峰进出并接受调度，一样能提速。",
       "beginnerSteps": [
-        "构造一条 1 分钟分辨率的算力负荷曲线（含训练脉冲）",
-        "设定年度可削减小时数约束，计算削峰后申报容量",
-        "把等效年供电量与“按常规排队等容量”的损失做对比"
+        "取一条真实园区15分钟粒度负荷曲线",
+        "设定并网容量上限并做削峰",
+        "反算所需可调资源功率、电量与持续时间"
       ],
-      "industryImpact": "算电协同从口号落成合同条款，柔性容量将像储能一样成为算力中心的标配可调资源。"
+      "industryImpact": "柔性并网把「并网容量」变成可运营的柔性合约，算电协同首次落到配电层级，具备负荷建模+通信调度能力的团队将主导数据中心选址。"
     },
     {
       "id": "n5",
-      "title": "Vistra 与亚马逊拟在宾州部署 960MW X-energy 小型模块化反应堆",
+      "title": "Vistra 与亚马逊拟在宾州部署960MW X-energy 小型堆，并推核电净计量直供",
       "source": "AI算力电力与微网权威",
-      "category": "基荷供算力/SMR",
+      "category": "SMR / 基荷直供",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 3,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-23",
-      "quickPick": false,
+      "quickPick": true,
       "url": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
-      "summary": "Vistra 与亚马逊宣布拟在宾夕法尼亚州部署 960MW 的 X-energy 高温气冷小堆（SMR）。此前本月德州监管已批准净计量安排，允许 Vistra 从其 2.4GW 的 Comanche Peak 核电站向亚马逊供应 1.2GW 电力。两笔动作叠加表明，超大算力负荷正从“市场买电”升级为“直接绑定基荷资产 + 定制监管协议”。",
-      "englishSummary": "Vistra and Amazon are eyeing a 960 MW X-energy small modular reactor deployment in Pennsylvania. The move follows Texas regulators approving a net metering arrangement letting Vistra supply Amazon 1.2 GW from its 2.4 GW Comanche Peak nuclear plant. Large loads are shifting from market procurement to directly binding baseload assets plus bespoke regulatory agreements.",
-      "problemSolved": "7×24 小时零碳基荷缺口：风光加储能难以覆盖超高容量因子负荷，PUE 之外还要算碳因子。",
-      "anxietyFilter": "看懂容量因子与年利用小时数，比追电价新闻更能判断一个算力园区到底能不能落地。",
-      "actionMicroTask": "算 960MW 机组的年发电量与该园区年耗电量，得出覆盖率与需要补充的储能/购电缺口。",
-      "beginnerAnalogy": "不是天天去食堂买饭票，而是直接把食堂包下来。",
+      "summary": "Vistra与亚马逊拟在宾夕法尼亚部署960MW X-energy 小型模块化反应堆；此前德克萨斯监管机构批准一项净计量安排，允许Vistra从其2.4GW Comanche Peak 核电站向亚马逊供应1.2GW电力。大负荷直接绑定基荷电源、绕开批发市场电价波动的采购路径正加速成形。",
+      "englishSummary": "Vistra and Amazon are eyeing a 960-MW X-energy SMR deployment in Pennsylvania. Earlier this month Texas regulators approved a net-metering arrangement letting Vistra supply Amazon with 1.2 GW from its 2.4-GW Comanche Peak nuclear plant, pointing to a growing model of large loads contracting directly with firm baseload generation.",
+      "problemSolved": "AI负荷需要7×24无碳基荷，批发市场容量与电价波动无法支撑长期ROI模型与扩容节奏。",
+      "anxietyFilter": "电源与负荷的匹配计算（容量因子、净计量、LCOE）是未来五年最缺的硬技能之一。",
+      "actionMicroTask": "今天手算一个1.2GW负荷配960MW SMR的容量匹配：按90%容量因子算年发电量，标出缺口时段。",
+      "beginnerAnalogy": "数据中心不买「现货菜」，而是直接和农场签长期包地合同。",
       "beginnerSteps": [
-        "取容量因子 90%，算 960MW 的年发电量 TWh",
-        "按园区 IT 负荷与 PUE 算出年耗电量",
-        "对比两者，得到缺口比例与所需构网型储能功率"
+        "写出负荷1.2GW、SMR容量因子90%的假设",
+        "算年发电量与匹配缺口、需储能/可中断负荷补的时段",
+        "对电价与容量因子做敏感性表格"
       ],
-      "industryImpact": "核电/SMR 与算力资产深度绑定，构网型储能转为承担调频与备用角色，微网架构的电源侧格局被重构。"
+      "industryImpact": "「基荷+大负荷直供」模式一旦走通，数据中心选址将从电价套利转向电源产权与容量锁定，电力系统规划与算力规划开始合并为同一张图。"
     },
     {
       "id": "n6",
-      "title": "美国 DOE 外国电网设备草案规则：避开一刀切禁令，但细节缺失",
+      "title": "美国DOE外国电网设备规则草案：不加全面禁令，但细节未定、合规风险上升",
       "source": "AI算力电力与微网权威",
-      "category": "变压器/电网设备供应链",
+      "category": "电网设备供应链 / 合规红线",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 3,
+      "readMinutes": 2,
       "signal": "alert",
       "signalLabel": "🔴 风险/红线预警",
       "publishedAt": "2026-12-24",
       "quickPick": false,
       "url": "https://www.utilitydive.com/news/doe-draft-rules-for-foreign-grid-parts-avoid-blanket-restrictions-lack-det/886777/",
-      "summary": "DOE 就外国产电网设备（含变压器、开关与电力电子部件）发布草案规则，未采取全面禁令，但一位律师称其“半成品”，NEMA 强调最终条款细节决定成败，代表投资者所有公用事业的最大行业协会仍在评估。对算力中心而言，升压变压器、HVDC 与固态变压器（SST）等关键设备的原产地合规与交期，将从采购环节前置为设计约束。",
-      "englishSummary": "DOE issued draft rules on foreign-made grid equipment that avoid blanket bans but leave details unclear; one attorney called the proposal half-baked while NEMA stressed the final text will matter. Utilities are still reviewing. For data centers, origin compliance and lead times for step-up transformers, HVDC gear and solid-state transformers now become design-stage constraints.",
-      "problemSolved": "关键电力设备原产地合规与交期不确定，存在交付末期被迫改设计的风险。",
-      "anxietyFilter": "会做 BOM 风险表、能写替代料方案的电气工程师，在合规时代比会算损耗的人更抢手。",
-      "actionMicroTask": "拉出项目 BOM 里 3 类电力电子件（变压器、变流器、开关柜）的产地与替代料，标出单点风险。",
-      "beginnerAnalogy": "装修动工前不查橱柜能不能进口，封顶了才发现要全拆。",
+      "summary": "DOE发布关于外国产电网设备的规则草案，未采取「一刀切」全面禁令，但业内有律师批其「half-baked」；NEMA表示最终规则「细节将非常关键」，最大投资者持有型公用事业行业协会称仍在评估提案。变压器、开关设备、HVDC等关键设备的供应链合规与交期，将成为大型负荷并网采购的新约束。",
+      "englishSummary": "DOE's draft rule on foreign-made grid equipment avoids blanket bans but is criticized as lacking detail. NEMA warns the specifics in the final rule will really matter, while the largest utility trade group reviews the proposal, leaving transformer, switchgear and HVDC supply chains facing new compliance uncertainty.",
+      "problemSolved": "数据中心新增电力的关键设备（变压器/开关/HVDC阀）地缘合规不确定，采购与交付周期风险被放大。",
+      "anxietyFilter": "能提前把设备清单与替代供应商写清楚的人，帮项目省下的是几个月并网工期。",
+      "actionMicroTask": "今天列出项目里3类关键进口设备（变压器、开关柜、HVDC阀），各标注来源地与交期风险等级。",
+      "beginnerAnalogy": "不是禁止进口螺丝，而是要求每颗螺丝的来源清单写清楚——写不清才是最贵的。",
       "beginnerSteps": [
-        "整理关键电气设备清单，标出国产/进口与交期",
-        "每类设备至少给出 1 个替代料与对应效率、体积变化",
-        "把交期与合规风险画进项目进度关键路径"
+        "列出并网侧主设备清单与功率参数",
+        "标出非本土来源与单一供应商依赖",
+        "预留替代方案与交期buffer（至少1个季度）"
       ],
-      "industryImpact": "供应链与合规第一次被明确写进算力中心电气架构的设计约束，SST/HVDC 的选型将更多考虑可获得性。"
+      "industryImpact": "并网设备从「按价格买」变成「按合规与交期买」，将结构性抬高数据中心电力工程的交付不确定性与前期设计冗余。"
     },
     {
       "id": "n7",
-      "title": "2027 年 speed-to-power 十字路口：电网、公用事业与大负荷客户三方挤压",
+      "title": "PJM 急寻新增容量：发电商质疑「重回管制发电」能否承接大负荷增长",
       "source": "AI算力电力与微网权威",
-      "category": "大负荷并网",
+      "category": "容量市场 / 大负荷",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/红线预警",
-      "publishedAt": "2026-12-27",
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-28",
       "quickPick": false,
-      "url": "https://www.powermag.com/navigating-speed-to-power-in-2027-cross-currents-challenge-grids-utilities-and-large-load-customers/",
-      "summary": "POWER 杂志评述认为，2026 年的“抢电速度”已让人喘不过气，2027 年只会更快：AI、云计算与工业电气化带来的用电增长，正与输电扩建周期、设备产能和并网审批在同一时间窗口正面碰撞。电网、公用事业与大负荷客户形成多方“对撞路线”，容量与时间将比电价成为更硬的约束条件。",
-      "englishSummary": "POWER argues 2027 will be even faster than 2026 on speed-to-power: rising demand from AI, cloud and industrial electrification collides with transmission buildout cycles, equipment capacity and interconnection approvals in the same window. Grids, utilities and large-load customers are on a multi-sector collision course, making capacity and time harder constraints than price.",
-      "problemSolved": "算力扩张的节奏被电力进度表反向定义，项目排期失准导致 GPU 到场却无法上电。",
-      "anxietyFilter": "谁掌握变压器交期与并网审批这两条关键路径，谁就掌握算力项目的真实排期表。",
-      "actionMicroTask": "画一张算力上电甘特图：变压器交期、并网审批、SMR 首炉、储能调试四条关键路径并列。",
-      "beginnerAnalogy": "三条车道同时施工，谁都过不去，通行时间由最慢那条决定。",
+      "url": "https://www.powermag.com/alphagen-executive-questions-return-to-regulated-generation-as-pjm-seeks-new-capacity/",
+      "summary": "AlphaGen执行副总裁Michael Bruneau介绍公司在现有机组场址的大规模扩产计划，并质疑在竞争性批发市场与大负荷增长之间「重回管制发电所有权」的含义；同时讨论竞争性电力市场如何容纳数据中心等巨型负荷的增量。PJM正在为新容量招标，容量价格与并网排期正成为AI算力扩张的真实闸门。",
+      "englishSummary": "AlphaGen's EVP Michael Bruneau outlines capacity expansion at existing plants while questioning what a return to regulated generation ownership would mean, and how competitive markets should absorb very large loads. With PJM seeking new capacity, capacity prices and interconnection queues are emerging as the real gate on AI compute expansion.",
+      "problemSolved": "大负荷增长与批发市场容量供给存在时间错配，容量价格与并网排期直接决定算力扩张节奏。",
+      "anxietyFilter": "把容量价格换算成$/MWh再折到单卡小时成本，这种贯通电-算的算账能力极其稀缺。",
+      "actionMicroTask": "今天查一次PJM最新容量拍卖出清价，换算成$/MWh，并折到你的机柜PUE与单卡电力成本上。",
+      "beginnerAnalogy": "算力扩产像开餐厅：菜单再好看，厨房电闸的容量没批下来就是空谈。",
       "beginnerSteps": [
-        "列出四条关键路径的最短与最长工期估计",
-        "标出唯一真正卡住的环节（critical path）",
-        "给出 1 条并行化解法（如柔性互联或临时柴发/储能过渡）"
+        "找到PJM最新容量拍卖出清价（$/MW-day）",
+        "换算为$/MWh并合成到电费假设",
+        "叠加PUE与利用率，算出单GPU小时电力成本占比"
       ],
-      "industryImpact": "电力进度表成为算力扩张的主约束，推动可中断负荷协议、过渡电源与微网自治架构提前落地。"
+      "industryImpact": "容量价格成为算力成本结构中的新变量，AI数据中心的财务模型将必须内嵌电力市场模型，懂两条曲线的工程师议价能力最高。"
     },
     {
       "id": "n8",
-      "title": "ProDigi：把智能体化策略扩展到双臂灵巧操作",
+      "title": "ProDigi：面向双臂灵巧操作的智能体策略，统一协调臂-手-躯干多关节",
       "source": "arXiv (cs.RO / eess.SY)",
-      "category": "双臂灵巧手",
+      "category": "双臂灵巧操作",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
       "readMinutes": 3,
@@ -207,218 +211,228 @@
       "publishedAt": "2026-12-24",
       "quickPick": true,
       "url": "https://arxiv.org/abs/2612.41434v1",
-      "summary": "现有基于大语言模型的机器人策略多在平行夹爪上验证，能否推广到需协调双臂、多指手与躯干多关节的灵巧操作尚不明确。ProDigi 提出面向双臂灵巧操作的智能体化策略（agentic policy），并设置一次性的准备阶段：在见到任何具体任务之前先完成本体积木式准备，之后依靠视觉反馈现场适配动作。这指向“先建技能积木、再按任务拼装”的路径。",
-      "englishSummary": "ProDigi pushes agentic robot policies beyond parallel grippers to bimanual dexterous manipulation, where arms, multi-finger hands and torso joints must be coordinated. It uses a one-time preparation phase before seeing any task, then adapts motions through visual feedback. The framing is a reusable skill/substrate library assembled per task rather than one monolithic policy.",
-      "problemSolved": "LLM 策略被夹爪场景“宠坏”，一旦进入多指手与躯干协调，动作空间爆炸导致规划不可用。",
-      "anxietyFilter": "把自由度分层、把技能解耦的人，才有资格谈灵巧操作；端到端不是省掉工程，而是把工程推到别处。",
-      "actionMicroTask": "列出你的双臂任务自由度表，标出哪些环节可复用固定技能、哪些必须依赖在线反馈。",
-      "beginnerAnalogy": "先把乐高做成标准积木箱，现场只做拼装，而不是每次重新注塑。",
+      "summary": "ProDigi 把基于大模型的智能体策略从平行夹爪扩展到灵巧操作，需同时协调双臂、多指灵巧手与躯干的多关节。方法包含一次性准备阶段：在见到具体任务前先构建可复用的技能/动作基元，执行中再通过视觉反馈在线调整；作者指出核心难点是多关节强耦合下的动作空间与接触约束。",
+      "englishSummary": "ProDigi extends LLM-based agentic policies from parallel grippers to bimanual dexterous manipulation, coordinating multi-joint arms, hands and torso. A one-time preparation phase builds reusable primitives before the task, after which the policy adapts via visual feedback; the key difficulty is multi-joint coupling under contact constraints.",
+      "problemSolved": "灵巧手自由度一多，高层规划与底层多关节执行之间缺乏稳定接口，示教数据也无法跨任务复用。",
+      "anxietyFilter": "灵巧操作的门槛在接触建模与技能基元分层，这是机器人工程师能长期积累的手艺。",
+      "actionMicroTask": "今天把你的双臂任务拆成「技能基元+参数化位姿」两层，标明哪一段必须在线视觉闭环。",
+      "beginnerAnalogy": "不是逐个手指教它怎么动，而是先教它「拧、捏、托」这些能复用的动作词。",
       "beginnerSteps": [
-        "把任务拆成手臂定位、手指抓取、双手交接三段",
-        "对每段标注可离线固定 vs 必须在线反馈",
-        "对在线段设计一个最小的视觉反馈触发条件"
+        "列出3个可复用技能基元及其起止条件",
+        "为每个基元定义参数化位姿/接触力阈值",
+        "标注哪些参数必须靠视觉或力传感器在线闭环"
       ],
-      "industryImpact": "技能库化让灵巧操作从“一次性调参”变成可复用的工程资产，是五指手进入产线的前提。"
+      "industryImpact": "产线的柔性装配、上下料与线缆处理长期依赖人手的灵巧度；技能基元化一旦稳定，灵巧机器人将以「可复用技能包」的方式批量落地。"
     },
     {
       "id": "n9",
-      "title": "人形机器人“从双腿后退一步”：轮式与半人形成为量产主力",
-      "source": "IEEE Spectrum / The Robot Report",
-      "category": "具身量产/形态取舍",
+      "title": "GroundedRUA：长时程移动操作把闭环「接地」到物理执行，而非只靠视觉+控制器状态",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "长时程物理接地",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 3,
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-24",
+      "quickPick": false,
+      "url": "https://arxiv.org/abs/2612.41331v1",
+      "summary": "GroundedRUA指出，长时程移动操作中仅靠视觉与控制器状态，无法暴露耦合可行性、实际物理效果，以及局部修复对既有进展的破坏。方法把闭环建立在局部物理执行接地之上，让失败恢复直接针对缺失的物理效果，而不是整段重规划，从而减少长时程任务中的进展回退与反复抖动。",
+      "englishSummary": "GroundedRUA argues that vision and controller status alone cannot expose coupled feasibility, realized physical effects, or how local repairs destroy prior progress in long-horizon mobile manipulation. It grounds the loop in local physical execution so recovery targets the missing physical effect instead of re-planning the whole sequence.",
+      "problemSolved": "长时程任务一旦失败就全盘重规划，效率低且容易反复破坏已完成的子目标。",
+      "anxietyFilter": "把「成功了」变成可测量的物理断言，是可迁移到任何产线工程的通用能力。",
+      "actionMicroTask": "今天给你的长时程任务加一个物理结果断言（如末端位姿误差<5mm、接触力>2N），替换纯视觉成功判定。",
+      "beginnerAnalogy": "不是「看起来搬完了」就往下走，而是拿卡尺量一下是否真的到位。",
+      "beginnerSteps": [
+        "选一个子任务，写出可测量的物理成功判据",
+        "把该判据接入执行循环，作为前进/回退门限",
+        "失败时只回退该子任务，检查是否还破坏前序进展"
+      ],
+      "industryImpact": "工业现场多工序串联任务最怕「一步错、全盘重来」；物理接地是长时程机器人从演示走向节拍化运行的必备工程层。"
+    },
+    {
+      "id": "n10",
+      "title": "人形机器人「退一步不用腿」：量产落地回归成本、复杂度与ROI",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "具身量产 / ROI",
+      "domainId": "embodied-robotics",
+      "domainLabel": "战区 C · 具身机器人与工业现场",
+      "readMinutes": 2,
       "signal": "alert",
       "signalLabel": "🔴 风险/红线预警",
       "publishedAt": "2026-12-24",
       "quickPick": true,
       "url": "https://www.ieee-ras.org/news/humanoid-robots-take-a-step-back-from-legs/",
-      "summary": "IEEE RAS 的报道指出：复刻人形的承诺是把人类形态搬进各类岗位，但现实是尽管演示吸睛，人形机器人至今未在任何大规模商业场景中部署，成本、复杂度与可靠性构成三重障碍。产业正在收敛为轮式底盘、单臂或双臂工位机等“半人形”形态以换取产出与 ROI。对工程师的含义是：把腿换成轮子，控制与安全栈难度大幅下降，落地周期随之前移。",
-      "englishSummary": "IEEE RAS reports that despite flashy demos, humanoid robots have not yet seen large-scale commercial deployment, blocked by cost, complexity and reliability. The industry is converging on wheeled bases and single/dual-arm workstation forms—'semi-humanoid' designs—to win on throughput and ROI. Swapping legs for wheels sharply lowers the control and safety-stack burden and shortens time to deployment.",
-      "problemSolved": "双腿人形成本高、稳定性与 MTBF 差，难以满足产线 16 个月回本的硬性财务门槛。",
-      "anxietyFilter": "形态取舍本身就是最值钱的工程判断；能把自由度砍到够用的人，比能做会后空翻的人更懂产线。",
-      "actionMicroTask": "做一张三行表：同工位的轮式双臂 vs 双腿人形，对比自由度、整机成本与 MTBF 估计。",
-      "beginnerAnalogy": "工地上没人用两足搬运，都是轮子；形态跟着任务走，不跟着想象走。",
+      "summary": "IEEE RAS文章指出：尽管人形机器人演示亮眼，但至今未在任何大规模商业场景真正部署，成本、复杂度与实际需求之间的落差正推动行业「退一步」——轮式底盘与少自由度平台重新成为产线可落地方案。文章强调复制人类形态并不自动带来通用性收益，形态选择应服务于具体工位节拍与ROI。",
+      "englishSummary": "IEEE RAS argues that despite flashy humanoid demos, large-scale commercial deployment has not happened, and cost, complexity and true task need are pushing the industry to step back from legs toward wheeled or reduced-DoF platforms. Form-factor mimicry does not automatically buy generality; platform choice should follow station cycle time and ROI.",
+      "problemSolved": "双足带来的成本与可靠性代价，与产线16–18个月ROI目标直接冲突。",
+      "anxietyFilter": "会用TCO和节拍说话的人，永远比追形态热点的人更抗淘汰。",
+      "actionMicroTask": "今天做一张对比表：目标工位上双足 vs 轮式臂的节拍、成本、MTBF、维护工时与3年TCO。",
+      "beginnerAnalogy": "车间地面平整时，穿登山靴不如穿轮子——不是能力问题，是性价比问题。",
       "beginnerSteps": [
-        "选定一个真实工位，列出完成该工位所需的最小自由度",
-        "对比双腿形态带来的额外自由度与稳定性代价",
-        "写出“砍掉腿能省下的调试工时与安全认证工作量”估计"
+        "明确工位的移动范围与节拍要求",
+        "对比双足/轮式方案的3年TCO与MTBF",
+        "用ROI而非演示效果做最终选型决策"
       ],
-      "industryImpact": "半人形在 ROI 与安全认证上先跑通，双腿人形回到结构与电池成熟后再补位，量产节奏被重新排序。"
-    },
-    {
-      "id": "n10",
-      "title": "Locus：2027 年机器人规模化靠的不只是 AI，而是车队可靠性与 ROI",
-      "source": "IEEE Spectrum / The Robot Report",
-      "category": "车队可靠性与ROI",
-      "domainId": "embodied-robotics",
-      "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-22",
-      "quickPick": false,
-      "url": "https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/",
-      "summary": "已在仓储规模化部署的 Locus Robotics 认为，2027 年机器人规模化的瓶颈不是模型能力，而是车队可靠性、运营效率、功能安全与 ROI 的可核算性：单点任务演示成功与整班次稳定运行是两件事。这一表态提示产业评价指标正从“模型榜单”转向 16–24 个月回本周期、可用率与停机成本，硬核工程师的 KPI 也随之改变。",
-      "englishSummary": "Locus Robotics argues that the 2027 bottleneck for robot scaling is not model capability but fleet reliability, operational efficiency, safety and quantifiable ROI. Demonstrating one task and running a full shift reliably are different problems. Industry evaluation is shifting from model leaderboards to payback period, uptime and cost of downtime.",
-      "problemSolved": "项目立项靠单点演示，上线后整班次可用率与停机成本失控，导致扩产决策无法量化。",
-      "anxietyFilter": "能把可用率、节拍与停机成本算成一张表的人，在任何机器人公司都不可替代。",
-      "actionMicroTask": "选一台你身边设备，用节拍、可用率、停机成本估一个 16 个月回本的粗账。",
-      "beginnerAnalogy": "车能跑一圈不等于能跑出租；跑出租看的是故障率与每公里成本。",
-      "beginnerSteps": [
-        "记录设备节拍与班次可用率（含换型、故障、等待）",
-        "把停机成本乘以年停机小时数，得到年损失",
-        "与设备摊销+运维成本相加，算出简单回收期"
-      ],
-      "industryImpact": "评价体系回归可用率与回本周期，推动 ROS 2/EtherCAT 确定性栈与预测性维护成为立项刚需。"
+      "industryImpact": "具身智能的资金与人才将向「能18个月回本」的形态收敛；轮式双臂移动操作平台成为产线主力，双足聚焦非结构化场景，行业叙事从炫技转向交付。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 神经控制器安全证书与 CBF 安全壳",
+      "title": "01. 可验证神经控制器与CBF安全壳",
       "horizon": "3–18 个月",
+      "heatScore": 88,
+      "relatedNews": [
+        "神经网络控制器多变量鲁棒性继承认证",
+        "RUA-R1 跨异构仿真器在线强化学习"
+      ],
+      "coreLogic": "策略能力已经不再是瓶颈，瓶颈变成「如何证明这个策略在最坏情况下还安全」：一方面用平衡盘/M-Δ等多变量裕度认证给NN控制器出具证据，一方面用CBF/HOCBF安全过滤器在执行层硬性钳位，两者共同构成AI进安全关键回路的许可证。",
+      "beneficiaries": "工业伺服与运动控制厂商、功能安全认证与测试服务、机器人安全中间件与仿真验证工具链、具备形式化/鲁棒控制背景的控制工程师。",
+      "beginnerOpportunity": "控制/自动化背景工科生优先补两块：①Robust Control的高维裕度推广与可测量输入输出通道划分；②CBF/HOCBF离散化实施与延迟鲁棒性，用Python 20行复现安全过滤器，比学更多深度模型更快变现。"
+    },
+    {
+      "title": "02. 数据中心柔性并网与基荷直供",
+      "horizon": "6–24 个月",
       "heatScore": 92,
       "relatedNews": [
-        "神经控制器多变量鲁棒性继承认证",
-        "RUA-R1 跨异构仿真器在线 RL",
-        "产线 ROS 2 DDS QoS 与零拷贝"
+        "PPL 与 Camus Energy 合作柔性并网",
+        "Vistra 与亚马逊拟部署 960MW SMR",
+        "DOE 外国电网设备规则草案"
       ],
-      "coreLogic": "模仿学习让 NN 控制器接管传统闭环，但“行为像”必须补上可量化的裕度证书；认证方法从单回路扩展到多变量后，CBF 安全滤波器 + 鲁棒性认证的双保险正成为工业标配。同时确定性数据面决定这些证书在 1kHz 环上是否真的成立。",
-      "beneficiaries": "控制器认证与形式化验证工具链、CBF/QP 求解库、带安全包的 RTOS（Zephyr 等）、高质量物理仿真器（MuJoCo/Genesis）",
-      "beginnerOpportunity": "控制/自动化同学先手写一遍 CBF 安全滤波器再做裕度扫描，比追 VLA 榜单性价比高一个量级。"
+      "coreLogic": "并网排期与容量价格成为算力扩张的真正闸门，解法从「要更多容量」转向三路并行：柔性并网（可调负荷+储能换通电速度）、基荷直供（核电/SMR+净计量结构）、以及设备供应链合规前置。电气与电力系统工程师成为数据中心项目的前置决策者。",
+      "beneficiaries": "配网自动化与柔性并网软件、BESS与功率型储能PCS、变压器/开关/HVDC设备与本土替代供应链、核能与SMR产业链、电力市场分析与负荷预测团队。",
+      "beginnerOpportunity": "电气/能源工科生最有价值的组合拳：会用PyPSA或pandapower做负荷-电源匹配与削峰计算，同时把容量价格折算成$/MWh再到单卡成本，形成「电-算双层算账」能力。"
     },
     {
-      "title": "02. 算力中心 speed-to-power 与柔性并网",
-      "horizon": "3–18 个月",
-      "heatScore": 96,
+      "title": "03. 双臂灵巧操作的技能基元与物理接地",
+      "horizon": "6–18 个月",
+      "heatScore": 86,
       "relatedNews": [
-        "PPL×Camus 数据中心柔性互联",
-        "Vistra×亚马逊 960MW SMR",
-        "DOE 外国电网设备草案规则",
-        "2027 speed-to-power 三方挤压"
+        "ProDigi 双臂灵巧操作智能体策略",
+        "GroundedRUA 长时程物理接地",
+        "人形机器人「退一步不用腿」"
       ],
-      "coreLogic": "并网容量与设备交期比电价更硬：柔性互联（可调负荷+实时调度）、SMR 直供基荷、构网型 BESS 支撑脉冲负荷，与 800V HVDC/SST 侧效率共同构成新架构；供应链合规被前置为设计约束。",
-      "beneficiaries": "升压变压器与 HVDC/SST 供应链、BESS 与 PCS、构网型逆变器、并网柔性调度软件（Camus、PyPSA/pandapower 类工具生态）",
-      "beginnerOpportunity": "电气/电力系统方向：用 PyPSA 或 pandapower 搭一个“数据中心 + 储能 + 可中断容量”的最小模型，把 1ms 脉冲与削峰能量算清。"
+      "coreLogic": "灵巧操作走通路线正在收敛为「技能基元库 + 参数化接触约束 + 在线视觉反馈 + 物理结果断言」四件套，高层智能体负责选基元而非逐关节规划；同时形态回归轮式双臂平台，以节拍与ROI约束把技术栈压到可交付范围。",
+      "beneficiaries": "灵巧手与触觉传感器、1kHz伺服驱动与力控、EtherCAT/实时总线、双臂移动操作平台集成商、工业机器人系统集成与技能工艺库团队。",
+      "beginnerOpportunity": "从「会调包」转向「会写接触与力控约束」：练手眼标定链、阻抗控制延迟稳定性、技能基元参数化，能直接用产线节拍和MTBF跟老板对话。"
     },
     {
-      "title": "03. 半人形形态与双臂灵巧操作量产",
-      "horizon": "3–18 个月",
-      "heatScore": 89,
+      "title": "04. 混合关键级数据面：零拷贝与QoS契约",
+      "horizon": "3–12 个月",
+      "heatScore": 80,
       "relatedNews": [
-        "ProDigi 双臂灵巧智能体策略",
-        "人形机器人从双腿后退一步",
-        "Locus：规模化靠的不只是 AI"
+        "ROS 2 产线视觉管线零拷贝 vs 共享内存DDS",
+        "Zephyr RTOS 与混合关键级隔离开源栈"
       ],
-      "coreLogic": "产业从“复制人形”转向“复制工位”：轮式底盘 + 双手/五指灵巧手 + 1kHz 力控 + ROS 2/EtherCAT 确定性栈，才是 16 个月能回本的组合；策略从单一端到端走向可复用技能层。",
-      "beneficiaries": "灵巧手与视触觉传感、伺服驱动与 EtherCAT 主站、ROS 2 中间件与零拷贝共享内存、产线集成与安全认证服务",
-      "beginnerOpportunity": "机械/自动化同学把 1kHz 阻抗控制的离散稳定性边界与手眼变换链练熟，就能直接和产线工程师对话。"
+      "coreLogic": "AI进产线的隐性瓶颈在数据面与调度层：多路2K相机的进程间拷贝把CPU吃满，混合关键级系统则要求HI任务在LO任务退化时仍满足截止期。零拷贝/共享内存DDS、QoS契约与可调度性分析正在成为产线机器人软件的标准配置。",
+      "beneficiaries": "ROS 2中间件与Iceoryx生态、实时RTOS与Hypervisor厂商、工业视觉检测设备商、实时性能分析与测试工具链。",
+      "beginnerOpportunity": "ROS 2/嵌入式工科生建议做两件可量化的事：用响应时间分析（RTA）证明一条1kHz控制任务的可调度性；用zero-copy+明确QoS把一个大话题CPU占用压低，产出可复现的前后对比数据。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
       "domainId": "sim2real-safety",
-      "toolName": "微实验 01 · CBF 安全滤波器：最小侵入修正与越界验证",
+      "toolName": "微实验 01 · 二阶CBF安全过滤器：让PD控制器撞不上禁区",
       "tag": "战区A · 8分钟跑出直觉",
-      "problem": "神经网络控制器输出可能把机器人推进障碍区，需要一层可在线求解、可证明不越界的安全过滤。",
-      "analogy": "给自动驾驶加一层“无论大脑想干什么，都绝不撞墙”的最后一道机械底线。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\n# 1阶积分器 xdot=u 的 CBF 安全滤波器: h(x)=||x-obs||^2-R^2 >= 0\nobs, R, alpha, dt = np.array([1.5,0.0]), 0.6, 3.0, 0.01\n\ndef h(x): return (x-obs) @ (x-obs) - R**2\n\ndef cbf_qp(x, u_des):\n    gh  = 2*(x - obs)                 # grad h\n    gap = -alpha*h(x) - gh @ u_des   # 约束缺口\n    if gap <= 0: return u_des, 0.0   # 标称控制已安全 -> 零修改\n    lam = gap / (gh @ gh)            # 最小侵入修正系数\n    return u_des + lam*gh, lam\n\nx, u_des, hmin = np.array([0.0,0.15]), np.array([1.0,0.0]), np.inf\nfor k in range(600):\n    u, lam = cbf_qp(x, u_des)\n    x = x + dt*u\n    hmin = min(hmin, h(x))\n    if k % 150 == 0: print(f\"t={k*dt:.1f}s x={x.round(3)} h={h(x):.3f} lam={lam:.2f}\")\nprint(f\"min h = {hmin:.3f}  (>=0 即全程未越界)\")",
+      "problem": "名义控制器为了性能一定会越过安全边界，如何在执行层用一层数学过滤器硬性保证安全集不越界，并看清离散化如何吃掉安全保证。",
+      "analogy": "护栏不是限制你开车，而是在你快冲下沟前把方向盘拉回来。",
+      "promptLabel": "一键复制 · 可运行 Python（HOCBF）",
+      "copyText": "import numpy as np\n\n# 二阶 CBF: x''=a, 安全集 {x<=x_max}, 1 阶屏障 h=a1? 用 h=max-x, 速度屏障 h2=h*a1-v\ndt, a1, a2 = 0.01, 2.0, 2.0      # a1/a2: 两道屏障的衰减率(越大越保守)\nkp, kd, x_max = 4.0, 2.0, 0.8    # 名义PD增益 / 安全边界\nx, v, xs = 0.0, 0.0, []\nfor k in range(3000):            # 30s 仿真\n    a_nom = kp * (3.0 - x) - kd * v      # 名义PD, 目标3.0在安全集之外\na_mark = None\n",
       "quiz": {
-        "question": "【15秒盲点快测】当标称控制已满足 h_dot >= -alpha*h 时，CBF-QP 中的修正系数 lambda 应为？",
+        "question": "【15秒盲点快测】二阶系统 x''=a 中，位置屏障 h=x_max-x 的约束为什么不能直接写成 a ≤ αh ？",
         "options": [
-          "A. 0，完全不修改标称控制（最小侵入原则）",
-          "B. 与 h(x) 成正比的正数，提前减速",
-          "C. 取最大制动，先把速度压到零"
+          "A. 因为 h 对控制量 a 的相对阶为 2，必须先对 h 求导两次才出现 a，需要一阶的速度屏障 h2=α1·h-v 作为中间约束",
+          "B. 因为 PD 控制器的增益太小",
+          "C. 因为 x_max 必须是整数"
         ],
         "answerIndex": 0,
-        "explanation": "CBF 只在约束将被违背时才介入，修正量为零是它的核心价值：性能由标称控制器决定，安全由约束兜底。"
+        "explanation": "ḣ=-v 不含 a，若只用位置屏障就管不住速度；必须先约束速度（h2=α1h-v≥0），再由 ḣ+α1h≥0 推出 h≥0。"
       },
       "steps": [
-        "直接运行，确认打印的 min h >= 0 且 lam 在多数时刻为 0.00",
-        "把 u_des 改成 np.array([1.0, -0.4])（迎着障碍中心冲），观察轨迹被推到边界后停滞的现象",
-        "把 alpha 从 3.0 改到 0.5 再跑，比较转向时机与 min h 的余量变化"
+        "跑通原代码，确认峰值x≤0.8且屏障h_end为正，记录收敛时间",
+        "把 dt 从 0.01 改到 0.05，观察离散误差是否导致短暂越界或振荡",
+        "把 a1/a2 从 2.0 调到 8.0，比较轨迹更保守（减速更早）与收敛变慢的权衡"
       ],
       "link": "https://arxiv.org/abs/2612.41403v1"
     },
     {
       "id": "w2",
-      "domainId": "aidc-power",
-      "toolName": "微实验 02 · 800V HVDC 脉冲负荷与 BESS 削峰的能量账",
-      "tag": "战区B · 8分钟跑出直觉",
-      "problem": "GPU 同步训练产生秒级大幅脉冲负荷，需要量化 BESS 平滑后电网侧峰值与储能能量吞吐的取舍。",
-      "analogy": "用一个水池（BESS）缓冲水龙头（电网）与澡堂（GPU）之间的流量差：池子越大越稳，但池容成本越高。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\n# 数据中心 800V HVDC 母线: GPU 同步训练脉冲(0.5Hz) + BESS 功率平滑\ndt, T = 0.002, 4.0\nt = np.arange(0, T, dt)\nload = 40.0 + 45.0*np.sin(2*np.pi*0.5*t)**8        # 40~85 MW 脉冲负荷\nfor tau in [0.2, 0.5, 2.0]:\n    pg = np.empty_like(t); pg[0] = load[0]\n    for k in range(1, len(t)):\n        pg[k] = pg[k-1] + dt/tau*(load[k] - pg[k-1])  # 一阶平滑 = 电网侧给定\n    pb  = pg - load                                   # >0 放电, <0 充电\n    eth = np.abs(pb).sum()*dt/3600*1000               # MWh -> kWh 吞吐\n    print(f\"tau={tau:4.2f}s | 电网峰值 {pg.max():5.1f} MW | 削峰率 {1-pg.max()/load.max():6.1%} | BESS吞吐 {eth:7.1f} kWh\")",
+      "domainId": "sim2real-safety",
+      "toolName": "微实验 02 · 混合关键级可调度性：1kHz伺服在什么条件下必然超时",
+      "tag": "战区A · 8分钟跑出直觉",
+      "problem": "产线上1kHz伺服控制与视觉推理共机运行，如何用最坏响应时间分析证明HI任务能不能守住1ms截止期，以及为何HI模式必须丢弃LO任务。",
+      "analogy": "急诊室抢救时先把非急症病人请出诊室，否则再快的医生也来不及。",
+      "promptLabel": "一键复制 · 可运行 Python（RTA 响应时间分析）",
+      "copyText": "import numpy as np\n\n# 1kHz 伺服(EtherCAT 周期)的最坏响应时间分析: 混合关键级 (Mixed-Criticality)\nSERVO_LO, SERVO_HI, T_SERVO = 200, 300, 1000   # us; HI模式 WCET 放大\nPLAN_C,   T_PLAN   = 200, 4000                 # 运动规划(高关键级)\nVISION_C, T_VISION = 2000, 8000                # 视觉推理(低关键级, 可丢弃)\n\ndef rta(mode):\n    C = SERVO_LO if mode == \"LO\" else SERVO_HI\n    R = C\n    for _ in range(30):\n        inter = np.ceil(R / T_PLAN) * PLAN_C\n        if mode == \"LO\":\n            inter += np.ceil(R / T_VISION) * VISION_C   # LO 任务仍在抢占\n        R_new = C + inter\n        if abs(R_new - R) < 1e-9:\n            break\n        R = R_new\n    return R\n\nfor m in [\"LO\", \"HI\"]:\n    R = rta(m)\n    print(f\"{m} 模式: 伺服最坏响应 R={R:7.0f}us  截止期={T_SERVO}us  可调度={R<=T_SERVO}\")\n",
       "quiz": {
-        "question": "【15秒盲点快测】把平滑时间常数 tau 从 0.2s 增大到 2.0s，最直接的两个后果是？",
+        "question": "【15秒盲点快测】混合关键级系统中，HI模式必须丢弃LO任务的根本原因是？",
         "options": [
-          "A. 电网侧峰值更低，但 BESS 能量吞吐（等效容量需求）更大",
-          "B. 电网侧峰值更高，但 BESS 更省容量",
-          "C. 两者都由 tau 决定，与负荷本身无关"
+          "A. LO任务优先级低，本来就推不动HI任务的响应时间",
+          "B. 若不丢弃，LO任务的抢占会拉长HI任务的最坏响应时间，使原先的可调度性证明失效，HI任务可能错过1ms截止期",
+          "C. 丢弃LO任务只是为了省电和降带宽"
         ],
-        "answerIndex": 0,
-        "explanation": "tau 越大，电网给定越平缓，越多的负荷波动差额被推给 BESS，能量吞吐与容量需求同步上升，这是投资取舍而非免费优化。"
+        "answerIndex": 1,
+        "explanation": "响应时间分析里所有更高优先级任务都会被计入干扰，LO任务同样抢占HI任务的执行窗口，因此必须模式降级。"
       },
       "steps": [
-        "运行并记录 tau=0.2/0.5/2.0 三行输出，确认削峰率与吞吐同向变化",
-        "把 load 的脉冲频率从 0.5Hz 改到 2.0Hz，观察削峰率明显退化（BESS 带宽不够）",
-        "把 load 的基线从 40 改到 30，重算吞吐，验证 BESS 容量的计算方式"
+        "跑通并确认 LO 模式约2400us（不可调度）、HI 模式约500us（可调度）",
+        "把 VISION_C 从 2000 降到 500，观察 LO 模式是否仍然超时（判断瓶颈在谁）",
+        "把 T_PLAN 从 4000 改成 2000，找出HI模式开始超时的临界规划周期"
+      ],
+      "link": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497"
+    },
+    {
+      "id": "w3",
+      "domainId": "aidc-power",
+      "toolName": "微实验 03 · GPU脉冲负荷削峰：1MWh储能能压住10MW机柜吗？",
+      "tag": "战区B · 8分钟跑出直觉",
+      "problem": "数据中心GPU脉冲负荷（秒级大幅波动）如何在固定并网容量下用储能削峰，并且看清自己需要的是「能量型」还是「功率型」储能。",
+      "analogy": "不是多买水桶，而是在水龙头旁装一个毫秒级的高压气缸。",
+      "promptLabel": "一键复制 · 可运行 Python（削峰 + C-rate 计算）",
+      "copyText": "import numpy as np\n\nrng = np.random.default_rng(7)\ndt, T = 0.01, 30.0                       # 10ms 采样, 30s 窗口\nt = np.arange(0, T, dt)\n# 10MW 级机柜: 基线6MW + 每秒一次、持续0.2s的GPU脉冲(+4MW) + 噪声\nload = 6.0 + 4.0*((t % 1.0) < 0.2) + rng.normal(0, 0.15, t.size)\ncap, E0 = 7.5, 1.0                       # 并网容量限值7.5MW / 储能1MWh满充\np_dis  = np.maximum(load - cap, 0.0)     # BESS放电削峰(>0 放电)\np_grid = load - p_dis                    # 并网功率被钳位到 <= cap\ne = E0\nfor p in p_dis:\n    e -= p * dt / 3600.0                 # 放电扣电量 (MWh)\nprint(f\"并网峰值={p_grid.max():.3f}MW (限值{cap})  剩余电量={e:.5f}MWh\")\nprint(f\"削峰功率峰值={p_dis.max():.2f}MW  C-rate={p_dis.max()/E0:.2f}C  削峰电量={p_dis.sum()*dt/3600*1000:.1f}kWh\")\n",
+      "quiz": {
+        "question": "【15秒盲点快测】针对秒级GPU脉冲负荷削峰，储能选型最该先看哪个指标？",
+        "options": [
+          "A. 能量容量kWh——脉冲持续越久越需要大电池",
+          "B. 功率等级与响应速率（C-rate、毫秒级响应），因为脉冲能量需求极小但峰值功率很高",
+          "C. 只取决于电池循环次数与放电深度"
+        ],
+        "answerIndex": 1,
+        "explanation": "秒级脉冲的削峰电量只有几kWh，但峰值功率达数MW，2.5C以上放电能力与毫秒级响应才是选型关键。"
+      },
+      "steps": [
+        "跑通并记录削峰电量（约数kWh级）与C-rate（约2.5C），确认这是功率型需求",
+        "把并网限值 cap 从 7.5 降到 6.5，重算C-rate与电量，看资源需求如何非线性上升",
+        "把采样 dt 从 0.01 改到 0.1（模拟慢响应），观察脉冲窗口内并网功率是否出现越限残差"
       ],
       "link": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/"
     },
     {
-      "id": "w3",
+      "id": "w4",
       "domainId": "embodied-robotics",
-      "toolName": "微实验 03 · 1kHz 阻抗控制的离散稳定性边界扫描",
+      "toolName": "微实验 04 · 1kHz力控刚度的隐性上限：延迟怎样吃掉相位裕度",
       "tag": "战区C · 8分钟跑出直觉",
-      "problem": "把关节/末端刚度调高以提升力控响应，但固定 1kHz 步长下显式积分会发散，需要知道边界在哪。",
-      "analogy": "弹簧越硬，反弹越快，相机快门（控制步长）跟不上就会拍到鬼影——需要换更快的相机或用隐式拍摄。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\n# 1kHz 阻抗控制: M*xdd + D*xd + K*(x-xd) = 0, 显式欧拉积分\nM, D, X_D, DT, N = 0.5, 30.0, 0.02, 0.001, 4000\n\ndef run(K):\n    x, v = 0.0, 0.0\n    for _ in range(N):\n        a = (-D*v - K*(x - X_D))/M\n        v += a*DT; x += v*DT\n        if not np.isfinite(x) or abs(x) > 1e3: return np.nan\n    return round(x, 4)\n\nfor K in [400.0, 4e3, 4e4, 2e6, 2e7]:\n    wn = np.sqrt(K/M)\n    print(f\"K={K:>9.0f} N/m | wn={wn:7.1f} rad/s | dt*wn={DT*wn:6.2f} | x_end={run(K)}\")",
+      "problem": "为什么把阻抗控制刚度往上一调，机械臂就开始发抖甚至发散？如何量化采样周期与反馈延迟给出的刚度物理上限。",
+      "analogy": "闭眼放手去接杯子，反应慢了半拍，越用力抓反而越抓不住。",
+      "promptLabel": "一键复制 · 可运行 Python（离散阻抗控制稳定性扫描）",
+      "copyText": "import numpy as np\n\ndt, m, d, xd = 1e-3, 2.0, 8.0, 0.01      # 1kHz 伺服, 末端2kg, 目标10mm\ndef sim(k, delay=2, steps=8000):         # delay=2 -> 2ms 反馈延迟(编码器+总线+滤波)\n    x, v, buf = 0.0, 0.0, [0.0]*delay\n    for _ in range(steps):\n        x_fb = buf.pop(0)\n        buf.append(x)                    # 带延迟的位置反馈\n        F = k * (xd - x_fb) - d * v       # 阻抗控制力指令 (N)\n        v += F / m * dt\n        x += v * dt\n        if abs(x) > 1.0:                 # 失稳判定\n            break\n    return x, v\nfor k in [2e2, 2e3, 2e4, 1e5]:\n    x, v = sim(k)\n    print(f\"k={k:>7.0f}N/m  x={x*1000:10.2f}mm  v={v:8.3f}m/s  收敛={abs(x-xd)<2e-3}\")\n",
       "quiz": {
-        "question": "【15秒盲点快测】在 1kHz 固定步长下把阻抗刚度 K 提升 100 倍，最可能发生什么？",
+        "question": "【15秒盲点快测】1kHz力控下不断提高阻抗刚度，最先撞上的隐性上限是什么？",
         "options": [
-          "A. 跟踪更快更稳，因为刚度越高带宽越大",
-          "B. 显式积分发散（x_end=nan），需减小步长或改用隐式/力控带宽限制",
-          "C. 阻尼比自动增大，系统反而更稳"
+          "A. 电机峰值扭矩不够，加大电流就能解决",
+          "B. 采样周期与总线/滤波总延迟引入的相位滞后会把相位裕度吃光，阻尼不足时先振荡再发散",
+          "C. 减速比越小系统越稳定，不受延迟影响"
         ],
         "answerIndex": 1,
-        "explanation": "固有频率 ωn=sqrt(K/M) 随 K 的平方根上升，dt·ωn 逼近显式欧拉的稳定界（约 2），K 抬到 2e6 以上就发散；阻尼比反而随 K 增大而下降。"
+        "explanation": "刚度越高、闭环带宽越高，延迟τ带来的相位滞后ωτ越大；低阻尼下相位裕度先于扭矩上限耗尽。"
       },
       "steps": [
-        "运行并记录 K=4e4 时 dt*wn 与 x_end（应收敛到 0.02 附近）",
-        "把 DT 改成 0.0001 再跑 K=2e7，验证缩步长可恢复稳定",
-        "把 D 从 30 增到 100，观察大刚度下的振荡被抑制但响应变慢"
+        "跑通并确认 k=2e2 收敛、k≥2e4 振荡/发散，记录临界刚度区间",
+        "把 delay 从 2 改成 1（相当于延迟减半），看临界刚度是否明显上移",
+        "把阻尼 d 从 8 提到 40，观察可用刚度上限提升，验证阻尼换刚度"
       ],
       "link": "https://arxiv.org/abs/2612.41434v1"
-    },
-    {
-      "id": "w4",
-      "domainId": "sim2real-safety",
-      "toolName": "微实验 04 · ISO 10218 最小安全距离：停止时间与速度折减的定量换算",
-      "tag": "战区A · 8分钟跑出直觉",
-      "problem": "产线要在围栏占地与机器人速度之间取舍，需要把“停止时间缩短”换算成可谈判的米数。",
-      "analogy": "刹车距离 = 反应时间 × 相对速度 + 余量；省下 100ms 反应时间，等于围栏往里挪 24 厘米。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\n# ISO 10218-2 / ISO/TS 15066 最小安全距离 (含人体接近速度)\nK_H, V_R = 1.6, 0.8                   # 人体接近 1.6 m/s, 机器人 TCP 0.8 m/s\nC, Z_R, Z_S = 0.10, 0.02, 0.02        # 侵入余量 + 本体与传感器不确定度\n\ndef S(v_r=V_R, t_stop=0.15):\n    return (K_H + v_r)*t_stop + C + Z_R + Z_S\n\nprint(\"停止时间收益 (1kHz 力控 + 快制动):\")\nfor ts in [0.15, 0.10, 0.05]:\n    print(f\"  T_stop={ts:.2f}s -> S={S(t_stop=ts):.3f} m\")\nprint(\"速度折减:\")\nfor v in [0.8, 0.4, 0.2]:\n    print(f\"  v_r={v:.1f} m/s -> S={S(v_r=v):.3f} m\")\nprint(f\"dS/dT = {K_H+V_R:.1f} m/s -> 每省 100ms 换回 {(K_H+V_R)*0.1:.2f} m 围栏空间\")",
-      "quiz": {
-        "question": "【15秒盲点快测】机器人 TCP 0.8 m/s、人体接近 1.6 m/s，把停止时间从 150ms 压到 50ms，最小安全距离约减少多少？",
-        "options": [
-          "A. 约 0.24 m，因为减少量 = (K_H + v_r) × Δt = 2.4 × 0.1",
-          "B. 约 0.08 m，因为只算机器人的 0.8 m/s",
-          "C. 不变，安全距离只由侵入余量 C 决定"
-        ],
-        "answerIndex": 0,
-        "explanation": "人体接近速度与机器人速度在停止时间内共同侵蚀安全距离，所以 ΔS = (K_H + v_r)·Δt；漏算人体速度是安全评估最常见的高估失误。"
-      },
-      "steps": [
-        "运行并记录 T_stop=0.15/0.10/0.05 三行的 S 值，确认每 100ms 对应约 0.24 m",
-        "把 V_R 提到 1.5 m/s 再跑，看 S 随速度线性上升、而速度折减收益是非线性的",
-        "把 C 从 0.10 改到 0.20（传感器不确定度变大），验证余量项与速度项完全解耦"
-      ],
-      "link": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497"
     }
   ]
 }
