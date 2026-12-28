@@ -1,14 +1,17 @@
 """
-AI Pulse 07:00 — AI+自动化与智能制造深度定制版（每日 07:00 权威多源抓取与控时分析脚本）
-信息源配比原则：≥70% AI+自动化/机器人/工业物理AI/数字孪生/控制工程，≤30% 算力内存与高信号Agent底层
+AI Pulse 07:00 — 三大未来工业场景垂直定制版（每日 07:00 权威多源抓取与控时分析脚本）
+彻底打破泛大模型/泛Agent分类，100% 聚焦三大硬核工业战区：
+- sim2real-safety:   战区 A · Sim-to-Real 与混合关键级功能安全（Isaac Lab/MuJoCo、CBF、RTOS/Hypervisor、ISO 10218/IEC 61508）
+- aidc-power:        战区 B · AI 算力中心电力与微网架构（800V HVDC、固态变压器SST、构网型储能BESS、算电协同、GPU脉冲负荷）
+- embodied-robotics: 战区 C · 具身智能机器人与工业现场（双臂移动操作、视触觉灵巧手、ROS 2/EtherCAT、1kHz力控、16个月ROI落地）
 
-6大权威信息渠道：
-1. IEEE Spectrum / The Robot Report (The Robot Report RSS + IEEE RAS Robotics News RSS)
-2. 工业自动化与 PLC/SCADA 前沿 (Automation World / Control Engineering / NVIDIA Robotics Blog RSS)
-3. GitHub AI+自动化开源榜 (聚焦 ros2 / robotics / embodied-ai / lerobot / digital-twin / industrial-ai / plc)
-4. arXiv (cs.RO / eess.SY) (机器人学 cs.RO + 系统与控制 eess.SY 为主，辅以 cs.AI/cs.LG)
-5. 国内权威产经/工信动态 (量子位 / 机器之心 RSS，优先筛选具身智能、智能制造、机器人与工业AI)
-6. AI 底座与前沿精选 (Hugging Face Daily Papers + AINews/The Batch，仅保留高信号底层突破)
+6大垂直权威信息渠道：
+1. arXiv (cs.RO / eess.SY)              — 机器人仿真迁移、控制障碍函数、微网电力控制与安全系统
+2. AI算力电力与微网权威                  — Utility Dive / Microgrid Knowledge / Power Mag / NVIDIA Energy & Robotics
+3. 工业功能安全与标准前沿                — Zephyr RTOS / Open Robotics / IEC 61508 & ISO 10218 工程安全动态
+4. IEEE Spectrum / The Robot Report     — 全球机器人量产、投资与工业现场权威报道
+5. GitHub 工业开源榜                    — isaac-lab / sim2real / pypsa / microgrid / zephyr / ros2 / openAMRobot
+6. 国内权威产经/能源电网                 — 算电协同、800V HVDC、具身智能量产与工信智库动态
 """
 
 import calendar
@@ -86,12 +89,48 @@ def fetch_rss(
     return items[:limit]
 
 
+def fetch_aidc_power_microgrid(limit: int = 7) -> List[Dict[str, str]]:
+    """AI 算力中心电力、800V HVDC、固态变压器与微网构网储能权威源。"""
+    feeds = [
+        ("https://www.utilitydive.com/feeds/news/", 4),
+        ("https://www.powermag.com/feed/", 4),
+        ("https://www.datacenterfrontier.com/rss", 3),
+        ("https://developer.nvidia.com/blog/feed/", 3),
+    ]
+    pool: List[Dict[str, str]] = []
+    seen = set()
+    for url, per_limit in feeds:
+        for item in fetch_rss(url, "AI算力电力与微网权威", limit=per_limit):
+            if item["url"] and item["url"] not in seen:
+                seen.add(item["url"])
+                pool.append(item)
+    pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+    return pool[:limit]
+
+
+def fetch_safety_rtos_sources(limit: int = 5) -> List[Dict[str, str]]:
+    """混合关键级功能安全、实时操作系统（Zephyr RTOS）与 ROS 2 工程安全动态。"""
+    feeds = [
+        ("https://www.zephyrproject.org/feed/", 3),
+        ("https://discourse.openrobotics.org/latest.rss", 4),
+        ("https://www.controleng.com/feed/", 3),
+    ]
+    pool: List[Dict[str, str]] = []
+    seen = set()
+    for url, per_limit in feeds:
+        for item in fetch_rss(url, "工业功能安全与标准前沿", limit=per_limit):
+            if item["url"] and item["url"] not in seen:
+                seen.add(item["url"])
+                pool.append(item)
+    pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+    return pool[:limit]
+
+
 def fetch_robotics_authoritative(limit: int = 6) -> List[Dict[str, str]]:
-    """全球机器人与自动化权威媒体：The Robot Report + IEEE RAS + ROS Discourse。"""
+    """具身智能与工业机器人全球顶媒：The Robot Report + IEEE RAS。"""
     feeds = [
         ("https://www.therobotreport.com/feed/", 4),
-        ("https://www.ieee-ras.org/news_cat/ieee-spectrum/feed/", 3),
-        ("https://discourse.openrobotics.org/latest.rss", 3),
+        ("https://www.ieee-ras.org/news_cat/ieee-spectrum/feed/", 4),
     ]
     pool: List[Dict[str, str]] = []
     seen = set()
@@ -104,32 +143,15 @@ def fetch_robotics_authoritative(limit: int = 6) -> List[Dict[str, str]]:
     return pool[:limit]
 
 
-def fetch_industrial_automation(limit: int = 5) -> List[Dict[str, str]]:
-    """工业自动化、智能制造、PLC/SCADA 与物理AI平台（NVIDIA Robotics / Automation World）。"""
-    feeds = [
-        ("https://developer.nvidia.com/blog/category/robotics/feed/", 3),
-        ("https://www.automationworld.com/rss", 3),
-        ("https://www.controleng.com/feed/", 3),
-    ]
-    pool: List[Dict[str, str]] = []
-    seen = set()
-    for url, per_limit in feeds:
-        for item in fetch_rss(url, "工业自动化与 PLC/SCADA 前沿", limit=per_limit):
-            if item["url"] and item["url"] not in seen:
-                seen.add(item["url"])
-                pool.append(item)
-    pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
-    return pool[:limit]
-
-
-def fetch_github_ai_automation(limit: int = 7) -> List[Dict[str, str]]:
-    """GitHub AI+自动化开源榜：主抓机器人、ROS2、具身、数字孪生、工业控制，降低纯聊天Agent比重。"""
+def fetch_github_industrial_pillars(limit: int = 8) -> List[Dict[str, str]]:
+    """GitHub 工业开源榜：三路并行抓取 Sim2Real/安全RTOS、微网电力仿真、具身ROS2开源项目。"""
     items: List[Dict[str, str]] = []
     seen = set()
-    since = (datetime.now(timezone.utc) - timedelta(days=10)).strftime("%Y-%m-%d")
+    since = (datetime.now(timezone.utc) - timedelta(days=12)).strftime("%Y-%m-%d")
     queries = [
-        (f"(ros2 OR robotics OR embodied-ai OR lerobot OR isaac-sim) pushed:>={since}", 4),
-        (f"(digital-twin OR industrial-ai OR plc OR control-systems OR kv-cache) pushed:>={since}", 3),
+        (f"(sim2real OR isaac-lab OR mujoco OR zephyr OR control-barrier) pushed:>={since}", 3),
+        (f"(microgrid OR pypsa OR pandapower OR hvdc OR power-electronics) pushed:>={since}", 3),
+        (f"(ros2 OR embodied-ai OR lerobot OR openamrobot OR moveit2) pushed:>={since}", 3),
     ]
     for q, per_page in queries:
         try:
@@ -146,9 +168,9 @@ def fetch_github_ai_automation(limit: int = 7) -> List[Dict[str, str]]:
                     continue
                 seen.add(url)
                 items.append({
-                    "source": "GitHub AI+自动化开源榜",
+                    "source": "GitHub 工业开源榜",
                     "title": f"{repo.get('full_name')} (★{repo.get('stargazers_count', 0)})",
-                    "summary": (repo.get("description") or "Open-source AI + Automation / Robotics project")[:400],
+                    "summary": (repo.get("description") or "Open-source industrial AI / robotics / power system project")[:400],
                     "url": url,
                     "publishedAt": str(repo.get("pushed_at", ""))[:10],
                 })
@@ -157,56 +179,33 @@ def fetch_github_ai_automation(limit: int = 7) -> List[Dict[str, str]]:
     return items[:limit]
 
 
-def fetch_arxiv_robotics_control(limit: int = 8) -> List[Dict[str, str]]:
-    """以机器人学 cs.RO 与系统控制 eess.SY 为绝对主源。"""
+def fetch_arxiv_pillars(limit: int = 10) -> List[Dict[str, str]]:
+    """arXiv 精准检索 cs.RO（Sim2Real/具身/CBF）与 eess.SY（功能安全/微网控制/电力系统）。"""
     url = (
         "https://export.arxiv.org/api/query?"
-        "search_query=cat:cs.RO+OR+cat:eess.SY"
+        "search_query=(cat:cs.RO+OR+cat:eess.SY)"
         f"&sortBy=submittedDate&sortOrder=descending&max_results={limit}"
     )
     return fetch_rss(url, "arXiv (cs.RO / eess.SY)", limit=limit, max_age_days=14)
 
 
-def fetch_cn_industrial_ai(limit: int = 6) -> List[Dict[str, str]]:
-    """国内权威科技与智能制造产经源，供 LLM 优先筛选具身智能、机器人量产与工业AI动态。"""
+def fetch_cn_industrial_energy(limit: int = 6) -> List[Dict[str, str]]:
+    """国内权威产经/能源电网源（筛选算电协同、800V HVDC、具身智能量产）。"""
     pool: List[Dict[str, str]] = []
-    pool.extend(fetch_rss("https://www.qbitai.com/feed", "国内权威产经/工信动态", limit=4))
-    pool.extend(fetch_rss("https://www.jiqizhixin.com/rss", "国内权威产经/工信动态", limit=4))
+    pool.extend(fetch_rss("https://www.qbitai.com/feed", "国内权威产经/能源电网", limit=4))
+    pool.extend(fetch_rss("https://www.jiqizhixin.com/rss", "国内权威产经/能源电网", limit=4))
     pool.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
     return pool[:limit]
 
 
-def fetch_ai_foundation_select(limit: int = 4) -> List[Dict[str, str]]:
-    """精简 AI 底座渠道（仅保留 20-25% 配额给算力内存、多模态3D与高信号工程突破）。"""
-    items: List[Dict[str, str]] = []
-    try:
-        resp = requests.get("https://huggingface.co/api/daily_papers", headers=HEADERS, timeout=TIMEOUT)
-        resp.raise_for_status()
-        for row in resp.json()[:3]:
-            paper = row.get("paper", {})
-            pid = paper.get("id", "")
-            items.append({
-                "source": "AI 底座与前沿精选",
-                "title": paper.get("title", "").strip(),
-                "summary": paper.get("summary", "")[:450].strip(),
-                "url": f"https://huggingface.co/papers/{pid}" if pid else "https://huggingface.co/papers",
-                "publishedAt": str(row.get("publishedAt", ""))[:10]
-                or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            })
-    except Exception as exc:
-        print(f"[WARN] Hugging Face API failed: {exc}", file=sys.stderr)
-    items.extend(fetch_rss("https://news.smol.ai/rss.xml", "AI 底座与前沿精选", limit=2))
-    return items[:limit]
-
-
 def collect_all_sources() -> List[Dict[str, str]]:
     raw: List[Dict[str, str]] = []
+    raw.extend(fetch_arxiv_pillars(limit=10))
+    raw.extend(fetch_aidc_power_microgrid(limit=7))
+    raw.extend(fetch_safety_rtos_sources(limit=5))
     raw.extend(fetch_robotics_authoritative(limit=6))
-    raw.extend(fetch_industrial_automation(limit=5))
-    raw.extend(fetch_github_ai_automation(limit=7))
-    raw.extend(fetch_arxiv_robotics_control(limit=8))
-    raw.extend(fetch_cn_industrial_ai(limit=6))
-    raw.extend(fetch_ai_foundation_select(limit=4))
+    raw.extend(fetch_github_industrial_pillars(limit=8))
+    raw.extend(fetch_cn_industrial_energy(limit=6))
     return [item for item in raw if item.get("title") and item.get("url")]
 
 
@@ -230,52 +229,47 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
     cn_tz = timezone(timedelta(hours=8))
     now_cn = datetime.now(cn_tz)
     today_iso = now_cn.strftime("%Y-%m-%d")
-    today_label = now_cn.strftime("%Y年%m月%d日 · 早间 07:00 已完成AI+自动化6源聚合")
+    today_label = now_cn.strftime("%Y年%m月%d日 · 早间 07:00 已完成三大工业战区6源聚合")
 
-    system_prompt = f"""你是 AI Pulse 07:00 主编（当前日期：{today_iso}），核心服务对象是聚焦「AI+自动化 / 智能制造 / 机器人 / 工业物理AI」的工科生。请从原始多源资讯中去重、筛选出 9-10 条最高信号价值的**最新**条目，并同步生成「主编核心研判」「产业前瞻」「硬核微实验工坊」与「反焦虑聚焦」，严格遵守以下配比与规范：
-1. **AI+自动化高权重配比（核心要求）**：
-   - **7–8 条（≥70%）必须聚焦 AI+自动化产业结合**：机器人与具身智能量产、ROS 2 / 开源移动操作与控制栈、工业 AI / PLC / SCADA / 流程工业数字孪生、闭环控制与端侧实时物理 AI；
-   - **仅保留 1–2 条（≤25%）给底层算力/AI内存或真正影响工程研发的 Agent Infra 突破**，严禁泛娱乐、纯聊天套壳大模型或无落地价值的 Agent 刷榜噪音！
-2. **严格时效优先**：优先选用近 72 小时至 10 天内发布的最新资讯，publishedAt 必须如实保留 YYYY-MM-DD；
-3. **控时 20–30 分钟**：所有 items 的 readMinutes（2 或 3 分钟）总和严格控制在 22 到 28 分钟之间；
-4. **四大发展路径映射（不含高校升学内容、不输出冗长行动计划）**：
-   - "domain-2" → "域 II · 物理AI与具身"（机器人/ROS2/VLA/灵巧手/产线具身/端侧实时控制）
-   - "domain-4" → "域 IV · 认知数字孪生"（AI+PLC/SCADA、流程工业数字孪生、AI4MBSE、工业安全控制平面）
-   - "domain-1" → "域 I · 算力与AI内存"（AI内存墙、端侧智算模组、存算一体、推理存储）
-   - "domain-3" → "域 III · 多智能体与Harness"（多机群智协作、工程级 Agent Harness）
-5. **硬核微实验工坊（workshops，4 个）**：
-   - 严禁生成空洞的“请帮我解释概念”式聊天提示词！
-   - 每个工坊必须提供 **10–18 行可直接运行的 Python / NumPy / Structured Text (ST) 代码或确定性工程模板** + **1 道 15 秒工程盲点快测单选题 (`quiz`)** + **3 步改参/运行产出验证**，且至少 3 个工坊直接对应 AI+自动化（机器人坐标/控制、PLC/SCADA、物理安全护栏/数字孪生）。
-6. 严格保留原始 url，不可捏造链接；仅输出合法 JSON，严格遵循以下结构：
+    system_prompt = f"""你是 AI Pulse 07:00 主编（当前日期：{today_iso}），深度服务于聚焦以下**三大具体未来工业场景**的硬核工科生/工程师。请从原始多源资讯中去重、筛选 9-10 条最高信号价值的**最新**条目，**彻底剔除泛聊天大模型与消费级 Agent 噪音**，并严格按以下三大战区分类：
+- "sim2real-safety"   → "战区 A · Sim2Real与功能安全"（Sim-to-Real 策略迁移、控制障碍函数 CBF、混合关键级 RTOS/Hypervisor 隔离、ISO 10218 / IEC 61508 功能安全）
+- "aidc-power"        → "战区 B · 算力电力与微网架构"（AI 算力中心 800V HVDC、固态变压器 SST、兆瓦级液冷供电、构网型储能 BESS、GPU 脉冲负荷抑制、算电协同）
+- "embodied-robotics" → "战区 C · 具身机器人与工业现场"（双臂移动操作、视触觉灵巧手、1kHz 伺服力控、ROS 2/EtherCAT 开源栈、产线 16 个月 ROI 量产落地）
+
+严格要求：
+1. **三大战区均衡高信噪比**：每个战区精选 3–4 条最新权威动态（总计 9–10 条，readMinutes 总和严格 22–28 分钟）；
+2. **严格时效与真实链接**：publishedAt 如实保留 YYYY-MM-DD，url 严格保留原始链接不可捏造；
+3. **硬核微实验工坊（workshops，4 个）**：严禁生成空洞聊天提示词！必须围绕三大战区提供 10–18 行**可直接运行的 Python/NumPy/ST 代码**（如 CBF 安全过滤器、混合关键级调度仿真、800V HVDC/储能削峰计算、手眼坐标变换）+ **1 道 15 秒工程盲点快测单选题 (`quiz`)** + 3 步改参验证；
+4. 仅输出合法 JSON，严格遵循以下结构：
 {{
   "editionDate": "字符串",
-  "dailyFocusNote": "今日反焦虑聚焦建议（50字以内：强调今天只跑通1个AI+自动化微实验即可）",
+  "dailyFocusNote": "今日反焦虑聚焦建议（50字以内：强调今天只做透1个战区微实验即可）",
   "editorialTakeaways": [
-    {{"label": "主线一（AI+自动化/具身产线进展）", "text": "基于今日资讯的研判说明"}},
-    {{"label": "主线二（工业控制/数字孪生/底座趋势）", "text": "基于今日资讯的研判说明"}}
+    {{"label": "主线一（Sim2Real安全 / 具身现场）", "text": "基于今日资讯的研判说明"}},
+    {{"label": "主线二（AI算力电力 / 微网与算电协同）", "text": "基于今日资讯的研判说明"}}
   ],
   "items": [
     {{
       "id": "n1",
       "title": "中文标题",
       "source": "6大源标准名称之一",
-      "category": "简短AI+细分标签（如 AI+具身量产 / AI+PLC控制 / AI+数字孪生）",
-      "domainId": "domain-1 | domain-2 | domain-3 | domain-4",
-      "domainLabel": "域 I · 算力与AI内存 | 域 II · 物理AI与具身 | 域 III · 多智能体与Harness | 域 IV · 认知数字孪生",
+      "category": "简短工业细分标签（如 CBF安全 / 800V HVDC / ISO 10218 / 具身量产）",
+      "domainId": "sim2real-safety | aidc-power | embodied-robotics",
+      "domainLabel": "战区 A · Sim2Real与功能安全 | 战区 B · 算力电力与微网架构 | 战区 C · 具身机器人与工业现场",
       "readMinutes": 3,
       "signal": "opportunity | watch | alert",
-      "signalLabel": "🟢 高潜机遇 | 🟡 重点关注 | 🔴 风险/格局预警",
+      "signalLabel": "🟢 高潜机遇 | 🟡 重点关注 | 🔴 风险/红线预警",
       "publishedAt": "YYYY-MM-DD",
       "quickPick": true,
       "url": "原始URL",
       "summary": "100-140字中文事实摘要",
-      "englishSummary": "2-3 sentences concise English executive summary covering the core facts and impact",
-      "problemSolved": "解决什么工业/自动化真实痛点",
-      "anxietyFilter": "一句话反焦虑定心丸：分清产业真信号与媒体泡沫",
-      "actionMicroTask": "今天10-15分钟知行合一微动作（仅1个具体动作）",
-      "beginnerAnalogy": "通俗类比",
+      "englishSummary": "2-3 sentences concise English executive summary covering the core engineering facts",
+      "problemSolved": "解决什么具体工业痛点",
+      "anxietyFilter": "一句话反焦虑定心丸：直指最值钱的底层工程能力",
+      "actionMicroTask": "今天10-15分钟知行合一微动作（仅1个具体可执行动作）",
+      "beginnerAnalogy": "工程直觉类比",
       "beginnerSteps": ["第1步...", "第2步...", "第3步..."],
-      "industryImpact": "对自动化与AI+产业的长期影响"
+      "industryImpact": "对三大未来工业场景的长期影响"
     }}
   ],
   "foresightTracks": [
@@ -286,19 +280,19 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
       "relatedNews": ["今日关联新闻短标题1", "今日关联新闻短标题2"],
       "coreLogic": "核心演进逻辑",
       "beneficiaries": "强相关受益产业链",
-      "beginnerOpportunity": "自动化/工科生低门槛切入建议"
+      "beginnerOpportunity": "自动化/电气/控制工科生切入建议"
     }}
   ],
   "workshops": [
     {{
       "id": "w1",
-      "domainId": "domain-1 | domain-2 | domain-3 | domain-4",
+      "domainId": "sim2real-safety | aidc-power | embodied-robotics",
       "toolName": "微实验 01 · 可运行的硬核工程实验名称",
-      "tag": "AI+自动化 · 8分钟跑出直觉",
+      "tag": "战区A/B/C · 8分钟跑出直觉",
       "problem": "解决什么真实工程痛点",
       "analogy": "核心机制一句话说明",
-      "promptLabel": "一键复制 · 可运行代码 / 确定性工程模板",
-      "copyText": "10-18行可直接运行的 Python/ST 代码或标准工程模板",
+      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
+      "copyText": "10-18行可直接运行的工程计算/控制/安全仿真代码",
       "quiz": {{
         "question": "【15秒盲点快测】针对底层工程原理的单选题",
         "options": ["A. 选项1", "B. 选项2", "C. 选项3"],
@@ -333,7 +327,7 @@ def synthesize_briefing(raw_items: List[Dict[str, str]]) -> Dict[str, Any]:
 
 def main() -> None:
     raw_items = collect_all_sources()
-    print(f"[INFO] Collected {len(raw_items)} fresh raw items from AI+Automation sources.")
+    print(f"[INFO] Collected {len(raw_items)} fresh raw items across the 3 industrial pillars.")
     if not raw_items:
         raise RuntimeError("No items fetched from any source.")
 
