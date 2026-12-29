@@ -1,420 +1,566 @@
 {
-  "editionDate": "2026-12-29",
-  "dailyFocusNote": "今天别贪多，只把CBF安全过滤微实验跑通，其余战区扫一眼即可。",
+  "editionDate": "2026年12月29日 · 早间 07:00 已完成三大工业战区6源聚合（每战区5篇）",
+  "dailyFocusNote": "三大战区已升级至每战区 5 篇（共 15 篇）：早间用 20m 速览抓 9 条核心信号，或 30m 全览深读 + 1 个可运行微实验。",
   "editorialTakeaways": [
     {
-      "label": "主线一（Sim2Real安全 / 具身现场）",
-      "text": "今日arXiv集中出现仿真资产迁移、观察者接口冲突与多机器人共享预测，说明具身智能正从单点模型转向“可验证接口+分层控制”。工业落地关键不在拟人演示，而在可审计RTOS、CBF安全过滤与16个月ROI。"
+      "label": "主线一（Sim-to-Real 与功能安全进入强制合规倒计时）",
+      "text": "欧盟机械法规 (EU) 2023/1230 与新版 ISO 10218-1/-2:2025 将于 2027 年 1 月 20 日正式强制落地；arXiv 最新符号控制障碍函数（CBF）与权重空间 Sim2Real 修复（Spot 真机成功率 +79%）正加速打通“仿真→安全真机”闭环。"
     },
     {
-      "label": "主线二（AI算力电力 / 微网与算电协同）",
-      "text": "POWER与Utility Dive同时指向AIDC电力约束：并网灵活性、SMR长时基荷与GPU脉冲削峰成为核心。800V HVDC、BESS与灵活并网条款正在把数据中心从“买电”变成“可调度负荷”。"
+      "label": "主线二（AI 算力电力瓶颈引爆 800V HVDC/微网 + 具身量产破 10 万台）",
+      "text": "算力中心用电指数同比暴增 22.3%，电网变压器交付排期长达 16–26 个月，倒逼 800V HVDC、固态变压器（SST）与构网型微网成为硬刚需；具身端我国 2026 出货占全球九成以上、2027 全面算经济账。"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "ABot-Sim 0：从Sim-Ready 3D资产到真实机器人操作迁移",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "Sim2Real资产",
+      "title": "ISO 10218-1/-2:2025 与欧盟机械法规 (EU) 2023/1230 倒计时：2027年1月20日强制生效，重塑机器人功能安全",
+      "source": "工业功能安全与标准前沿",
+      "category": "混合关键级功能安全",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-28",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 强制标准倒计时",
+      "publishedAt": "2026-12-25",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.45318v1",
-      "summary": "论文提出ABot-Sim 0，用可复用、可重配置的仿真3D资产构建大规模操作交互数据，以缓解真机采数成本高、场景搭建重复的问题。作者强调迁移效果取决于虚拟环境对任务相关视觉与物理特性的保真度，并给出从仿真就绪资产到真实操作策略的管线。对产线而言，这意味着先用资产化仿真筛策略，再上真机做小样本校准。",
-      "englishSummary": "ABot-Sim 0 introduces a pipeline from sim-ready 3D assets to real-world robotic manipulation, reducing costly real robot data collection. It emphasizes task-relevant visual and physical fidelity as the key condition for policy transfer. The work gives teams a way to screen manipulation policies in simulation before small real-world calibration.",
-      "problemSolved": "真机采数贵、场景复用难，Sim2Real策略筛选缺少资产化管线",
-      "anxietyFilter": "别被VLA演示吓住，值钱的是把仿真资产保真度管住、把真机校准做小。",
-      "actionMicroTask": "今天用Blender或Isaac Sim把一个常用工件导出为带碰撞/质量参数的USD，标注1个视觉关键尺寸。",
-      "beginnerAnalogy": "像先用飞行模拟器练仪表，再上真机只校准风偏。",
+      "url": "https://www.em-technology.co.jp/posts/machine21.html",
+      "summary": "2026 年 12 月 25 日最新工业合规实务更新指出：新版 EN ISO 10218-1/-2:2025 已正式并入协作机器人标准 ISO/TS 15066，新增 Class I/II 分级与强制安全功能性能要求（PL/SIL），且欧盟机械法规（EU）2023/1230 将于 2027 年 1 月 20 日全面强制实施，并要求额外满足 EN 50742:2026 网络安全隔离。",
+      "englishSummary": "Ahead of the January 20, 2027 enforcement of EU Machinery Regulation (EU) 2023/1230, revised EN ISO 10218-1/-2:2025 absorbs collaborative robot rules (ISO/TS 15066), mandates explicit PL/SIL safety functions, and pairs with EN 50742:2026 for cybersecurity isolation.",
+      "problemSolved": "明确了 2027 年全球工业/协作/具身机器人出海与进厂的硬性功能安全门槛——单机合格不够，必须做系统级风险评估与安全/非安全域混合关键级隔离。",
+      "anxietyFilter": "定心丸：纯算法工程师大多看不懂 ISO 10218 / IEC 61508 / PL-SIL 功能安全隔离，这正是自动化与嵌入式控制学生最抗内卷的黄金壁垒。",
+      "actionMicroTask": "去「小白上手工坊」跑通微实验 02，亲手模拟高关键级 SIL-3 安全任务与低关键级 AI 视觉任务的时间片隔离与超时降级。",
+      "beginnerAnalogy": "就像汽车里的安全气囊芯片（SIL-3/ASIL-D）和车载娱乐屏（QM）绝不能共用一个会死机的系统——机器人大脑跑 AI，但安全刹车必须独立隔离、毫秒级兜底。",
       "beginnerSteps": [
-        "第1步：选一个产线工件，导出USD并补质量、摩擦、碰撞。",
-        "第2步：在仿真里随机化光照与材质，记录策略成功率。",
-        "第3步：真机只做20次校准试验，对比仿真差距。"
+        "记住核心时间节点：2027 年 1 月 20 日欧盟新机械法规强制实施，安全功能（PL/SIL）+ 网络安全（EN 50742）缺一不可。",
+        "理解「混合关键级（Mixed-Criticality）」本质：在同一硬件平台上用 RTOS/Hypervisor 强隔离高安全控制环与低安全 AI 推理环。",
+        "在课程或机器人项目中主动画出安全域（Safe Domain）与非安全域（Non-Safe AI）的边界框图。"
       ],
-      "industryImpact": "推动工业操作从端到端黑盒转向资产化仿真+安全校准的可验证Sim2Real流程。"
+      "industryImpact": "直接催生海量“混合关键级 RTOS / Hypervisor + 功能安全架构师”岗位，成为中国机器人整机出海欧洲和进入高端产线的必过生死门。"
     },
     {
       "id": "n2",
-      "title": "当损坏看起来正常：相同输入却要求不兼容的观察者动作",
+      "title": "arXiv:2612.36621（cs.RO）：符号化控制障碍函数（Symbolic CBF），大幅降低安全保守性并实机验证",
       "source": "arXiv (cs.RO / eess.SY)",
-      "category": "信息接口安全",
+      "category": "CBF 功能安全",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 3,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/红线预警",
-      "publishedAt": "2026-12-28",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-22",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.45293v1",
-      "summary": "论文指出观察者调度可能在策略设计前就失败：因果压缩后的信息接口会把需要不同下一动作的历史映射到同一调度输入，形成信息-动作几何冲突。作者形式化该故障，并给出按纤维逐点判定的精确准则，判断仅数据包观察者能否安全执行。对功能安全系统，这提示传感器接口与调度器必须联合验证，不能只看单点诊断正常。",
-      "englishSummary": "The paper formalizes a failure mode where observer scheduling maps histories that require incompatible next actions to the same scheduler input. It gives an exact fiberwise criterion for whether any deterministic packet-only scheduler can be safe. The result warns that sensor interfaces and schedulers must be co-verified even when diagnostics look nominal.",
-      "problemSolved": "安全关键系统在接口压缩/调度层就产生不可兼容动作，单点诊断却显示正常",
-      "anxietyFilter": "最值钱的是信息接口与调度联合验证能力，不是再堆一个诊断灯。",
-      "actionMicroTask": "今天画一张你的传感器→调度器→执行器信息流图，标出所有被压缩掉的历史字段，圈出1个可能混淆的动作对。",
-      "beginnerAnalogy": "像两个病人化验单一样正常，但一个该吃降压药一个该吃升压药，护士只看同一张摘要就会出错。",
+      "url": "https://arxiv.org/abs/2612.36621",
+      "summary": "最新论文《Learning Symbolic Control Barrier Functions for Efficient and Safe Navigation》针对复杂非规则几何环境，提出学习符号化控制障碍函数（Symbolic CBF）。相比传统神经网络 CBF 难验证或手工 CBF 过于保守的问题，符号化 CBF 兼具极高在线求解效率、可审计数学安全合规性与更低的几何保守性，并在高保真仿真与实机无人艇（USV）上验证通过。",
+      "englishSummary": "arXiv:2612.36621 synthesizes symbolic Control Barrier Functions (CBFs) for irregular environments, reducing geometric conservatism while preserving fast real-time solving and formal safety compliance validated in simulation and real USV hardware.",
+      "problemSolved": "解决了端到端神经网络策略“不可解释、无法通过功能安全认证”以及传统手工 CBF 在复杂工业障碍物中“太保守动弹不得”的两难痛点。",
+      "anxietyFilter": "定心丸：控制障碍函数（CBF）是连接「深度学习策略」与「数学可证功能安全」的最强桥梁，掌握它的核心不等式就拥有了顶级论文与工程的通行证。",
+      "actionMicroTask": "去「小白上手工坊」跑通微实验 01：用 15 行 Python 亲手运行一个 CBF 安全过滤器，看它如何把越界 AI 指令实时拉回安全集。",
+      "beginnerAnalogy": "神经网络 CBF 像一个靠直觉踩刹车的老司机（说不清原理，交警不给发证）；符号化 CBF 像把刹车距离写成一条精确可审计的数学公式，既不乱急刹又能 100% 证明不撞墙。",
       "beginnerSteps": [
-        "第1步：列出调度器可见的全部输入字段。",
-        "第2步：找两组需要不同动作但调度输入相同的历史。",
-        "第3步：加一个最小额外字段或时间戳，验证是否解耦。"
+        "记住 CBF 的核心安全不变性条件：只要系统在边界上满足 $\\dot{h}(x) + \\alpha h(x) \\ge 0$，就永远不会越过安全红线。",
+        "理解“符号化（Symbolic）”对工业功能安全认证的价值：可白盒检查、计算开销极低、适合部署在 RTOS 安全核。",
+        "运行工坊微实验 01，亲手修改保守系数 $\\alpha$ 观察安全刹车曲线的变化。"
       ],
-      "industryImpact": "为IEC 61508/ISO 10218系统提供接口级安全论证方法，推动调度器与感知接口共验证。"
+      "industryImpact": "为 Sim-to-Real 策略在无人装备、移动机器人与工业机械臂上的可认证安全部署提供了关键数学工具，推动“AI 规划 + CBF 安全核”成为行业标配架构。"
     },
     {
       "id": "n3",
-      "title": "用AI辅助从FreeRTOS迁移到Zephyr：混合关键级RTOS的工程化路径",
-      "source": "工业功能安全与标准前沿",
-      "category": "混合关键级RTOS",
+      "title": "arXiv:2612.17806（cs.RO）：权重空间编程修复 Sim-to-Real 迁移落差，Spot 真机成功率飙升 79%",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "Sim-to-Real 迁移",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-11",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.17806",
+      "summary": "最新机器人学论文《Sim-to-Real Policy Repair using Weight-Space Programming》提出利用权重空间编程直接定位并修复仿真策略部署到真机后的物理落差（动力学偏移/摩擦变化）。在相同真机采样预算下，该方法在全部 16 项仿真偏移测试中全面超越传统微调（Fine-tuning），并在波士顿动力 Spot 真机上将任务成功率提升高达 79%。",
+      "englishSummary": "arXiv:2612.17806 introduces Weight-Space Programming to repair Sim-to-Real policy gaps under tight real-world rollout budgets, outperforming standard fine-tuning across 16 shift benchmarks and boosting real Boston Dynamics Spot success by up to 79%.",
+      "problemSolved": "直击 Sim-to-Real 最大死穴：“仿真里跑 99%，一上真机因摩擦力、负载或传感器延迟就崩盘，而真机采集大量微调数据既贵又危险。”",
+      "anxietyFilter": "定心丸：Sim-to-Real 的真正难点不在“把仿真画面渲染多逼真”，而在动力学参数辨识、域随机化（Domain Randomization）与极少真机试错下的策略快速修复。",
+      "actionMicroTask": "把这篇论文的核心思路记为笔记：面对真机物理偏移，除了传统域随机化，权重空间定向修复正成为极低样本成本的新利器。",
+      "beginnerAnalogy": "就像赛车手在模拟器里练熟了赛道，到了真实湿滑路面不用推倒重学开车，只需微调“刹车力度和转向灵敏度”两个神经反射参数就能立刻恢复巅峰成绩。",
+      "beginnerSteps": [
+        "梳理 Sim-to-Real 三大主要鸿沟：执行器延迟与动力学误差、接触/摩擦物理建模误差、传感器噪声。",
+        "对比三种主流解法：域随机化（训练期扛偏移）、系统辨识（对齐仿真参数）、策略在线修复（部署期快修）。",
+        "结合 Isaac Lab 3.0 开源框架，理解如何在 GPU 仿真里并行注入物理扰动。"
+      ],
+      "industryImpact": "大幅降低机器人从 Isaac Sim / MuJoCo 迁移到真实产线的调试成本与撞机风险，缩短“仿真训练→真机上岗”周期。"
+    },
+    {
+      "id": "n4",
+      "title": "arXiv:2612.35342（cs.RO / eess.SY）：从概率机器学习迈向“受治理动作（Governed Action）”安全框架",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "受治理控制平面",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 2,
       "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-29",
+      "signalLabel": "🟡 架构参考",
+      "publishedAt": "2026-12-21",
       "quickPick": false,
-      "url": "https://www.zephyrproject.org/migrating-from-freertos-to-zephyr-with-ai-assistance/",
-      "summary": "Zephyr项目发布文章，讨论借助AI辅助把FreeRTOS代码迁移到Zephyr，覆盖任务、队列、定时器与驱动接口的映射。Zephyr具备多架构、可扩展和安全特性，适合混合关键级设备统一底座。对工业控制板卡，迁移不是换API，而是借机梳理优先级、内存保护与可验证构建链。",
-      "englishSummary": "The Zephyr Project discusses AI-assisted migration from FreeRTOS to Zephyr, mapping tasks, queues, timers, and driver interfaces. Zephyr's multi-architecture and safety-oriented features make it a candidate unified base for mixed-criticality industrial devices. The key engineering work is not API translation but re-validating priorities, memory protection, and build traceability.",
-      "problemSolved": "旧FreeRTOS工业固件难统一、难做混合关键级隔离与长期维护",
-      "anxietyFilter": "别追AI写代码神话，值钱的是RTOS优先级/内存隔离与可追溯构建。",
-      "actionMicroTask": "今天挑一个FreeRTOS任务，列出其优先级、周期、最坏执行时间，并映射到Zephyr线程与栈保护配置。",
-      "beginnerAnalogy": "像把老式机械继电器柜换成模块化PLC，不是换接线，而是重做回路图。",
+      "url": "https://arxiv.org/abs/2612.35342",
+      "summary": "横跨机器人学（cs.RO）与系统控制（eess.SY）的论文系统提出从概率 AI/ML 迈向“受治理动作（Governed Action）”的工业级架构：将 AI 输出显式限制在可验证安全包线、权限审计与确定性控制律之内，解决物理系统部署 AI 时的责任界定与混合关键级稳定性问题。",
+      "englishSummary": "Bridging cs.RO and eess.SY, arXiv:2612.35342 formalizes 'governed action' architectures that bound probabilistic AI outputs within verifiable safety envelopes, audit trails, and deterministic control laws for mission-critical physical systems.",
+      "problemSolved": "打通“AI 模型概率决策”与“工业关键基础设施 99.999% 确定性安全治理”之间的系统架构断层。",
+      "anxietyFilter": "定心丸：无论是机器人、自动驾驶还是智能微网保护，底层逻辑完全相通——用确定性控制包线包裹概率 AI，一通百通。",
+      "actionMicroTask": "记住“Governed Action”三层架构：AI 提案层（QM）→ 确定性安全包线/CBF 仲裁层（SIL-2/3）→ 底层实时执行层（RTOS）。",
+      "beginnerAnalogy": "AI 像高智商的参谋部给出战术建议，受治理控制平面是拥有一票否决权的“安全总闸”，不合安全红线的指令绝不放行给电机或断路器。",
       "beginnerSteps": [
-        "第1步：导出FreeRTOS任务与队列清单。",
-        "第2步：在Zephyr里建同优先级线程与消息队列，开栈保护。",
-        "第3步：用示波器测最坏响应时间，对比迁移前。"
+        "将“提案层—仲裁层—执行层”三层架构画成你的通用系统设计模板。",
+        "理解该架构同时适用于战区 A（机器人安全）与战区 B（微网孤岛/并网继电保护）。",
+        "结合工坊微实验 01 和 02，掌握仲裁层的数学与实时调度实现。"
       ],
-      "industryImpact": "为工业控制与机器人控制器提供可审计RTOS底座，支撑混合关键级隔离和长期功能安全维护。"
-    },
-    {
-      "id": "n4",
-      "title": "AI有电力问题，AI也能帮助解决：算电协同进入系统架构层",
-      "source": "AI算力电力与微网权威",
-      "category": "算电协同",
-      "domainId": "aidc-power",
-      "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 3,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-28",
-      "quickPick": true,
-      "url": "https://www.powermag.com/ai-has-an-electricity-problem-and-ai-can-help-solve-it/",
-      "summary": "POWER杂志指出AI算力扩张的瓶颈回到电力：并网容量、峰值负荷与供电灵活性成为约束。文章强调AI既能推高负荷，也能用于负荷预测、需求响应和电网优化，形成算电协同闭环。对数据中心，关键不是单纯买电，而是把GPU脉冲负荷、储能与并网上限放进同一调度模型。",
-      "englishSummary": "POWER Magazine argues that AI capacity growth is increasingly constrained by electricity availability, peak load, and interconnection flexibility. AI can also help via load forecasting, demand response, and grid optimization, creating a compute-power coordination loop. Data centers need to co-schedule GPU pulse loads, storage, and interconnection limits rather than simply procure more power.",
-      "problemSolved": "AI数据中心峰值负荷与并网容量错配，算力扩张被电力卡住",
-      "anxietyFilter": "电力架构师最值钱：把GPU负荷、BESS和并网上限放进同一个约束优化。",
-      "actionMicroTask": "今天用15分钟把一台GPU机柜的10秒功率曲线和并网上限画在同一张图，标出需要BESS削掉的尖峰。",
-      "beginnerAnalogy": "像给一条窄桥安排车队：不是多造车，而是错峰和加缓冲。",
-      "beginnerSteps": [
-        "第1步：记录GPU训练批次对应的功率阶跃。",
-        "第2步：设并网上限，算尖峰功率与持续时间。",
-        "第3步：反推BESS最小功率与能量。"
-      ],
-      "industryImpact": "推动AIDC从被动买电转向算电协同调度，为800V HVDC与构网储能提供系统需求。"
+      "industryImpact": "成为高安全工业场景（机器人产线、微网调度、低空装备）落地的标准架构共识，直接拉高复合型系统安全工程师溢价。"
     },
     {
       "id": "n5",
-      "title": "PPL与Camus Energy合作数据中心灵活并网：用软件换接电速度",
-      "source": "AI算力电力与微网权威",
-      "category": "数据中心灵活并网",
-      "domainId": "aidc-power",
-      "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 3,
+      "title": "Eclipse S-CORE 迈向混合关键级量产平台：单 SoC 实现安全关键 ADAS 与座舱隔离实测",
+      "source": "工业功能安全与标准前沿",
+      "category": "混合关键级/SoC隔离",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-23",
-      "quickPick": true,
-      "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
-      "summary": "Utility Dive报道，PPL与Camus Energy合作推进数据中心灵活并网，把部分负荷可调能力作为加速接电的杠杆。Camus CEO称这是数据中心speed to power的关键抓手。其工程含义是：数据中心需提供可验证的功率上限、响应时间和遥测接口，电网才敢在容量紧张时放行。",
-      "englishSummary": "Utility Dive reports that PPL and Camus Energy are partnering on flexible interconnection for data centers, using adjustable load as a lever for speed to power. The engineering requirement is verifiable power caps, response times, and telemetry interfaces. Flexible interconnection can accelerate approvals when grid capacity is tight.",
-      "problemSolved": "数据中心并网排队久，电网不敢在容量紧张时快速放行",
-      "anxietyFilter": "别只盯电压等级，值钱的是可验证的功率上限与遥测接口设计。",
-      "actionMicroTask": "今天给一个拟建数据中心写3条灵活并网技术条款：最大功率、响应时间、遥测刷新率。",
-      "beginnerAnalogy": "像机场给航司灵活起降时隙：你承诺可调峰，塔台才给更快放行。",
+      "publishedAt": "2026-12-08",
+      "quickPick": false,
+      "url": "https://eclipsesdv.org/wp-content/uploads/2026/08/9.-Maurice-Sebastian_DXC_Eclipse_SDV_S-CORE_Community_Talk_Dec2026.pptx.pdf",
+      "summary": "在慕尼黑 Eclipse SDV 社区日（2026年12月）上，DXC Luxoft 展示将开源软件栈 Eclipse S-CORE 推向真实混合关键级量产平台的端到端参考架构：在单颗高性能 SoC 上并行运行高安全等级 ADAS 与数字座舱，通过开源环境提前暴露多核共享内存与总线干扰问题，大幅降低集成风险。",
+      "englishSummary": "At Eclipse SDV Community Day Munich (Dec 2026), DXC Luxoft presented an open end-to-end reference platform putting Eclipse S-CORE into a real mixed-criticality setup—running safety-critical ADAS alongside digital cockpit workloads on a single SoC to surface integration interference early and lower production risk.",
+      "problemSolved": "解决单颗大算力 SoC 上同时部署安全关键控制（ASIL/SIL）与非安全 AI 应用时，因共享内存、缓存与总线干扰导致实时性失控的工程痛点。",
+      "anxietyFilter": "车规与机器人共用一套混合关键级隔离逻辑——掌握时间/空间分区（Hypervisor/MPU）比死记某家芯片手册值钱十倍。",
+      "actionMicroTask": "对照微实验 02 的 Watchdog 隔离逻辑，画出你在单颗 SoC 上划分 QM 域与 SIL-3/ASIL-D 域的 3 条硬隔离边界（CPU核、内存段、硬件急停总线）。",
+      "beginnerAnalogy": "就像把高铁驾驶舱与乘客娱乐 Wi-Fi 放在同一栋大楼里，但用独立的防爆墙和独立电源隔开——乘客看电影卡顿绝不能影响刹车指令。",
       "beginnerSteps": [
-        "第1步：列出可中断负荷清单与最大可削功率。",
-        "第2步：定义响应时间与恢复斜率。",
-        "第3步：设计遥测点表并对接电网调度。"
+        "浏览 Eclipse S-CORE 社区日报告，定位 ADAS 与座舱共核的隔离拓扑；",
+        "记录共享资源干扰的 4 大来源：CPU 缓存、DDR 带宽、GPU 队列与中断延迟；",
+        "对比 Linux PREEMPT_RT 与硬实时 RTOS（如 Zephyr）在确定性抖动上的差异。"
       ],
-      "industryImpact": "加速AIDC并网，推动数据中心成为可调度负荷，与BESS和需求响应协同。"
+      "industryImpact": "开源安全底座（S-CORE + Zephyr）正在打破闭源车规/工控中间件垄断，成为具身智能与自动驾驶域控的通用安全基座。"
     },
     {
       "id": "n6",
-      "title": "Vistra与Amazon拟在宾州部署960MW X-energy小堆：算力巨头锁定长时基荷",
-      "source": "AI算力电力与微网权威",
-      "category": "SMR基荷供电",
+      "title": "算力中心用电指数同比增 22.3%：800V HVDC 推进产业化，中国移动张北绿电直连与国电南瑞算电协同落地",
+      "source": "国内权威产经/能源电网",
+      "category": "算电协同与800V HVDC",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 3,
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-23",
-      "quickPick": false,
-      "url": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
-      "summary": "Utility Dive报道，Vistra与Amazon拟在宾夕法尼亚部署960MW X-energy小型模块化反应堆，为数据中心提供长时基荷。此前德州监管批准Vistra从Comanche Peak向Amazon供应1.2GW核电的净计量安排。信号是：算力巨头正把供电从短期PPA转向核电/SMR等长周期硬资产，但并网与许可仍是瓶颈。",
-      "englishSummary": "Utility Dive reports that Vistra and Amazon are eyeing a 960-MW X-energy SMR deployment in Pennsylvania to supply long-duration baseload for data centers. Earlier Texas regulators approved a net metering arrangement for 1.2 GW of nuclear power from Comanche Peak to Amazon. The signal is a shift toward long-cycle firm power, with interconnection and licensing still the bottlenecks.",
-      "problemSolved": "AI数据中心需要24/7无碳基荷，风光+短时储能不足以覆盖",
-      "anxietyFilter": "别被SMR概念带跑，值钱的是基荷容量、并网许可与负荷曲线的匹配计算。",
-      "actionMicroTask": "今天算一个960MW基荷对应多少台8kW机柜，并写出并网容量与冗余系数。",
-      "beginnerAnalogy": "像给工厂配自备电厂：不是买充电宝，而是签长期基荷合同。",
+      "publishedAt": "2026-12-26",
+      "quickPick": true,
+      "url": "https://finance.eastmoney.com/a/202612263964696981.html",
+      "summary": "2026 年 12 月 26 日最新能源产经披露：11 月我国算力中心用电指数同比大增 22.3%，算电协同全面提速。中国移动（张北）110kV 算力变电站已投运并申报绿电直连（后续新增项目 30%+ 用电直连绿电）；国电南瑞推出算电协同动态调度方案、正泰安能上线虚拟电厂聚合平台、中恒电气 800V HVDC 高压直流电源正加速产业化推进，算力正从“刚性负荷”改造为“可调节电力资源”。",
+      "englishSummary": "China's data center power index jumped 22.3% YoY as compute-power synergy accelerates: China Mobile energized a 110kV Zhangbei substation targeting >30% direct green power, NARI launched dynamic compute-grid dispatch, and 800V HVDC power systems enter industrialization.",
+      "problemSolved": "用国内一线电网与龙头企业的最新落地项目，揭示“算力中心供电架构升级（800V HVDC）+ 绿电直连微网 + 虚拟电厂柔性调度”的真实产业爆发节奏。",
+      "anxietyFilter": "定心丸：AI 算力的尽头是电力与电力电子控制！电气工程、自动化与电力系统调度背景在 AI 时代非但没有边缘化，反而站上了最紧缺的万亿基础设施风口。",
+      "actionMicroTask": "去「小白上手工坊」跑通微实验 03：用 14 行 Python 亲手算出 1MW 算力机柜从 48V 升压至 800V HVDC 究竟省下多少倍铜损！",
+      "beginnerAnalogy": "以前算力中心像一只只顾吃电不管电网死活的“巨兽”（刚性负荷）；算电协同后，它变成了自带绿电微网、储能电池和柔性调频能力的“智能微电网节点”。",
       "beginnerSteps": [
-        "第1步：把960MW按PUE折算成IT负载。",
-        "第2步：按单机柜功率算可带机柜数。",
-        "第3步：列出许可、并网、冷却三个前置约束。"
+        "记清国内算电协同四大核心玩家角色：电网调度（国电南瑞/国网信通）、800V HVDC 电源（中恒电气等）、虚拟电厂聚合（正泰安能等）、算力业主（三大运营商/云厂）。",
+        "理解「轻资产绿电直连 + 储能调频 + 算力负荷时空转移」的商业闭环。",
+        "运行工坊微实验 03，建立对 800V HVDC 与兆瓦级机柜电流/线损的量化工程直觉。"
       ],
-      "industryImpact": "推动AIDC供电向核电/SMR长周期资产配置，电力与算力资本开始深度绑定。"
+      "industryImpact": "推动国内算力基础设施从传统 UPS+交流配电全面向“800V HVDC + 绿电微网 + 算电协同柔性调度”演进，电力电子、微网控制与能源调度人才极度稀缺。"
     },
     {
       "id": "n7",
-      "title": "Look Ahead Together, Act Locally：多机器人操作的共享预测脑",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "多机器人操作",
-      "domainId": "embodied-robotics",
-      "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 3,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-28",
+      "title": "2026 AI 数据中心电力设备交付危机实测：变压器排期 16–26 个月，B300 GPU 到货需干等 17 个月通电",
+      "source": "AI算力电力与微网权威",
+      "category": "AI算力电力瓶颈",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 核心瓶颈预警",
+      "publishedAt": "2026-12-20",
       "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.45387v1",
-      "summary": "论文提出多机器人操作框架，原则是共同前瞻、局部行动：用一个共享预测模块建模团队交互与未来协同，同时保留各机器人局部控制器执行动作。它试图避开去中心化缺全局协调、集中式紧耦合联合动作生成的取舍。对双臂/多机产线，这为共享预测+本地力控的分层架构提供新证据。",
-      "englishSummary": "The paper introduces a multi-robot manipulation framework built on look ahead together, act locally. A shared predictive module models team interaction and future coordination while per-robot controllers act locally. It targets the trade-off between decentralized policies lacking global context and centralized policies tightly coupling coordination with joint action generation.",
-      "problemSolved": "多机器人/双臂操作在全局协调与本地实时控制之间难以兼顾",
-      "anxietyFilter": "值钱的是分层：共享预测慢脑+本地1kHz力控快脑，不是把所有东西塞进一个大模型。",
-      "actionMicroTask": "今天把你负责的双臂任务拆成共享预测层与本地控制层，各写1个输入输出接口。",
-      "beginnerAnalogy": "像双人抬沙发：两人先对一眼看路线，但各自手臂按局部力反馈走。",
+      "url": "https://www.amcompute.com/blog/data-center-equipment-lead-times-2026",
+      "summary": "American Compute 援引 Cushman & Wakefield 2026 成本指南与 Apollo 2026 年 12 月最新展望指出：当前制约 AI 集群上线的最长瓶颈已彻底变成电力设备——箱式变压器交付需 16–26 个月，电网主变压器平均排期 128 周（约 30 个月），中压开关柜涨价 60%。同期 NVIDIA B300 交期仅 26–40 周，意味着同日下单的 GPU 到货后还要干等 17 个月才能通电开机。",
+      "englishSummary": "American Compute's December 2026 analysis shows electrical gear—not GPUs—now dictates AI cluster timelines: pad-mounted transformers take 16–26 months and utility substation transformers average 128 weeks, leaving newly delivered NVIDIA B300 chips waiting up to 17 months for power.",
+      "problemSolved": "用极具冲击力的供应链交付实测数据，解释为什么科技巨头不惜重金押注“自建现场微网（Behind-the-Meter Microgrid）+ 构网型储能 + 固态变压器（SST）”绕开传统电网排队。",
+      "anxietyFilter": "定心丸：大家都在卷怎么写大模型代码时，真正卡住百亿美金 AI 集群脖子的却是变压器、开关柜、中压微网与构网储能——选对这个冷门高壁垒战区，竞争对手少 95%。",
+      "actionMicroTask": "记住这组硬核行业剪刀差：「GPU 交期 26–40 周 vs 变压器交期 16–26 个月/电网主变 128 周」——这是解释 AI 算力微网爆发的最强论据。",
+      "beginnerAnalogy": "你买了 100 辆顶级超跑（B300 GPU）停在车库里，但加油站和供电线路要等两年半才能修好，逼得你必须自己在院子里建光伏+储能+燃气轮机微网（BTM Microgrid）。",
       "beginnerSteps": [
-        "第1步：定义共享预测层输出（目标位姿/阶段）。",
-        "第2步：定义本地控制器输入（力/位姿误差）。",
-        "第3步：用ROS 2话题把两层接起来跑一次。"
+        "厘清数据中心供电链路上的关键瓶颈设备：电网主变（128周）→ 中压开关柜（9–15月）→ 箱变（16–26月）→ 备电/构网储能。",
+        "理解为什么“表后微网（Behind-the-Meter Microgrid）”与模块化预制电力舱成为 2026–2028 抢时间上线的唯一解。",
+        "思考微网孤岛运行面对 GPU 训练集群毫秒级 0→100% 负荷阶跃时的频率/电压稳定控制难题。"
       ],
-      "industryImpact": "为双臂移动操作提供可扩展协调架构，推动产线从单机自动化走向多机协同。"
+      "industryImpact": "彻底改写 AI 算力中心建设范式：电网排队倒逼“自带电源（BYOP）+ 构网型储能（GFM BESS）+ 固态变压器（SST）”成为北美与全球超大规模 AIDC 标配。"
     },
     {
       "id": "n8",
-      "title": "MimicDuo：可微物理与策略协同设计，几分钟训练全身人形动作跟踪",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "可微物理全身控制",
+      "title": "NVIDIA 800V HVDC 固态变压器（SST）电力电子生态 + 开源微网潮流仿真框架 PyPSA 实战指南",
+      "source": "AI算力电力与微网权威",
+      "category": "800V HVDC / SST与微网",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 技术架构演进",
+      "publishedAt": "2026-12-18",
+      "quickPick": true,
+      "url": "https://www.tdk-electronics.tdk.com/en/3671624/company/tradeshows-events/pcim/ai-data-center-solutions",
+      "summary": "TDK 与 Infineon 等电力电子巨头在最新 AI 数据中心方案中披露：固态变压器（Solid-State Transformer, SST）将成为 NVIDIA 800V HVDC 算力基础设施的核心基石，配合模块化 DC-Link 电容、SiC/GaN 器件与 8kW–12kW 高密 PSU，直接将中压交流一步转为 800V 直流送入机柜，大幅减少多级 AC/DC 转换损耗与铜排体积；同时开源电力/微网仿真工具 PyPSA 正广泛用于算电协同潮流与储能容量优化。",
+      "englishSummary": "TDK and Infineon highlight Solid-State Transformers (SSTs) and modular 800V HVDC bus architectures as cornerstones of next-gen megawatt AI racks, slashing multi-stage conversion losses, while open-source PyPSA powers microgrid dispatch and BESS sizing simulations.",
+      "problemSolved": "打通了“中压电网 → 固态变压器（SST）→ 800V 直流母线 → 机柜 DC/DC → GPU 垂直供电”的完整新一代 AIDC 电力电子技术全景，并给出零门槛开源微网仿真入口（PyPSA）。",
+      "anxietyFilter": "定心丸：学习 AIDC 电力与微网架构完全不需要拥有高压实验室！用 Python 开源工具 PyPSA / PandaPower 就能在笔记本上做微网潮流、储能削峰与 800V 损耗建模。",
+      "actionMicroTask": "收藏 PyPSA 开源电力系统框架，并在工坊微实验 03 里亲手算清 800V HVDC 铜损优势与 GPU 脉冲负荷下储能削峰功率。",
+      "beginnerAnalogy": "传统供电像把水倒进 4 个桶来回转运（中压交流→低压交流→UPS→48V直流），每次倒水都洒掉一堆能量；SST + 800V HVDC 是一根高压直通管直接送到机柜，体积小一半、损耗降一大截。",
+      "beginnerSteps": [
+        "记住核心电力电子关键词：固态变压器（SST）、800V HVDC 直流母线、SiC/GaN 高频开关、构网型逆变器（Grid-Forming）。",
+        "了解开源 Python 电力系统仿真双雄：PyPSA（微网容量优化与潮流）与 PandaPower（配电网稳态分析）。",
+        "把“GPU 脉冲负荷抑制 + 800V DC 微网稳定控制”作为你切入电力电子与自动化交叉领域的王牌课题。"
+      ],
+      "industryImpact": "推动传统工频铜铁变压器向基于碳化硅（SiC）的模块化固态变压器（SST）升级，拉动高频电力电子控制、直流微网保护与热管理复合人才爆发。"
+    },
+    {
+      "id": "n9",
+      "title": "UL Solutions 签发全球首张 AI 算力中心中压固态变压器（SST）认证，打通商业部署合规关口",
+      "source": "AI算力电力与微网权威",
+      "category": "中压SST认证",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-16",
+      "quickPick": false,
+      "url": "https://www.ul.com/news/ul-solutions-certifies-first-medium-voltage-solid-state-transformer-under-ai-data-center-0",
+      "summary": "UL Solutions 于 2026 年 12 月 16 日宣布，在其 AI 数据中心电力认证项目下正式签发全球首张中压固态变压器（MV-SST）安全认证。这标志着以碳化硅高频电力电子替代传统工频油浸变压器的直供直流架构，首次跨过北美数据中心工程准入与保险合规红线。",
+      "englishSummary": "On December 16, 2026, UL Solutions certified the first medium-voltage solid-state transformer (MV-SST) under its AI Data Center Power Program, clearing a critical safety and compliance milestone for high-efficiency solid-state power conversion in next-generation AI facilities.",
+      "problemSolved": "扫除中压固态变压器进入商业 AI 数据中心的最大障碍——安全认证与电网准入空白，加速替代交付排期长达 16–26 个月的传统工频变压器。",
+      "anxietyFilter": "电力电子拓扑跑通只是第一步，真正决定工程落地的往往是 UL/IEC 安规认证与绝缘耐压边界。",
+      "actionMicroTask": "整理一份 3 行对比表：传统工频变压器 + AC UPS vs 中压 SST + 800V HVDC 在体积、转换级数与认证标准（UL/IEC）上的核心差异。",
+      "beginnerAnalogy": "相当于给新型高频“电力路由器”发了第一张正式上路牌照，从此数据中心业主和保险公司敢在百兆瓦机房里真正采购部署。",
+      "beginnerSteps": [
+        "阅读 UL Solutions 官方新闻稿，明确 MV-SST 纳入 AI 算力电力认证体系的背景；",
+        "梳理中压直转直流相比传统“中压→415V AC→UPS→54V DC”省掉了哪两级变换损耗；",
+        "结合微实验 03 估算 1MW 机柜采用 800V DC 后的母线铜损降幅。"
+      ],
+      "industryImpact": "首张 UL 认证落地后，2027 年起中压 SST 将从示范工程步入超大规模 AI 园区批量招标阶段。"
+    },
+    {
+      "id": "n10",
+      "title": "800V DC 架构深度解析：2027 启幕 1MW 机柜，母线电流较 48V 骤降 17 倍，超 80 家 OCP 厂商入局",
+      "source": "AI算力电力与微网权威",
+      "category": "800V DC/1MW机柜",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-25",
+      "quickPick": false,
+      "url": "https://www.vistashares.com/800-volt-dc-power-in-data-centers/",
+      "summary": "2026 年 12 月 25 日最新技术综述拆解 NVIDIA 与 OCP 2026 规范：从 Hopper 到 Blackwell 机柜功率密度跃升 3.4 倍，2026 下半年落地 800V DC 供电柜、2027 启幕单排 2MW 电源中心与 1MW 机柜。同功率下 800V DC 较 48V 母线电流骤降约 17 倍，目前超 80 家 OCP 生态厂商正同步开发兼容设备。",
+      "englishSummary": "A Dec 25, 2026 technical breakdown details the NVIDIA and OCP 2026 roadmap for 800 VDC data center distribution: rack density jumped 3.4x from Hopper to Blackwell, 1 MW racks start in 2027, current drops by ~17x versus 48 V at equal power, and over 80 OCP ecosystem companies are now building compatible hardware.",
+      "problemSolved": "破解 100kW+ 迈向 1MW 单机柜时代的铜排物理极限与 I²R 导体发热瓶颈，并给出存量 AC 机房向全直流平滑演进的混合路线。",
+      "anxietyFilter": "别被芯片参数刷屏——底层物理学 P=UI 与 I²R 决定了未来 5 年电气与电力电子工程师在 AI 基础设施中的绝对话语权。",
+      "actionMicroTask": "用微实验 03 验证：当单机柜从 120kW 跃升至 1MW 时，48V 与 800V 两种母线方案各自需要多少安培电流（1250A vs 20833A）。",
+      "beginnerAnalogy": "同样输送 1 兆瓦电力，48V 低压像用 17 条拥挤的乡村小道运货，800V 直流则像一条双向八车道高速，铜耗和发热直接断崖式下降。",
+      "beginnerSteps": [
+        "记住关键演进节点：2026 H2 800V 供电柜 → 2027 单排 2MW 电源中心与 1MW 机柜；",
+        "关注 UL Solutions、NFPA、IEEE、IEC 四大标准组织在 800V DC 直流断路与电弧保护上的同步进展；",
+        "思考存量 AC 数据中心如何采用“局部 800V DC 机柜混跑”的渐进改造路径。"
+      ],
+      "industryImpact": "超 80 家 OCP 厂商齐聚 800V DC 生态，标志着数据中心供配电正经历近二十年来最彻底的一次直流架构重构。"
+    },
+    {
+      "id": "n11",
+      "title": "赛迪研究院《2027具身智能展望》：2026 我国人形机器人出货占全球九成以上、产量破 10 万台",
+      "source": "国内权威产经/能源电网",
+      "category": "具身量产与供应链",
+      "domainId": "embodied-robotics",
+      "domainLabel": "战区 C · 具身机器人与工业现场",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-26",
+      "quickPick": true,
+      "url": "https://m.gmw.cn/2026-12/26/content_1304598560.htm",
+      "summary": "中国电子信息产业发展研究院（赛迪研究院）发布报告：2026 年我国人形机器人整机产品突破 400 款、全年产量预计突破 10 万台，出货量占全球九成以上；伺服电机、精密减速器与传感器全面国产化。2027 年产业正式进入“算经济账”阶段，工业制造与仓储物流将率先跑通盈利闭环。",
+      "englishSummary": "CCID reports China accounted for >90% of global humanoid shipments in 2026 with output projected above 100,000 units. As servo, reducer, and sensor localization matures, 2027 marks the shift to ROI-driven deployment in manufacturing and logistics.",
+      "problemSolved": "确认国内已形成全球规模最大的具身智能量产供应链，工业制造与仓储物流将成为 2027 年最先大规模吸纳自动化/机电/控制工程师的落地现场。",
+      "anxietyFilter": "定心丸：进入“算经济账”阶段后，企业最缺的不是会调 Prompt 的人，而是能把机械臂/人形机器人稳定接入产线、把节拍和良率跑出来的自动化现场工程师。",
+      "actionMicroTask": "关注国内具身供应链三大核心零部件（伺服、减速器、力/触觉传感器）与产线集成岗位的技能要求。",
+      "beginnerAnalogy": "如同新能源车跨越年产 10 万辆门槛后，行业从“拼概念”彻底进入“拼制造良率、成本与供应链工程能力”的黄金期。",
+      "beginnerSteps": [
+        "明确 2027 优先盈利的两大现场：工业制造（装配/搬运/上下料）与仓储物流。",
+        "把战区 A（功能安全/Sim2Real）的能力直接嫁接到战区 C（具身进厂），形成稀缺复合竞争力。",
+        "完成工坊微实验 04，同时掌握手眼坐标变换与工业 16 个月 ROI 节拍测算。"
+      ],
+      "industryImpact": "加速国产具身本体与核心执行器降本，推动工业现场从传统固定护栏机械臂升级为柔性移动操作机器人。"
+    },
+    {
+      "id": "n12",
+      "title": "GitHub 工业开源双星：OpenAMRobot 2.0 正式版 & ROBOTIS cyclo_lab（Isaac Sim 6.2 / Isaac Lab 3.0）",
+      "source": "GitHub 工业开源榜",
+      "category": "ROS2与Isaac开源栈",
+      "domainId": "embodied-robotics",
+      "domainLabel": "战区 C · 具身机器人与工业现场",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 顶级开源实战",
+      "publishedAt": "2026-12-18",
+      "quickPick": true,
+      "url": "https://github.com/openAMRobot",
+      "summary": "两大硬核机器人开源生态在 12 月迎来重磅更新：① OpenAMRobot 2.0 正式发布，全栈开源 ROS 2 Jazzy + Nav2 + MoveIt 2 + ros2_control + STM32/CANopen/micro-ROS 固件与数字孪生；② ROBOTIS 开源 `cyclo_lab`（适配 Isaac Sim 6.2 与 Isaac Lab 3.0），提供面向真实工业/服务机械臂（OMY / AI WORKER）的端到端 GPU 强化学习与 Sim2Real 闭环教程。",
+      "englishSummary": "Two flagship industrial robotics repositories hit milestones: OpenAMRobot 2.0 released its full ROS 2 Jazzy + MoveIt 2 + STM32/CANopen mobile manipulator stack, while ROBOTIS's cyclo_lab ships end-to-end Sim2Real RL pipelines on Isaac Sim 6.2 and Isaac Lab 3.0.",
+      "problemSolved": "为自动化/机器人学习者提供“不花一分钱就能在笔记本/单卡上跑通工业级 ROS 2 + Isaac Lab 3.0 Sim2Real 全栈”的权威开源样板。",
+      "anxietyFilter": "定心丸：彻底屏蔽 GitHub 上泛滥的套壳 Agent 榜！把 OpenAMRobot 2.0 和 ROBOTIS `cyclo_lab` 这两个仓库啃透 1 个模块，你的简历含金量就碾压同龄人。",
+      "actionMicroTask": "打开 OpenAMRobot GitHub 与 ROBOTIS `cyclo_lab` 页面，将二者加入你的 Star 核心工具箱，作为后续仿真与实机复现的基准代码库。",
+      "beginnerAnalogy": "OpenAMRobot 2.0 教你造一台完整的开源工业双臂移动机器人（机电+ROS2+固件），`cyclo_lab` 教你用 NVIDIA Isaac Lab 3.0 给机械臂做大规模 GPU 强化学习训练并迁移到真机。",
+      "beginnerSteps": [
+        "对照自身硬件条件选择入口：无 GPU 先跑 OpenAMRobot 的 Gazebo/ROS 2 数字孪生；有 RTX 显卡直接上手 Isaac Lab 3.0。",
+        "重点研读两者的 URDF 建模、控制器接口（ros2_control）与安全限位配置。",
+        "运行工坊微实验 04，亲手打通 3D 视觉目标到机械臂基座的齐次坐标变换。"
+      ],
+      "industryImpact": "Isaac Lab 3.0 + ROS 2 Jazzy + 开源双臂硬件的成熟，正在将工业具身研发门槛从“亿元级大厂专属”降至“个人开发者可复现”。"
+    },
+    {
+      "id": "n13",
+      "title": "The Robot Report《2026 年度复盘》& F-Prime 600 亿美元投资年报：垂直工业吸金超 250 亿，锁定 16 个月回本",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "工业ROI与资本风向",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
       "readMinutes": 2,
       "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-28",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.45358v1",
-      "summary": "MimicDuo针对全身人形动作跟踪的两个时间尺度：局部姿态误差可短窗口修正，摔倒常源于数秒前的偏航或步态相位漂移。方法用短窗口可微仿真给精确梯度，再用整段前向rollout检测漂移，二者协同训练策略，声称可在几分钟内完成。对工业现场，这提示人形全身控制要同时管快误差与慢漂移。",
-      "englishSummary": "MimicDuo co-designs differentiable physics and policy learning for whole-body humanoid motion tracking. It uses short-window differentiable simulation for accurate local gradients and full-clip rollouts to detect slow yaw or gait-phase drift. The approach targets both fast pose correction and slow fall precursors in minutes-scale training.",
-      "problemSolved": "人形全身跟踪中局部误差好修、慢漂移难发现，训练慢且易摔",
-      "anxietyFilter": "别只盯关节PD，值钱的是多时间尺度状态估计与漂移检测。",
-      "actionMicroTask": "今天录一段你的机器人/倒立摆30秒姿态数据，画偏航角与步态相位，找慢漂移起点。",
-      "beginnerAnalogy": "像开车：方向盘微调是快环，跑偏是慢环，不能只看瞬时误差。",
+      "signalLabel": "🟡 产业风向标",
+      "publishedAt": "2026-12-22",
+      "quickPick": true,
+      "url": "https://www.therobotreport.com/the-2026-robotics-year-in-review/",
+      "summary": "全球机器人权威媒体 The Robot Report 与 F-Prime Capital 联合揭示 2026 真实资本与产线格局：全球机器人融资创纪录达 600 亿美元，其中垂直工业与特种机器人以超 250 亿美元稳居最大基本盘（远超通用人形的 73 亿）；工业买家对机器人项目的平均回本周期要求压缩至 16 个月，无缝融入既有产线与绝对安全成为能否拿单的分水岭。",
+      "englishSummary": "The Robot Report and F-Prime Capital report record $60B robotics funding in 2026, led by >$25B in vertical industrial robotics versus $7.3B for general humanoids—with factory buyers enforcing an average 16-month ROI payback and strict safety integration.",
+      "problemSolved": "用全球 600 亿美元真实资金流向与 16 个月 ROI 硬指标，帮学生看透“垂直工业/特种机器人 + 移动操作”才是未来 3 年最大、最稳的真实需求池。",
+      "anxietyFilter": "定心丸：垂直工业机器人融资是通用人形的 3.4 倍！别被自媒体的纯双足表演带偏，移动双臂操作、特种巡检与柔性产线集成才是真金白银的主战场。",
+      "actionMicroTask": "用工坊微实验 04 里的 ROI 速算公式，算一下一台 15 万元的工业移动操作机器人需要替代多少人工班次才能在 16 个月内回本。",
+      "beginnerAnalogy": "工厂老板买机器人不是买玩具，而是买“能在 16 个月内回本、之后每年纯赚、且绝不伤人的工业生产力”。",
       "beginnerSteps": [
-        "第1步：采集基座IMU与关节角30秒。",
-        "第2步：画偏航角与支撑相切换时刻。",
-        "第3步：标出摔倒前2秒的漂移特征。"
+        "将 16 个月 ROI、既有产线无缝改造（Brownfield）和 ISO 10218 安全合规列为评估任何机器人项目的三把尺子。",
+        "关注移动操作（Mobile Manipulation）与特种工业巡检（如 Gecko Robotics）的商业闭环。",
+        "在「发展路径」中锁定你的主攻战区，屏蔽与三大工业场景无关的噪音。"
       ],
-      "industryImpact": "为双足/人形工业作业提供更快训练与漂移可观测性，支撑安全落地。"
+      "industryImpact": "推动全球机器人研发从“炫技演示”全面转向“垂直工业场景深耕 + 严格 ROI 与功能安全合规”。"
     },
     {
-      "id": "n9",
-      "title": "混合强化学习与规划：全身富接触操作的接触前/接触间运动",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "富接触全身操作",
+      "id": "n14",
+      "title": "天工 3.0 实机演示电力设备运维：中国人形机器人借开源生态加速工业现场落地",
+      "source": "国内权威产经/能源电网",
+      "category": "电力运维/具身落地",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 3,
+      "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-28",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.45315v1",
-      "summary": "论文研究全身富接触操作：机器人用多个连杆与物体接触，接触间歇且难显式建模。稀疏奖励下，接触前和接触间的无接触运动很难被RL发现，训练慢且不稳。作者用混合RL与规划，把接触前/间运动交给规划探索，把接触期交给RL，以提升训练可靠性与操作成功率。对装配、打磨等现场任务有直接参考。",
-      "englishSummary": "The paper addresses whole-body contact-rich manipulation with intermittent contacts that are hard to model explicitly. Under sparse rewards, contact-free motions before and between contacts are difficult for RL to discover. A hybrid RL and planning approach handles free motions with planning and contact phases with RL, improving training reliability.",
-      "problemSolved": "富接触操作中稀疏奖励导致接触前运动探索难、RL训练慢",
-      "anxietyFilter": "值钱的是把接触任务分段：规划管自由运动，RL管接触，不要端到端硬怼。",
-      "actionMicroTask": "今天把一个插装任务分成接近、接触、插入、退出四段，标出每段用规划还是RL。",
-      "beginnerAnalogy": "像穿针：手移近用眼睛规划，穿线瞬间靠触觉微调。",
+      "publishedAt": "2026-12-20",
+      "quickPick": false,
+      "url": "https://www.globaltimes.cn/page/202612/1376596.shtml",
+      "summary": "在 2026 年 12 月 19 日北京 X-Humanoid 生态日上，天工 3.0 人形机器人现场实机演示了变电/电力设备运维巡检与操作任务。国内头部人形机器人厂商正通过开源生态与电网、制造伙伴深度协同，将人形本体从舞台展示推向高危电力运维与工业现场。",
+      "englishSummary": "At the 2026 X-Humanoid Ecosystem Day in Beijing (Dec 19, 2026), the TianGong 3.0 humanoid robot demonstrated live electrical equipment maintenance, highlighting how Chinese humanoid makers are leveraging open-source ecosystems and industrial partnerships to accelerate real-world factory and utility deployments.",
+      "problemSolved": "打通高危带电巡检、配电柜开关操作等非结构化电力运维场景的替人痛点，同时也是战区 B（电力现场）与战区 C（具身机器人）的天然交叉点。",
+      "anxietyFilter": "“机器人 + 电力运维”是极其稀缺的复合赛道——既懂电气安全规范又懂 ROS 2/力控的工程师几乎没有内卷对手。",
+      "actionMicroTask": "写下配电房倒闸操作中机器人必须攻克的 3 个核心工程难点：电磁干扰（EMI）防护、旋钮/把手 6 维力控阻抗、以及异常电弧急停机制。",
+      "beginnerAnalogy": "电力运维就像给高压设备做“外科微创手术”，不仅要走得稳，更要在强电磁环境下用手精准感知开关卡扣的每一牛顿反馈力。",
       "beginnerSteps": [
-        "第1步：画出任务接触状态机。",
-        "第2步：把无接触段改写成规划轨迹。",
-        "第3步：只在接触段开RL，统计成功率。"
+        "关注天工开源本体与 X-Humanoid 生态接口，了解其全身控制与双臂操作框架；",
+        "拆解电力设备运维中的典型动作原语：开柜门、拨动断路器、读取仪表与红外测温；",
+        "思考如何用战区 A 的 CBF 安全约束保证机器人操作开关时绝不越过带电安全距离。"
       ],
-      "industryImpact": "推动富接触装配/打磨从纯RL走向混合规划，缩短工业训练周期。"
+      "industryImpact": "电力巡检与工业运维付费意愿高、场景封闭可控，正成为人形机器人除汽车总装外最快跑通商业闭环的高价值现场。"
     },
     {
-      "id": "n10",
-      "title": "人形机器人从双腿退一步：轮式/半人形更接近工业量产ROI",
+      "id": "n15",
+      "title": "第一财经调研：人形机器人与核心灵巧手仍处早期量产爬坡期，制造良率与可靠性成决胜分水岭",
       "source": "IEEE Spectrum / The Robot Report",
-      "category": "人形量产ROI",
+      "category": "灵巧手/量产良率",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 3,
+      "readMinutes": 2,
       "signal": "alert",
       "signalLabel": "🔴 风险/红线预警",
-      "publishedAt": "2026-12-24",
+      "publishedAt": "2026-12-07",
       "quickPick": false,
-      "url": "https://www.ieee-ras.org/news/humanoid-robots-take-a-step-back-from-legs/",
-      "summary": "IEEE RAS转载文章指出，完全人形机器人虽演示吸睛，却尚未在大型商业场景规模化部署，成本、复杂度与可靠性是主因。行业开始从双腿退一步，更多采用轮式底盘、半人形或专用工位。对工业现场，这意味着16个月ROI测算要按任务节拍、MTBF和维护成本算，而不是按拟人形态算。",
-      "englishSummary": "IEEE RAS republishes a piece arguing that fully humanoid robots remain far from large-scale commercial deployment due to cost, complexity, and reliability. The industry is stepping back from legs toward wheeled bases, semi-humanoid, or task-specific stations. For industrial ROI, cycle time, MTBF, and maintenance cost matter more than anthropomorphic form.",
-      "problemSolved": "人形机器人演示热但量产ROI不清，双足成本与可靠性拖累落地",
-      "anxietyFilter": "别为拟人形态焦虑，值钱的是节拍、MTBF、维护成本三张表。",
-      "actionMicroTask": "今天给你关注的人形方案建一张ROI表：节拍、MTBF、维护工时，先填3个数。",
-      "beginnerAnalogy": "像工厂不会因为人走路帅就买双足叉车，能稳定搬箱子才值钱。",
+      "url": "https://www.yicaiglobal.com/news/humanoid-robots-dexterous-hands-are-still-in-early-mass-production-phase",
+      "summary": "第一财经 2026 年 12 月一线产业链调研指出，尽管整机订单与产能预期火热，但人形机器人及其核心部件——多自由度灵巧手目前仍处于早期量产爬坡阶段。空心杯电机、微型丝杠、触觉传感器的一致性与长寿命可靠性，仍是制约大规模工业部署的真实瓶颈。",
+      "englishSummary": "A Dec 2026 Yicai Global industry investigation reports that humanoid robots and their core dexterous hands remain in an early mass-production ramp phase, with developers working to overcome scalable manufacturing yield, durability, and component consistency bottlenecks for real industrial deployment.",
+      "problemSolved": "戳破“灵巧手已完全成熟”的资本泡沫，精准定位当前工业落地中硬件可靠性、MTBF（平均无故障时间）与可制造性设计（DFM）的真实缺口。",
+      "anxietyFilter": "视频里的灵巧手抓鸡蛋很炫，但产线要的是连续抓取 10 万次不漂移——懂机电一体化、标定与失效分析才是护城河。",
+      "actionMicroTask": "对比 2 指并行夹爪与 16 自由度灵巧手在成本、故障率与适用工序上的取舍，明确工业现场“能用夹爪绝不用灵巧手”的 ROI 原则。",
+      "beginnerAnalogy": "就像早期智能手机的折叠屏铰链：实验室演示惊艳，但要经受每天上千次弯折而不松动，拼的是材料、公差与自动化装配良率。",
       "beginnerSteps": [
-        "第1步：列出目标工位的节拍与负载。",
-        "第2步：填机器人MTBF与维护窗口。",
-        "第3步：算16个月总成本与人工对比。"
+        "梳理灵巧手四大核心瓶颈件：空心杯电机、微型行星滚柱丝杠、腱绳/连杆传动、阵列视触觉传感器；",
+        "理解工业现场验收指标：重复定位精度、连续负载温升与 MTBF；",
+        "结合微实验 04 的 ROI 计算器，评估末端执行器故障停机对 16 个月回本周期的敏感度。"
       ],
-      "industryImpact": "促使具身智能从拟人演示转向产线可维护、可算账的专用形态。"
+      "industryImpact": "2027 年行业将从“拼 Demo 自由度数量”全面转向“拼灵巧手与关节模组的车规级良率与成本控制”。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. Sim2Real资产与信息接口安全",
-      "horizon": "3–18 个月",
-      "heatScore": 92,
+      "title": "01. AI 算力中心 800V HVDC、固态变压器（SST）与构网微网（战区 B）",
+      "horizon": "3–24 个月 · 极度紧缺爆发",
+      "heatScore": 98,
       "relatedNews": [
-        "ABot-Sim 0：从Sim-Ready 3D资产到真实机器人操作迁移",
-        "当损坏看起来正常：相同输入却要求不兼容的观察者动作"
+        "电网主变排期128周/GPU干等17月",
+        "国内算电协同与800V HVDC产业化",
+        "TDK/Infineon SST架构"
       ],
-      "coreLogic": "仿真资产保真度与接口级安全验证成为Sim2Real落地前提，系统从单点诊断走向调度-感知共验证。",
-      "beneficiaries": "工业仿真/数字孪生、安全RTOS、功能安全认证、机器人中间件",
-      "beginnerOpportunity": "自动化/控制学生：掌握USD资产、CBF安全过滤与Zephyr混合关键级配置，做可验证的Sim2Real小闭环。"
+      "coreLogic": "算力用电激增 22.3% 与传统变压器 16–26 个月超长交期形成剧烈剪刀差，倒逼全球 AIDC 全面转向“800V HVDC + 碳化硅固态变压器（SST）+ 表后绿电微网 + 构网型储能（GFM BESS）”架构。",
+      "beneficiaries": "800V HVDC 电源、SiC/GaN 固态变压器、构网型储能变流器（PCS）、虚拟电厂与算电协同调度软件（国电南瑞/中恒/正泰等）。",
+      "beginnerOpportunity": "电气/自动化交叉黄金蓝海！从 Python PyPSA 微网潮流仿真、800V DC 损耗与 GPU 毫秒级脉冲负荷抑制控制切入，竞争者极少、壁垒极高。"
     },
     {
-      "title": "02. 算力电力微网与灵活并网",
-      "horizon": "3–18 个月",
+      "title": "02. Sim-to-Real 策略修复与符号化 CBF 功能安全（战区 A）",
+      "horizon": "6–24 个月 · 进厂必经之门",
       "heatScore": 96,
       "relatedNews": [
-        "AI有电力问题，AI也能帮助解决：算电协同进入系统架构层",
-        "PPL与Camus Energy合作数据中心灵活并网：用软件换接电速度"
+        "arXiv权重空间修复Spot真机+79%",
+        "符号化CBF实机安全合规",
+        "Governed Action框架"
       ],
-      "coreLogic": "AIDC供电瓶颈从发电量转向并网灵活性与峰值管理，GPU脉冲负荷、BESS、SMR/核电长协进入同一容量规划。",
-      "beneficiaries": "HVDC/SST、BESS、微网EMS、虚拟电厂、核电/SMR、电力电子",
-      "beginnerOpportunity": "电气/能源学生：用NumPy算GPU脉冲削峰与800V HVDC线损，理解并网约束与储能容量。"
+      "coreLogic": "纯仿真策略上真机易因动力学偏移崩盘，而端到端黑盒网络无法过安全认证；「Isaac Lab 3.0 域随机化 + 权重空间快修 + 符号化 CBF 安全过滤器」正成为工业级物理 AI 标准范式。",
+      "beneficiaries": "高保真物理仿真平台（Isaac Sim/MuJoCo）、控制障碍函数与安全验证工具链、物理 AI 中间件厂商。",
+      "beginnerOpportunity": "自动化控制理论（MPC/CBF/系统辨识）与 RL/VLA 结合的最高护城河方向，掌握 CBF 二次规划安全过滤与 Isaac Lab 即可脱颖而出。"
     },
     {
-      "title": "03. 具身操作与工业量产ROI",
-      "horizon": "3–18 个月",
-      "heatScore": 90,
+      "title": "03. ISO 10218:2025 强制倒计时与混合关键级 RTOS 隔离（战区 A）",
+      "horizon": "1–18 个月 · 法规强制红线",
+      "heatScore": 94,
       "relatedNews": [
-        "Look Ahead Together, Act Locally：多机器人操作的共享预测脑",
-        "人形机器人从双腿退一步：轮式/半人形更接近工业量产ROI"
+        "2027年1月欧盟机械法规强制生效",
+        "ISO 10218:2025并入协作安全",
+        "EN 50742网络安全隔离"
       ],
-      "coreLogic": "具身智能从拟人演示回归分层控制与可算账ROI：共享预测+本地力控、混合规划RL、轮式/专用形态先行。",
-      "beneficiaries": "双臂移动机器人、力控伺服、ROS 2/EtherCAT、产线集成",
-      "beginnerOpportunity": "机器人学生：练手眼坐标变换、ROS 2分层接口与16个月ROI表，别只刷VLA榜单。"
+      "coreLogic": "2027 年 1 月欧盟新机械法规正式落地，强制要求机器人同时满足 PL/SIL 功能安全与网络安全隔离，推动“高安全 RTOS/Hypervisor 域（1kHz 刹车/力控）与非安全 AI 域（Linux/VLA）”物理隔离成为出厂硬门槛。",
+      "beneficiaries": "功能安全 RTOS（Zephyr/QNX/VxWorks）、嵌入式 Hypervisor、工业安全 PLC 与功能安全认证咨询机构。",
+      "beginnerOpportunity": "纯 CS 背景极难涉足的硬核底座！学透 Zephyr RTOS / STM32 安全核、Watchdog 故障降级与 ISO 10218 架构，职业生命周期极长。"
+    },
+    {
+      "title": "04. 10 万台级具身量产与 16 个月 ROI 垂直工业现场（战区 C）",
+      "horizon": "3–18 个月 · 算经济账洗牌",
+      "heatScore": 95,
+      "relatedNews": [
+        "2026我国人形出货占全球九成",
+        "F-Prime垂直工业融资$25B+",
+        "OpenAMRobot 2.0全栈开源"
+      ],
+      "coreLogic": "全球机器人 600 亿美元融资中垂直工业占超 250 亿美元，2027 年行业全面转向“16 个月回本”的经济账；双臂移动操作、视触觉灵巧手与既有产线无缝改造将成为盈利主力。",
+      "beneficiaries": "国产伺服/减速器/视触觉传感器、双臂移动操作整机、ROS 2/EtherCAT 工业集成商与特种巡检机器人。",
+      "beginnerOpportunity": "用 OpenAMRobot 2.0（ROS 2 + MoveIt 2）和 `cyclo_lab`（Isaac Lab 3.0）攒出可演示的仿真/实机项目，并在设计中自带安全包线与节拍测算。"
     }
   ],
   "workshops": [
     {
       "id": "w1",
       "domainId": "sim2real-safety",
-      "toolName": "微实验 01 · 一维CBF安全过滤器",
-      "tag": "战区A · 8分钟跑出直觉",
-      "problem": "名义控制器会把机器人推向障碍，如何在最后执行层做最小修正",
-      "analogy": "像开车时导航给方向，AEB在最后时刻只修危险分量。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\nx = np.array([2.0, -0.5])      # 位置\nv = np.array([-1.0, 0.2])      # 速度\nu_nom = np.array([0.8, 0.1])   # 名义控制\nr_obs = np.array([0.0, 0.0])   # 障碍中心\nR, alpha = 1.5, 1.0            # 安全半径/衰减\nd = x - r_obs\nh = np.dot(d, d) - R**2\nLf = 2 * np.dot(d, v)\nA = 2 * d                      # grad h 对u的近似\nb = -(Lf + alpha * h)\nu_safe = u_nom.copy()\nif np.dot(A, u_nom) < b:\n    u_safe = u_nom + (b - np.dot(A, u_nom)) * A / np.dot(A, A)\nprint('h=', round(float(h),3), 'u_safe=', np.round(u_safe,3))",
+      "toolName": "微实验 01 · 符号化控制障碍函数（CBF）安全过滤器（Python 可运行）",
+      "tag": "战区 A · Sim2Real与功能安全 · 6分钟跑出数学安全直觉",
+      "problem": "AI 策略（RL/VLA）偶发输出越界速度或撞墙指令时，怎么用确定性数学公式在 1 毫秒内把它安全修正而不推倒重训？",
+      "analogy": "14 行 Python 实现一维位置安全边界 CBF 过滤器：只要接近墙面红线 $x_{\\max}$，立刻按 $\\dot{h} + \\alpha h \\ge 0$ 自动削减危险速度。",
+      "promptLabel": "一键复制 · 直接运行 `python cbf_safety_filter.py`",
+      "copyText": "def cbf_safety_filter(x: float, u_ai: float, x_max: float = 1.0, alpha: float = 2.0) -> tuple[float, bool]:\n    # 安全集定义: h(x) = x_max - x >= 0 (距离碰撞红线的安全余量)\n    # CBF 不等式要求: h_dot + alpha * h >= 0  =>  -u + alpha*(x_max - x) >= 0  =>  u <= alpha*(x_max - x)\n    h = x_max - x\n    u_max_safe = alpha * h\n    if u_ai <= u_max_safe:\n        return u_ai, False   # AI 指令安全，原样放行\n    return u_max_safe, True  # 触发 CBF 拦截，平滑压低至最大允许安全速度\n\nfor pos in [0.2, 0.7, 0.92, 0.99]:\n    u_safe, intervened = cbf_safety_filter(x=pos, u_ai=0.8)\n    print(f'当前位置={pos:.2f}m | AI请求速度=0.80 | CBF输出={u_safe:.3f}m/s | 是否介入={intervened}')",
       "quiz": {
-        "question": "【15秒盲点快测】CBF约束中 h(x)<0 时，安全过滤器主要做什么？",
+        "question": "【15秒盲点快测】在 CBF 安全过滤器 $\\dot{h}(x) + \\alpha h(x) \\ge 0$ 中，把参数 $\\alpha$ 调大（如从 0.5 调到 5.0）会带来什么工程效果？",
         "options": [
-          "A. 加速冲向目标",
-          "B. 修正控制使 h 的导数满足 αh 约束",
-          "C. 直接关闭控制器"
+          "A. 机器人允许以更快速度逼近安全边界（保守性降低、效率更高，但对底层刹车加速度和延迟要求更严苛）",
+          "B. 机器人会在离墙 10 米远的地方就提前彻底停死",
+          "C. 调大 alpha 会完全取消安全边界保护，允许撞墙"
         ],
-        "answerIndex": 1,
-        "explanation": "h<0表示进入不安全区，CBF条件要求 h_dot+αh≥0，过滤器对名义控制做最小投影修正。"
+        "answerIndex": 0,
+        "explanation": "非常透彻！$\\alpha$ 直接控制逼近安全红线的最大衰减率：$\\alpha$ 小则保守早刹车、$\\alpha$ 大则贴边更高效但要求底层执行器延迟极低，这正是 Sim2Real 功能安全调参的核心权衡。"
       },
       "steps": [
-        "第1步：运行代码，确认 h<0 时 u_safe 与 u_nom 出现差异。",
-        "第2步：把 alpha 从1调到0.2，观察修正量变大还是变小。",
-        "第3步：把 R 改为2.0，记录安全半径对控制修正的影响。"
+        "运行上方脚本，观察 `pos=0.92m` 与 `0.99m` 时 CBF 如何把 AI 的 `0.80m/s` 危险速度自动压低至安全值。",
+        "把 `alpha=2.0` 分别改成 `0.5` 和 `6.0` 重新运行，直观对比“保守早刹车”与“激进贴边”的差异。",
+        "答对上方快测题，彻底掌握「概率 AI 输出 + CBF 数学可证安全核」的落地机制。"
       ],
-      "link": "https://arxiv.org/abs/2612.45318v1"
+      "link": "https://arxiv.org/abs/2612.36621"
     },
     {
       "id": "w2",
-      "domainId": "aidc-power",
-      "toolName": "微实验 02 · GPU脉冲负荷与BESS削峰",
-      "tag": "战区B · 8分钟跑出直觉",
-      "problem": "12MW GPU脉冲超过8MW并网上限，BESS最小功率与能量怎么算",
-      "analogy": "像水库削峰：超过下游上限的流量先存起来。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\ndt = 1.0\nt = np.arange(0, 30, dt)\nload = np.where((t < 10), 6.0, np.where((t < 15), 12.0, 0.0))\ntarget = 8.0                    # 并网功率上限 MW\np_net = np.minimum(load, target)\nbess = load - p_net             # 正放电，负充电\ne = np.cumsum(bess) * dt / 3600 # MWh\nprint('峰值负荷MW=', load.max(), 'BESS峰值MW=', bess.max())\nprint('15秒脉冲能量MWh=', round(float(e[(t<15)][-1]),4))\nprint('所需最小BESS功率MW=', round(float(bess.max()),2))",
+      "domainId": "sim2real-safety",
+      "toolName": "微实验 02 · 混合关键级隔离（SIL-3 安全核 vs QM AI 核）超时降级仿真",
+      "tag": "战区 A · 混合关键级功能安全 · 6分钟懂ISO 10218隔离",
+      "problem": "理解了 ISO 10218:2025 要求安全域与 AI 域隔离，但没亲手写过“当 AI 视觉推理卡顿超时，高关键级安全核如何接管降级”的逻辑。",
+      "analogy": "15 行 Python 模拟混合关键级看门狗（Watchdog）仲裁器：QM 级 AI 推理一旦超时超过 20ms，SIL-3 级实时安全核立刻剥夺控制权并触发安全减速停机。",
+      "promptLabel": "一键复制 · 直接运行 `python mixed_criticality_sim.py`",
+      "copyText": "def safety_arbiter(ai_latency_ms: float, ai_cmd_vel: float, estop_ok: bool = True) -> dict:\n    # SIL-3 混合关键级红线: AI(QM域)心跳超时>20ms 或 硬件急停断开 => 安全核立即接管\n    WATCHDOG_LIMIT_MS, SAFE_STOP_VEL = 20.0, 0.0\n    if not estop_ok:\n        return {'owner': 'SIL-3_SAFETY_CORE', 'vel': SAFE_STOP_VEL, 'state': 'STO_HARD_STOP'}\n    if ai_latency_ms > WATCHDOG_LIMIT_MS:\n        return {'owner': 'SIL-3_SAFETY_CORE', 'vel': SAFE_STOP_VEL, 'state': f'DEGRADED_TIMEOUT({ai_latency_ms}ms)'}\n    return {'owner': 'QM_AI_POLICY', 'vel': min(ai_cmd_vel, 1.5), 'state': 'NOMINAL_MONITORED'}\n\nfor lat, vel, estop in [(8.5, 1.2, True), (35.0, 1.2, True), (10.0, 0.8, False)]:\n    print(safety_arbiter(lat, vel, estop))",
       "quiz": {
-        "question": "【15秒盲点快测】12MW负荷超8MW上限持续5秒，理想BESS最少需提供多少能量？",
+        "question": "【15秒盲点快测】在混合关键级（Mixed-Criticality）机器人控制器中，为什么绝对不能把急停监控（SIL-3）与视觉大模型推理（QM）放在同一个 Linux 普通进程里调度？",
         "options": [
-          "A. 4 MWh",
-          "B. 5.56 kWh",
-          "C. 20 MWh"
+          "A. 因为大模型推理突发显存/内存抖动或 GC 停顿会阻塞安全任务，破坏确定性实时截止期（WCET），无法通过功能安全认证",
+          "B. 因为 Linux 不支持同时运行两个 Python 脚本",
+          "C. 因为放在一起会导致视觉识别准确率下降 50%"
         ],
-        "answerIndex": 1,
-        "explanation": "4MW×5s=20MWs=5.56kWh，注意MW与kWh单位换算。"
+        "answerIndex": 0,
+        "explanation": "一针见血！功能安全认证要求“免于干扰（Freedom from Interference, FFI）”：低关键级 QM 任务的崩溃、内存泄漏或延迟抖动，绝不允许影响高关键级安全任务的确定性执行。"
       },
       "steps": [
-        "第1步：运行代码，核对BESS峰值功率为4MW。",
-        "第2步：把target改为6MW，重算所需能量。",
-        "第3步：把脉冲持续改为10秒，观察能量是否翻倍。"
+        "运行上方脚本，观察 `ai_latency_ms=35.0` 时控制权瞬间从 `QM_AI_POLICY` 切换回 `SIL-3_SAFETY_CORE`。",
+        "尝试增加一条“传感器校验和（CRC）错误”分支，让安全核在数据损坏时同样切入 `DEGRADED_SAFE_STOP`。",
+        "答对上方快测题，牢记功能安全核心术语：「FFI（免于干扰）+ WCET（最坏执行时间）+ Watchdog 降级」。"
       ],
-      "link": "https://www.powermag.com/ai-has-an-electricity-problem-and-ai-can-help-solve-it/"
+      "link": "https://www.em-technology.co.jp/posts/machine21.html"
     },
     {
       "id": "w3",
       "domainId": "aidc-power",
-      "toolName": "微实验 03 · 800V HVDC vs 54V 线损对比",
-      "tag": "战区B · 8分钟跑出直觉",
-      "problem": "同样1MW机柜功率，升压到800V能省多少线损",
-      "analogy": "水管压力越高，同样功率下流量越小，摩擦损耗越低。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\nP = 1_000_000.0        # 1MW 机柜功率，W\nR_loop = 0.02          # 30m 回路等效电阻 Ω/m\nL = 30.0\ndef loss_kw(V):\n    I = P / V\n    return I**2 * R_loop * L / 1000.0, I\nfor V in [54.0, 400.0, 800.0]:\n    loss, I = loss_kw(V)\n    eff = P / (P + loss * 1000) * 100\n    print(f'{V:.0f}V: I={I:.0f}A, 线损={loss:.1f}kW, 效率={eff:.2f}%')",
+      "toolName": "微实验 03 · 800V HVDC 铜损优势 & GPU 脉冲负荷微网储能削峰测算器",
+      "tag": "战区 B · AI算力电力与微网 · 6分钟算清800V与BESS账",
+      "problem": "听了很多 800V HVDC、固态变压器（SST）与构网储能（BESS）概念，却没亲手算过“1MW 算力机柜为什么必须放弃 48V 升到 800V”以及储能要配多大。",
+      "analogy": "14 行真实电力电子公式：对比 48V vs 800V 直流母线在 1MW 功率下的电流与 $I^2R$ 铜损暴降倍数，并测算抑制 GPU 瞬间负荷阶跃所需的储能功率。",
+      "promptLabel": "一键复制 · 直接运行 `python aidc_800v_microgrid.py`",
+      "copyText": "P_rack_W = 1_000_000  # 1 MW 下一代高密 AI 算力机柜功率\nR_bus_ohm = 0.002     # 假设母排等效电阻 2 mΩ\nfor v in [48, 400, 800]:\n    i_amp = P_rack_W / v\n    loss_kw = (i_amp ** 2 * R_bus_ohm) / 1000\n    print(f'{v:>3}V DC | 电流={i_amp:>8.1f} A | 母排铜损={loss_kw:>7.2f} kW')\n\n# GPU 训练集群毫秒级脉冲负荷削峰: 100MW 站点瞬时跳变 35%，电网爬坡上限 10MW/s\nsite_mw, step_ratio, grid_ramp_mw = 100.0, 0.35, 10.0\nbess_power_mw = site_mw * step_ratio - grid_ramp_mw\nprint(f'微网构网型储能(GFM BESS)最低瞬时支撑功率需求: {bess_power_mw:.1f} MW')",
       "quiz": {
-        "question": "【15秒盲点快测】同功率同线路电阻，400V升到800V后线损变为？",
+        "question": "【15秒盲点快测】在同等 1MW 算力机柜功率与相同母排电阻下，将直流供电电压从 48V 提升至 800V HVDC，电流和母排铜损（$I^2R$）分别大约降低多少？",
         "options": [
-          "A. 1/2",
-          "B. 1/4",
-          "C. 不变"
+          "A. 电流降为约 1/16.7，母排铜损暴降为约 1/278（省下海量铜材并大幅降低散热压力）",
+          "B. 电流和铜损都只降低 2 倍",
+          "C. 电压越高电流越大，铜损反而会增加 16 倍"
         ],
-        "answerIndex": 1,
-        "explanation": "电流减半，线损I²R变1/4，这是800V HVDC的底层收益。"
+        "answerIndex": 0,
+        "explanation": "完全正确！功率 $P=VI$ 恒定时，电压升至 16.67 倍则电流降至 $1/16.67$，而铜损 $P_{loss}=I^2R$ 按电流平方下降至 $1/278$！这就是 NVIDIA 与中恒电气力推 800V HVDC + 固态变压器（SST）的第一性物理原理。"
       },
       "steps": [
-        "第1步：运行代码，记录54V/400V/800V三组线损。",
-        "第2步：把L从30m改为100m，观察线损增幅。",
-        "第3步：把R_loop减半，验证线损与电阻线性关系。"
+        "运行上方脚本，亲眼对比 48V（20,833A 超大电流！）与 800V（1,250A）在 1MW 机柜上的电流与铜损天壤之别。",
+        "把 `step_ratio` 改成 `0.50`（50% 训练节点同时启动/同步），观察微网构网储能（BESS）功率需求如何飙升。",
+        "答对上方快测题，牢牢掌握 800V HVDC 物理优势与 AIDC 微网脉冲负荷抑制的核心工程账。"
       ],
-      "link": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/"
+      "link": "https://www.tdk-electronics.tdk.com/en/3671624/company/tradeshows-events/pcim/ai-data-center-solutions"
     },
     {
       "id": "w4",
       "domainId": "embodied-robotics",
-      "toolName": "微实验 04 · 手眼坐标变换与双臂共享基座",
-      "tag": "战区C · 8分钟跑出直觉",
-      "problem": "相机看到物体位姿，如何变到机器人基座系供双臂协调",
-      "analogy": "像把地图上的点先换到同一张总图，再分给左右手。",
-      "promptLabel": "一键复制 · 可运行 Python / 工业代码",
-      "copyText": "import numpy as np\ndef T(x, y, th):\n    c, s = np.cos(th), np.sin(th)\n    return np.array([[c,-s,0,x],[s,c,0,y],[0,0,1,0],[0,0,0,1]])\nT_base_cam = T(0.4, 0.1, np.deg2rad(90))\nT_cam_obj = T(0.2, 0.0, np.deg2rad(-30))\nT_base_obj = T_base_cam @ T_cam_obj\np = np.array([0.05, 0.03, 0.0, 1.0])\nprint('物体在基座系=', np.round(T_base_obj @ p, 3))\nprint('基座系姿态R=')\nprint(np.round(T_base_obj[:3,:3], 3))",
+      "toolName": "微实验 04 · OpenAMRobot 3D 手眼坐标变换 + 16 个月工业 ROI 速算器（NumPy）",
+      "tag": "战区 C · 具身机器人与产线 · 6分钟打通技术+商业账",
+      "problem": "既要写得出机器人 3D 视觉→基座的坐标变换代码，又要算得清工厂老板最关心的“16 个月回本（ROI）”经济账。",
+      "analogy": "一段脚本同时跑通两件工业现场最关键的事：① 齐次变换把相机 3D 点转到机械臂基座并校验臂展；② 计算机器人替代双班倒人工的真实回本周期。",
+      "promptLabel": "一键复制 · 直接运行 `python robot_hand_eye_roi.py`",
+      "copyText": "import numpy as np\n# 1. 3D 视觉目标点(相机系) -> 机械臂基座系齐次变换\np_cam = np.array([0.15, -0.08, 0.52, 1.0])\nT_base_cam = np.array([[0,0,1,0.20],[-1,0,0,0.05],[0,-1,0,0.65],[0,0,0,1]])\np_base = (T_base_cam @ p_cam)[:3]\nprint('基座坐标(m):', np.round(p_base, 3), '| 臂展校验:', 'PASS' if np.linalg.norm(p_base)<=0.85 else 'BLOCK')\n\n# 2. 工业现场 16 个月 ROI 经济账速算 (单位: 万元)\nrobot_capex, annual_maint = 18.0, 1.8      # 整机+集成18万，年维保1.8万\nreplaced_workers_annual_cost = 16.0        # 替代两班倒综合人工成本 16万/年\npayback_months = (robot_capex / (replaced_workers_annual_cost - annual_maint)) * 12\nprint(f'预计回本周期: {payback_months:.1f} 个月 ->', '✅ 达标(<=16m可拿单)' if payback_months<=16 else '⚠️ 超期需降本或提节拍')",
       "quiz": {
-        "question": "【15秒盲点快测】T_base_cam @ T_cam_obj 的物理意义是？",
+        "question": "【15秒盲点快测】根据 The Robot Report 与赛迪研究院 2026 年底最新报告，为什么 2027 年工业现场更青睐“双臂移动操作机器人”且要求 16 个月内回本？",
         "options": [
-          "A. 物体到相机",
-          "B. 相机到物体",
-          "C. 相机系物体位姿转到基座系"
+          "A. 轮式底盘+升降双臂在平坦工厂地面能耗低、稳定性远高于双足，且无需改造既有产线即可快速上岗算清经济账",
+          "B. 因为工厂不允许使用任何轮式移动设备",
+          "C. 因为双臂机器人不需要手眼标定和碰撞安全检查"
         ],
-        "answerIndex": 2,
-        "explanation": "左乘T_base_cam把相机系位姿变换到基座系，顺序不能反。"
+        "answerIndex": 0,
+        "explanation": "非常敏锐！工业现场追求的是“低故障率 + 高节拍 + 16个月内回本 + 既有产线无缝融入”，这也是 OpenAMRobot 2.0 选择轮式底盘+350mm升降双臂的务实工程逻辑。"
       },
       "steps": [
-        "第1步：运行代码，记录物体在基座系的位置。",
-        "第2步：把相机旋转角从90°改为0°，观察坐标变化。",
-        "第3步：交换矩阵乘法顺序，验证结果错误。"
+        "运行上方脚本，同时查看机械臂基座目标坐标与当前 18 万元整机方案的回本周期（约 15.2 个月）。",
+        "把 `robot_capex` 改成 `28.0`（高端进口方案），亲眼看到回本周期跳到 23.7 个月触发 `⚠️ 超期` 预警。",
+        "答对上方快测题，养成“既懂底层控制数学，又懂产线 ROI 经济账”的顶级工业工程师思维。"
       ],
-      "link": "https://arxiv.org/abs/2612.45387v1"
+      "link": "https://github.com/openAMRobot"
     }
   ]
 }
