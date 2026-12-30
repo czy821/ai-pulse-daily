@@ -1,161 +1,154 @@
 {
   "editionDate": "2026年12月30日 · 早间 07:00 已完成三大工业战区6源聚合",
-  "dailyFocusNote": "早间20分钟锚定安全层解耦与柔性并网两条主线，进「实战练兵工坊」做透1个五阶互动靶场即可，不必追全量。",
+  "dailyFocusNote": "早间20分钟只抓仿真安全闭环与算电协同两条主信号，进「实战练兵工坊」做透1个五阶互动靶场，其余留给归档。",
   "editorialTakeaways": [
     {
       "label": "主线一（Sim2Real安全 / 具身现场）",
-      "text": "今日信号一致指向“工程闭环而非演示”：ABot-Sim 0真机补拣货成功率超90%，软体手配在线RL降低建模依赖，小米推出开箱即用基座但关键指标未公开。反面上，CBF投影型安全滤波器被证明会在切换点冻结策略改进，ROS 2运行时策略变更的再验证归属仍未定，Locus更指出瓶颈在车队可用率与功能安全合规——安全层与策略层解耦、验证责任分层，才是具身进棕地工厂的前置条件。"
+      "text": "今日信号从“能跑通”转向“可验证”：ABot-Sim 0 给出仿真到真机补拣货超90%的流水线参照，小米基座模型压低换型重训成本；但投影型安全滤波器会冻结策略改进，需联合设计而非串接；ROS 2 运行期策略变更后的重验证归属、RISC-V 功能安全文档与认证工具链缺口，说明落地瓶颈在安全论证与解耦边界。"
     },
     {
       "label": "主线二（AI算力电力 / 微网与算电协同）",
-      "text": "算力扩张的硬约束正从芯片转向接入、合规与备电安全：PPL与Camus用可调负荷做柔性并网，把“先接入、后扩容”变成撬动speed to power的商业杠杆；超大规模园区燃气轮机由备用转主电源，孤岛切换、保护配合与N+1须整体重做；DOE大电网安全拟议规则抬高设备采购与尽调门槛，交期恐再拉长；宁德时代以低温性能与本征安全推动钠离子切入欧洲储能备电。"
+      "text": "算力侧的电力约束正在工程化：PPL 与 Camus 推柔性并网压缩“speed to power”排队；自备燃机由备用升为主电源，园区微网需按孤岛、保护配合、燃料保障重新设计；DeepMind 拥塞模型尚不入实时调度，DOE 拟议规则把供应链尽调前置到变压器与储能选型；pandapower 一类开源潮流工具可先托住容量、电压与线损校核。"
     }
   ],
   "foresightTracks": [
     {
-      "title": "01. 柔性并网与算电协同（数据中心可调负荷）",
+      "title": "01. 仿真到真机的安全闭环工程（Sim2Real 与安全滤波器联合设计）",
       "horizon": "3–18 个月",
       "heatScore": 94,
       "relatedNews": [
-        "PPL携手Camus Energy推进数据中心柔性并网",
-        "超大规模园区燃气轮机转为事实上的公用事业",
-        "DOE大电网安全新规抬高采购与尽调门槛"
+        "高德 ABot-Sim 0 打通仿真训练全链路，真机补拣货成功率超90%",
+        "arXiv：投影型安全滤波器冻结策略改进，分离性与扰动界给出联合设计条件"
       ],
-      "coreLogic": "并网排队与设备交期成为算力交付的瓶颈，价值从“发更多电”转向“把负荷做成可控资源”。可调负荷、实时协调与场内主电源（燃气轮机/储能）组合，使园区在容量受限时先接入、后扩容；同时合规审查与供应链溯源把设备选型变成长期风险管理，倒逼项目方在早期就把保护配合、孤岛切换与冗余设计纳入电气架构与融资模型。",
-      "beneficiaries": "微网EMS与需求响应软件、柔性并网/虚拟电厂聚合商、并网与保护控制设备、燃气轮机与分布式电源、储能变流器与钠离子电芯、电力合规与尽调服务",
-      "beginnerOpportunity": "电气/自动化学生可用仿真搭建“园区微网+可调负荷”小系统：在Docker中跑开源EMS与Modbus/MQTT通信，做负荷限值、孤岛切换与需求响应时序仿真，产出可写进简历的并网可行性报告与降额曲线（如it负载削减与响应时间的关系）。"
+      "coreLogic": "趋势是从“离线训练+后置安全过滤”的分阶段串接，转向策略改进与安全约束的联合设计，并把运行期策略变更的重验证固化在独立安全监督层；仿真平台开始提供并行场景与真机数据回灌的完整评测链路，使安全论证、可追溯审计成为交付物的一部分。",
+      "beneficiaries": "具身仿真平台与合成数据服务、功能安全咨询与认证工具链、安全监督/实时中间件（ROS 2、RTOS）与嵌入式软件迁移服务、仓储拣货与产线集成商。",
+      "beginnerOpportunity": "工科生可用开源仿真器加一台低成本机械臂，搭建“策略网络+投影安全层”最小闭环，动手测量安全过滤带来的性能损失与恢复条件，并输出一份含分离性分析与扰动界的实验报告，直接对标功能安全岗位的验证思维。"
     },
     {
-      "title": "02. 具身安全闭环：CBF安全层与运行时再验证分层",
-      "horizon": "6–18 个月",
-      "heatScore": 89,
+      "title": "02. 园区微网与算电协同：柔性并网、主电源化与潮流仿真底座",
+      "horizon": "3–18 个月",
+      "heatScore": 91,
       "relatedNews": [
-        "投影型安全滤波器的策略切换停滞定理",
-        "ROS 2运行时策略变更后任务再验证该放哪一层",
-        "Locus：2027扩张瓶颈不在AI而在可用率与合规"
+        "PPL 与 Camus Energy 合作推进数据中心柔性并网，压缩排队周期",
+        "自备燃气轮机成为“公用事业”：超大规模园区主电源工程范式变化"
       ],
-      "coreLogic": "具身智能进入安全关键现场，核心矛盾从“会不会做”转为“能否被验证、被审计、被追责”。CBF安全滤波与策略迭代之间的耦合已被证明会冻结改进，因此安全层需与策略层显式解耦并保留可改进通道；运行时策略/权限变更再验证的职责边界（调度层、行为树、安全监控、底层安全控制器）必须设计清晰，并配套状态机一致性与降级路径。",
-      "beneficiaries": "功能安全与SOTIF工程服务、安全监控与运行时验证中间件、ROS 2/行为树工具链、实时RTOS与确定性中间件、安全认证与审计体系",
-      "beginnerOpportunity": "控制/自动化学生可直接复现安全滤波器的“安全但不改进”现象：在Python/ROS 2中用单积分或双积分被控对象对比标称MPC与CBF投影，记录切换点处的目标函数停滞，并写一份分层验证的责任边界与故障降级设计说明。"
+      "coreLogic": "数据中心负荷从“等电网扩容”转向“谈柔性容量”，并网协议开始引入可中断、可调节的负荷合约；同时自备燃机由备用变主电源，孤岛运行、保护配合、燃料保障与运维责任须按电源侧设计，推动园区微网从配电资产升级为可调度的准公用事业，仿真与预审先行成为标配。",
+      "beneficiaries": "微网EMS与负荷柔性控制、燃气发电与燃料供应、继电保护与并网切换设备、电力系统仿真软件（潮流/短路/配网建模）、储能PCS与并网合规及尽职调查服务。",
+      "beginnerOpportunity": "电气与控制学生可用 pandapower 搭一套园区配网模型，加入一段算力负荷与一台燃气机组，自行计算接入容量、电压偏差与线损，再做一个“负荷可削减 X% 换并网加速”的场景对比，形成面向算电协同岗位的作品集。"
     },
     {
-      "title": "03. 工业现场具身落地：轮式双臂、软体手与车队可用率",
-      "horizon": "3–12 个月",
-      "heatScore": 92,
+      "title": "03. 具身基座模型＋工业现场整班次可靠交付（含轮式/半人形折中路线）",
+      "horizon": "3–18 个月",
+      "heatScore": 88,
       "relatedNews": [
-        "IEEE：人形集体退一步，轮式+双臂先行落地",
-        "软体手+真实世界在线强化学习",
-        "小米Xiaomi-Robotics-2宣称真实场景开箱即用",
-        "ROS 2工业视觉：DDS QoS与零拷贝管线"
+        "IEEE-RAS：人形机器人“褪腿”回退，轮式与半人形先落地",
+        "机器人落地五根支柱：单点 Demo 到整班次可靠多任务的工程鸿沟"
       ],
-      "coreLogic": "产业从形态炫技回归节拍与可用率：轮式底盘+双臂换取稳定性、续航与更低现场失败率；软体手以机械柔顺性降低对精确建模与逐物体标定的依赖，配合真实世界在线学习缩短部署周期。所谓“开箱即用”基座若有效，将压低跨工位重采数成本，但验收标准仍是跨班次连续运行的车队可用率、安全合规与可核算的16个月ROI。",
-      "beneficiaries": "轮式双臂AMR与灵巧手/软体手执行器、具身基座模型与数据采集工具链、仿真训练平台（Sim-to-Real）、ROS 2零拷贝视觉与实时感知管线、维保备件与现场集成服务",
-      "beginnerOpportunity": "工科生可从工业视觉与抓取两条最小闭环切入：用ROS 2搭多路相机+DDS QoS/零拷贝节点测帧率与延迟抖动，再在软体/柔顺夹爪上做抓取实验记录成功率与标定耗时，形成“节拍—成功率—ROI”一页式评估表。"
+      "coreLogic": "评测重心从单任务演示转向跨本体、跨场景的泛化与整班次可靠运行：基座模型压低换型重训成本，但可靠性、运维体系、系统集成与安全合规才是扩产门槛；全人形承诺未充分兑现，轮式底盘与上半身人形先落地成为厂商理性选择，同时高吞吐视觉检测的 DDS QoS 与零拷贝管线成为现场数据供给关键。",
+      "beneficiaries": "通用机器人基座模型与跨本体策略迁移、轮式/半人形本体与灵巧手（含软体手）、工业视觉与高带宽感知中间件、现场运维与系统集成服务。",
+      "beginnerOpportunity": "可从一个真实工位任务出发：用软体或简化末端做在线学习微调，同步把 ROS 2 视觉管线调到能稳定跑整班次（QoS、零拷贝、丢帧统计），再用可用率与干预频次而非演示视频定义验收，形成“模型+运维+合规”的综合工程能力。"
     }
   ],
   "workshops": [
     {
       "id": "w_daily_1",
       "domainId": "sim2real-safety",
-      "simType": "cbf",
-      "toolName": "实战 · CBF安全滤波器投影方向排错靶场",
+      "simType": "mixed_crit",
+      "toolName": "实战 · 安全滤波死区与投影冻结排错靶场",
       "tag": "战区A · 五阶刻意练习",
       "badge": "战区A · 今日同步靶场",
-      "hook": "安全滤波器把动作投影回约束集时，梯度符号和违规判定错一处，策略就会被悄悄冻结或推到更危险一侧。",
+      "hook": "安全滤波器先判死区再裁剪，会把越界值永久锁进输出。",
       "estimatedMin": 8,
-      "story": "某移动机器人把标称策略输出交给CBF投影层做安全兜底，现场出现两种诡异现象：本来安全的指令被无故拉偏，而梯度为负的越界工况反而被推向更不安全方向。复盘发现投影实现把违规判定和梯度方向处理都写反了，导致安全层在切换点冻结策略改进。",
+      "story": "某配送机器人把投影型安全滤波器串在策略输出后，策略离线改进时因死区保持上一动作，连续可行策略被冻结在旧输出；更糟的是上一输出已越界，滤波器仍原样保留，导致限速指令失效。",
       "predictChallenge": {
-        "question": "【先下注再验证】投影型CBF安全滤波器在标称策略已满足 ḣ+αh≥0 时，最合理的处理是什么？",
+        "question": "【先下注再验证】策略改进与投影安全滤波分阶段串接时，即使策略类内存在更优控制器，为什么仍可能长期达不到目标？",
         "options": [
-          "A. 仍沿梯度方向做一次投影，保证绝对安全",
-          "B. 只要最小修正量小于阈值就忽略约束",
-          "C. 直接返回标称动作，避免在安全区制造额外切换与策略冻结"
+          "A. 安全边界太宽，投影总能放行策略动作",
+          "B. 只要加大采样频率，投影误差会自动消失",
+          "C. 投影与策略更新分离后，死区/切换会让改进梯度被零化，策略被冻结在旧输出"
         ],
         "answerIndex": 2,
-        "revealTitle": "安全区里多做一次投影，反而会制造无谓切换点并冻结策略改进。",
-        "revealPlain": "约束已经满足时修正量应为0；如果仍强行投影，等于给策略加了一个隐性偏置。切换点越密集，策略梯度越容易被安全层截断，久而久之改进停滞。",
-        "mathCorner": "安全条件：ḣ(x,u)+α·h(x)≥0；违规时沿梯度投影：u_safe = u_nom - ((ḣ+αh)/‖∇h‖²)·∇h"
+        "revealTitle": "冻结不是策略不会改，而是滤波器总把差异抹平。",
+        "revealPlain": "策略每次只改一点点，若这点改动小于死区，滤波器就返回上一动作，策略看到的反馈几乎没有变化；长期叠加后策略被锁死。投影切换还会造成额外性能损失，所以需要联合设计判据。",
+        "mathCorner": "若 |π_new(s)-y_prev|<δ，则 y=π_old(s)，改进量 Δ≈0；死区 δ 与投影切换共同决定可达集。"
       },
       "codeChallenge": {
-        "title": "修复带2处真实工程Bug的CBF投影函数",
-        "brief": "实现 solveCbf(uNom, h, hDotNom, g, alpha)：计算 needed=hDotNom+alpha*h；若 needed>=0 直接返回 uNom；若 |g|<1e-9 无法修正则返回 uNom；否则返回 uNom - needed/g。必须同时兼容 g 为正和为负的工况。",
-        "fnName": "solveCbf",
-        "starterCode": "function solveCbf(uNom, h, hDotNom, g, alpha) {\n  const needed = hDotNom + alpha * h;\n  // BUG1: 未判断约束是否已满足，安全区也强行投影\n  const shift = Math.max(0, -needed / g); // BUG2: g为负时Math.max把修正方向锁死\n  return uNom + shift;\n}",
-        "solutionCode": "function solveCbf(uNom, h, hDotNom, g, alpha) {\n  const needed = hDotNom + alpha * h;\n  if (needed >= 0) return uNom;\n  if (Math.abs(g) < 1e-9) return uNom;\n  const shift = -needed / g;\n  return uNom + shift;\n}",
-        "pythonRef": "def solve_cbf(u_nom, h, h_dot_nom, g, alpha):\n    needed = h_dot_nom + alpha * h\n    if needed >= 0:\n        return u_nom\n    if abs(g) < 1e-9:\n        return u_nom\n    return u_nom - needed / g",
+        "title": "修复带 2 处真实工程 Bug 的核心函数",
+        "brief": "实现 solveTask(desired, limit, prev, deadband)：先把 desired 与 prev 都裁剪到 [-limit, limit]；若裁剪后 desired 与裁剪后 prev 的差值小于 deadband，则返回裁剪后的 prev，否则返回裁剪后的 desired。边界：limit 为正数，deadband 可为 0。",
+        "fnName": "solveTask",
+        "starterCode": "function solveTask(desired, limit, prev, deadband) {\n  // BUG: 先做死区比较，prev/desired 都未裁剪\n  if (Math.abs(desired - prev) < deadband) return prev;\n  // BUG: 只裁剪上界，忽略下界\n  return Math.min(desired, limit);\n}",
+        "solutionCode": "function solveTask(desired, limit, prev, deadband) {\n  const p = Math.max(-limit, Math.min(limit, prev));\n  const d = Math.max(-limit, Math.min(limit, desired));\n  if (Math.abs(d - p) < deadband) return p;\n  return d;\n}",
+        "pythonRef": "def solve_task(desired, limit, prev, deadband):\n    p = max(-limit, min(limit, prev))\n    d = max(-limit, min(limit, desired))\n    if abs(d - p) < deadband:\n        return p\n    return d",
         "hints": [
-          "先判断 needed>=0：已经安全就不要画蛇添足；修正量必须保留符号，不能用 Math.max 钳成非负。",
-          "g 为负时，-needed/g 自然会给负修正量；若先钳位再相加，方向就反了。"
+          "安全边界必须对 prev 和 desired 同时生效，否则死区会把越界旧值带回输出。",
+          "裁剪必须双向：Math.max(-limit, Math.min(limit, x))。"
         ],
         "testCases": [
           {
-            "name": "用例1 · 安全区不投影",
+            "name": "用例1 · 正常跟踪",
             "args": [
-              2,
-              1,
               0.5,
               1,
-              1
+              0,
+              0.1
             ],
-            "expected": 2,
-            "why": "needed=1.5>=0，应原样返回标称动作，避免制造切换点"
+            "expected": 0.5,
+            "why": "差值大于死区，应输出裁剪后的期望动作"
           },
           {
-            "name": "用例2 · 正梯度越界修正",
+            "name": "用例2 · 死区保持",
             "args": [
+              0.12,
               1,
-              0.2,
-              -1.4,
-              2,
-              2
+              0.08,
+              0.1
             ],
-            "expected": 1.5,
-            "why": "needed=-1，修正量=0.5，安全动作应上移"
+            "expected": 0.08,
+            "why": "差值0.04小于死区，保持裁剪后的上一输出"
           },
           {
-            "name": "用例3 · 负梯度越界修正",
+            "name": "用例3 · 负向越界",
             "args": [
-              3,
-              0.5,
               -2,
-              -2,
-              2
+              1,
+              0,
+              0.1
             ],
-            "expected": 2.5,
-            "why": "needed=-1，g为负时修正量=-0.5，不能用非负钳位"
+            "expected": -1,
+            "why": "必须先裁剪下界，再决定死区"
           }
         ]
       },
       "edgeQuizzes": [
         {
           "id": "eq1",
-          "question": "标称策略在安全边界附近反复被CBF投影修正，训练曲线长期不涨，最优先排查什么？",
+          "question": "医院配送机器人运行期策略变更后，任务重验证逻辑放在哪一层最符合安全解耦与可审计要求？",
           "options": [
-            "A. 加大α让安全层更强硬，压住所有越界",
-            "B. 检查安全区是否仍被投影、切换点是否过密，并核对策略改进目标是否被截断",
-            "C. 直接把安全层关掉，先让策略收敛"
+            "A. 行为树节点里顺手做，离业务最近",
+            "B. 独立安全监督节点，业务策略与安全验证解耦并保留审计记录",
+            "C. 任务调度器内联判断，减少通信开销"
           ],
           "answerIndex": 1,
-          "veteranTip": "安全层不是越强越好；先区分真实违规修正与安全区误投影，再看切换点密度是否把策略梯度切碎。"
+          "veteranTip": "安全验证要能独立回溯“谁改了什么、为什么放行”，混在业务树里迟早被业务需求绕过。"
         },
         {
           "id": "eq2",
-          "question": "CBF投影实现里 |∇h| 接近0时，工程上更稳妥的处理是？",
+          "question": "为抑制滤波器抖动而调大死区，最危险的副作用是什么？",
           "options": [
-            "A. 直接除，浮点不会出错",
-            "B. 随便给一个极大修正量把动作拉回",
-            "C. 检测梯度退化并回退到标称安全策略或限幅修正，避免除零放大"
+            "A. 动作更平滑，但小幅策略改进被持续吞掉，且旧输出若未裁剪会越过安全边界",
+            "B. 死区越大越安全，因为输出变化更少",
+            "C. 死区只影响速度，不影响安全边界"
           ],
-          "answerIndex": 2,
-          "veteranTip": "梯度退化说明当前点对动作几乎不敏感，硬除会把数值噪声放大成危险大动作；必须有退化保护。"
+          "answerIndex": 0,
+          "veteranTip": "死区是性能与可达性的交换合同：必须先保证边界裁剪，再谈防抖。"
         }
       ],
       "feynmanPrompt": {
-        "prompt": "请用2-3句大白话讲清CBF投影的底层因果链与工程红线：",
+        "prompt": "请用2-3句大白话讲清本实验的底层因果链与工程红线：",
         "keywords": [
-          "约束余量",
-          "梯度方向",
-          "安全区不投影"
+          "投影冻结",
+          "死区保持",
+          "边界裁剪"
         ],
         "placeholder": "用自己的话写下核心因果链……"
       },
@@ -165,104 +158,101 @@
       "id": "w_daily_2",
       "domainId": "aidc-power",
       "simType": "hvdc_microgrid",
-      "toolName": "实战 · 燃气轮机主电源双向调节余量靶场",
+      "toolName": "实战 · 园区燃机主电源备用与双向联络线排错靶场",
       "tag": "战区B · 五阶刻意练习",
       "badge": "战区B · 今日同步靶场",
-      "hook": "园区燃机从备用变主电源后，装机容量够不等于可调：PUE算反或漏掉最低技术出力，调频余量会瞬间归零甚至为负。",
+      "hook": "自备燃机当主电源后，忘扣旋转备用会把园区负荷悄悄压到联络线上。",
       "estimatedMin": 8,
-      "story": "某超大规模园区多年以场内燃气轮机作主电源，容量表上3台25MW机组覆盖72MW负荷看似还有余量。但燃机最小技术出力约50%，低负荷时段下调余量被吃光；再叠加PUE换算写反，运行人员误判为仍有数十MW双向调节能力，孤岛切换时直接触发出力下限告警。",
+      "story": "某超大规模园区把自备燃气轮机当主电源设计，调度函数直接用燃机全部出力抵扣负载，未先扣旋转备用；同时联络线只限制正向取电，反向倒送越限未被截断，孤岛切换前潮流校核失真。",
       "predictChallenge": {
-        "question": "【先下注再验证】IT负荷60MW、PUE=1.2、3台25MW燃机、最小技术出力50%，园区真实双向可调余量是多少？",
+        "question": "【先下注再验证】园区自备燃机作为主电源时，计算联络线交换功率最应先扣除哪一项？",
         "options": [
-          "A. 上调3MW、下调34.5MW，说明双向余量很充足",
-          "B. 只按装机减负荷算，上调3MW就是最终答案，下调不用看",
-          "C. 双向可调余量取上调与下调的较小值，实际仅3MW，瓶颈在上调侧"
+          "A. 先扣线路损耗，旋转备用可忽略",
+          "B. 先扣园区照明负荷，再扣备用",
+          "C. 先扣燃机旋转备用，只能把可调度出力用于抵扣负载"
         ],
         "answerIndex": 2,
-        "revealTitle": "双向余量要取上调与下调的小值，装机大不代表能扛住负荷上冲。",
-        "revealPlain": "总负荷=60×1.2=72MW，总装机75MW，上调只有3MW；最低出力=3×25×0.5=37.5MW，下调有34.5MW。真正能用的双向调节能力被短板卡在3MW。",
-        "mathCorner": "P_total=IT×PUE；上调=maxGen−P_total；下调=P_total−minGen；可调余量=min(上调,下调)"
+        "revealTitle": "备用不是账面数字，它占着燃机真实可用容量。",
+        "revealPlain": "燃机出力里必须留出旋转备用应对负荷波动和孤岛瞬态，能拿去抵负载的是 gt-reserve。若直接拿 gt 抵扣，净交换被低估，联络线看似没超限，实际一波动就顶到限额。",
+        "mathCorner": "P_tie = P_load - max(0, P_gt - P_reserve)，并需满足 -P_limit ≤ P_tie ≤ P_limit。"
       },
       "codeChallenge": {
-        "title": "修复带2处真实工程Bug的园区燃机余量计算",
-        "brief": "实现 solveSpinningReserve(itMw, pue, units, ratedMw, minRatio)：总负荷=itMw*pue；最大出力=units*ratedMw；最小出力=units*ratedMw*minRatio；若负荷超出最大出力或低于最小出力返回-1；否则返回上调余量与下调余量的较小值。",
-        "fnName": "solveSpinningReserve",
-        "starterCode": "function solveSpinningReserve(itMw, pue, units, ratedMw, minRatio) {\n  // BUG1: PUE定义为总负荷/IT负荷，这里却用了除法\n  const load = itMw / pue;\n  const maxGen = units * ratedMw;\n  const minGen = units * ratedMw * minRatio;\n  // BUG2: 只算上调余量，漏掉下调余量与最低出力可行性\n  return maxGen - load;\n}",
-        "solutionCode": "function solveSpinningReserve(itMw, pue, units, ratedMw, minRatio) {\n  const load = itMw * pue;\n  const maxGen = units * ratedMw;\n  const minGen = units * ratedMw * minRatio;\n  if (load > maxGen || load < minGen) return -1;\n  return Math.min(maxGen - load, load - minGen);\n}",
-        "pythonRef": "def solve_spinning_reserve(it_mw, pue, units, rated_mw, min_ratio):\n    load = it_mw * pue\n    max_gen = units * rated_mw\n    min_gen = units * rated_mw * min_ratio\n    if load > max_gen or load < min_gen:\n        return -1\n    return min(max_gen - load, load - min_gen)",
+        "title": "修复带 2 处真实工程 Bug 的核心函数",
+        "brief": "实现 solveTask(load, gt, reserve, tieLimit)：燃机可抵负载的出力为 max(0, gt-reserve)；净交换 = load - firm；最终结果必须双向限制在 [-tieLimit, tieLimit] 内。边界：reserve 可大于 gt。",
+        "fnName": "solveTask",
+        "starterCode": "function solveTask(load, gt, reserve, tieLimit) {\n  // BUG: 未扣旋转备用，直接用燃机全部出力\n  const net = load - gt;\n  // BUG: 只限制正向取电，未限制反向倒送\n  return Math.min(net, tieLimit);\n}",
+        "solutionCode": "function solveTask(load, gt, reserve, tieLimit) {\n  const firm = Math.max(0, gt - reserve);\n  const net = load - firm;\n  return Math.max(-tieLimit, Math.min(tieLimit, net));\n}",
+        "pythonRef": "def solve_task(load, gt, reserve, tie_limit):\n    firm = max(0, gt - reserve)\n    net = load - firm\n    return max(-tie_limit, min(tie_limit, net))",
         "hints": [
-          "PUE=总负荷/IT负荷，所以总负荷=IT负荷×PUE；写成除法会把负荷算小。",
-          "燃机有最低技术出力，负荷低于 minGen 同样不可行；返回前要同时检查上下边界并取双向余量小值。"
+          "燃机可调度出力先扣旋转备用，且不能为负。",
+          "联络线限额是双向的：正向取电和反向倒送都受 tieLimit 约束。"
         ],
         "testCases": [
           {
-            "name": "用例1 · 低负荷段下调受限",
-            "args": [
-              40,
-              1.25,
-              3,
-              25,
-              0.5
-            ],
-            "expected": 12.5,
-            "why": "总负荷50MW，上调25MW、下调12.5MW，短板是下调"
-          },
-          {
-            "name": "用例2 · 高负荷段上调受限",
-            "args": [
-              60,
-              1.2,
-              3,
-              25,
-              0.5
-            ],
-            "expected": 3,
-            "why": "总负荷72MW，上调3MW、下调34.5MW，短板是上调"
-          },
-          {
-            "name": "用例3 · 低于最低技术出力不可行",
+            "name": "用例1 · 扣备用后净取电",
             "args": [
               10,
-              1.2,
-              2,
-              25,
-              0.5
+              8,
+              3,
+              5
             ],
-            "expected": -1,
-            "why": "总负荷12MW小于最小出力25MW，不能简单返回正余量"
+            "expected": 5,
+            "why": "firm=5，net=5，恰好顶到正向限额"
+          },
+          {
+            "name": "用例2 · 反向倒送受限",
+            "args": [
+              6,
+              10,
+              2,
+              5
+            ],
+            "expected": -2,
+            "why": "firm=8，net=-2，不应被正向 min 逻辑放过"
+          },
+          {
+            "name": "用例3 · 正常净交换",
+            "args": [
+              10,
+              8,
+              2,
+              5
+            ],
+            "expected": 4,
+            "why": "firm=6，net=4，验证备用扣除"
           }
         ]
       },
       "edgeQuizzes": [
         {
           "id": "eq1",
-          "question": "园区把燃气轮机作为多年主电源而非备用，以下哪项最容易被低估？",
+          "question": "数据中心柔性并网缩短“speed to power”排队，工程上最关键的交换条件是什么？",
           "options": [
-            "A. 只要N+1装机覆盖峰值负荷，其余架构不用改",
-            "B. 最低技术出力、孤岛并网切换、保护配合与燃料保障会同时变成主电源约束",
-            "C. 备用机组容量大，所以主电源运行更简单"
+            "A. 只要把变压器容量翻倍，排队自然消失",
+            "B. 允许数据中心在拥塞时段降功率/需求响应，以可控柔性换更快并网",
+            "C. 把联络线限额写死为额定值，不参与调度"
           ],
           "answerIndex": 1,
-          "veteranTip": "角色从备用变主用后，运行点长期落在部分负荷区，最低出力和下调余量会比装机容量更早成为瓶颈。"
+          "veteranTip": "柔性并网卖的是可验证的可调能力，不是纸面容量；合同里要写清响应时限与考核。"
         },
         {
           "id": "eq2",
-          "question": "计算数据中心总负荷时，PUE=1.2 的正确用法是？",
+          "question": "用 pandapower 校核园区微网联络线时，为什么反向倒送同样必须纳入限值？",
           "options": [
-            "A. 总负荷 = IT负荷 ÷ 1.2",
-            "B. 总负荷 = IT负荷 × 1.2",
-            "C. PUE只影响电费，不影响容量与余量计算"
+            "A. 反向倒送只影响电压，不影响设备",
+            "B. 只有正向取电会触发保护，倒送不会",
+            "C. 倒送同样受热稳、保护定值与变压器容量约束，越限会触发保护或设备过载"
           ],
-          "answerIndex": 1,
-          "veteranTip": "PUE=总设施能耗/IT能耗，容量校核必须乘回去；除反了会系统性低估负荷并虚增余量。"
+          "answerIndex": 2,
+          "veteranTip": "限值是双向合同：潮流方向一变，保护配合和热稳账都要重算。"
         }
       ],
       "feynmanPrompt": {
-        "prompt": "请用2-3句大白话讲清园区燃机双向调节余量的底层因果链与工程红线：",
+        "prompt": "请用2-3句大白话讲清本实验的底层因果链与工程红线：",
         "keywords": [
-          "PUE换算",
-          "最低技术出力",
-          "双向余量取小"
+          "旋转备用",
+          "双向限额",
+          "净交换"
         ],
         "placeholder": "用自己的话写下核心因果链……"
       },
@@ -272,7 +262,7 @@
   "items": [
     {
       "id": "n1",
-      "title": "arXiv：投影型安全滤波器会让策略改进停滞——CBF 约束 ḣ(x)+α·h(x)≥0 下的切换分离定理",
+      "title": "arXiv：投影型安全滤波器会冻结策略改进？分离性与扰动界给出联合设计条件",
       "source": "arXiv (cs.RO / eess.SY)",
       "category": "CBF安全",
       "domainId": "sim2real-safety",
@@ -283,74 +273,22 @@
       "publishedAt": "2026-12-29",
       "quickPick": true,
       "url": "https://arxiv.org/abs/2612.46989v1",
-      "summary": "论文研究投影型安全滤波器（把标称策略投影回满足 ḣ(x)+α·h(x)≥0 的安全集）导致的策略切换停滞：即便可行策略类包含最优控制器，滤波器在投影诱导的切换点仍会冻结策略改进目标。作者给出分离性与扰动性刻画，明确何时可安全改进，为 CBF 安全层与策略迭代解耦提供理论边界。",
-      "englishSummary": "The paper shows projection-based safety filters can freeze policy-improvement targets at projection-induced switching points even when the feasible class contains an optimal controller, and derives separation and perturbation conditions under which safe improvement remains possible.",
-      "problemSolved": "安全滤波器上线后策略被“锁死”、无法在保证安全约束前提下继续提升性能的部署难题。",
-      "anxietyFilter": "滤波器锁策略并非死局，论文已给出切换点的理论边界，可据此设计受控的安全改进窗口。",
-      "actionMicroTask": "10 分钟：在自家 QP 安全滤波器中打印标称动作与投影动作的残差，标出首个残差冻结样本。",
-      "beginnerAnalogy": "像给学步儿童装了护栏：护栏保证不摔倒，但也可能把他卡在角落，让他学不会新的走法。",
+      "summary": "论文指出：当策略改进目标被冻结时，投影型安全滤波器会把连续可行策略限制住，使其无法达到目标，即使该策略类内存在最优控制器。作者建立分离性与扰动刻画，量化投影切换造成的性能损失，并给出应何时联合设计策略改进与安全过滤、而非分阶段串接的判据。",
+      "englishSummary": "The paper shows projection-based safety filters can prevent continuous feasible policies from reaching a frozen policy-improvement target even when their class contains an optimal controller. It establishes separation and perturbation characterizations to quantify the loss induced by projection switches.",
+      "problemSolved": "解决安全滤波与策略学习分阶段串接时性能被安全层限制、甚至无法逼近最优控制器的问题。",
+      "anxietyFilter": "这并非在否定 CBF 安全滤波，而是说明安全投影必须与策略改进联合设计；问题有明确的数学刻画。",
+      "actionMicroTask": "在现有安全滤波回路中画出策略更新目标 ḣ(x) + α·h(x) ≥ 0 的耦合点，标出投影切换发生的那一帧数据流。",
+      "beginnerAnalogy": "像给赛车装了限速器却要求它跑出更快的圈速：限速器本身没错，但必须与动力标定一起调。",
       "beginnerSteps": [
-        "第1步：记录每一拍的标称动作 u_nom 与投影后动作 u_safe 的残差序列。",
-        "第2步：定位残差突然饱和、且连续多拍不再变化的切换点样本。",
-        "第3步：在该点放宽 α 或加松弛变量重跑，验证策略改进目标是否恢复下降。"
+        "第1步：确认你的安全滤波是“最后一步投影”还是与策略联合优化。",
+        "第2步：记录投影生效前后的动作差值与性能指标，做扰动对照。",
+        "第3步：把切换频率与衰减因子纳入安全论证日志，作为可追溯证据。"
       ],
-      "industryImpact": "推动“认证级 CBF 安全层 + 可学习上层”的解耦架构成为标配，未来机器人控制器需预留可证明的策略改进通道，直接影响安全壳设计与验证流程。"
+      "industryImpact": "推动安全滤波器从“事后补丁”升级为与学习策略协同设计的核心模块，使可验证的安全性能在性能目标下仍可给出可量化边界。"
     },
     {
       "id": "n2",
-      "title": "Zephyr 官方：AI 辅助从 FreeRTOS 迁移至 Zephyr，混合关键级 RTOS 换轨提速",
-      "source": "工业功能安全与标准前沿",
-      "category": "RTOS隔离",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-29",
-      "quickPick": true,
-      "url": "https://www.zephyrproject.org/migrating-from-freertos-to-zephyr-with-ai-assistance/",
-      "summary": "Zephyr 项目发布实践文章，说明如何借助 AI 助手完成 FreeRTOS 到 Zephyr 的迁移：将任务、信号量、队列等 API 语义映射到 Zephyr 内核对象，改造 Kconfig/CMake/devicetree 构建体系，由 AI 生成候选补丁、再经人工评审与回归测试收敛，降低换轨的工程量与出错率。",
-      "englishSummary": "The Zephyr Project outlines an AI-assisted workflow for migrating existing FreeRTOS applications to Zephyr, covering API mapping, Kconfig/devicetree build conversion, and human-reviewed patch generation with regression testing.",
-      "problemSolved": "存量 FreeRTOS 代码迁移到 Zephyr 的成本高、API 语义差异易引入隐性缺陷。",
-      "anxietyFilter": "AI 只做搬运与翻译，最终闸门仍是人工评审加回归测试，换轨不必推倒重来。",
-      "actionMicroTask": "10 分钟：挑一个最小 FreeRTOS 任务模块，让 AI 产出 Zephyr 版 diff 并人工标注可疑处。",
-      "beginnerAnalogy": "像给老房子换地基：先用清单标出每根承重柱，再逐根替换，不必整栋拆掉重建。",
-      "beginnerSteps": [
-        "第1步：列出工程中使用的 FreeRTOS API 清单，标注对应 Zephyr 内核对象。",
-        "第2步：生成 Kconfig 与 devicetree 骨架，先让空壳编译通过。",
-        "第3步：对 AI 产出的补丁逐条评审，在 QEMU 与目标板上跑回归用例。"
-      ],
-      "industryImpact": "RTOS 换轨成本下降会加速混合关键级与隔离架构的普及，使中小设备商也能把高安全分区迁到带认证路径的内核上，重塑嵌入式软件基线。"
-    },
-    {
-      "id": "n3",
-      "title": "Embedded：RISC-V MCU 能否满足汽车功能安全？开放架构之外仍缺安全机制与认证证据",
-      "source": "工业功能安全与标准前沿",
-      "category": "功能安全认证",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-28",
-      "quickPick": false,
-      "url": "https://www.embedded.com/can-risc-v-mcus-meet-functional-safety-requirements-in-automotive-systems/",
-      "summary": "文章讨论 RISC-V MCU 进入汽车安全关键场景的真实门槛：开放指令集带来灵活定制，但功能安全落地依赖硬件安全机制（锁步核、ECC、看门狗、时钟与电压监控）、确定性中断延迟，以及符合 ISO 26262 要求的安全手册、FMEDA 与认证证据包，架构开放本身并不等于安全。",
-      "englishSummary": "The article argues RISC-V MCUs need hardware safety mechanisms, deterministic interrupt latency, and ISO 26262 evidence packages—safety manual, FMEDA, certification artifacts—beyond an open architecture to enter automotive safety-critical applications.",
-      "problemSolved": "选型时把“架构开放、可定制”误当作功能安全的充分条件，导致项目后期认证返工。",
-      "anxietyFilter": "差距不在指令集本身，而在安全机制与文档证据链，这部分是可补齐的工程清单。",
-      "actionMicroTask": "10 分钟：给在评估的 MCU 建一张安全机制核对表，逐项填锁步、ECC、看门狗与安全手册状态。",
-      "beginnerAnalogy": "像买一辆发动机很猛的改装车：跑得快不等于能上牌，还得过碰撞与年检那一整套。",
-      "beginnerSteps": [
-        "第1步：列出目标安全等级下必备的硬件安全机制清单。",
-        "第2步：向芯片厂索取安全手册、FMEDA 与诊断覆盖率数据。",
-        "第3步：把缺项按“硬件能力/软件诊断/文档证据”分类，估算补齐成本。"
-      ],
-      "industryImpact": "RISC-V 在安全关键市场的份额，将取决于能否形成成熟的认证证据生态；这会推动第三方安全 IP、诊断库与认证服务成为真正的壁垒环节。"
-    },
-    {
-      "id": "n4",
-      "title": "高德发布具身仿真平台 ABot-Sim 0：全链路仿真训练，真机补拣货成功率超 90%",
+      "title": "高德发布 ABot-Sim 0：打通仿真训练全链路，真机补拣货成功率超 90%",
       "source": "国内权威产经/能源电网",
       "category": "Sim2Real",
       "domainId": "sim2real-safety",
@@ -361,48 +299,100 @@
       "publishedAt": "2026-12-30",
       "quickPick": true,
       "url": "https://www.qbitai.com/2026/12/520106.html",
-      "summary": "阿里巴巴旗下高德发布具身仿真平台 ABot-Sim 0，主打打通具身仿真训练全链路（场景构建、数据采集、训练与评测闭环），并给出真机补拣货任务成功率超过 90% 的迁移结果，指向 Sim-to-Real 从演示走向可复现工程闭环的路径。",
-      "englishSummary": "Alibaba's Amap released ABot-Sim 0, an embodied simulation platform covering the full training pipeline from scene construction to evaluation, reporting over 90% success on real-robot replenishment and picking tasks.",
-      "problemSolved": "仿真训练与真机部署割裂，训练好的策略一到现场成功率就大幅掉队的迁移落差。",
-      "anxietyFilter": "公开 90% 是特定任务结果，可先复现任务定义与评测口径，再判断能否迁移到自家场景。",
-      "actionMicroTask": "10 分钟：拆解该案例的任务定义、场景随机化项与真实成功率评测口径，记成对照表。",
-      "beginnerAnalogy": "像飞行员先在模拟舱练满小时数：真正省钱的地方是模拟器指标与真机考卷用同一套评分。",
+      "summary": "阿里巴巴旗下高德正式发布具身仿真平台 ABot-Sim 0，宣称打通具身仿真训练与评测全链路，支持大规模场景并行与真机数据回灌；在仓储拣货与补货任务中，从仿真迁移到真机后补拣货成功率超过 90%。这为 Sim2Real 提供了可复现的工程流水线参照。",
+      "englishSummary": "Alibaba's Amap released ABot-Sim 0, an embodied simulation platform claiming an end-to-end simulation-training pipeline, with real-robot pick-and-replenish success rate exceeding 90%. It offers a reproducible Sim2Real engineering reference.",
+      "problemSolved": "解决仿真资产与真机部署脱节、策略迁移成功率难以量化评估的工业落地痛点。",
+      "anxietyFilter": "90% 是真机任务级成功率而非安全认证指标，团队可把它当流水线参考，不必当作门槛焦虑。",
+      "actionMicroTask": "梳理自己当前仿真环境与真机之间的差异清单（光照、摩擦、相机畸变、时延），挑出最致命的三项。",
+      "beginnerAnalogy": "像飞行员在模拟舱里练完再上真机：飞得再熟，也要核对模拟舱与真机的仪表差异。",
       "beginnerSteps": [
-        "第1步：明确要迁移的任务，写下成功判定条件与现场扰动清单。",
-        "第2步：在仿真中做光照、材质、位姿误差随机化，构造多难度档位。",
-        "第3步：真机小批量试跑，记录仿真与真机的成功率差值并定位主因。"
+        "第1步：建立“仿真—真机”差异台账，逐项标注可控与不可控因素。",
+        "第2步：选一个动作简单、边界清晰的子任务，先跑通迁移闭环。",
+        "第3步：把成功率、故障模式、安全停机次数一起记录，别只看成功率。"
       ],
-      "industryImpact": "仿真全链路平台化会压低具身智能的数据成本，把竞争焦点从真机采集量转向仿真保真度与评测口径一致性，重塑机器人量产前的验证分工。"
+      "industryImpact": "具身仿真正从研究工具变成产业基础设施，未来竞争点将从“仿真像不像”转向“迁移可不可测、安全边界可不可证”。"
     },
     {
-      "id": "n5",
-      "title": "ROS 2 架构之问：运行时策略变更后，任务再验证逻辑该放在哪一层？",
+      "id": "n3",
+      "title": "Zephyr 官方：用 AI 辅助把 FreeRTOS 工程迁移到 Zephyr，降低 RTOS 换代成本",
       "source": "工业功能安全与标准前沿",
-      "category": "受治理动作",
+      "category": "RTOS隔离",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-29",
+      "quickPick": false,
+      "url": "https://www.zephyrproject.org/migrating-from-freertos-to-zephyr-with-ai-assistance/",
+      "summary": "Zephyr 项目官方博客发文介绍以 AI 辅助把 FreeRTOS 应用迁移至 Zephyr 的实践路径，涵盖任务与同步原语的语义映射、Kconfig/CMake 与设备树构建体系对接、驱动与中间件适配，以及迁移后回归测试。对需要长期安全维护与模块化隔离能力的嵌入式团队，这是一份可复用的迁移参照。",
+      "englishSummary": "The Zephyr Project blog outlines an AI-assisted migration path from FreeRTOS to Zephyr, covering primitive mapping, Kconfig/CMake and devicetree adaptation, driver fitting, and regression testing.",
+      "problemSolved": "解决老旧 FreeRTOS 代码库难以获得认证友好生态、迁移成本高等实际问题。",
+      "anxietyFilter": "AI 负责翻译与补全样板，任务优先级、中断上下文与安全边界仍需要人来决定，迁移风险可控。",
+      "actionMicroTask": "挑一个 500 行以内、只用信号量与队列的 FreeRTOS 模块，试跑一次 AI 辅助翻译并人工校对原语映射。",
+      "beginnerAnalogy": "像把老房子的承重梁标号后整体平移：家具可以自动搬，但哪面墙承重，还得结构工程师来定。",
+      "beginnerSteps": [
+        "第1步：列出所有依赖 FreeRTOS 特有 API 的位置，标出中断上下文调用。",
+        "第2步：用 AI 生成初版映射，再逐条核对信号量、互斥量与超时语义差异。",
+        "第3步：补上静态分析与堆栈水位回归，把复用边界写进测试用例。"
+      ],
+      "industryImpact": "RTOS 迁移门槛下降会加速老旧工业固件向具备安全认证路径与隔离能力的平台收敛，间接降低整机安全改造的总成本。"
+    },
+    {
+      "id": "n4",
+      "title": "RISC-V MCU 能否满足汽车功能安全？开放架构之外还缺少什么",
+      "source": "工业功能安全与标准前沿",
+      "category": "ISO 10218",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-28",
+      "quickPick": true,
+      "url": "https://www.embedded.com/can-risc-v-mcus-meet-functional-safety-requirements-in-automotive-systems/",
+      "summary": "文章讨论 RISC-V MCU 进入汽车安全关键场景的现实门槛：开放架构带来了更大的定制自由度，但功能安全要求远不止于开放指令集。文章关注的重点包括诊断覆盖率设计、安全手册与安全论证文档、认证工具链与成熟软件生态，而这些要素决定了 RISC-V 能否进入 IEC 61508 与 ISO 26262 所约束的体系。",
+      "englishSummary": "The article examines whether RISC-V MCUs can meet automotive functional safety requirements, arguing open architecture alone is insufficient without diagnostic coverage, safety documentation, certified toolchains and mature software ecosystems.",
+      "problemSolved": "解决选型时只比较架构开放度、忽略安全论证与生态完备度的典型误判风险。",
+      "anxietyFilter": "RISC-V 并非不能进入安全领域，只是要逐项检查文档、工具链与诊断证据；它尚未达到“不能使用”的程度。",
+      "actionMicroTask": "向供应商索取三样东西：安全手册、诊断覆盖率等级与认证工具链清单，缺哪份记在风险台账里。",
+      "beginnerAnalogy": "像买了一台结构很自由的自造车：发动机随便换，但上不了牌就没法上路。",
+      "beginnerSteps": [
+        "第1步：把芯片选型清单从“性能+外设”扩展为“安全文档+工具链+生态”三列。",
+        "第2步：核对诊断机制是否能覆盖随机硬件失效，估算诊断覆盖率是否达标。",
+        "第3步：区分哪些功能放在 RISC-V 主控、哪些放在成熟认证 MCU 做安全冗余。"
+      ],
+      "industryImpact": "未来十年安全关键领域的指令集竞争将从性能之争转为“安全论证完备度”之争，生态与文档效率将成为决定性资产。"
+    },
+    {
+      "id": "n5",
+      "title": "ROS 2 架构难题：运行期策略变更后，任务重验证该放在哪一层？",
+      "source": "工业功能安全与标准前沿",
+      "category": "受治理动作",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/红线预警",
       "publishedAt": "2026-12-29",
       "quickPick": false,
       "url": "https://discourse.openrobotics.org/t/runtime-policy-changes-where-should-mission-revalidation-live-in-a-ros-2-architecture/61584",
-      "summary": "ROS 社区讨论一个架构问题：医院配送机器人执行已授权任务途中，若运行时策略或权限发生变更，任务再验证应由任务调度层、行为树、安全监控节点还是底层安全控制器承担，涉及职责边界、状态机一致性、审计留痕与失效时的降级路径设计。",
-      "englishSummary": "The ROS community debates where runtime policy-change revalidation should live in an autonomous robot architecture—scheduler, behavior tree, safety monitor, or low-level safety controller—covering responsibility boundaries, state consistency, auditing, and safe fallback.",
-      "problemSolved": "策略在线变更时无人负责“重新验证任务”，容易在多层之间形成安全责任真空。",
-      "anxietyFilter": "这是共性架构难题而非个例缺陷，先画出谁有权停机、谁留痕，就赢过大半团队。",
-      "actionMicroTask": "10 分钟：画出当前系统的策略变更数据流，标出唯一有权中止任务并记录的节点。",
-      "beginnerAnalogy": "像值机后临时改签：总得有一个柜台决定这张新机票还能不能登机，并留下记录。",
+      "summary": "ROS 2 社区提出一个架构问题：医院配送机器人执行已授权任务途中，上层策略（限速、通行区域、优先级）发生运行期变更，任务重验证逻辑应落在行为树、任务调度器，还是独立的安全监督节点？争议核心在于安全功能软件与业务策略的解耦边界，以及变更决策的可追溯与可回溯审计。",
+      "englishSummary": "A ROS 2 community thread asks where mission revalidation should live when runtime policy changes occur mid-mission, debating behavior tree vs. task scheduler vs. an independent safety supervisor for traceability and decoupling.",
+      "problemSolved": "解决运行期策略热更新时没人负责重新验证任务安全性、责任边界模糊的问题。",
+      "anxietyFilter": "这是行业共通的架构讨论，并非某家产品被曝出事故；提前把边界分清楚可以大幅降低整改成本。",
+      "actionMicroTask": "画一张任务启动到策略变更的时序图，圈出“谁有权批准变更、谁重算安全约束”这两个责任方。",
+      "beginnerAnalogy": "像手术中途更换器械：不是助手随手换，必须由主刀确认并重新核对体位与风险。",
       "beginnerSteps": [
-        "第1步：列出所有可能触发策略变更的来源与频次。",
-        "第2步：定义再验证的唯一权威节点，并明确其失效时的默认动作（停/降级）。",
-        "第3步：为每次变更写入时间戳与决策结果，形成可通过审计的日志字段。"
+        "第1步：明确哪些策略参数允许在运行期修改，哪些必须停机重验。",
+        "第2步：把重验证逻辑从业务行为树中拆出，放进独立监督节点并定义输入接口。",
+        "第3步：为每次变更记录发起人、校验结果与生效时刻，形成可审计日志。"
       ],
-      "industryImpact": "运行时策略治理将进入功能安全审查视野，未来机器人架构需把“再验证”固化为具名节点与审计链，这是从演示级走向合规部署的必经工程环节。"
+      "industryImpact": "运行期策略治理将成为机器人安全论证的新焦点，谁先建立“变更即重验”的分层架构，谁就能更快通过 ISO 10218-1/-2:2025 与 (EU) 2023/1230 下的合规审查。"
     },
     {
       "id": "n6",
-      "title": "PPL携手Camus Energy推进数据中心柔性并网：以负荷调节换取“speed to power”",
+      "title": "PPL 与 Camus Energy 合作推进数据中心柔性并网：压缩“speed to power”排队周期",
       "source": "AI算力电力与微网权威",
       "category": "算电协同",
       "domainId": "aidc-power",
@@ -413,24 +403,50 @@
       "publishedAt": "2026-12-23",
       "quickPick": true,
       "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
-      "summary": "Utility Dive报道，PPL与Camus Energy合作，为数据中心引入柔性并网机制。Camus CEO Astrid Atkinson称这是提升“speed to power”的关键杠杆：通过可调负荷与实时协调，在电网容量受限时先接入、后扩容，缩短并网等待。",
-      "englishSummary": "Utility Dive reports PPL and Camus Energy are partnering on flexible interconnection for data centers, which Camus CEO Astrid Atkinson called a key 'speed to power' lever. The approach coordinates curtailable data center load with grid constraints to accelerate connection.",
-      "problemSolved": "破解数据中心并网排队久、变电站扩容慢的痛点，用可调负荷换取提前通电。",
-      "anxietyFilter": "并网不必等全部扩容完成：柔性接入让负荷随电网能力弹性运行，先通电再升级。",
-      "actionMicroTask": "梳理园区可削减负荷清单，测算限功率场景下的IT产出损失与并网提速收益。",
-      "beginnerAnalogy": "像高峰时段先给新店开小门营业，等道路拓宽后再开大门，而不是等路修好才开业。",
+      "summary": "Utility Dive 报道，PPL 与 Camus Energy 合作推进面向数据中心的柔性并网（flexible interconnection）。Camus 联合创始人兼 CEO Astrid Atkinson 将其称为数据中心“speed to power”的关键杠杆：通过可调负荷与并网条件协同，缓解大负荷接入排队与电网容量约束。原文未披露具体容量与投运时间。",
+      "englishSummary": "PPL and Camus Energy are partnering on flexible interconnection for data centers, positioning adjustable load and grid coordination as a key speed-to-power lever.",
+      "problemSolved": "大负荷数据中心并网排队久、扩容慢，需在有限电网容量下缩短通电周期。",
+      "anxietyFilter": "柔性并网不是绕开安全边界，而是把可调负荷写进并网协议，先接入再优化。",
+      "actionMicroTask": "梳理园区可调负荷清单与 15 分钟响应边界，模拟一次柔性并网申报口径。",
+      "beginnerAnalogy": "像给高速公路加可变限速与匝道信号，而不是等修完新路才放车。",
       "beginnerSteps": [
-        "列出数据中心可中断或可降载的IT与制冷负荷",
-        "与电网侧确认限功率触发条件与通信接口",
-        "把柔性容量写进并网协议并做年度结算复核"
+        "列出 IT 负荷、制冷与储能等可中断/可调负荷",
+        "核对接入容量、响应时限与最小功率约束",
+        "与供电方沟通柔性并网条款和计量口径"
       ],
-      "industryImpact": "柔性并网把数据中心从刚性大负荷变成可调度资源，将重塑电网接入审批、容量电价与算电协同商业模式。"
+      "industryImpact": "若柔性并网成为标准接口，数据中心将从刚性大负荷转为可调度资源，并网排期、电价与容量规划逻辑都会被重写。"
     },
     {
       "id": "n7",
-      "title": "当自备燃气轮机成为“事实上的公用事业”：超大规模园区进入主电源运行新阶段",
+      "title": "当自备燃气轮机成为“公用事业”：超大规模园区主电源的工程范式变化",
       "source": "AI算力电力与微网权威",
       "category": "表后微网",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-28",
+      "quickPick": true,
+      "url": "https://www.datacenterdynamics.com/en/opinions/gas-turbines-as-prime-power-what-changes-when-the-on-site-plant-is-the-utility/",
+      "summary": "DataCenterDynamics 评论指出，许多超大规模园区计划多年以自备燃气轮机作为主电源（prime power）。当现场电厂事实上充当“公用事业”时，工程问题随之改变：孤岛运行、保护配合、燃料保障、运维责任与并网切换都需按电源侧而非备用侧设计，园区微网复杂度显著上升。",
+      "englishSummary": "Many hyperscale campuses plan on-site gas turbines as prime power for years; treating the on-site plant as the utility changes islanding, protection, fuel security and O&M requirements.",
+      "problemSolved": "园区从“市电+备电”转向自备主电源，需解决孤岛稳定、保护配合与燃料连续性。",
+      "anxietyFilter": "燃气自备不是简单买机组，按微网主电源做保护与运行规程即可控。",
+      "actionMicroTask": "用单线图标注并网点、孤岛边界与关键保护，列出燃料中断 4 小时应对。",
+      "beginnerAnalogy": "原来备胎偶尔用，现在备胎变主胎，保养和路权都得重算。",
+      "beginnerSteps": [
+        "绘制园区主电源、市电与关键负荷单线图",
+        "标出孤岛边界、切换点与保护配合关系",
+        "评估燃料储备、启动时间与运维责任界面"
+      ],
+      "industryImpact": "表后主电源将推动园区微网从附属设施升级为关键电力资产，催生“自备电厂运营商”角色与新的并网规范。"
+    },
+    {
+      "id": "n8",
+      "title": "DeepMind 发布两款电网拥塞 ML 模型：可辅助阻塞预判但尚未进入实时调度",
+      "source": "AI算力电力与微网权威",
+      "category": "算电协同",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 2,
@@ -438,23 +454,23 @@
       "signalLabel": "🟡 重点关注",
       "publishedAt": "2026-12-28",
       "quickPick": true,
-      "url": "https://www.datacenterdynamics.com/en/opinions/gas-turbines-as-prime-power-what-changes-when-the-on-site-plant-is-the-utility/",
-      "summary": "DataCenterDynamics刊文指出，许多超大规模园区计划连续多年以场内燃气轮机作为主电源，而非仅作备用。角色从“备用机组”变为“自备公用事业”后，需重新设计孤岛/并网切换、保护配合、燃料保障、N+1冗余与运维体系，园区电力架构与责任边界随之改变。",
-      "englishSummary": "DataCenterDynamics argues many hyperscale campuses plan to run on on-site gas turbines as prime power for years, not just backup. When the on-site plant becomes the utility, islanding, protection coordination, fuel security, redundancy and O&M must be re-engineered.",
-      "problemSolved": "解决市电接入周期长时园区如何靠自备燃机连续供电，并保证可靠性与合规性。",
-      "anxietyFilter": "自备电厂不是把柴油机放大：把保护、燃料和运维按公用事业标准补齐，风险就可控。",
-      "actionMicroTask": "列出园区孤岛运行的关键保护定值与切换逻辑，核对燃料储备天数和N+1冗余缺口。",
-      "beginnerAnalogy": "把备用发电机当主电源，就像把家里的应急蜡烛改成长期照明，必须重做电路、油料和消防。",
+      "url": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators/",
+      "summary": "Google DeepMind 推出两款机器学习模型，面向电网运营商缓解电力拥塞（power congestion）；报道明确其尚未部署到实时电网运行。其价值在于为高比例新能源与大负荷接入下的阻塞预测、调度辅助提供新工具，但离生产闭环仍需验证与安全校核。",
+      "englishSummary": "Google DeepMind launched two ML models aimed at helping grid operators relieve power congestion, but they have not yet been deployed in live grid operations.",
+      "problemSolved": "数据中心与新能源同时接入导致线路阻塞，传统潮流与调度计算慢，需更快预判。",
+      "anxietyFilter": "模型仍在离线验证阶段，现有调度与规划工具仍是主线，不必恐慌替代。",
+      "actionMicroTask": "挑一条拥堵线路，用公开负荷与新能源数据做 24 小时阻塞基线对比。",
+      "beginnerAnalogy": "像导航提前预测堵点改道，但真正封路放行仍由交警决定。",
       "beginnerSteps": [
-        "确认燃机是长期基载还是过渡电源，明确并网或孤岛模式",
-        "复核短路电流、保护配合与黑启动路径",
-        "建立燃料合同、排放许可与年度检修窗口"
+        "找到本地易阻塞线路与高发时段",
+        "下载公开负荷与新能源出力数据",
+        "对比传统潮流计算与 ML 预测的误差"
       ],
-      "industryImpact": "表后燃机主供电将催生“园区级公用事业”运营能力，推动微网控制、长期燃料合同与并网协议标准化。"
+      "industryImpact": "ML 阻塞预测若进入调度辅助，算力负荷与新能源将更精细地共享通道，电网规划从扩容优先转向运行优化优先。"
     },
     {
-      "id": "n8",
-      "title": "DOE拟议大电网安全新规或抬高采购风险：电网设备供应商尽调成硬门槛",
+      "id": "n9",
+      "title": "DOE 外国电网设备拟议规则：未一刀切禁用，但采购与融资尽调风险上升",
       "source": "AI算力电力与微网权威",
       "category": "电网排期",
       "domainId": "aidc-power",
@@ -463,50 +479,50 @@
       "signal": "alert",
       "signalLabel": "🔴 风险/红线预警",
       "publishedAt": "2026-12-29",
-      "quickPick": true,
+      "quickPick": false,
       "url": "https://www.powermag.com/doe-proposed-bulk-power-system-security-rules-procurement-risks/",
-      "summary": "POWER Magazine报道，法律与能源金融专家指出，美国能源部拟议的大电网安全规则可能提高设备采购风险，影响设备采购、项目融资与供应商尽职调查。在电网设备交期本已紧张的背景下，合规审查与供应链溯源可能进一步拉长项目周期。",
-      "englishSummary": "POWER Magazine reports legal and energy-finance experts warn DOE's proposed bulk-power system security rules may raise procurement risk, affecting equipment sourcing, project financing and supplier due diligence. With grid equipment lead times already tight, compliance and traceability may further stretch schedules.",
-      "problemSolved": "帮项目方识别新规下的设备合规与融资风险，避免设备到货后被审查卡住。",
-      "anxietyFilter": "规则尚在拟议阶段，先把供应商溯源和合规文件补齐，交期风险就能提前暴露。",
-      "actionMicroTask": "向主变、开关柜供应商索取供应链溯源与合规声明模板，标出交付关键路径上的审查节点。",
-      "beginnerAnalogy": "像装修前先查建材来源和防火证书，别等货到工地才发现过不了验收。",
+      "summary": "PowerMag 报道，美国能源部拟议的 bulk-power system 安全规则引发法律与能源金融专家关注：规则可能提高设备采购、项目融资与供应商尽职调查风险。行业本已承受设备交期与供应链压力，拟议规则把合规审查进一步前置到变压器、开关柜、储能等关键设备的选型阶段。",
+      "englishSummary": "DOE’s proposed bulk-power system security rules may raise procurement, project-finance and supplier due-diligence risks for grid equipment already facing long lead times.",
+      "problemSolved": "关键电网设备采购面临安全审查与合规不确定性，影响交付排期和融资。",
+      "anxietyFilter": "不是全面禁运，而是把供应商审查和文件留痕做扎实，项目仍可推进。",
+      "actionMicroTask": "列出 BOM 中变压器、开关柜、BESS 的产地与供应商，建立合规证据包清单。",
+      "beginnerAnalogy": "像机场安检升级：不是不让飞，而是证件和申报材料要提前备齐。",
       "beginnerSteps": [
-        "建立关键设备供应商清单与二级供应链图谱",
-        "把合规声明、原产地与网络安全要求写入招标文件",
-        "在项目进度计划中为审查预留缓冲期"
+        "盘点关键设备供应商、产地与二级供应链",
+        "核对拟议规则中的审查与豁免条款",
+        "让采购与法务更新尽调清单和融资文件"
       ],
-      "industryImpact": "电网设备采购将从比价格、比交期转向比合规、比可追溯，推动供应商准入与项目融资尽调标准化。"
+      "industryImpact": "电网设备供应链将从价格与交期竞争转向“可追溯合规”竞争，透明供应链厂商将获得排期与融资溢价。"
     },
     {
-      "id": "n9",
-      "title": "宁德时代推动钠离子电池进入欧洲储能：低温与热失控风险成差异化卖点",
-      "source": "AI算力电力与微网权威",
-      "category": "构网储能BESS",
+      "id": "n10",
+      "title": "pandapower 开源潮流与配网建模库：面向数据中心微网的快速仿真底座",
+      "source": "GitHub 工业开源榜",
+      "category": "微网仿真",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-29",
+      "publishedAt": "2026-12-18",
       "quickPick": false,
-      "url": "https://www.powermag.com/global-battery-leader-catl-wants-to-speed-sodium-ion-adoption-in-europe/",
-      "summary": "POWER Magazine报道，全球电池龙头宁德时代希望加速钠离子电池在欧洲的采用。欧洲储能目前由锂离子主导，能量密度高但更易发生热失控火灾、低温性能受限；钠离子以低温可用性和本征安全优势切入，为数据中心备电与微网储能提供新选项。",
-      "englishSummary": "POWER Magazine reports CATL wants to accelerate sodium-ion adoption in Europe, where storage is dominated by lithium-ion. Sodium-ion offers cold-weather capability and lower thermal-runaway risk, creating a new option for data center backup and microgrid storage.",
-      "problemSolved": "为高寒或高消防要求的数据中心储能，提供不依赖锂电的低温、本征安全方案。",
-      "anxietyFilter": "钠电不是替代锂电的万能药，但在低温和消防敏感场景，多一条技术路线就多一层保障。",
-      "actionMicroTask": "收集钠离子电池在-20℃容量保持率、循环寿命与消防认证数据，与现有锂电方案做对照表。",
-      "beginnerAnalogy": "锂电像高能量密度的浓咖啡，钠电像更耐寒、不易上火的粗粮，场景不同选择不同。",
+      "url": "https://github.com/e2nIEE/pandapower",
+      "summary": "GitHub 开源榜显示，e2nIEE/pandapower 获约 1366 星，是基于 PYPOWER 与 pandas 的便捷电力系统建模与分析工具，覆盖潮流、短路与配网计算。对表后微网与算电协同项目，可用于快速搭建园区配网模型，校核接入容量、电压与线损，降低前期仿真门槛。",
+      "englishSummary": "pandapower is an open-source Python power-system modeling library built on PYPOWER and pandas, enabling fast load-flow and distribution-network studies for campus microgrids.",
+      "problemSolved": "园区微网前期仿真工具重、建模慢，难以快速评估并网容量与电压约束。",
+      "anxietyFilter": "开源工具可做初筛，不替代持证设计院与继保整定，先用起来即可。",
+      "actionMicroTask": "安装 pandapower，搭一个 3 节点园区配网，跑一次负荷增长下的潮流与电压。",
+      "beginnerAnalogy": "像给微网做 Excel 级电路体检，先看哪里有瓶颈，再请医院做精查。",
       "beginnerSteps": [
-        "明确园区储能是备电、削峰还是构网需求",
-        "向供应商索取低温放电与热失控测试报告",
-        "先做小规模示范舱，验证BMS与消防联动"
+        "安装 pandapower 并跑通官方示例网络",
+        "搭建 110kV/10kV/0.4kV 三节点园区模型",
+        "扫描负荷倍率，记录电压与线损曲线"
       ],
-      "industryImpact": "钠离子若在欧洲规模落地，将降低储能对锂资源的单一路径依赖，并推动低温、高安全BESS在数据中心微网中的标准化。"
+      "industryImpact": "开源潮流工具普及会让园区微网方案在可研阶段更可量化，推动算电协同从经验估算走向标准化仿真。"
     },
     {
-      "id": "n10",
-      "title": "小米发布 Xiaomi-Robotics-2：国内首个宣称“真实场景开箱即用”的通用机器人基座模型",
+      "id": "n11",
+      "title": "小米发布 Xiaomi-Robotics-2：国内首个「真实场景开箱即用」通用机器人基座模型",
       "source": "国内权威产经/能源电网",
       "category": "具身量产",
       "domainId": "embodied-robotics",
@@ -517,22 +533,22 @@
       "publishedAt": "2026-12-30",
       "quickPick": true,
       "url": "https://www.qbitai.com/2026/12/520099.html",
-      "summary": "12月30日小米发布 Xiaomi-Robotics-2，官方称其为国内首个“真实场景开箱即用”的通用机器人基座模型，目标是减少逐工位重新采数、标注与策略重训；但参数规模、真机成功率、推理时延与跨本体适配范围等关键指标尚未公开，落地前仍需在棕地工厂做长周期验证。",
-      "englishSummary": "Xiaomi released Xiaomi-Robotics-2, billed as China's first general-purpose robot foundation model usable out of the box in real scenes, cutting per-station data collection and retraining.",
-      "problemSolved": "减少具身项目每换一个工位就要重新采数、重训策略，导致集成成本高、交付周期长的行业痛点。",
-      "anxietyFilter": "基座模型只解决软件冷启动，硬件本体标定与现场集成周期不变，别把发布当成交付。",
-      "actionMicroTask": "今天列出你产线上 3 个换型最贵的工位，评估其中 1 个能否用单一模型同时覆盖两个工位。",
-      "beginnerAnalogy": "像给机器人装了通用操作系统，换工位不必重装驱动，但手臂精度和夹具仍得自己调。",
+      "summary": "12月30日，小米发布国内首个「真实场景开箱即用」的通用机器人基座模型 Xiaomi-Robotics-2，主打跨本体、跨场景的任务泛化，目标是把产线换型后的策略重训成本压到最低。其核心价值在于基座模型与小米自有制造与供应链场景形成闭环，为批量部署提供统一策略底座，而非每个工位都从零训练。",
+      "englishSummary": "Xiaomi released Xiaomi-Robotics-2 on Dec 30, billed as China's first plug-and-play general-purpose robot foundation model for real-world scenes, targeting cross-embodiment task generalization to cut re-training cost per line changeover.",
+      "problemSolved": "解决产线换型、换工件后策略需从零重训、部署周期过长的问题。",
+      "anxietyFilter": "基座模型收敛不等于本体收敛，它让集成商少写重复代码，而不是取代现场工程。",
+      "actionMicroTask": "今天列出你现场换型最频繁的 3 个工位，标注哪些任务可被通用基座模型覆盖。",
+      "beginnerAnalogy": "像给所有机器人发同一本通用驾驶执照，换车不用重新考科目。",
       "beginnerSteps": [
-        "第1步：把公开材料与技术报告归档，标出所有未给出数据支撑的宣称项",
-        "第2步：选 1 条低风险工位，先定义成功率、节拍、连续运行时的量化基准",
-        "第3步：设 2 周小样本真机对比实验，与现有人工/旧方案在同条件下评测"
+        "第1步：整理现场换型最频繁的 3 个工位清单与节拍",
+        "第2步：对照基座模型能力，标出可零样本或小样本迁移的任务",
+        "第3步：选 1 个工位做两周微调，与原有定制策略对比成功率"
       ],
-      "industryImpact": "若基座模型真能跨工位零样本迁移，国内具身集成商的商业模式将从定制项目转向订阅式模型服务，交付周期与人力成本同步压缩。"
+      "industryImpact": "通用基座模型与整机厂供应链绑定后，工业机器人集成将从项目制定制转向「标准件＋微调」，压缩单站部署周期并重塑集成商毛利结构。"
     },
     {
-      "id": "n11",
-      "title": "IEEE：人形机器人集体“退一步”，轮式+双臂先行落地工业与仓储",
+      "id": "n12",
+      "title": "IEEE-RAS：人形机器人「褪腿」回退——全人形承诺未兑现，轮式与半人形先落地",
       "source": "IEEE Spectrum / The Robot Report",
       "category": "具身量产",
       "domainId": "embodied-robotics",
@@ -543,22 +559,74 @@
       "publishedAt": "2026-12-24",
       "quickPick": true,
       "url": "https://www.ieee-ras.org/news/humanoid-robots-take-a-step-back-from-legs/",
-      "summary": "IEEE 报道指出，尽管双足人形宣传声量很高，但完全复刻人类形态并快速融入各类岗位的承诺迄今未兑现；厂商退回轮式底盘+双臂+灵巧手的折中形态，换取更高稳定性、更长续航与更低现场失败率，先在制造与仓储棕地跑出可用节拍。",
-      "englishSummary": "IEEE reports a pivot: fully bipedal humanoids stay unproven in real jobs, so vendors retreat to wheeled bases with dual arms for stability, runtime and lower field failure rates.",
-      "problemSolved": "解决双足形态在工业现场稳定性差、续航短、故障率高，导致 16 个月内算不平 ROI 的问题。",
-      "anxietyFilter": "形态收敛是产业成熟的信号，不是退步；双足并非唯一解，轮式路线同样在持续演进。",
-      "actionMicroTask": "今天把人形项目成本拆成底盘、手臂、灵巧手、感知四块，标出哪些可先由成熟轮式模块替代。",
-      "beginnerAnalogy": "先让扫地机器人装上轮子把活干完，再谈多关节仿人，顺序反了只会烧钱。",
+      "summary": "IEEE-RAS 刊文指出，全人形机器人靠复刻人类形态通吃各类岗位的承诺至今大多未兑现，高调发布与现场可用之间落差明显。行业开始转向轮式底盘、上半身人形等「褪腿」折中方案，以可控成本换取续航与可靠性，把双足留给确实需要越障的非结构化地形场景。",
+      "englishSummary": "IEEE-RAS argues the promise of fully humanoid robots has largely gone unrealized, and the industry is stepping back from legs toward wheeled bases and torso-only humanoids to gain reliability and runtime at controllable cost.",
+      "problemSolved": "解决双足方案成本高、续航短、可靠性不足导致工厂迟迟不肯验收的问题。",
+      "anxietyFilter": "形态回退是工程收敛而非技术失败，轮式底盘加双臂同样吃下大量工业工位。",
+      "actionMicroTask": "用一张表列出工位的地面与越障高度需求，判断是否真的必须双足。",
+      "beginnerAnalogy": "像装修先备好能干活的手推车，再琢磨全地形底盘，先干活再谈炫技。",
       "beginnerSteps": [
-        "第1步：统计现场工位的移动半径与地面条件，判断是否真的需要双腿跨障",
-        "第2步：对比轮式+双臂在节拍、负载、续航上的实测数据",
-        "第3步：写下形态选择失效判据（如跨障高度阈值、楼梯占比）"
+        "第1步：标注工位地面材质与最大越障高度需求",
+        "第2步：核算轮式与双足方案的续航、维护与备件成本差",
+        "第3步：把双足需求收敛到确实无法轮式化的少数场景"
       ],
-      "industryImpact": "形态收敛会加速零部件与集成标准统一，让资金从形态竞赛回到可靠性工程，工业场景 16 个月 ROI 才首次有可算的分母。"
+      "industryImpact": "若轮式与半人形成为工业主流，双足整机的量产良率与供应链压力下降，落地节奏将从形态叙事转向作业精度与连续工时的硬指标。"
     },
     {
-      "id": "n12",
-      "title": "软体手+真实世界在线强化学习：用机械柔顺性换灵巧操作可靠性",
+      "id": "n13",
+      "title": "ROS 2 工业视觉流水线：DDS QoS 与进程内零拷贝如何喂饱多路 2K 相机 GPU 缺陷检测",
+      "source": "工业功能安全与标准前沿",
+      "category": "开源机器人栈",
+      "domainId": "embodied-robotics",
+      "domainLabel": "战区 C · 具身机器人与工业现场",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-26",
+      "quickPick": true,
+      "url": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497",
+      "summary": "Open Robotics 论坛讨论多路 2K 相机接入本地 GPU 缺陷检测与 OCR 节点、再由下游日志告警消费的 ROS 2 感知管线设计。焦点在于 DDS QoS 策略（可靠性、历史深度、截止期）与 intra-process 零拷贝的组合，避免高分辨率图像帧在多节点间被反复序列化拷贝，拖垮带宽与端到端延迟。",
+      "englishSummary": "An Open Robotics thread examines ROS 2 DDS QoS policies and intra-process zero-copy pipelines for multi-2K-camera industrial inspection feeding a local GPU defect-detection and OCR node, avoiding repeated serialization copies.",
+      "problemSolved": "解决多相机高分辨率帧在多节点间重复拷贝造成的延迟与 CPU 占用飙升。",
+      "anxietyFilter": "QoS 与零拷贝是配置问题不是算法问题，改对组合就能啃下吞吐瓶颈。",
+      "actionMicroTask": "用 ros2 topic hz 加帧哈希校验，测一遍当前图像链路的拷贝次数与延迟。",
+      "beginnerAnalogy": "像快递不拆箱转运，整箱直接交给下一位分拣员，省掉两次打包。",
+      "beginnerSteps": [
+        "第1步：画出图像话题的发布/订阅节点拓扑与进程归属",
+        "第2步：把同进程节点改为 intra-process 零拷贝并压测延迟",
+        "第3步：为检测结果话题设 best-effort 与深度 1 的 QoS 对比带宽"
+      ],
+      "industryImpact": "工业视觉管线沉淀为零拷贝加 QoS 模板后，中小集成商可在普通工控机跑多路 2K 检测，摊薄单站算力成本，推动 ROS 2 进入产线关键路径。"
+    },
+    {
+      "id": "n14",
+      "title": "机器人落地五根支柱：从单点 Demo 到整班次可靠多任务之间的工程鸿沟",
+      "source": "IEEE Spectrum / The Robot Report",
+      "category": "工业ROI",
+      "domainId": "embodied-robotics",
+      "domainLabel": "战区 C · 具身机器人与工业现场",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-22",
+      "quickPick": false,
+      "url": "https://www.therobotreport.com/five-pillars-of-successful-robotics-adoption/",
+      "summary": "The Robot Report 刊文（Ricky Watts 观点）强调，让机器人演示某一个具体任务，与让它在整个制造班次中稳定执行多任务，是两种复杂程度完全不同的挑战。成功推广依赖可靠性、运维体系、系统集成与安全合规等多重支柱，而非单一 AI 能力；忽视这些支柱的项目多在扩产阶段失败。",
+      "englishSummary": "The Robot Report argues that demonstrating one task differs fundamentally from running multiple tasks reliably across a full manufacturing shift, with adoption hinging on reliability, maintenance, integration and safety rather than AI alone.",
+      "problemSolved": "解决 PoC 演示通过率与产线整班次稳定率之间的巨大落差问题。",
+      "anxietyFilter": "演示视频不构成交付，把班次稼动率写进验收条款，心里自然不慌。",
+      "actionMicroTask": "把验收条款从「能完成」改写为「单班 8 小时成功率与 MTTR」。",
+      "beginnerAnalogy": "像试驾一圈很稳和开一整天网约车不抛锚，完全是两码事。",
+      "beginnerSteps": [
+        "第1步：与业主确认班次时长与最少可执行任务种类数",
+        "第2步：把误停次数、人工接管率、MTTR 补入验收指标",
+        "第3步：将 PoC 阶段隐藏的换型与调试工时计入 ROI 模型"
+      ],
+      "industryImpact": "当验收从单任务成功率转向整班次稼动率，机器人采购将按可用性付费，倒逼厂商建立远程运维与备件网络，行业集中度进一步提升。"
+    },
+    {
+      "id": "n15",
+      "title": "arXiv：软体灵巧手＋真实世界在线学习，破解多自由度协调与演示数据稀缺",
       "source": "arXiv (cs.RO / eess.SY)",
       "category": "灵巧手",
       "domainId": "embodied-robotics",
@@ -567,72 +635,20 @@
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
       "publishedAt": "2026-12-29",
-      "quickPick": true,
+      "quickPick": false,
       "url": "https://arxiv.org/abs/2612.47051v1",
-      "summary": "论文指出灵巧操作受限于机械复杂度、多自由度协调难、示范覆盖不足与真实世界强化学习代价高；提出以软体手结构降低对精确建模的依赖，配合真实世界在线学习闭环，在有限示范下实现可复现的多指抓取与操作，减少逐物体调参与标定开销。",
-      "englishSummary": "The paper argues mechanical complexity and costly real-world RL block dexterous manipulation, and shows a soft hand enables reliable online real-world learning under limited demonstration coverage.",
-      "problemSolved": "解决刚性多指手抓取成功率低、每换一种工件就要重新标定与采集示范的现场痛点。",
-      "anxietyFilter": "灵巧手不必等 20 自由度全做到才上，软材料换来的容差就是今天可用的工程捷径。",
-      "actionMicroTask": "今天挑 3 种高频抓取工件，量尺寸公差与表面摩擦，评估软指套能否覆盖 ±5mm 偏差。",
-      "beginnerAnalogy": "硬手指像镊子，夹偏一点就滑；软手指像手心，歪一点也能兜住物体。",
+      "summary": "该论文针对多自由度协调困难、演示覆盖有限与真实世界强化学习采样成本高的问题，提出借助软体手降低机械复杂度，并通过真实世界在线学习实现可靠的灵巧操作。软体结构提供天然柔顺与接触容错，缓解高维控制与实机试错代价，使策略能在部署阶段持续微调收敛。",
+      "englishSummary": "The paper uses a soft hand to cut mechanical complexity and relies on real-world online learning for dependable dexterous manipulation, easing high-DOF coordination and costly real-world RL sampling.",
+      "problemSolved": "解决多指灵巧手高维控制难学、演示数据不足、实机试错成本高的问题。",
+      "anxietyFilter": "灵巧手不必等全刚性方案成熟，柔顺结构天然降维，先抓稳再谈精细装配。",
+      "actionMicroTask": "挑出现有刚性夹爪失败率最高的一个抓取件，评估软指垫替换后接触条件。",
+      "beginnerAnalogy": "像戴厚手套干活，接触容差变大，反而更容易抓住滑溜的东西。",
       "beginnerSteps": [
-        "第1步：读实验章节，记录软手自由度、传感配置与任务成功率",
-        "第2步：在现场选 1 个高频工件做软指与硬指对比抓取测试",
-        "第3步：统计掉件率与在线学习所需试错次数，换算成停机成本"
+        "第1步：列出当前抓取失败率最高的 3 种工件与失效模式",
+        "第2步：评估软指或软垫替换后的接触面积与摩擦条件",
+        "第3步：设 10 分钟级在线学习日志，观察单次抓取的收敛曲线"
       ],
-      "industryImpact": "若软体结构能大幅压低真实世界强化学习的试错代价，灵巧手将从精密装配的演示品变成可批量部署的通用末端执行器。"
-    },
-    {
-      "id": "n13",
-      "title": "Locus：2027 机器人扩张瓶颈不在 AI，而在车队可用率、安全合规与 16 个月 ROI",
-      "source": "IEEE Spectrum / The Robot Report",
-      "category": "工业ROI",
-      "domainId": "embodied-robotics",
-      "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 风险/红线预警",
-      "publishedAt": "2026-12-22",
-      "quickPick": false,
-      "url": "https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/",
-      "summary": "Locus Robotics 复盘 2027 扩张逻辑：演示单个任务与整班次稳定运行是两件事，真正决定规模的是车队可用率、运营效率、功能安全合规与可核算 ROI；若只堆 AI 模型而忽视维保、备件与现场改造，系统往往在跨班次连续运行后失效。",
-      "englishSummary": "Locus Robotics argues 2027 scaling depends less on AI than on fleet reliability, operational efficiency, safety compliance and demonstrable ROI across full shifts.",
-      "problemSolved": "解决 POC 演示成功但整班次可用率不达标、ROI 账算不平，导致扩张计划搁浅的问题。",
-      "anxietyFilter": "落地难往往不是模型不够聪明，而是运维账没算清；补齐工程与维保项就能追上进度。",
-      "actionMicroTask": "今天用一张表算：单机年停机小时数 × 每小时损失，看回收期是否仍在 16 个月内。",
-      "beginnerAnalogy": "买跑车容易，难的是养车；机油、轮胎和事故率才决定它一年能跑多少公里。",
-      "beginnerSteps": [
-        "第1步：定义车队可用率与 MTTR 两个指标，取近 3 个月现场数据",
-        "第2步：把安全合规改造与备件成本计入 TCO，重算回收期",
-        "第3步：把 ROI 不达标项列成 2027 扩张前的必解清单"
-      ],
-      "industryImpact": "机器人扩张逻辑将从模型指标竞赛转向车队级 SLA 与安全认证，运维与安全工程团队成为具身规模化的真正瓶颈。"
-    },
-    {
-      "id": "n14",
-      "title": "ROS 2 工业视觉管线：DDS QoS 与 intra-process 零拷贝怎样支撑多路 2K 相机",
-      "source": "工业功能安全与标准前沿",
-      "category": "开源机器人栈",
-      "domainId": "embodied-robotics",
-      "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 2,
-      "signal": "watch",
-      "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-26",
-      "quickPick": false,
-      "url": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497",
-      "summary": "Open Robotics 论坛工程师针对多路 2K 相机接入本地 GPU 缺陷检测与 OCR 节点、下游日志与告警消费的场景，讨论 DDS QoS 策略选择（可靠性、历史深度、时限）与 intra-process 零拷贝管线，避免大尺寸图像帧反复拷贝拖垮帧率与延迟抖动。",
-      "englishSummary": "An Open Robotics thread weighs DDS QoS policies against intra-process zero-copy pipelines for multiple 2K cameras feeding a local GPU defect-detection node, to avoid frame copies and latency jitter.",
-      "problemSolved": "解决高吞吐工业视觉节点因图像跨进程拷贝与 QoS 配置不当而丢帧、延迟抖动的工程问题。",
-      "anxietyFilter": "这是调参与架构组合题，不是造轮子题；QoS 与零拷贝的文档和范例都已齐备，照做即可。",
-      "actionMicroTask": "今天用话题频率与延迟记录测一遍视觉链路，确认是否存在跨进程大帧拷贝瓶颈。",
-      "beginnerAnalogy": "零拷贝像把整箱货直接推进车间，而不是每过一道门就搬出来重新装箱。",
-      "beginnerSteps": [
-        "第1步：列出当前视觉话题的发布订阅节点数与单帧消息体积",
-        "第2步：把可合并的节点放进同一进程容器，启用 intra-process 通信",
-        "第3步：对检测话题用 best-effort + 深度 1/2 的 QoS 并复测丢帧率"
-      ],
-      "industryImpact": "当工业视觉与运动控制共用同一套 ROS 2 数据平面，零拷贝与 QoS 配置能力将成为集成商的标准交付项，直接决定产线节拍上限。"
+      "industryImpact": "若软体灵巧手把在线学习做成部署期常规工序，灵巧操作将从实验室演示变成可量产的工位附件，替代部分高成本定制夹爪。"
     }
   ]
 }
