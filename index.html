@@ -290,7 +290,7 @@
           <i data-lucide="compass" class="w-4 h-4"></i>发展路径
         </button>
         <button data-tab="beginner" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[13px] font-medium border border-transparent hover:bg-amber-900/5 dark:hover:bg-amber-100/5 transition flex items-center gap-1.5">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>小白上手工坊
+          <i data-lucide="flask-conical" class="w-4 h-4"></i>实战练兵工坊
         </button>
         <button data-tab="automation" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[13px] font-medium border border-transparent hover:bg-amber-900/5 dark:hover:bg-amber-100/5 transition flex items-center gap-1.5">
           <i data-lucide="clock" class="w-4 h-4"></i>07:00自动更新
@@ -333,7 +333,7 @@
         <i data-lucide="compass" class="w-3.5 h-3.5"></i>发展路径
       </button>
       <button data-tab="beginner" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent flex items-center gap-1">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>小白上手
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>实战工坊
       </button>
       <button data-tab="automation" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent flex items-center gap-1">
         <i data-lucide="clock" class="w-3.5 h-3.5"></i>07:00部署
@@ -541,7 +541,7 @@
             <ol class="space-y-1.5 text-body-secondary list-decimal list-inside leading-relaxed">
               <li><strong>90秒扫读</strong>：只看标题与「解决痛点」，跳过非主攻路径。</li>
               <li><strong>15分钟精读</strong>：原地展开你主路径的 3–4 篇，看透底层逻辑。</li>
-              <li><strong>8分钟真动手</strong>：切到「小白上手工坊」跑通 1 段代码 + 过 1 道盲点自测。</li>
+              <li><strong>8分钟硬核练兵</strong>：切到「实战练兵工坊」走完 1 个靶场（盲测→玩坏沙盒→手写排错→费曼留存）。</li>
             </ol>
           </div>
         </aside>
@@ -704,40 +704,40 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: 小白上手工坊 ==================== -->
-    <section id="view-beginner" class="view-section hidden space-y-6">
+    <!-- ==================== VIEW 3: 硬核实战练兵工坊 2.0 ==================== -->
+    <section id="view-beginner" class="view-section hidden space-y-5">
       <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400">
-            <i data-lucide="terminal" class="w-4 h-4"></i>
-            真代码 · 真自测 · 真产出 · 拒绝无效聊天提示词
+          <div class="inline-flex flex-wrap items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-400">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+            告别“复制现成 Python 跑一下”的无效浅尝 · 五阶刻意练习闭环（学习效率 100×）
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold">8 分钟硬核工业微实验场（覆盖三大战区核心数学与代码）</h2>
-          <p class="text-sm text-body-secondary">每个实验直给<strong>可运行的 15 行核心代码 / 工程模板</strong> + <strong>15 秒工程盲点自测题</strong> + <strong>3 步产出验证</strong>。每天只需做透 1 个，学习效率提升 100 倍。</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">硬核交互实战工坊（工业三大战区 + 大模型显存底层）</h2>
+          <p class="text-sm text-body-secondary">每个靶场严格走完<strong>① 盲测下注打破直觉 → ② 实时 Canvas 物理沙盒亲手“玩坏再救” → ③ 修复 Bug 代码通过 5 组边界单测 → ④ 一线老兵压测拷问 → ⑤ 费曼复述 + 1/3/7 天防遗忘队列</strong>。每天做透 1 个，真正刻进肌肉记忆。</p>
         </div>
-        <div class="shrink-0 surface-soft border border-stone-400/20 rounded-xl px-5 py-3 text-center min-w-[160px]">
-          <div class="text-xs text-body-muted">今日实操完成度</div>
+        <div class="shrink-0 surface-soft border border-stone-400/20 rounded-xl px-5 py-3 text-center min-w-[200px]">
+          <div class="text-xs text-body-muted">全局靶场掌握度</div>
           <div id="workshopProgressText" class="text-2xl font-extrabold text-teal-700 dark:text-teal-400 font-mono">0%</div>
-          <div class="text-[11px] text-body-muted" id="workshopStepsCount">0 / 12 步</div>
+          <div class="text-[11px] text-body-muted" id="workshopStepsCount">精通 0/5 靶场 · 0/25 阶</div>
         </div>
       </div>
 
-      <!-- Workshop Bookmark & Archive Bar -->
+      <!-- Workshop Bookmark & Mastery Archive Bar -->
       <div class="glass-card rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-sm font-bold">
-          <i data-lucide="sparkles" class="w-4 h-4 text-teal-700 dark:text-teal-400"></i>
-          <span id="workshopListLabel">今日小白上手工具</span>
+          <i data-lucide="layers" class="w-4 h-4 text-teal-700 dark:text-teal-400"></i>
+          <span id="workshopListLabel">选择靶场开始五阶练兵（点击卡片自动续接上次未完成阶段）</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="workshopBookmarkFilterBtn" class="px-3 py-1.5 rounded-xl border border-stone-400/30 hover:border-amber-500/60 text-xs sm:text-sm flex items-center gap-1.5 transition">
             <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-            <span>收藏 (<span id="workshopBookmarkCount">0</span>)</span>
+            <span>收藏靶场 (<span id="workshopBookmarkCount">0</span>)</span>
           </button>
-          <button id="exportWorkshopBtn" class="px-2.5 py-1.5 rounded-xl border border-stone-400/30 hover:border-amber-500/60 text-xs flex items-center gap-1 transition text-body-secondary hover:text-amber-700 dark:hover:text-amber-300" title="导出小白工坊收藏与实操存档为 JSON">
+          <button id="exportWorkshopBtn" class="px-2.5 py-1.5 rounded-xl border border-stone-400/30 hover:border-amber-500/60 text-xs flex items-center gap-1 transition text-body-secondary hover:text-amber-700 dark:hover:text-amber-300" title="导出靶场收藏、通关进度与费曼复习存档为 JSON">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>导出存档</span>
+            <span>导出练兵存档</span>
           </button>
-          <label class="px-2.5 py-1.5 rounded-xl border border-stone-400/30 hover:border-teal-600/50 text-xs flex items-center gap-1 transition text-body-secondary hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer" title="从 JSON 存档合并导入小白工坊收藏">
+          <label class="px-2.5 py-1.5 rounded-xl border border-stone-400/30 hover:border-teal-600/50 text-xs flex items-center gap-1 transition text-body-secondary hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer" title="从 JSON 存档合并导入靶场收藏与熟练度进度">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
             <span>导入存档</span>
             <input id="importWorkshopInput" type="file" accept=".json" class="hidden" />
@@ -746,7 +746,7 @@
         <div id="workshopBookmarkDateBar" class="hidden w-full pt-2.5 border-t border-stone-400/20 flex flex-wrap items-center justify-between gap-2.5 text-xs">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-semibold text-teal-800 dark:text-teal-300 flex items-center gap-1">
-              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>按日期检索小白工坊收藏：
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>按日期检索靶场收藏：
             </span>
             <input id="workshopBookmarkDateInput" type="date" class="px-2.5 py-1 rounded-lg border border-stone-400/30 focus:border-amber-500 focus:outline-none text-xs theme-input" />
             <button id="clearWorkshopBookmarkDateBtn" class="hidden px-2 py-1 rounded-lg surface-soft hover:bg-amber-500/15 text-body-secondary transition">清空日期</button>
@@ -755,7 +755,8 @@
         </div>
       </div>
 
-      <div id="workshopGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      <!-- Interactive 5-Stage Engineering Workbench Root (Mounted by assets/workshop-engine.js) -->
+      <div id="workshopWorkbenchRoot" class="space-y-5"></div>
     </section>
 
     <!-- ==================== VIEW 4: 07:00 自动更新部署 ==================== -->
@@ -910,6 +911,7 @@ if __name__ == "__main__":
     </div>
   </footer>
 
+  <script src="./assets/workshop-engine.js"></script>
   <script>
     // ==================== GROUNDED DATA (2026-11-25) ====================
     const DEFAULT_BRIEFING = {
@@ -2154,6 +2156,9 @@ if __name__ == "__main__":
         });
       }
       renderCharts();
+      if (window.WorkshopEngine) {
+        window.WorkshopEngine.redrawCanvasIfVisible(getWorkshopHostContext());
+      }
     }
 
     // ==================== COUNTDOWN TO NEXT 07:00 ====================
@@ -2715,153 +2720,44 @@ if __name__ == "__main__":
       lucide.createIcons();
     }
 
+    function getWorkshopHostContext() {
+      return {
+        getDailyWorkshops: () => WORKSHOPS,
+        getSavedWorkshops: () => state.savedWorkshops,
+        getPrimaryDomain: () => state.primaryDomain,
+        isWorkshopBookmarked: w => {
+          const key = getWorkshopKey(w);
+          return state.savedWorkshops.some(b => b.bookmarkKey === key || b.id === w.id);
+        },
+        toggleWorkshopBookmark: w => {
+          if (!w) return;
+          const key = getWorkshopKey(w);
+          const idx = state.savedWorkshops.findIndex(b => b.bookmarkKey === key || b.id === w.id);
+          if (idx >= 0) {
+            state.savedWorkshops.splice(idx, 1);
+            showToast('已从实战工坊收藏夹移除');
+          } else {
+            state.savedWorkshops.unshift({
+              ...w,
+              bookmarkKey: key,
+              savedEdition: getEditionKey()
+            });
+            showToast('已永久收藏该实战靶场');
+          }
+          persistState();
+        },
+        showToast,
+        copyTextToClipboard
+      };
+    }
+
     function renderWorkshop() {
       const bmCountEl = document.getElementById('workshopBookmarkCount');
       if (bmCountEl) bmCountEl.textContent = state.savedWorkshops.length;
-
       renderBookmarkDateBar('workshop', state.savedWorkshops, state.workshopBookmarkDate, state.onlyBookmarkedWorkshop);
-      const list = state.onlyBookmarkedWorkshop
-        ? state.savedWorkshops.filter(w => !state.workshopBookmarkDate || getBookmarkItemDateISO(w) === state.workshopBookmarkDate)
-        : WORKSHOPS;
-      const labelEl = document.getElementById('workshopListLabel');
-      if (labelEl) {
-        labelEl.textContent = state.onlyBookmarkedWorkshop
-          ? `我的微实验收藏夹 · 共 ${list.length} 个（跨日永久保留）`
-          : `今日 8 分钟硬核微实验 · 共 ${list.length} 个（建议每天只做透 1 个）`;
+      if (window.WorkshopEngine) {
+        window.WorkshopEngine.render(getWorkshopHostContext());
       }
-
-      const grid = document.getElementById('workshopGrid');
-      let totalSteps = 0;
-      let doneSteps = 0;
-      let totalQuiz = 0;
-      let passedQuiz = 0;
-
-      if (list.length === 0) {
-        grid.innerHTML = `
-          <div class="lg:col-span-2 glass-card rounded-2xl p-10 text-center space-y-2">
-            <p class="text-base font-semibold">微实验收藏夹暂时为空</p>
-            <p class="text-xs text-body-muted">点击任意微实验卡片右上角的书签按钮即可永久收藏，并支持导出/导入实操存档。</p>
-          </div>
-        `;
-        document.getElementById('workshopProgressText').textContent = '0%';
-        document.getElementById('workshopStepsCount').textContent = '0 / 0 步';
-        lucide.createIcons();
-        return;
-      }
-
-      grid.innerHTML = list.map(w => {
-        const wKey = getWorkshopKey(w);
-        const encKey = encodeURIComponent(wKey);
-        const isBm = isWorkshopBookmarked(w);
-        const isPrimaryLab = w.domainId && w.domainId === state.primaryDomain;
-
-        const stepsHtml = (w.steps || []).map((stepText, idx) => {
-          const stepKey = `${w.id || wKey}_${idx}`;
-          totalSteps++;
-          const checked = !!state.checkedSteps[stepKey];
-          if (checked) doneSteps++;
-          return `
-            <label class="flex items-start gap-2 p-2 rounded-xl border cursor-pointer transition ${
-              checked ? 'bg-teal-600/10 border-teal-600/35' : 'surface-soft border-stone-400/20 hover:border-amber-500/45'
-            }">
-              <input type="checkbox" data-step-key="${stepKey}" ${checked ? 'checked' : ''} class="mt-0.5 accent-teal-600 w-3.5 h-3.5 rounded shrink-0" />
-              <span class="text-xs ${checked ? 'line-through opacity-65' : ''}"><strong>步骤 ${idx + 1}：</strong>${stepText}</span>
-            </label>
-          `;
-        }).join('');
-
-        let quizHtml = '';
-        if (w.quiz && Array.isArray(w.quiz.options)) {
-          totalQuiz++;
-          const qKey = w.id || wKey;
-          const userAns = state.quizAnswers[qKey];
-          const answered = userAns !== undefined;
-          const isCorrect = answered && Number(userAns) === Number(w.quiz.answerIndex);
-          if (isCorrect) passedQuiz++;
-          quizHtml = `
-            <div class="rounded-xl p-3.5 bg-teal-600/8 dark:bg-teal-500/10 border border-teal-600/25 space-y-2">
-              <div class="text-xs font-bold text-teal-900 dark:text-teal-200">${w.quiz.question}</div>
-              <div class="space-y-1.5">
-                ${w.quiz.options.map((opt, oIdx) => {
-                  const picked = answered && Number(userAns) === oIdx;
-                  const rightOpt = oIdx === Number(w.quiz.answerIndex);
-                  let btnCls = 'surface-soft border-stone-400/25 hover:border-teal-600/50 text-body-secondary';
-                  if (answered) {
-                    if (rightOpt) btnCls = 'bg-teal-600/20 border-teal-600/60 text-teal-900 dark:text-teal-100 font-semibold';
-                    else if (picked) btnCls = 'bg-rose-500/15 border-rose-500/50 text-rose-800 dark:text-rose-200';
-                  }
-                  return `
-                    <button data-quiz-key="${encodeURIComponent(qKey)}" data-quiz-opt="${oIdx}" class="quiz-opt-btn w-full text-left px-3 py-2 rounded-lg border text-xs transition ${btnCls}">
-                      ${opt}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-              ${answered ? `
-                <div class="text-xs leading-relaxed pt-1 ${isCorrect ? 'text-teal-800 dark:text-teal-300' : 'text-amber-800 dark:text-amber-300'}">
-                  <strong>${isCorrect ? '✓ 盲点已打通：' : '💡 纠偏解析：'}</strong>${w.quiz.explanation}
-                </div>` : ''}
-            </div>
-          `;
-        }
-
-        const safeCode = String(w.copyText || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-        return `
-          <div class="glass-card rounded-2xl p-5 space-y-3.5 ${isPrimaryLab ? 'ring-2 ring-amber-500/50' : ''}">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${isPrimaryLab ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40">★ 匹配你的主攻路径</span>' : ''}
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-600/12 text-teal-800 dark:text-teal-300 border border-teal-600/25">${w.tag}</span>
-                  ${state.onlyBookmarkedWorkshop && w.savedEdition ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">收藏于 ${w.savedEdition}</span>` : ''}
-                </div>
-                <h3 class="text-base sm:text-lg font-bold mt-1.5">${w.toolName}</h3>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <a href="${w.link}" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-700 dark:text-amber-300 hover:underline flex items-center gap-1">
-                  来源 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-                <button data-action="toggle-workshop-bm" data-key="${encKey}" class="p-1.5 rounded-xl border transition ${
-                  isBm ? 'bg-amber-500/20 border-amber-500/50 text-amber-700 dark:text-amber-300' : 'border-stone-400/25 text-body-muted hover:border-amber-500/50'
-                }" title="${isBm ? '取消收藏微实验' : '永久收藏微实验'}" aria-label="收藏微实验">
-                  <i data-lucide="bookmark" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="text-xs text-body-secondary leading-relaxed space-y-1">
-              <p><strong class="text-amber-800 dark:text-amber-300">解决痛点：</strong>${w.problem}</p>
-              <p><strong class="text-teal-700 dark:text-teal-400">核心机制：</strong>${w.analogy}</p>
-            </div>
-
-            <!-- Runnable Code / Deterministic Engineering Template -->
-            <div class="rounded-xl bg-[#221D19] border border-stone-700/60 p-3.5 space-y-2">
-              <div class="flex items-center justify-between text-xs gap-2">
-                <span class="text-amber-300 font-medium font-mono">${w.promptLabel}</span>
-                <button data-copy-raw="${encodeURIComponent(w.copyText)}" class="copy-raw-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 flex items-center gap-1 transition shrink-0">
-                  <i data-lucide="copy" class="w-3 h-3"></i>一键复制代码
-                </button>
-              </div>
-              <pre class="text-[11px] sm:text-xs font-mono text-[#F2EAE0] overflow-x-auto leading-relaxed whitespace-pre"><code>${safeCode}</code></pre>
-            </div>
-
-            <!-- 15-Second Interactive Engineering Diagnostic Quiz -->
-            ${quizHtml}
-
-            <!-- 3 Deliverable-Driven Checkpoints -->
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-semibold text-body-muted">产出验证打卡（跑完即打钩）：</div>
-              ${stepsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
-      document.getElementById('workshopProgressText').textContent = `${pct}%`;
-      document.getElementById('workshopStepsCount').textContent = `实操 ${doneSteps}/${totalSteps} 步 · 自测 ${passedQuiz}/${totalQuiz} 题`;
-      lucide.createIcons();
     }
 
     function findItemByKey(key) {
@@ -3122,6 +3018,9 @@ if __name__ == "__main__":
 
       if (tabName === 'foresight' || tabName === 'briefing' || tabName === 'paths') {
         renderCharts();
+      }
+      if (tabName === 'beginner') {
+        renderWorkshop();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3581,7 +3480,11 @@ if __name__ == "__main__":
         } else {
           btn.classList.remove('bg-amber-500/20', 'border-amber-500/60', 'text-amber-800', 'dark:text-amber-300');
         }
-        renderWorkshop();
+        if (window.WorkshopEngine) {
+          window.WorkshopEngine.setFilter(state.onlyBookmarkedWorkshop ? 'bookmarked' : 'all', getWorkshopHostContext());
+        } else {
+          renderWorkshop();
+        }
       });
 
       document.getElementById('exportWorkshopBtn').addEventListener('click', () => {
@@ -3593,9 +3496,10 @@ if __name__ == "__main__":
         const payload = {
           exportedAt: new Date().toISOString(),
           type: 'workshop_archive',
-          version: 1,
+          version: 2,
           workshops: exportList,
-          checkedSteps: state.checkedSteps
+          checkedSteps: state.checkedSteps,
+          masteryBundle: window.WorkshopEngine ? window.WorkshopEngine.exportMasteryBundle() : null
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -3606,7 +3510,7 @@ if __name__ == "__main__":
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast(state.savedWorkshops.length > 0 ? `已导出 ${exportList.length} 个收藏的小白工坊存档` : `收藏夹为空，已导出今日 ${exportList.length} 个小白工坊存档`);
+        showToast('已导出实战工坊收藏与五阶熟练度/费曼存档');
       });
 
       document.getElementById('importWorkshopInput').addEventListener('change', e => {
@@ -3617,33 +3521,38 @@ if __name__ == "__main__":
           try {
             const parsed = JSON.parse(ev.target.result);
             const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.workshops) ? parsed.workshops : null);
-            if (!list) {
-              showToast('小白工坊存档格式不正确');
+            if (!list && !(parsed && parsed.masteryBundle)) {
+              showToast('实战工坊存档格式不正确');
               return;
             }
-            const existingKeys = new Set(state.savedWorkshops.map(b => b.bookmarkKey));
             let added = 0;
-            list.forEach(item => {
-              if (!item || !item.toolName) return;
-              const key = item.bookmarkKey || `${item.link || 'imported'}::${item.toolName}`;
-              if (!existingKeys.has(key)) {
-                existingKeys.add(key);
-                state.savedWorkshops.push({
-                  ...item,
-                  bookmarkKey: key,
-                  savedEdition: item.savedEdition || '导入存档'
-                });
-                added++;
-              }
-            });
+            if (Array.isArray(list)) {
+              const existingKeys = new Set(state.savedWorkshops.map(b => b.bookmarkKey));
+              list.forEach(item => {
+                if (!item || !item.toolName) return;
+                const key = item.bookmarkKey || `${item.link || 'imported'}::${item.toolName}`;
+                if (!existingKeys.has(key)) {
+                  existingKeys.add(key);
+                  state.savedWorkshops.push({
+                    ...item,
+                    bookmarkKey: key,
+                    savedEdition: item.savedEdition || '导入存档'
+                  });
+                  added++;
+                }
+              });
+            }
             if (parsed && parsed.checkedSteps && typeof parsed.checkedSteps === 'object') {
               state.checkedSteps = { ...state.checkedSteps, ...parsed.checkedSteps };
             }
+            if (parsed && parsed.masteryBundle && window.WorkshopEngine) {
+              window.WorkshopEngine.importMasteryBundle(parsed.masteryBundle);
+            }
             persistState();
             renderWorkshop();
-            showToast(added > 0 ? `成功合并导入 ${added} 个小白工坊存档` : '存档中的工具均已存在，已同步打卡进度');
+            showToast(added > 0 ? `成功合并导入 ${added} 个靶场收藏与练兵进度` : '已同步导入五阶通关进度与费曼笔记');
           } catch (err) {
-            showToast('小白工坊存档 JSON 解析失败');
+            showToast('实战工坊存档 JSON 解析失败');
           }
         };
         reader.readAsText(file);
@@ -3841,7 +3750,7 @@ if __name__ == "__main__":
     }
 
     // ==================== INIT ====================
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       loadPersistedState();
       bindEvents();
       renderEditorialTakeaways();
@@ -3857,6 +3766,21 @@ if __name__ == "__main__":
       updateCountdown();
       setInterval(updateCountdown, 1000);
       lucide.createIcons();
+
+      // 托管于 GitHub Pages / HTTP 服务时自动拉取最新每日 07:00 数据
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`./data/daily_briefing.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const latest = await res.json();
+            if (latest && Array.isArray(latest.items) && latest.items.length > 0) {
+              applyBriefingData(latest, false);
+            }
+          }
+        } catch (err) {
+          // 离线或本地预览时静默使用内置最新快照
+        }
+      }
     });
   </script>
 </body>

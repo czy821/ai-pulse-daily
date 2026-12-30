@@ -359,10 +359,10 @@ def synthesize_meta_and_workshops(
     ]
 
     system_prompt = f"""你是 AI Pulse 07:00 主编（当前日期：{today_iso}）。请基于今天三大工业战区精选出的 {len(curated_items)} 篇文章，生成：
-1. `dailyFocusNote`：今日反焦虑聚焦建议（50字以内，强调每天只做透1个战区微实验即可）；
+1. `dailyFocusNote`：今日反焦虑聚焦建议（50字以内，强调每天在「实战练兵工坊」做透 1 个五阶互动靶场即可）；
 2. `editorialTakeaways`：2条跨战区主线研判；
 3. `foresightTracks`：3条分别对应三大战区的 3–18 个月高信号产业前瞻赛道；
-4. `workshops`：4个硬核可运行微实验（严禁生成空洞聊天提示词！每个必须含 10–18 行可直接运行的 Python/NumPy 工程代码 + 1道 15 秒工程盲点快测单选题 `quiz` + 3 步改参验证）。
+4. `workshops`：2–4个「五阶刻意练习互动靶场」（严禁只给一段现成 Python 代码让用户复制观察！每个必须包含：真实翻车故事 `story` + 盲测下注题 `predictChallenge` + 带真实工程 Bug 的 JavaScript 排错靶场 `codeChallenge`（含 3 组以上精确单元测试 `testCases` + 等价 `pythonRef`）+ 2 道高混淆度老兵压测题 `edgeQuizzes`（`answerIndex` 不得清一色为 0！）+ 费曼复述题 `feynmanPrompt`）。
 
 仅输出合法 JSON：
 {{
@@ -385,21 +385,49 @@ def synthesize_meta_and_workshops(
   ],
   "workshops": [
     {{
-      "id": "w1",
-      "domainId": "sim2real-safety | aidc-power | embodied-robotics",
-      "toolName": "微实验 01 · 可运行的硬核工程实验名称",
-      "tag": "战区A/B/C · 8分钟跑出直觉",
-      "problem": "解决什么真实工程痛点",
-      "analogy": "核心机制一句话说明",
-      "promptLabel": "一键复制 · 可运行 Python 工程代码",
-      "copyText": "10-18行可直接运行的工程计算/控制/安全仿真代码",
-      "quiz": {{
-        "question": "【15秒盲点快测】针对底层工程原理的单选题",
-        "options": ["A. 选项1", "B. 选项2", "C. 选项3"],
-        "answerIndex": 0,
-        "explanation": "一句话硬核解析"
+      "id": "w_daily_1",
+      "domainId": "sim2real-safety | aidc-power | embodied-robotics | llm-memory",
+      "simType": "cbf | mixed_crit | hvdc_microgrid | robot_roi | llm_memory | generic_param",
+      "toolName": "实战 · 结合今日资讯的互动排错靶场名称",
+      "tag": "战区A/B/C · 五阶刻意练习",
+      "badge": "战区A/B/C · 今日同步靶场",
+      "hook": "一句话直击反直觉工程故障点",
+      "estimatedMin": 8,
+      "story": "3-4行真实工业翻车/边界故障场景开场",
+      "predictChallenge": {{
+        "question": "【先下注再验证】反直觉工程定量预测题",
+        "options": ["A. 常见直觉陷阱", "B. 另一干扰项", "C. 真实第一性结论"],
+        "answerIndex": 2,
+        "revealTitle": "一句话点破反直觉真相",
+        "revealPlain": "大白话算术账解释底层因果",
+        "mathCorner": "可选严谨公式（使用原生Unicode，禁止原始LaTeX）"
       }},
-      "steps": ["产出验证步骤1", "产出验证步骤2", "产出验证步骤3"],
+      "codeChallenge": {{
+        "title": "修复带 2-3 个真实工程 Bug 的核心函数",
+        "brief": "清晰列出函数签名、业务约束与边界条件",
+        "fnName": "solveTask",
+        "starterCode": "function solveTask(a, b) {{\\n  // ❌ BUG: ...\\n  return a + b;\\n}}",
+        "solutionCode": "function solveTask(a, b) {{\\n  return Math.max(0, a - b);\\n}}",
+        "pythonRef": "def solve_task(a, b):\\n    return max(0, a - b)",
+        "hints": ["Hint 1...", "Hint 2..."],
+        "testCases": [
+          {{"name": "用例1 · 正常工况", "args": [10, 3], "expected": 7, "why": "说明验证什么物理/业务边界"}}
+        ]
+      }},
+      "edgeQuizzes": [
+        {{
+          "id": "eq1",
+          "question": "高混淆度一线工程评审/面试决策题",
+          "options": ["A. 似是而非选项", "B. 正确权衡决策", "C. 另一常见误区"],
+          "answerIndex": 1,
+          "veteranTip": "一线老兵心法解析"
+        }}
+      ],
+      "feynmanPrompt": {{
+        "prompt": "请用2-3句大白话讲清本实验的底层因果链与工程红线：",
+        "keywords": ["关键词1", "关键词2", "关键词3"],
+        "placeholder": "用自己的话写下核心因果链……"
+      }},
       "link": "对应今日资讯的原始URL"
     }}
   ]
