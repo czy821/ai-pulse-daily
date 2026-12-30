@@ -1,1481 +1,638 @@
 {
-  "editionDate": "2026年12月29日 · 早间 07:00 已完成三大工业战区6源聚合（每战区5篇）",
-  "dailyFocusNote": "三大战区每区 5 篇（共 15 篇）：早间 20m 抓核心信号，再进「实战练兵工坊」做透 1 个五阶互动靶场（盲测→物理沙盒→排错单测→老兵压测→费曼留存）。",
+  "editionDate": "2026年12月30日 · 早间 07:00 已完成三大工业战区6源聚合",
+  "dailyFocusNote": "早间20分钟锚定安全层解耦与柔性并网两条主线，进「实战练兵工坊」做透1个五阶互动靶场即可，不必追全量。",
   "editorialTakeaways": [
     {
-      "label": "主线一（Sim-to-Real 与功能安全进入强制合规倒计时）",
-      "text": "欧盟机械法规 (EU) 2023/1230 与新版 ISO 10218-1/-2:2025 将于 2027 年 1 月 20 日正式强制落地；arXiv 最新符号控制障碍函数（CBF）与权重空间 Sim2Real 修复（Spot 真机成功率 +79%）正加速打通“仿真→安全真机”闭环。"
+      "label": "主线一（Sim2Real安全 / 具身现场）",
+      "text": "今日信号一致指向“工程闭环而非演示”：ABot-Sim 0真机补拣货成功率超90%，软体手配在线RL降低建模依赖，小米推出开箱即用基座但关键指标未公开。反面上，CBF投影型安全滤波器被证明会在切换点冻结策略改进，ROS 2运行时策略变更的再验证归属仍未定，Locus更指出瓶颈在车队可用率与功能安全合规——安全层与策略层解耦、验证责任分层，才是具身进棕地工厂的前置条件。"
     },
     {
-      "label": "主线二（AI 算力电力瓶颈引爆 800V HVDC/微网 + 具身量产破 10 万台）",
-      "text": "算力中心用电指数同比暴增 22.3%，电网变压器交付排期长达 16–26 个月，倒逼 800V HVDC、固态变压器（SST）与构网型微网成为硬刚需；具身端我国 2026 出货占全球九成以上、2027 全面算经济账。"
+      "label": "主线二（AI算力电力 / 微网与算电协同）",
+      "text": "算力扩张的硬约束正从芯片转向接入、合规与备电安全：PPL与Camus用可调负荷做柔性并网，把“先接入、后扩容”变成撬动speed to power的商业杠杆；超大规模园区燃气轮机由备用转主电源，孤岛切换、保护配合与N+1须整体重做；DOE大电网安全拟议规则抬高设备采购与尽调门槛，交期恐再拉长；宁德时代以低温性能与本征安全推动钠离子切入欧洲储能备电。"
+    }
+  ],
+  "foresightTracks": [
+    {
+      "title": "01. 柔性并网与算电协同（数据中心可调负荷）",
+      "horizon": "3–18 个月",
+      "heatScore": 94,
+      "relatedNews": [
+        "PPL携手Camus Energy推进数据中心柔性并网",
+        "超大规模园区燃气轮机转为事实上的公用事业",
+        "DOE大电网安全新规抬高采购与尽调门槛"
+      ],
+      "coreLogic": "并网排队与设备交期成为算力交付的瓶颈，价值从“发更多电”转向“把负荷做成可控资源”。可调负荷、实时协调与场内主电源（燃气轮机/储能）组合，使园区在容量受限时先接入、后扩容；同时合规审查与供应链溯源把设备选型变成长期风险管理，倒逼项目方在早期就把保护配合、孤岛切换与冗余设计纳入电气架构与融资模型。",
+      "beneficiaries": "微网EMS与需求响应软件、柔性并网/虚拟电厂聚合商、并网与保护控制设备、燃气轮机与分布式电源、储能变流器与钠离子电芯、电力合规与尽调服务",
+      "beginnerOpportunity": "电气/自动化学生可用仿真搭建“园区微网+可调负荷”小系统：在Docker中跑开源EMS与Modbus/MQTT通信，做负荷限值、孤岛切换与需求响应时序仿真，产出可写进简历的并网可行性报告与降额曲线（如it负载削减与响应时间的关系）。"
+    },
+    {
+      "title": "02. 具身安全闭环：CBF安全层与运行时再验证分层",
+      "horizon": "6–18 个月",
+      "heatScore": 89,
+      "relatedNews": [
+        "投影型安全滤波器的策略切换停滞定理",
+        "ROS 2运行时策略变更后任务再验证该放哪一层",
+        "Locus：2027扩张瓶颈不在AI而在可用率与合规"
+      ],
+      "coreLogic": "具身智能进入安全关键现场，核心矛盾从“会不会做”转为“能否被验证、被审计、被追责”。CBF安全滤波与策略迭代之间的耦合已被证明会冻结改进，因此安全层需与策略层显式解耦并保留可改进通道；运行时策略/权限变更再验证的职责边界（调度层、行为树、安全监控、底层安全控制器）必须设计清晰，并配套状态机一致性与降级路径。",
+      "beneficiaries": "功能安全与SOTIF工程服务、安全监控与运行时验证中间件、ROS 2/行为树工具链、实时RTOS与确定性中间件、安全认证与审计体系",
+      "beginnerOpportunity": "控制/自动化学生可直接复现安全滤波器的“安全但不改进”现象：在Python/ROS 2中用单积分或双积分被控对象对比标称MPC与CBF投影，记录切换点处的目标函数停滞，并写一份分层验证的责任边界与故障降级设计说明。"
+    },
+    {
+      "title": "03. 工业现场具身落地：轮式双臂、软体手与车队可用率",
+      "horizon": "3–12 个月",
+      "heatScore": 92,
+      "relatedNews": [
+        "IEEE：人形集体退一步，轮式+双臂先行落地",
+        "软体手+真实世界在线强化学习",
+        "小米Xiaomi-Robotics-2宣称真实场景开箱即用",
+        "ROS 2工业视觉：DDS QoS与零拷贝管线"
+      ],
+      "coreLogic": "产业从形态炫技回归节拍与可用率：轮式底盘+双臂换取稳定性、续航与更低现场失败率；软体手以机械柔顺性降低对精确建模与逐物体标定的依赖，配合真实世界在线学习缩短部署周期。所谓“开箱即用”基座若有效，将压低跨工位重采数成本，但验收标准仍是跨班次连续运行的车队可用率、安全合规与可核算的16个月ROI。",
+      "beneficiaries": "轮式双臂AMR与灵巧手/软体手执行器、具身基座模型与数据采集工具链、仿真训练平台（Sim-to-Real）、ROS 2零拷贝视觉与实时感知管线、维保备件与现场集成服务",
+      "beginnerOpportunity": "工科生可从工业视觉与抓取两条最小闭环切入：用ROS 2搭多路相机+DDS QoS/零拷贝节点测帧率与延迟抖动，再在软体/柔顺夹爪上做抓取实验记录成功率与标定耗时，形成“节拍—成功率—ROI”一页式评估表。"
+    }
+  ],
+  "workshops": [
+    {
+      "id": "w_daily_1",
+      "domainId": "sim2real-safety",
+      "simType": "cbf",
+      "toolName": "实战 · CBF安全滤波器投影方向排错靶场",
+      "tag": "战区A · 五阶刻意练习",
+      "badge": "战区A · 今日同步靶场",
+      "hook": "安全滤波器把动作投影回约束集时，梯度符号和违规判定错一处，策略就会被悄悄冻结或推到更危险一侧。",
+      "estimatedMin": 8,
+      "story": "某移动机器人把标称策略输出交给CBF投影层做安全兜底，现场出现两种诡异现象：本来安全的指令被无故拉偏，而梯度为负的越界工况反而被推向更不安全方向。复盘发现投影实现把违规判定和梯度方向处理都写反了，导致安全层在切换点冻结策略改进。",
+      "predictChallenge": {
+        "question": "【先下注再验证】投影型CBF安全滤波器在标称策略已满足 ḣ+αh≥0 时，最合理的处理是什么？",
+        "options": [
+          "A. 仍沿梯度方向做一次投影，保证绝对安全",
+          "B. 只要最小修正量小于阈值就忽略约束",
+          "C. 直接返回标称动作，避免在安全区制造额外切换与策略冻结"
+        ],
+        "answerIndex": 2,
+        "revealTitle": "安全区里多做一次投影，反而会制造无谓切换点并冻结策略改进。",
+        "revealPlain": "约束已经满足时修正量应为0；如果仍强行投影，等于给策略加了一个隐性偏置。切换点越密集，策略梯度越容易被安全层截断，久而久之改进停滞。",
+        "mathCorner": "安全条件：ḣ(x,u)+α·h(x)≥0；违规时沿梯度投影：u_safe = u_nom - ((ḣ+αh)/‖∇h‖²)·∇h"
+      },
+      "codeChallenge": {
+        "title": "修复带2处真实工程Bug的CBF投影函数",
+        "brief": "实现 solveCbf(uNom, h, hDotNom, g, alpha)：计算 needed=hDotNom+alpha*h；若 needed>=0 直接返回 uNom；若 |g|<1e-9 无法修正则返回 uNom；否则返回 uNom - needed/g。必须同时兼容 g 为正和为负的工况。",
+        "fnName": "solveCbf",
+        "starterCode": "function solveCbf(uNom, h, hDotNom, g, alpha) {\n  const needed = hDotNom + alpha * h;\n  // BUG1: 未判断约束是否已满足，安全区也强行投影\n  const shift = Math.max(0, -needed / g); // BUG2: g为负时Math.max把修正方向锁死\n  return uNom + shift;\n}",
+        "solutionCode": "function solveCbf(uNom, h, hDotNom, g, alpha) {\n  const needed = hDotNom + alpha * h;\n  if (needed >= 0) return uNom;\n  if (Math.abs(g) < 1e-9) return uNom;\n  const shift = -needed / g;\n  return uNom + shift;\n}",
+        "pythonRef": "def solve_cbf(u_nom, h, h_dot_nom, g, alpha):\n    needed = h_dot_nom + alpha * h\n    if needed >= 0:\n        return u_nom\n    if abs(g) < 1e-9:\n        return u_nom\n    return u_nom - needed / g",
+        "hints": [
+          "先判断 needed>=0：已经安全就不要画蛇添足；修正量必须保留符号，不能用 Math.max 钳成非负。",
+          "g 为负时，-needed/g 自然会给负修正量；若先钳位再相加，方向就反了。"
+        ],
+        "testCases": [
+          {
+            "name": "用例1 · 安全区不投影",
+            "args": [
+              2,
+              1,
+              0.5,
+              1,
+              1
+            ],
+            "expected": 2,
+            "why": "needed=1.5>=0，应原样返回标称动作，避免制造切换点"
+          },
+          {
+            "name": "用例2 · 正梯度越界修正",
+            "args": [
+              1,
+              0.2,
+              -1.4,
+              2,
+              2
+            ],
+            "expected": 1.5,
+            "why": "needed=-1，修正量=0.5，安全动作应上移"
+          },
+          {
+            "name": "用例3 · 负梯度越界修正",
+            "args": [
+              3,
+              0.5,
+              -2,
+              -2,
+              2
+            ],
+            "expected": 2.5,
+            "why": "needed=-1，g为负时修正量=-0.5，不能用非负钳位"
+          }
+        ]
+      },
+      "edgeQuizzes": [
+        {
+          "id": "eq1",
+          "question": "标称策略在安全边界附近反复被CBF投影修正，训练曲线长期不涨，最优先排查什么？",
+          "options": [
+            "A. 加大α让安全层更强硬，压住所有越界",
+            "B. 检查安全区是否仍被投影、切换点是否过密，并核对策略改进目标是否被截断",
+            "C. 直接把安全层关掉，先让策略收敛"
+          ],
+          "answerIndex": 1,
+          "veteranTip": "安全层不是越强越好；先区分真实违规修正与安全区误投影，再看切换点密度是否把策略梯度切碎。"
+        },
+        {
+          "id": "eq2",
+          "question": "CBF投影实现里 |∇h| 接近0时，工程上更稳妥的处理是？",
+          "options": [
+            "A. 直接除，浮点不会出错",
+            "B. 随便给一个极大修正量把动作拉回",
+            "C. 检测梯度退化并回退到标称安全策略或限幅修正，避免除零放大"
+          ],
+          "answerIndex": 2,
+          "veteranTip": "梯度退化说明当前点对动作几乎不敏感，硬除会把数值噪声放大成危险大动作；必须有退化保护。"
+        }
+      ],
+      "feynmanPrompt": {
+        "prompt": "请用2-3句大白话讲清CBF投影的底层因果链与工程红线：",
+        "keywords": [
+          "约束余量",
+          "梯度方向",
+          "安全区不投影"
+        ],
+        "placeholder": "用自己的话写下核心因果链……"
+      },
+      "link": "https://arxiv.org/abs/2612.46989v1"
+    },
+    {
+      "id": "w_daily_2",
+      "domainId": "aidc-power",
+      "simType": "hvdc_microgrid",
+      "toolName": "实战 · 燃气轮机主电源双向调节余量靶场",
+      "tag": "战区B · 五阶刻意练习",
+      "badge": "战区B · 今日同步靶场",
+      "hook": "园区燃机从备用变主电源后，装机容量够不等于可调：PUE算反或漏掉最低技术出力，调频余量会瞬间归零甚至为负。",
+      "estimatedMin": 8,
+      "story": "某超大规模园区多年以场内燃气轮机作主电源，容量表上3台25MW机组覆盖72MW负荷看似还有余量。但燃机最小技术出力约50%，低负荷时段下调余量被吃光；再叠加PUE换算写反，运行人员误判为仍有数十MW双向调节能力，孤岛切换时直接触发出力下限告警。",
+      "predictChallenge": {
+        "question": "【先下注再验证】IT负荷60MW、PUE=1.2、3台25MW燃机、最小技术出力50%，园区真实双向可调余量是多少？",
+        "options": [
+          "A. 上调3MW、下调34.5MW，说明双向余量很充足",
+          "B. 只按装机减负荷算，上调3MW就是最终答案，下调不用看",
+          "C. 双向可调余量取上调与下调的较小值，实际仅3MW，瓶颈在上调侧"
+        ],
+        "answerIndex": 2,
+        "revealTitle": "双向余量要取上调与下调的小值，装机大不代表能扛住负荷上冲。",
+        "revealPlain": "总负荷=60×1.2=72MW，总装机75MW，上调只有3MW；最低出力=3×25×0.5=37.5MW，下调有34.5MW。真正能用的双向调节能力被短板卡在3MW。",
+        "mathCorner": "P_total=IT×PUE；上调=maxGen−P_total；下调=P_total−minGen；可调余量=min(上调,下调)"
+      },
+      "codeChallenge": {
+        "title": "修复带2处真实工程Bug的园区燃机余量计算",
+        "brief": "实现 solveSpinningReserve(itMw, pue, units, ratedMw, minRatio)：总负荷=itMw*pue；最大出力=units*ratedMw；最小出力=units*ratedMw*minRatio；若负荷超出最大出力或低于最小出力返回-1；否则返回上调余量与下调余量的较小值。",
+        "fnName": "solveSpinningReserve",
+        "starterCode": "function solveSpinningReserve(itMw, pue, units, ratedMw, minRatio) {\n  // BUG1: PUE定义为总负荷/IT负荷，这里却用了除法\n  const load = itMw / pue;\n  const maxGen = units * ratedMw;\n  const minGen = units * ratedMw * minRatio;\n  // BUG2: 只算上调余量，漏掉下调余量与最低出力可行性\n  return maxGen - load;\n}",
+        "solutionCode": "function solveSpinningReserve(itMw, pue, units, ratedMw, minRatio) {\n  const load = itMw * pue;\n  const maxGen = units * ratedMw;\n  const minGen = units * ratedMw * minRatio;\n  if (load > maxGen || load < minGen) return -1;\n  return Math.min(maxGen - load, load - minGen);\n}",
+        "pythonRef": "def solve_spinning_reserve(it_mw, pue, units, rated_mw, min_ratio):\n    load = it_mw * pue\n    max_gen = units * rated_mw\n    min_gen = units * rated_mw * min_ratio\n    if load > max_gen or load < min_gen:\n        return -1\n    return min(max_gen - load, load - min_gen)",
+        "hints": [
+          "PUE=总负荷/IT负荷，所以总负荷=IT负荷×PUE；写成除法会把负荷算小。",
+          "燃机有最低技术出力，负荷低于 minGen 同样不可行；返回前要同时检查上下边界并取双向余量小值。"
+        ],
+        "testCases": [
+          {
+            "name": "用例1 · 低负荷段下调受限",
+            "args": [
+              40,
+              1.25,
+              3,
+              25,
+              0.5
+            ],
+            "expected": 12.5,
+            "why": "总负荷50MW，上调25MW、下调12.5MW，短板是下调"
+          },
+          {
+            "name": "用例2 · 高负荷段上调受限",
+            "args": [
+              60,
+              1.2,
+              3,
+              25,
+              0.5
+            ],
+            "expected": 3,
+            "why": "总负荷72MW，上调3MW、下调34.5MW，短板是上调"
+          },
+          {
+            "name": "用例3 · 低于最低技术出力不可行",
+            "args": [
+              10,
+              1.2,
+              2,
+              25,
+              0.5
+            ],
+            "expected": -1,
+            "why": "总负荷12MW小于最小出力25MW，不能简单返回正余量"
+          }
+        ]
+      },
+      "edgeQuizzes": [
+        {
+          "id": "eq1",
+          "question": "园区把燃气轮机作为多年主电源而非备用，以下哪项最容易被低估？",
+          "options": [
+            "A. 只要N+1装机覆盖峰值负荷，其余架构不用改",
+            "B. 最低技术出力、孤岛并网切换、保护配合与燃料保障会同时变成主电源约束",
+            "C. 备用机组容量大，所以主电源运行更简单"
+          ],
+          "answerIndex": 1,
+          "veteranTip": "角色从备用变主用后，运行点长期落在部分负荷区，最低出力和下调余量会比装机容量更早成为瓶颈。"
+        },
+        {
+          "id": "eq2",
+          "question": "计算数据中心总负荷时，PUE=1.2 的正确用法是？",
+          "options": [
+            "A. 总负荷 = IT负荷 ÷ 1.2",
+            "B. 总负荷 = IT负荷 × 1.2",
+            "C. PUE只影响电费，不影响容量与余量计算"
+          ],
+          "answerIndex": 1,
+          "veteranTip": "PUE=总设施能耗/IT能耗，容量校核必须乘回去；除反了会系统性低估负荷并虚增余量。"
+        }
+      ],
+      "feynmanPrompt": {
+        "prompt": "请用2-3句大白话讲清园区燃机双向调节余量的底层因果链与工程红线：",
+        "keywords": [
+          "PUE换算",
+          "最低技术出力",
+          "双向余量取小"
+        ],
+        "placeholder": "用自己的话写下核心因果链……"
+      },
+      "link": "https://www.datacenterdynamics.com/en/opinions/gas-turbines-as-prime-power-what-changes-when-the-on-site-plant-is-the-utility/"
     }
   ],
   "items": [
     {
       "id": "n1",
-      "title": "ISO 10218-1/-2:2025 与欧盟机械法规 (EU) 2023/1230 倒计时：2027年1月20日强制生效，重塑机器人功能安全",
-      "source": "工业功能安全与标准前沿",
-      "category": "混合关键级功能安全",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 强制标准倒计时",
-      "publishedAt": "2026-12-25",
-      "quickPick": true,
-      "url": "https://www.em-technology.co.jp/posts/machine21.html",
-      "summary": "2026 年 12 月 25 日最新工业合规实务更新指出：新版 EN ISO 10218-1/-2:2025 已正式并入协作机器人标准 ISO/TS 15066，新增 Class I/II 分级与强制安全功能性能要求（PL/SIL），且欧盟机械法规（EU）2023/1230 将于 2027 年 1 月 20 日全面强制实施，并要求额外满足 EN 50742:2026 网络安全隔离。",
-      "englishSummary": "Ahead of the January 20, 2027 enforcement of EU Machinery Regulation (EU) 2023/1230, revised EN ISO 10218-1/-2:2025 absorbs collaborative robot rules (ISO/TS 15066), mandates explicit PL/SIL safety functions, and pairs with EN 50742:2026 for cybersecurity isolation.",
-      "problemSolved": "明确了 2027 年全球工业/协作/具身机器人出海与进厂的硬性功能安全门槛——单机合格不够，必须做系统级风险评估与安全/非安全域混合关键级隔离。",
-      "anxietyFilter": "定心丸：纯算法工程师大多看不懂 ISO 10218 / IEC 61508 / PL-SIL 功能安全隔离，这正是自动化与嵌入式控制学生最抗内卷的黄金壁垒。",
-      "actionMicroTask": "去「小白上手工坊」跑通微实验 02，亲手模拟高关键级 SIL-3 安全任务与低关键级 AI 视觉任务的时间片隔离与超时降级。",
-      "beginnerAnalogy": "就像汽车里的安全气囊芯片（SIL-3/ASIL-D）和车载娱乐屏（QM）绝不能共用一个会死机的系统——机器人大脑跑 AI，但安全刹车必须独立隔离、毫秒级兜底。",
-      "beginnerSteps": [
-        "记住核心时间节点：2027 年 1 月 20 日欧盟新机械法规强制实施，安全功能（PL/SIL）+ 网络安全（EN 50742）缺一不可。",
-        "理解「混合关键级（Mixed-Criticality）」本质：在同一硬件平台上用 RTOS/Hypervisor 强隔离高安全控制环与低安全 AI 推理环。",
-        "在课程或机器人项目中主动画出安全域（Safe Domain）与非安全域（Non-Safe AI）的边界框图。"
-      ],
-      "industryImpact": "直接催生海量“混合关键级 RTOS / Hypervisor + 功能安全架构师”岗位，成为中国机器人整机出海欧洲和进入高端产线的必过生死门。"
-    },
-    {
-      "id": "n2",
-      "title": "arXiv:2612.36621（cs.RO）：符号化控制障碍函数（Symbolic CBF），大幅降低安全保守性并实机验证",
+      "title": "arXiv：投影型安全滤波器会让策略改进停滞——CBF 约束 ḣ(x)+α·h(x)≥0 下的切换分离定理",
       "source": "arXiv (cs.RO / eess.SY)",
-      "category": "CBF 功能安全",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-22",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.36621",
-      "summary": "最新论文《Learning Symbolic Control Barrier Functions for Efficient and Safe Navigation》针对复杂非规则几何环境，提出学习符号化控制障碍函数（Symbolic CBF）。相比传统神经网络 CBF 难验证或手工 CBF 过于保守的问题，符号化 CBF 兼具极高在线求解效率、可审计数学安全合规性与更低的几何保守性，并在高保真仿真与实机无人艇（USV）上验证通过。",
-      "englishSummary": "arXiv:2612.36621 synthesizes symbolic Control Barrier Functions (CBFs) for irregular environments, reducing geometric conservatism while preserving fast real-time solving and formal safety compliance validated in simulation and real USV hardware.",
-      "problemSolved": "解决了端到端神经网络策略“不可解释、无法通过功能安全认证”以及传统手工 CBF 在复杂工业障碍物中“太保守动弹不得”的两难痛点。",
-      "anxietyFilter": "定心丸：控制障碍函数（CBF）是连接「深度学习策略」与「数学可证功能安全」的最强桥梁，掌握它的核心不等式就拥有了顶级论文与工程的通行证。",
-      "actionMicroTask": "去「小白上手工坊」跑通微实验 01：用 15 行 Python 亲手运行一个 CBF 安全过滤器，看它如何把越界 AI 指令实时拉回安全集。",
-      "beginnerAnalogy": "神经网络 CBF 像一个靠直觉踩刹车的老司机（说不清原理，交警不给发证）；符号化 CBF 像把刹车距离写成一条精确可审计的数学公式，既不乱急刹又能 100% 证明不撞墙。",
-      "beginnerSteps": [
-        "记住 CBF 的核心安全不变性条件：只要系统在边界上满足 $\\dot{h}(x) + \\alpha h(x) \\ge 0$，就永远不会越过安全红线。",
-        "理解“符号化（Symbolic）”对工业功能安全认证的价值：可白盒检查、计算开销极低、适合部署在 RTOS 安全核。",
-        "运行工坊微实验 01，亲手修改保守系数 $\\alpha$ 观察安全刹车曲线的变化。"
-      ],
-      "industryImpact": "为 Sim-to-Real 策略在无人装备、移动机器人与工业机械臂上的可认证安全部署提供了关键数学工具，推动“AI 规划 + CBF 安全核”成为行业标配架构。"
-    },
-    {
-      "id": "n3",
-      "title": "arXiv:2612.17806（cs.RO）：权重空间编程修复 Sim-to-Real 迁移落差，Spot 真机成功率飙升 79%",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "Sim-to-Real 迁移",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-11",
-      "quickPick": true,
-      "url": "https://arxiv.org/abs/2612.17806",
-      "summary": "最新机器人学论文《Sim-to-Real Policy Repair using Weight-Space Programming》提出利用权重空间编程直接定位并修复仿真策略部署到真机后的物理落差（动力学偏移/摩擦变化）。在相同真机采样预算下，该方法在全部 16 项仿真偏移测试中全面超越传统微调（Fine-tuning），并在波士顿动力 Spot 真机上将任务成功率提升高达 79%。",
-      "englishSummary": "arXiv:2612.17806 introduces Weight-Space Programming to repair Sim-to-Real policy gaps under tight real-world rollout budgets, outperforming standard fine-tuning across 16 shift benchmarks and boosting real Boston Dynamics Spot success by up to 79%.",
-      "problemSolved": "直击 Sim-to-Real 最大死穴：“仿真里跑 99%，一上真机因摩擦力、负载或传感器延迟就崩盘，而真机采集大量微调数据既贵又危险。”",
-      "anxietyFilter": "定心丸：Sim-to-Real 的真正难点不在“把仿真画面渲染多逼真”，而在动力学参数辨识、域随机化（Domain Randomization）与极少真机试错下的策略快速修复。",
-      "actionMicroTask": "把这篇论文的核心思路记为笔记：面对真机物理偏移，除了传统域随机化，权重空间定向修复正成为极低样本成本的新利器。",
-      "beginnerAnalogy": "就像赛车手在模拟器里练熟了赛道，到了真实湿滑路面不用推倒重学开车，只需微调“刹车力度和转向灵敏度”两个神经反射参数就能立刻恢复巅峰成绩。",
-      "beginnerSteps": [
-        "梳理 Sim-to-Real 三大主要鸿沟：执行器延迟与动力学误差、接触/摩擦物理建模误差、传感器噪声。",
-        "对比三种主流解法：域随机化（训练期扛偏移）、系统辨识（对齐仿真参数）、策略在线修复（部署期快修）。",
-        "结合 Isaac Lab 3.0 开源框架，理解如何在 GPU 仿真里并行注入物理扰动。"
-      ],
-      "industryImpact": "大幅降低机器人从 Isaac Sim / MuJoCo 迁移到真实产线的调试成本与撞机风险，缩短“仿真训练→真机上岗”周期。"
-    },
-    {
-      "id": "n4",
-      "title": "arXiv:2612.35342（cs.RO / eess.SY）：从概率机器学习迈向“受治理动作（Governed Action）”安全框架",
-      "source": "arXiv (cs.RO / eess.SY)",
-      "category": "受治理控制平面",
+      "category": "CBF安全",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 2,
       "signal": "watch",
-      "signalLabel": "🟡 架构参考",
-      "publishedAt": "2026-12-21",
-      "quickPick": false,
-      "url": "https://arxiv.org/abs/2612.35342",
-      "summary": "横跨机器人学（cs.RO）与系统控制（eess.SY）的论文系统提出从概率 AI/ML 迈向“受治理动作（Governed Action）”的工业级架构：将 AI 输出显式限制在可验证安全包线、权限审计与确定性控制律之内，解决物理系统部署 AI 时的责任界定与混合关键级稳定性问题。",
-      "englishSummary": "Bridging cs.RO and eess.SY, arXiv:2612.35342 formalizes 'governed action' architectures that bound probabilistic AI outputs within verifiable safety envelopes, audit trails, and deterministic control laws for mission-critical physical systems.",
-      "problemSolved": "打通“AI 模型概率决策”与“工业关键基础设施 99.999% 确定性安全治理”之间的系统架构断层。",
-      "anxietyFilter": "定心丸：无论是机器人、自动驾驶还是智能微网保护，底层逻辑完全相通——用确定性控制包线包裹概率 AI，一通百通。",
-      "actionMicroTask": "记住“Governed Action”三层架构：AI 提案层（QM）→ 确定性安全包线/CBF 仲裁层（SIL-2/3）→ 底层实时执行层（RTOS）。",
-      "beginnerAnalogy": "AI 像高智商的参谋部给出战术建议，受治理控制平面是拥有一票否决权的“安全总闸”，不合安全红线的指令绝不放行给电机或断路器。",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-29",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.46989v1",
+      "summary": "论文研究投影型安全滤波器（把标称策略投影回满足 ḣ(x)+α·h(x)≥0 的安全集）导致的策略切换停滞：即便可行策略类包含最优控制器，滤波器在投影诱导的切换点仍会冻结策略改进目标。作者给出分离性与扰动性刻画，明确何时可安全改进，为 CBF 安全层与策略迭代解耦提供理论边界。",
+      "englishSummary": "The paper shows projection-based safety filters can freeze policy-improvement targets at projection-induced switching points even when the feasible class contains an optimal controller, and derives separation and perturbation conditions under which safe improvement remains possible.",
+      "problemSolved": "安全滤波器上线后策略被“锁死”、无法在保证安全约束前提下继续提升性能的部署难题。",
+      "anxietyFilter": "滤波器锁策略并非死局，论文已给出切换点的理论边界，可据此设计受控的安全改进窗口。",
+      "actionMicroTask": "10 分钟：在自家 QP 安全滤波器中打印标称动作与投影动作的残差，标出首个残差冻结样本。",
+      "beginnerAnalogy": "像给学步儿童装了护栏：护栏保证不摔倒，但也可能把他卡在角落，让他学不会新的走法。",
       "beginnerSteps": [
-        "将“提案层—仲裁层—执行层”三层架构画成你的通用系统设计模板。",
-        "理解该架构同时适用于战区 A（机器人安全）与战区 B（微网孤岛/并网继电保护）。",
-        "结合工坊微实验 01 和 02，掌握仲裁层的数学与实时调度实现。"
+        "第1步：记录每一拍的标称动作 u_nom 与投影后动作 u_safe 的残差序列。",
+        "第2步：定位残差突然饱和、且连续多拍不再变化的切换点样本。",
+        "第3步：在该点放宽 α 或加松弛变量重跑，验证策略改进目标是否恢复下降。"
       ],
-      "industryImpact": "成为高安全工业场景（机器人产线、微网调度、低空装备）落地的标准架构共识，直接拉高复合型系统安全工程师溢价。"
+      "industryImpact": "推动“认证级 CBF 安全层 + 可学习上层”的解耦架构成为标配，未来机器人控制器需预留可证明的策略改进通道，直接影响安全壳设计与验证流程。"
     },
     {
-      "id": "n5",
-      "title": "Eclipse S-CORE 迈向混合关键级量产平台：单 SoC 实现安全关键 ADAS 与座舱隔离实测",
+      "id": "n2",
+      "title": "Zephyr 官方：AI 辅助从 FreeRTOS 迁移至 Zephyr，混合关键级 RTOS 换轨提速",
       "source": "工业功能安全与标准前沿",
-      "category": "混合关键级/SoC隔离",
+      "category": "RTOS隔离",
       "domainId": "sim2real-safety",
       "domainLabel": "战区 A · Sim2Real与功能安全",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-08",
-      "quickPick": false,
-      "url": "https://eclipsesdv.org/wp-content/uploads/2026/08/9.-Maurice-Sebastian_DXC_Eclipse_SDV_S-CORE_Community_Talk_Dec2026.pptx.pdf",
-      "summary": "在慕尼黑 Eclipse SDV 社区日（2026年12月）上，DXC Luxoft 展示将开源软件栈 Eclipse S-CORE 推向真实混合关键级量产平台的端到端参考架构：在单颗高性能 SoC 上并行运行高安全等级 ADAS 与数字座舱，通过开源环境提前暴露多核共享内存与总线干扰问题，大幅降低集成风险。",
-      "englishSummary": "At Eclipse SDV Community Day Munich (Dec 2026), DXC Luxoft presented an open end-to-end reference platform putting Eclipse S-CORE into a real mixed-criticality setup—running safety-critical ADAS alongside digital cockpit workloads on a single SoC to surface integration interference early and lower production risk.",
-      "problemSolved": "解决单颗大算力 SoC 上同时部署安全关键控制（ASIL/SIL）与非安全 AI 应用时，因共享内存、缓存与总线干扰导致实时性失控的工程痛点。",
-      "anxietyFilter": "车规与机器人共用一套混合关键级隔离逻辑——掌握时间/空间分区（Hypervisor/MPU）比死记某家芯片手册值钱十倍。",
-      "actionMicroTask": "对照微实验 02 的 Watchdog 隔离逻辑，画出你在单颗 SoC 上划分 QM 域与 SIL-3/ASIL-D 域的 3 条硬隔离边界（CPU核、内存段、硬件急停总线）。",
-      "beginnerAnalogy": "就像把高铁驾驶舱与乘客娱乐 Wi-Fi 放在同一栋大楼里，但用独立的防爆墙和独立电源隔开——乘客看电影卡顿绝不能影响刹车指令。",
+      "publishedAt": "2026-12-29",
+      "quickPick": true,
+      "url": "https://www.zephyrproject.org/migrating-from-freertos-to-zephyr-with-ai-assistance/",
+      "summary": "Zephyr 项目发布实践文章，说明如何借助 AI 助手完成 FreeRTOS 到 Zephyr 的迁移：将任务、信号量、队列等 API 语义映射到 Zephyr 内核对象，改造 Kconfig/CMake/devicetree 构建体系，由 AI 生成候选补丁、再经人工评审与回归测试收敛，降低换轨的工程量与出错率。",
+      "englishSummary": "The Zephyr Project outlines an AI-assisted workflow for migrating existing FreeRTOS applications to Zephyr, covering API mapping, Kconfig/devicetree build conversion, and human-reviewed patch generation with regression testing.",
+      "problemSolved": "存量 FreeRTOS 代码迁移到 Zephyr 的成本高、API 语义差异易引入隐性缺陷。",
+      "anxietyFilter": "AI 只做搬运与翻译，最终闸门仍是人工评审加回归测试，换轨不必推倒重来。",
+      "actionMicroTask": "10 分钟：挑一个最小 FreeRTOS 任务模块，让 AI 产出 Zephyr 版 diff 并人工标注可疑处。",
+      "beginnerAnalogy": "像给老房子换地基：先用清单标出每根承重柱，再逐根替换，不必整栋拆掉重建。",
       "beginnerSteps": [
-        "浏览 Eclipse S-CORE 社区日报告，定位 ADAS 与座舱共核的隔离拓扑；",
-        "记录共享资源干扰的 4 大来源：CPU 缓存、DDR 带宽、GPU 队列与中断延迟；",
-        "对比 Linux PREEMPT_RT 与硬实时 RTOS（如 Zephyr）在确定性抖动上的差异。"
+        "第1步：列出工程中使用的 FreeRTOS API 清单，标注对应 Zephyr 内核对象。",
+        "第2步：生成 Kconfig 与 devicetree 骨架，先让空壳编译通过。",
+        "第3步：对 AI 产出的补丁逐条评审，在 QEMU 与目标板上跑回归用例。"
       ],
-      "industryImpact": "开源安全底座（S-CORE + Zephyr）正在打破闭源车规/工控中间件垄断，成为具身智能与自动驾驶域控的通用安全基座。"
+      "industryImpact": "RTOS 换轨成本下降会加速混合关键级与隔离架构的普及，使中小设备商也能把高安全分区迁到带认证路径的内核上，重塑嵌入式软件基线。"
+    },
+    {
+      "id": "n3",
+      "title": "Embedded：RISC-V MCU 能否满足汽车功能安全？开放架构之外仍缺安全机制与认证证据",
+      "source": "工业功能安全与标准前沿",
+      "category": "功能安全认证",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-28",
+      "quickPick": false,
+      "url": "https://www.embedded.com/can-risc-v-mcus-meet-functional-safety-requirements-in-automotive-systems/",
+      "summary": "文章讨论 RISC-V MCU 进入汽车安全关键场景的真实门槛：开放指令集带来灵活定制，但功能安全落地依赖硬件安全机制（锁步核、ECC、看门狗、时钟与电压监控）、确定性中断延迟，以及符合 ISO 26262 要求的安全手册、FMEDA 与认证证据包，架构开放本身并不等于安全。",
+      "englishSummary": "The article argues RISC-V MCUs need hardware safety mechanisms, deterministic interrupt latency, and ISO 26262 evidence packages—safety manual, FMEDA, certification artifacts—beyond an open architecture to enter automotive safety-critical applications.",
+      "problemSolved": "选型时把“架构开放、可定制”误当作功能安全的充分条件，导致项目后期认证返工。",
+      "anxietyFilter": "差距不在指令集本身，而在安全机制与文档证据链，这部分是可补齐的工程清单。",
+      "actionMicroTask": "10 分钟：给在评估的 MCU 建一张安全机制核对表，逐项填锁步、ECC、看门狗与安全手册状态。",
+      "beginnerAnalogy": "像买一辆发动机很猛的改装车：跑得快不等于能上牌，还得过碰撞与年检那一整套。",
+      "beginnerSteps": [
+        "第1步：列出目标安全等级下必备的硬件安全机制清单。",
+        "第2步：向芯片厂索取安全手册、FMEDA 与诊断覆盖率数据。",
+        "第3步：把缺项按“硬件能力/软件诊断/文档证据”分类，估算补齐成本。"
+      ],
+      "industryImpact": "RISC-V 在安全关键市场的份额，将取决于能否形成成熟的认证证据生态；这会推动第三方安全 IP、诊断库与认证服务成为真正的壁垒环节。"
+    },
+    {
+      "id": "n4",
+      "title": "高德发布具身仿真平台 ABot-Sim 0：全链路仿真训练，真机补拣货成功率超 90%",
+      "source": "国内权威产经/能源电网",
+      "category": "Sim2Real",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-30",
+      "quickPick": true,
+      "url": "https://www.qbitai.com/2026/12/520106.html",
+      "summary": "阿里巴巴旗下高德发布具身仿真平台 ABot-Sim 0，主打打通具身仿真训练全链路（场景构建、数据采集、训练与评测闭环），并给出真机补拣货任务成功率超过 90% 的迁移结果，指向 Sim-to-Real 从演示走向可复现工程闭环的路径。",
+      "englishSummary": "Alibaba's Amap released ABot-Sim 0, an embodied simulation platform covering the full training pipeline from scene construction to evaluation, reporting over 90% success on real-robot replenishment and picking tasks.",
+      "problemSolved": "仿真训练与真机部署割裂，训练好的策略一到现场成功率就大幅掉队的迁移落差。",
+      "anxietyFilter": "公开 90% 是特定任务结果，可先复现任务定义与评测口径，再判断能否迁移到自家场景。",
+      "actionMicroTask": "10 分钟：拆解该案例的任务定义、场景随机化项与真实成功率评测口径，记成对照表。",
+      "beginnerAnalogy": "像飞行员先在模拟舱练满小时数：真正省钱的地方是模拟器指标与真机考卷用同一套评分。",
+      "beginnerSteps": [
+        "第1步：明确要迁移的任务，写下成功判定条件与现场扰动清单。",
+        "第2步：在仿真中做光照、材质、位姿误差随机化，构造多难度档位。",
+        "第3步：真机小批量试跑，记录仿真与真机的成功率差值并定位主因。"
+      ],
+      "industryImpact": "仿真全链路平台化会压低具身智能的数据成本，把竞争焦点从真机采集量转向仿真保真度与评测口径一致性，重塑机器人量产前的验证分工。"
+    },
+    {
+      "id": "n5",
+      "title": "ROS 2 架构之问：运行时策略变更后，任务再验证逻辑该放在哪一层？",
+      "source": "工业功能安全与标准前沿",
+      "category": "受治理动作",
+      "domainId": "sim2real-safety",
+      "domainLabel": "战区 A · Sim2Real与功能安全",
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-29",
+      "quickPick": false,
+      "url": "https://discourse.openrobotics.org/t/runtime-policy-changes-where-should-mission-revalidation-live-in-a-ros-2-architecture/61584",
+      "summary": "ROS 社区讨论一个架构问题：医院配送机器人执行已授权任务途中，若运行时策略或权限发生变更，任务再验证应由任务调度层、行为树、安全监控节点还是底层安全控制器承担，涉及职责边界、状态机一致性、审计留痕与失效时的降级路径设计。",
+      "englishSummary": "The ROS community debates where runtime policy-change revalidation should live in an autonomous robot architecture—scheduler, behavior tree, safety monitor, or low-level safety controller—covering responsibility boundaries, state consistency, auditing, and safe fallback.",
+      "problemSolved": "策略在线变更时无人负责“重新验证任务”，容易在多层之间形成安全责任真空。",
+      "anxietyFilter": "这是共性架构难题而非个例缺陷，先画出谁有权停机、谁留痕，就赢过大半团队。",
+      "actionMicroTask": "10 分钟：画出当前系统的策略变更数据流，标出唯一有权中止任务并记录的节点。",
+      "beginnerAnalogy": "像值机后临时改签：总得有一个柜台决定这张新机票还能不能登机，并留下记录。",
+      "beginnerSteps": [
+        "第1步：列出所有可能触发策略变更的来源与频次。",
+        "第2步：定义再验证的唯一权威节点，并明确其失效时的默认动作（停/降级）。",
+        "第3步：为每次变更写入时间戳与决策结果，形成可通过审计的日志字段。"
+      ],
+      "industryImpact": "运行时策略治理将进入功能安全审查视野，未来机器人架构需把“再验证”固化为具名节点与审计链，这是从演示级走向合规部署的必经工程环节。"
     },
     {
       "id": "n6",
-      "title": "算力中心用电指数同比增 22.3%：800V HVDC 推进产业化，中国移动张北绿电直连与国电南瑞算电协同落地",
-      "source": "国内权威产经/能源电网",
-      "category": "算电协同与800V HVDC",
+      "title": "PPL携手Camus Energy推进数据中心柔性并网：以负荷调节换取“speed to power”",
+      "source": "AI算力电力与微网权威",
+      "category": "算电协同",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-26",
+      "publishedAt": "2026-12-23",
       "quickPick": true,
-      "url": "https://finance.eastmoney.com/a/202612263964696981.html",
-      "summary": "2026 年 12 月 26 日最新能源产经披露：11 月我国算力中心用电指数同比大增 22.3%，算电协同全面提速。中国移动（张北）110kV 算力变电站已投运并申报绿电直连（后续新增项目 30%+ 用电直连绿电）；国电南瑞推出算电协同动态调度方案、正泰安能上线虚拟电厂聚合平台、中恒电气 800V HVDC 高压直流电源正加速产业化推进，算力正从“刚性负荷”改造为“可调节电力资源”。",
-      "englishSummary": "China's data center power index jumped 22.3% YoY as compute-power synergy accelerates: China Mobile energized a 110kV Zhangbei substation targeting >30% direct green power, NARI launched dynamic compute-grid dispatch, and 800V HVDC power systems enter industrialization.",
-      "problemSolved": "用国内一线电网与龙头企业的最新落地项目，揭示“算力中心供电架构升级（800V HVDC）+ 绿电直连微网 + 虚拟电厂柔性调度”的真实产业爆发节奏。",
-      "anxietyFilter": "定心丸：AI 算力的尽头是电力与电力电子控制！电气工程、自动化与电力系统调度背景在 AI 时代非但没有边缘化，反而站上了最紧缺的万亿基础设施风口。",
-      "actionMicroTask": "去「小白上手工坊」跑通微实验 03：用 14 行 Python 亲手算出 1MW 算力机柜从 48V 升压至 800V HVDC 究竟省下多少倍铜损！",
-      "beginnerAnalogy": "以前算力中心像一只只顾吃电不管电网死活的“巨兽”（刚性负荷）；算电协同后，它变成了自带绿电微网、储能电池和柔性调频能力的“智能微电网节点”。",
+      "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+      "summary": "Utility Dive报道，PPL与Camus Energy合作，为数据中心引入柔性并网机制。Camus CEO Astrid Atkinson称这是提升“speed to power”的关键杠杆：通过可调负荷与实时协调，在电网容量受限时先接入、后扩容，缩短并网等待。",
+      "englishSummary": "Utility Dive reports PPL and Camus Energy are partnering on flexible interconnection for data centers, which Camus CEO Astrid Atkinson called a key 'speed to power' lever. The approach coordinates curtailable data center load with grid constraints to accelerate connection.",
+      "problemSolved": "破解数据中心并网排队久、变电站扩容慢的痛点，用可调负荷换取提前通电。",
+      "anxietyFilter": "并网不必等全部扩容完成：柔性接入让负荷随电网能力弹性运行，先通电再升级。",
+      "actionMicroTask": "梳理园区可削减负荷清单，测算限功率场景下的IT产出损失与并网提速收益。",
+      "beginnerAnalogy": "像高峰时段先给新店开小门营业，等道路拓宽后再开大门，而不是等路修好才开业。",
       "beginnerSteps": [
-        "记清国内算电协同四大核心玩家角色：电网调度（国电南瑞/国网信通）、800V HVDC 电源（中恒电气等）、虚拟电厂聚合（正泰安能等）、算力业主（三大运营商/云厂）。",
-        "理解「轻资产绿电直连 + 储能调频 + 算力负荷时空转移」的商业闭环。",
-        "运行工坊微实验 03，建立对 800V HVDC 与兆瓦级机柜电流/线损的量化工程直觉。"
+        "列出数据中心可中断或可降载的IT与制冷负荷",
+        "与电网侧确认限功率触发条件与通信接口",
+        "把柔性容量写进并网协议并做年度结算复核"
       ],
-      "industryImpact": "推动国内算力基础设施从传统 UPS+交流配电全面向“800V HVDC + 绿电微网 + 算电协同柔性调度”演进，电力电子、微网控制与能源调度人才极度稀缺。"
+      "industryImpact": "柔性并网把数据中心从刚性大负荷变成可调度资源，将重塑电网接入审批、容量电价与算电协同商业模式。"
     },
     {
       "id": "n7",
-      "title": "2026 AI 数据中心电力设备交付危机实测：变压器排期 16–26 个月，B300 GPU 到货需干等 17 个月通电",
+      "title": "当自备燃气轮机成为“事实上的公用事业”：超大规模园区进入主电源运行新阶段",
       "source": "AI算力电力与微网权威",
-      "category": "AI算力电力瓶颈",
-      "domainId": "aidc-power",
-      "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 2,
-      "signal": "alert",
-      "signalLabel": "🔴 核心瓶颈预警",
-      "publishedAt": "2026-12-20",
-      "quickPick": true,
-      "url": "https://www.amcompute.com/blog/data-center-equipment-lead-times-2026",
-      "summary": "American Compute 援引 Cushman & Wakefield 2026 成本指南与 Apollo 2026 年 12 月最新展望指出：当前制约 AI 集群上线的最长瓶颈已彻底变成电力设备——箱式变压器交付需 16–26 个月，电网主变压器平均排期 128 周（约 30 个月），中压开关柜涨价 60%。同期 NVIDIA B300 交期仅 26–40 周，意味着同日下单的 GPU 到货后还要干等 17 个月才能通电开机。",
-      "englishSummary": "American Compute's December 2026 analysis shows electrical gear—not GPUs—now dictates AI cluster timelines: pad-mounted transformers take 16–26 months and utility substation transformers average 128 weeks, leaving newly delivered NVIDIA B300 chips waiting up to 17 months for power.",
-      "problemSolved": "用极具冲击力的供应链交付实测数据，解释为什么科技巨头不惜重金押注“自建现场微网（Behind-the-Meter Microgrid）+ 构网型储能 + 固态变压器（SST）”绕开传统电网排队。",
-      "anxietyFilter": "定心丸：大家都在卷怎么写大模型代码时，真正卡住百亿美金 AI 集群脖子的却是变压器、开关柜、中压微网与构网储能——选对这个冷门高壁垒战区，竞争对手少 95%。",
-      "actionMicroTask": "记住这组硬核行业剪刀差：「GPU 交期 26–40 周 vs 变压器交期 16–26 个月/电网主变 128 周」——这是解释 AI 算力微网爆发的最强论据。",
-      "beginnerAnalogy": "你买了 100 辆顶级超跑（B300 GPU）停在车库里，但加油站和供电线路要等两年半才能修好，逼得你必须自己在院子里建光伏+储能+燃气轮机微网（BTM Microgrid）。",
-      "beginnerSteps": [
-        "厘清数据中心供电链路上的关键瓶颈设备：电网主变（128周）→ 中压开关柜（9–15月）→ 箱变（16–26月）→ 备电/构网储能。",
-        "理解为什么“表后微网（Behind-the-Meter Microgrid）”与模块化预制电力舱成为 2026–2028 抢时间上线的唯一解。",
-        "思考微网孤岛运行面对 GPU 训练集群毫秒级 0→100% 负荷阶跃时的频率/电压稳定控制难题。"
-      ],
-      "industryImpact": "彻底改写 AI 算力中心建设范式：电网排队倒逼“自带电源（BYOP）+ 构网型储能（GFM BESS）+ 固态变压器（SST）”成为北美与全球超大规模 AIDC 标配。"
-    },
-    {
-      "id": "n8",
-      "title": "NVIDIA 800V HVDC 固态变压器（SST）电力电子生态 + 开源微网潮流仿真框架 PyPSA 实战指南",
-      "source": "AI算力电力与微网权威",
-      "category": "800V HVDC / SST与微网",
-      "domainId": "aidc-power",
-      "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 技术架构演进",
-      "publishedAt": "2026-12-18",
-      "quickPick": true,
-      "url": "https://www.tdk-electronics.tdk.com/en/3671624/company/tradeshows-events/pcim/ai-data-center-solutions",
-      "summary": "TDK 与 Infineon 等电力电子巨头在最新 AI 数据中心方案中披露：固态变压器（Solid-State Transformer, SST）将成为 NVIDIA 800V HVDC 算力基础设施的核心基石，配合模块化 DC-Link 电容、SiC/GaN 器件与 8kW–12kW 高密 PSU，直接将中压交流一步转为 800V 直流送入机柜，大幅减少多级 AC/DC 转换损耗与铜排体积；同时开源电力/微网仿真工具 PyPSA 正广泛用于算电协同潮流与储能容量优化。",
-      "englishSummary": "TDK and Infineon highlight Solid-State Transformers (SSTs) and modular 800V HVDC bus architectures as cornerstones of next-gen megawatt AI racks, slashing multi-stage conversion losses, while open-source PyPSA powers microgrid dispatch and BESS sizing simulations.",
-      "problemSolved": "打通了“中压电网 → 固态变压器（SST）→ 800V 直流母线 → 机柜 DC/DC → GPU 垂直供电”的完整新一代 AIDC 电力电子技术全景，并给出零门槛开源微网仿真入口（PyPSA）。",
-      "anxietyFilter": "定心丸：学习 AIDC 电力与微网架构完全不需要拥有高压实验室！用 Python 开源工具 PyPSA / PandaPower 就能在笔记本上做微网潮流、储能削峰与 800V 损耗建模。",
-      "actionMicroTask": "收藏 PyPSA 开源电力系统框架，并在工坊微实验 03 里亲手算清 800V HVDC 铜损优势与 GPU 脉冲负荷下储能削峰功率。",
-      "beginnerAnalogy": "传统供电像把水倒进 4 个桶来回转运（中压交流→低压交流→UPS→48V直流），每次倒水都洒掉一堆能量；SST + 800V HVDC 是一根高压直通管直接送到机柜，体积小一半、损耗降一大截。",
-      "beginnerSteps": [
-        "记住核心电力电子关键词：固态变压器（SST）、800V HVDC 直流母线、SiC/GaN 高频开关、构网型逆变器（Grid-Forming）。",
-        "了解开源 Python 电力系统仿真双雄：PyPSA（微网容量优化与潮流）与 PandaPower（配电网稳态分析）。",
-        "把“GPU 脉冲负荷抑制 + 800V DC 微网稳定控制”作为你切入电力电子与自动化交叉领域的王牌课题。"
-      ],
-      "industryImpact": "推动传统工频铜铁变压器向基于碳化硅（SiC）的模块化固态变压器（SST）升级，拉动高频电力电子控制、直流微网保护与热管理复合人才爆发。"
-    },
-    {
-      "id": "n9",
-      "title": "UL Solutions 签发全球首张 AI 算力中心中压固态变压器（SST）认证，打通商业部署合规关口",
-      "source": "AI算力电力与微网权威",
-      "category": "中压SST认证",
-      "domainId": "aidc-power",
-      "domainLabel": "战区 B · 算力电力与微网架构",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-16",
-      "quickPick": false,
-      "url": "https://www.ul.com/news/ul-solutions-certifies-first-medium-voltage-solid-state-transformer-under-ai-data-center-0",
-      "summary": "UL Solutions 于 2026 年 12 月 16 日宣布，在其 AI 数据中心电力认证项目下正式签发全球首张中压固态变压器（MV-SST）安全认证。这标志着以碳化硅高频电力电子替代传统工频油浸变压器的直供直流架构，首次跨过北美数据中心工程准入与保险合规红线。",
-      "englishSummary": "On December 16, 2026, UL Solutions certified the first medium-voltage solid-state transformer (MV-SST) under its AI Data Center Power Program, clearing a critical safety and compliance milestone for high-efficiency solid-state power conversion in next-generation AI facilities.",
-      "problemSolved": "扫除中压固态变压器进入商业 AI 数据中心的最大障碍——安全认证与电网准入空白，加速替代交付排期长达 16–26 个月的传统工频变压器。",
-      "anxietyFilter": "电力电子拓扑跑通只是第一步，真正决定工程落地的往往是 UL/IEC 安规认证与绝缘耐压边界。",
-      "actionMicroTask": "整理一份 3 行对比表：传统工频变压器 + AC UPS vs 中压 SST + 800V HVDC 在体积、转换级数与认证标准（UL/IEC）上的核心差异。",
-      "beginnerAnalogy": "相当于给新型高频“电力路由器”发了第一张正式上路牌照，从此数据中心业主和保险公司敢在百兆瓦机房里真正采购部署。",
-      "beginnerSteps": [
-        "阅读 UL Solutions 官方新闻稿，明确 MV-SST 纳入 AI 算力电力认证体系的背景；",
-        "梳理中压直转直流相比传统“中压→415V AC→UPS→54V DC”省掉了哪两级变换损耗；",
-        "结合微实验 03 估算 1MW 机柜采用 800V DC 后的母线铜损降幅。"
-      ],
-      "industryImpact": "首张 UL 认证落地后，2027 年起中压 SST 将从示范工程步入超大规模 AI 园区批量招标阶段。"
-    },
-    {
-      "id": "n10",
-      "title": "800V DC 架构深度解析：2027 启幕 1MW 机柜，母线电流较 48V 骤降 17 倍，超 80 家 OCP 厂商入局",
-      "source": "AI算力电力与微网权威",
-      "category": "800V DC/1MW机柜",
+      "category": "表后微网",
       "domainId": "aidc-power",
       "domainLabel": "战区 B · 算力电力与微网架构",
       "readMinutes": 2,
       "signal": "watch",
       "signalLabel": "🟡 重点关注",
-      "publishedAt": "2026-12-25",
-      "quickPick": false,
-      "url": "https://www.vistashares.com/800-volt-dc-power-in-data-centers/",
-      "summary": "2026 年 12 月 25 日最新技术综述拆解 NVIDIA 与 OCP 2026 规范：从 Hopper 到 Blackwell 机柜功率密度跃升 3.4 倍，2026 下半年落地 800V DC 供电柜、2027 启幕单排 2MW 电源中心与 1MW 机柜。同功率下 800V DC 较 48V 母线电流骤降约 17 倍，目前超 80 家 OCP 生态厂商正同步开发兼容设备。",
-      "englishSummary": "A Dec 25, 2026 technical breakdown details the NVIDIA and OCP 2026 roadmap for 800 VDC data center distribution: rack density jumped 3.4x from Hopper to Blackwell, 1 MW racks start in 2027, current drops by ~17x versus 48 V at equal power, and over 80 OCP ecosystem companies are now building compatible hardware.",
-      "problemSolved": "破解 100kW+ 迈向 1MW 单机柜时代的铜排物理极限与 I²R 导体发热瓶颈，并给出存量 AC 机房向全直流平滑演进的混合路线。",
-      "anxietyFilter": "别被芯片参数刷屏——底层物理学 P=UI 与 I²R 决定了未来 5 年电气与电力电子工程师在 AI 基础设施中的绝对话语权。",
-      "actionMicroTask": "用微实验 03 验证：当单机柜从 120kW 跃升至 1MW 时，48V 与 800V 两种母线方案各自需要多少安培电流（1250A vs 20833A）。",
-      "beginnerAnalogy": "同样输送 1 兆瓦电力，48V 低压像用 17 条拥挤的乡村小道运货，800V 直流则像一条双向八车道高速，铜耗和发热直接断崖式下降。",
+      "publishedAt": "2026-12-28",
+      "quickPick": true,
+      "url": "https://www.datacenterdynamics.com/en/opinions/gas-turbines-as-prime-power-what-changes-when-the-on-site-plant-is-the-utility/",
+      "summary": "DataCenterDynamics刊文指出，许多超大规模园区计划连续多年以场内燃气轮机作为主电源，而非仅作备用。角色从“备用机组”变为“自备公用事业”后，需重新设计孤岛/并网切换、保护配合、燃料保障、N+1冗余与运维体系，园区电力架构与责任边界随之改变。",
+      "englishSummary": "DataCenterDynamics argues many hyperscale campuses plan to run on on-site gas turbines as prime power for years, not just backup. When the on-site plant becomes the utility, islanding, protection coordination, fuel security, redundancy and O&M must be re-engineered.",
+      "problemSolved": "解决市电接入周期长时园区如何靠自备燃机连续供电，并保证可靠性与合规性。",
+      "anxietyFilter": "自备电厂不是把柴油机放大：把保护、燃料和运维按公用事业标准补齐，风险就可控。",
+      "actionMicroTask": "列出园区孤岛运行的关键保护定值与切换逻辑，核对燃料储备天数和N+1冗余缺口。",
+      "beginnerAnalogy": "把备用发电机当主电源，就像把家里的应急蜡烛改成长期照明，必须重做电路、油料和消防。",
       "beginnerSteps": [
-        "记住关键演进节点：2026 H2 800V 供电柜 → 2027 单排 2MW 电源中心与 1MW 机柜；",
-        "关注 UL Solutions、NFPA、IEEE、IEC 四大标准组织在 800V DC 直流断路与电弧保护上的同步进展；",
-        "思考存量 AC 数据中心如何采用“局部 800V DC 机柜混跑”的渐进改造路径。"
+        "确认燃机是长期基载还是过渡电源，明确并网或孤岛模式",
+        "复核短路电流、保护配合与黑启动路径",
+        "建立燃料合同、排放许可与年度检修窗口"
       ],
-      "industryImpact": "超 80 家 OCP 厂商齐聚 800V DC 生态，标志着数据中心供配电正经历近二十年来最彻底的一次直流架构重构。"
+      "industryImpact": "表后燃机主供电将催生“园区级公用事业”运营能力，推动微网控制、长期燃料合同与并网协议标准化。"
     },
     {
-      "id": "n11",
-      "title": "赛迪研究院《2027具身智能展望》：2026 我国人形机器人出货占全球九成以上、产量破 10 万台",
+      "id": "n8",
+      "title": "DOE拟议大电网安全新规或抬高采购风险：电网设备供应商尽调成硬门槛",
+      "source": "AI算力电力与微网权威",
+      "category": "电网排期",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "alert",
+      "signalLabel": "🔴 风险/红线预警",
+      "publishedAt": "2026-12-29",
+      "quickPick": true,
+      "url": "https://www.powermag.com/doe-proposed-bulk-power-system-security-rules-procurement-risks/",
+      "summary": "POWER Magazine报道，法律与能源金融专家指出，美国能源部拟议的大电网安全规则可能提高设备采购风险，影响设备采购、项目融资与供应商尽职调查。在电网设备交期本已紧张的背景下，合规审查与供应链溯源可能进一步拉长项目周期。",
+      "englishSummary": "POWER Magazine reports legal and energy-finance experts warn DOE's proposed bulk-power system security rules may raise procurement risk, affecting equipment sourcing, project financing and supplier due diligence. With grid equipment lead times already tight, compliance and traceability may further stretch schedules.",
+      "problemSolved": "帮项目方识别新规下的设备合规与融资风险，避免设备到货后被审查卡住。",
+      "anxietyFilter": "规则尚在拟议阶段，先把供应商溯源和合规文件补齐，交期风险就能提前暴露。",
+      "actionMicroTask": "向主变、开关柜供应商索取供应链溯源与合规声明模板，标出交付关键路径上的审查节点。",
+      "beginnerAnalogy": "像装修前先查建材来源和防火证书，别等货到工地才发现过不了验收。",
+      "beginnerSteps": [
+        "建立关键设备供应商清单与二级供应链图谱",
+        "把合规声明、原产地与网络安全要求写入招标文件",
+        "在项目进度计划中为审查预留缓冲期"
+      ],
+      "industryImpact": "电网设备采购将从比价格、比交期转向比合规、比可追溯，推动供应商准入与项目融资尽调标准化。"
+    },
+    {
+      "id": "n9",
+      "title": "宁德时代推动钠离子电池进入欧洲储能：低温与热失控风险成差异化卖点",
+      "source": "AI算力电力与微网权威",
+      "category": "构网储能BESS",
+      "domainId": "aidc-power",
+      "domainLabel": "战区 B · 算力电力与微网架构",
+      "readMinutes": 2,
+      "signal": "opportunity",
+      "signalLabel": "🟢 高潜机遇",
+      "publishedAt": "2026-12-29",
+      "quickPick": false,
+      "url": "https://www.powermag.com/global-battery-leader-catl-wants-to-speed-sodium-ion-adoption-in-europe/",
+      "summary": "POWER Magazine报道，全球电池龙头宁德时代希望加速钠离子电池在欧洲的采用。欧洲储能目前由锂离子主导，能量密度高但更易发生热失控火灾、低温性能受限；钠离子以低温可用性和本征安全优势切入，为数据中心备电与微网储能提供新选项。",
+      "englishSummary": "POWER Magazine reports CATL wants to accelerate sodium-ion adoption in Europe, where storage is dominated by lithium-ion. Sodium-ion offers cold-weather capability and lower thermal-runaway risk, creating a new option for data center backup and microgrid storage.",
+      "problemSolved": "为高寒或高消防要求的数据中心储能，提供不依赖锂电的低温、本征安全方案。",
+      "anxietyFilter": "钠电不是替代锂电的万能药，但在低温和消防敏感场景，多一条技术路线就多一层保障。",
+      "actionMicroTask": "收集钠离子电池在-20℃容量保持率、循环寿命与消防认证数据，与现有锂电方案做对照表。",
+      "beginnerAnalogy": "锂电像高能量密度的浓咖啡，钠电像更耐寒、不易上火的粗粮，场景不同选择不同。",
+      "beginnerSteps": [
+        "明确园区储能是备电、削峰还是构网需求",
+        "向供应商索取低温放电与热失控测试报告",
+        "先做小规模示范舱，验证BMS与消防联动"
+      ],
+      "industryImpact": "钠离子若在欧洲规模落地，将降低储能对锂资源的单一路径依赖，并推动低温、高安全BESS在数据中心微网中的标准化。"
+    },
+    {
+      "id": "n10",
+      "title": "小米发布 Xiaomi-Robotics-2：国内首个宣称“真实场景开箱即用”的通用机器人基座模型",
       "source": "国内权威产经/能源电网",
-      "category": "具身量产与供应链",
+      "category": "具身量产",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-26",
+      "publishedAt": "2026-12-30",
       "quickPick": true,
-      "url": "https://m.gmw.cn/2026-12/26/content_1304598560.htm",
-      "summary": "中国电子信息产业发展研究院（赛迪研究院）发布报告：2026 年我国人形机器人整机产品突破 400 款、全年产量预计突破 10 万台，出货量占全球九成以上；伺服电机、精密减速器与传感器全面国产化。2027 年产业正式进入“算经济账”阶段，工业制造与仓储物流将率先跑通盈利闭环。",
-      "englishSummary": "CCID reports China accounted for >90% of global humanoid shipments in 2026 with output projected above 100,000 units. As servo, reducer, and sensor localization matures, 2027 marks the shift to ROI-driven deployment in manufacturing and logistics.",
-      "problemSolved": "确认国内已形成全球规模最大的具身智能量产供应链，工业制造与仓储物流将成为 2027 年最先大规模吸纳自动化/机电/控制工程师的落地现场。",
-      "anxietyFilter": "定心丸：进入“算经济账”阶段后，企业最缺的不是会调 Prompt 的人，而是能把机械臂/人形机器人稳定接入产线、把节拍和良率跑出来的自动化现场工程师。",
-      "actionMicroTask": "关注国内具身供应链三大核心零部件（伺服、减速器、力/触觉传感器）与产线集成岗位的技能要求。",
-      "beginnerAnalogy": "如同新能源车跨越年产 10 万辆门槛后，行业从“拼概念”彻底进入“拼制造良率、成本与供应链工程能力”的黄金期。",
+      "url": "https://www.qbitai.com/2026/12/520099.html",
+      "summary": "12月30日小米发布 Xiaomi-Robotics-2，官方称其为国内首个“真实场景开箱即用”的通用机器人基座模型，目标是减少逐工位重新采数、标注与策略重训；但参数规模、真机成功率、推理时延与跨本体适配范围等关键指标尚未公开，落地前仍需在棕地工厂做长周期验证。",
+      "englishSummary": "Xiaomi released Xiaomi-Robotics-2, billed as China's first general-purpose robot foundation model usable out of the box in real scenes, cutting per-station data collection and retraining.",
+      "problemSolved": "减少具身项目每换一个工位就要重新采数、重训策略，导致集成成本高、交付周期长的行业痛点。",
+      "anxietyFilter": "基座模型只解决软件冷启动，硬件本体标定与现场集成周期不变，别把发布当成交付。",
+      "actionMicroTask": "今天列出你产线上 3 个换型最贵的工位，评估其中 1 个能否用单一模型同时覆盖两个工位。",
+      "beginnerAnalogy": "像给机器人装了通用操作系统，换工位不必重装驱动，但手臂精度和夹具仍得自己调。",
       "beginnerSteps": [
-        "明确 2027 优先盈利的两大现场：工业制造（装配/搬运/上下料）与仓储物流。",
-        "把战区 A（功能安全/Sim2Real）的能力直接嫁接到战区 C（具身进厂），形成稀缺复合竞争力。",
-        "完成工坊微实验 04，同时掌握手眼坐标变换与工业 16 个月 ROI 节拍测算。"
+        "第1步：把公开材料与技术报告归档，标出所有未给出数据支撑的宣称项",
+        "第2步：选 1 条低风险工位，先定义成功率、节拍、连续运行时的量化基准",
+        "第3步：设 2 周小样本真机对比实验，与现有人工/旧方案在同条件下评测"
       ],
-      "industryImpact": "加速国产具身本体与核心执行器降本，推动工业现场从传统固定护栏机械臂升级为柔性移动操作机器人。"
+      "industryImpact": "若基座模型真能跨工位零样本迁移，国内具身集成商的商业模式将从定制项目转向订阅式模型服务，交付周期与人力成本同步压缩。"
     },
     {
-      "id": "n12",
-      "title": "GitHub 工业开源双星：OpenAMRobot 2.0 正式版 & ROBOTIS cyclo_lab（Isaac Sim 6.2 / Isaac Lab 3.0）",
-      "source": "GitHub 工业开源榜",
-      "category": "ROS2与Isaac开源栈",
-      "domainId": "embodied-robotics",
-      "domainLabel": "战区 C · 具身机器人与工业现场",
-      "readMinutes": 2,
-      "signal": "opportunity",
-      "signalLabel": "🟢 顶级开源实战",
-      "publishedAt": "2026-12-18",
-      "quickPick": true,
-      "url": "https://github.com/openAMRobot",
-      "summary": "两大硬核机器人开源生态在 12 月迎来重磅更新：① OpenAMRobot 2.0 正式发布，全栈开源 ROS 2 Jazzy + Nav2 + MoveIt 2 + ros2_control + STM32/CANopen/micro-ROS 固件与数字孪生；② ROBOTIS 开源 `cyclo_lab`（适配 Isaac Sim 6.2 与 Isaac Lab 3.0），提供面向真实工业/服务机械臂（OMY / AI WORKER）的端到端 GPU 强化学习与 Sim2Real 闭环教程。",
-      "englishSummary": "Two flagship industrial robotics repositories hit milestones: OpenAMRobot 2.0 released its full ROS 2 Jazzy + MoveIt 2 + STM32/CANopen mobile manipulator stack, while ROBOTIS's cyclo_lab ships end-to-end Sim2Real RL pipelines on Isaac Sim 6.2 and Isaac Lab 3.0.",
-      "problemSolved": "为自动化/机器人学习者提供“不花一分钱就能在笔记本/单卡上跑通工业级 ROS 2 + Isaac Lab 3.0 Sim2Real 全栈”的权威开源样板。",
-      "anxietyFilter": "定心丸：彻底屏蔽 GitHub 上泛滥的套壳 Agent 榜！把 OpenAMRobot 2.0 和 ROBOTIS `cyclo_lab` 这两个仓库啃透 1 个模块，你的简历含金量就碾压同龄人。",
-      "actionMicroTask": "打开 OpenAMRobot GitHub 与 ROBOTIS `cyclo_lab` 页面，将二者加入你的 Star 核心工具箱，作为后续仿真与实机复现的基准代码库。",
-      "beginnerAnalogy": "OpenAMRobot 2.0 教你造一台完整的开源工业双臂移动机器人（机电+ROS2+固件），`cyclo_lab` 教你用 NVIDIA Isaac Lab 3.0 给机械臂做大规模 GPU 强化学习训练并迁移到真机。",
-      "beginnerSteps": [
-        "对照自身硬件条件选择入口：无 GPU 先跑 OpenAMRobot 的 Gazebo/ROS 2 数字孪生；有 RTX 显卡直接上手 Isaac Lab 3.0。",
-        "重点研读两者的 URDF 建模、控制器接口（ros2_control）与安全限位配置。",
-        "运行工坊微实验 04，亲手打通 3D 视觉目标到机械臂基座的齐次坐标变换。"
-      ],
-      "industryImpact": "Isaac Lab 3.0 + ROS 2 Jazzy + 开源双臂硬件的成熟，正在将工业具身研发门槛从“亿元级大厂专属”降至“个人开发者可复现”。"
-    },
-    {
-      "id": "n13",
-      "title": "The Robot Report《2026 年度复盘》& F-Prime 600 亿美元投资年报：垂直工业吸金超 250 亿，锁定 16 个月回本",
+      "id": "n11",
+      "title": "IEEE：人形机器人集体“退一步”，轮式+双臂先行落地工业与仓储",
       "source": "IEEE Spectrum / The Robot Report",
-      "category": "工业ROI与资本风向",
+      "category": "具身量产",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
       "readMinutes": 2,
       "signal": "watch",
-      "signalLabel": "🟡 产业风向标",
-      "publishedAt": "2026-12-22",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-24",
       "quickPick": true,
-      "url": "https://www.therobotreport.com/the-2026-robotics-year-in-review/",
-      "summary": "全球机器人权威媒体 The Robot Report 与 F-Prime Capital 联合揭示 2026 真实资本与产线格局：全球机器人融资创纪录达 600 亿美元，其中垂直工业与特种机器人以超 250 亿美元稳居最大基本盘（远超通用人形的 73 亿）；工业买家对机器人项目的平均回本周期要求压缩至 16 个月，无缝融入既有产线与绝对安全成为能否拿单的分水岭。",
-      "englishSummary": "The Robot Report and F-Prime Capital report record $60B robotics funding in 2026, led by >$25B in vertical industrial robotics versus $7.3B for general humanoids—with factory buyers enforcing an average 16-month ROI payback and strict safety integration.",
-      "problemSolved": "用全球 600 亿美元真实资金流向与 16 个月 ROI 硬指标，帮学生看透“垂直工业/特种机器人 + 移动操作”才是未来 3 年最大、最稳的真实需求池。",
-      "anxietyFilter": "定心丸：垂直工业机器人融资是通用人形的 3.4 倍！别被自媒体的纯双足表演带偏，移动双臂操作、特种巡检与柔性产线集成才是真金白银的主战场。",
-      "actionMicroTask": "用工坊微实验 04 里的 ROI 速算公式，算一下一台 15 万元的工业移动操作机器人需要替代多少人工班次才能在 16 个月内回本。",
-      "beginnerAnalogy": "工厂老板买机器人不是买玩具，而是买“能在 16 个月内回本、之后每年纯赚、且绝不伤人的工业生产力”。",
+      "url": "https://www.ieee-ras.org/news/humanoid-robots-take-a-step-back-from-legs/",
+      "summary": "IEEE 报道指出，尽管双足人形宣传声量很高，但完全复刻人类形态并快速融入各类岗位的承诺迄今未兑现；厂商退回轮式底盘+双臂+灵巧手的折中形态，换取更高稳定性、更长续航与更低现场失败率，先在制造与仓储棕地跑出可用节拍。",
+      "englishSummary": "IEEE reports a pivot: fully bipedal humanoids stay unproven in real jobs, so vendors retreat to wheeled bases with dual arms for stability, runtime and lower field failure rates.",
+      "problemSolved": "解决双足形态在工业现场稳定性差、续航短、故障率高，导致 16 个月内算不平 ROI 的问题。",
+      "anxietyFilter": "形态收敛是产业成熟的信号，不是退步；双足并非唯一解，轮式路线同样在持续演进。",
+      "actionMicroTask": "今天把人形项目成本拆成底盘、手臂、灵巧手、感知四块，标出哪些可先由成熟轮式模块替代。",
+      "beginnerAnalogy": "先让扫地机器人装上轮子把活干完，再谈多关节仿人，顺序反了只会烧钱。",
       "beginnerSteps": [
-        "将 16 个月 ROI、既有产线无缝改造（Brownfield）和 ISO 10218 安全合规列为评估任何机器人项目的三把尺子。",
-        "关注移动操作（Mobile Manipulation）与特种工业巡检（如 Gecko Robotics）的商业闭环。",
-        "在「发展路径」中锁定你的主攻战区，屏蔽与三大工业场景无关的噪音。"
+        "第1步：统计现场工位的移动半径与地面条件，判断是否真的需要双腿跨障",
+        "第2步：对比轮式+双臂在节拍、负载、续航上的实测数据",
+        "第3步：写下形态选择失效判据（如跨障高度阈值、楼梯占比）"
       ],
-      "industryImpact": "推动全球机器人研发从“炫技演示”全面转向“垂直工业场景深耕 + 严格 ROI 与功能安全合规”。"
+      "industryImpact": "形态收敛会加速零部件与集成标准统一，让资金从形态竞赛回到可靠性工程，工业场景 16 个月 ROI 才首次有可算的分母。"
     },
     {
-      "id": "n14",
-      "title": "天工 3.0 实机演示电力设备运维：中国人形机器人借开源生态加速工业现场落地",
-      "source": "国内权威产经/能源电网",
-      "category": "电力运维/具身落地",
+      "id": "n12",
+      "title": "软体手+真实世界在线强化学习：用机械柔顺性换灵巧操作可靠性",
+      "source": "arXiv (cs.RO / eess.SY)",
+      "category": "灵巧手",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
       "readMinutes": 2,
       "signal": "opportunity",
       "signalLabel": "🟢 高潜机遇",
-      "publishedAt": "2026-12-20",
-      "quickPick": false,
-      "url": "https://www.globaltimes.cn/page/202612/1376596.shtml",
-      "summary": "在 2026 年 12 月 19 日北京 X-Humanoid 生态日上，天工 3.0 人形机器人现场实机演示了变电/电力设备运维巡检与操作任务。国内头部人形机器人厂商正通过开源生态与电网、制造伙伴深度协同，将人形本体从舞台展示推向高危电力运维与工业现场。",
-      "englishSummary": "At the 2026 X-Humanoid Ecosystem Day in Beijing (Dec 19, 2026), the TianGong 3.0 humanoid robot demonstrated live electrical equipment maintenance, highlighting how Chinese humanoid makers are leveraging open-source ecosystems and industrial partnerships to accelerate real-world factory and utility deployments.",
-      "problemSolved": "打通高危带电巡检、配电柜开关操作等非结构化电力运维场景的替人痛点，同时也是战区 B（电力现场）与战区 C（具身机器人）的天然交叉点。",
-      "anxietyFilter": "“机器人 + 电力运维”是极其稀缺的复合赛道——既懂电气安全规范又懂 ROS 2/力控的工程师几乎没有内卷对手。",
-      "actionMicroTask": "写下配电房倒闸操作中机器人必须攻克的 3 个核心工程难点：电磁干扰（EMI）防护、旋钮/把手 6 维力控阻抗、以及异常电弧急停机制。",
-      "beginnerAnalogy": "电力运维就像给高压设备做“外科微创手术”，不仅要走得稳，更要在强电磁环境下用手精准感知开关卡扣的每一牛顿反馈力。",
+      "publishedAt": "2026-12-29",
+      "quickPick": true,
+      "url": "https://arxiv.org/abs/2612.47051v1",
+      "summary": "论文指出灵巧操作受限于机械复杂度、多自由度协调难、示范覆盖不足与真实世界强化学习代价高；提出以软体手结构降低对精确建模的依赖，配合真实世界在线学习闭环，在有限示范下实现可复现的多指抓取与操作，减少逐物体调参与标定开销。",
+      "englishSummary": "The paper argues mechanical complexity and costly real-world RL block dexterous manipulation, and shows a soft hand enables reliable online real-world learning under limited demonstration coverage.",
+      "problemSolved": "解决刚性多指手抓取成功率低、每换一种工件就要重新标定与采集示范的现场痛点。",
+      "anxietyFilter": "灵巧手不必等 20 自由度全做到才上，软材料换来的容差就是今天可用的工程捷径。",
+      "actionMicroTask": "今天挑 3 种高频抓取工件，量尺寸公差与表面摩擦，评估软指套能否覆盖 ±5mm 偏差。",
+      "beginnerAnalogy": "硬手指像镊子，夹偏一点就滑；软手指像手心，歪一点也能兜住物体。",
       "beginnerSteps": [
-        "关注天工开源本体与 X-Humanoid 生态接口，了解其全身控制与双臂操作框架；",
-        "拆解电力设备运维中的典型动作原语：开柜门、拨动断路器、读取仪表与红外测温；",
-        "思考如何用战区 A 的 CBF 安全约束保证机器人操作开关时绝不越过带电安全距离。"
+        "第1步：读实验章节，记录软手自由度、传感配置与任务成功率",
+        "第2步：在现场选 1 个高频工件做软指与硬指对比抓取测试",
+        "第3步：统计掉件率与在线学习所需试错次数，换算成停机成本"
       ],
-      "industryImpact": "电力巡检与工业运维付费意愿高、场景封闭可控，正成为人形机器人除汽车总装外最快跑通商业闭环的高价值现场。"
+      "industryImpact": "若软体结构能大幅压低真实世界强化学习的试错代价，灵巧手将从精密装配的演示品变成可批量部署的通用末端执行器。"
     },
     {
-      "id": "n15",
-      "title": "第一财经调研：人形机器人与核心灵巧手仍处早期量产爬坡期，制造良率与可靠性成决胜分水岭",
+      "id": "n13",
+      "title": "Locus：2027 机器人扩张瓶颈不在 AI，而在车队可用率、安全合规与 16 个月 ROI",
       "source": "IEEE Spectrum / The Robot Report",
-      "category": "灵巧手/量产良率",
+      "category": "工业ROI",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
       "readMinutes": 2,
       "signal": "alert",
       "signalLabel": "🔴 风险/红线预警",
-      "publishedAt": "2026-12-07",
+      "publishedAt": "2026-12-22",
       "quickPick": false,
-      "url": "https://www.yicaiglobal.com/news/humanoid-robots-dexterous-hands-are-still-in-early-mass-production-phase",
-      "summary": "第一财经 2026 年 12 月一线产业链调研指出，尽管整机订单与产能预期火热，但人形机器人及其核心部件——多自由度灵巧手目前仍处于早期量产爬坡阶段。空心杯电机、微型丝杠、触觉传感器的一致性与长寿命可靠性，仍是制约大规模工业部署的真实瓶颈。",
-      "englishSummary": "A Dec 2026 Yicai Global industry investigation reports that humanoid robots and their core dexterous hands remain in an early mass-production ramp phase, with developers working to overcome scalable manufacturing yield, durability, and component consistency bottlenecks for real industrial deployment.",
-      "problemSolved": "戳破“灵巧手已完全成熟”的资本泡沫，精准定位当前工业落地中硬件可靠性、MTBF（平均无故障时间）与可制造性设计（DFM）的真实缺口。",
-      "anxietyFilter": "视频里的灵巧手抓鸡蛋很炫，但产线要的是连续抓取 10 万次不漂移——懂机电一体化、标定与失效分析才是护城河。",
-      "actionMicroTask": "对比 2 指并行夹爪与 16 自由度灵巧手在成本、故障率与适用工序上的取舍，明确工业现场“能用夹爪绝不用灵巧手”的 ROI 原则。",
-      "beginnerAnalogy": "就像早期智能手机的折叠屏铰链：实验室演示惊艳，但要经受每天上千次弯折而不松动，拼的是材料、公差与自动化装配良率。",
+      "url": "https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/",
+      "summary": "Locus Robotics 复盘 2027 扩张逻辑：演示单个任务与整班次稳定运行是两件事，真正决定规模的是车队可用率、运营效率、功能安全合规与可核算 ROI；若只堆 AI 模型而忽视维保、备件与现场改造，系统往往在跨班次连续运行后失效。",
+      "englishSummary": "Locus Robotics argues 2027 scaling depends less on AI than on fleet reliability, operational efficiency, safety compliance and demonstrable ROI across full shifts.",
+      "problemSolved": "解决 POC 演示成功但整班次可用率不达标、ROI 账算不平，导致扩张计划搁浅的问题。",
+      "anxietyFilter": "落地难往往不是模型不够聪明，而是运维账没算清；补齐工程与维保项就能追上进度。",
+      "actionMicroTask": "今天用一张表算：单机年停机小时数 × 每小时损失，看回收期是否仍在 16 个月内。",
+      "beginnerAnalogy": "买跑车容易，难的是养车；机油、轮胎和事故率才决定它一年能跑多少公里。",
       "beginnerSteps": [
-        "梳理灵巧手四大核心瓶颈件：空心杯电机、微型行星滚柱丝杠、腱绳/连杆传动、阵列视触觉传感器；",
-        "理解工业现场验收指标：重复定位精度、连续负载温升与 MTBF；",
-        "结合微实验 04 的 ROI 计算器，评估末端执行器故障停机对 16 个月回本周期的敏感度。"
+        "第1步：定义车队可用率与 MTTR 两个指标，取近 3 个月现场数据",
+        "第2步：把安全合规改造与备件成本计入 TCO，重算回收期",
+        "第3步：把 ROI 不达标项列成 2027 扩张前的必解清单"
       ],
-      "industryImpact": "2027 年行业将从“拼 Demo 自由度数量”全面转向“拼灵巧手与关节模组的车规级良率与成本控制”。"
-    }
-  ],
-  "foresightTracks": [
-    {
-      "title": "01. AI 算力中心 800V HVDC、固态变压器（SST）与构网微网（战区 B）",
-      "horizon": "3–24 个月 · 极度紧缺爆发",
-      "heatScore": 98,
-      "relatedNews": [
-        "电网主变排期128周/GPU干等17月",
-        "国内算电协同与800V HVDC产业化",
-        "TDK/Infineon SST架构"
-      ],
-      "coreLogic": "算力用电激增 22.3% 与传统变压器 16–26 个月超长交期形成剧烈剪刀差，倒逼全球 AIDC 全面转向“800V HVDC + 碳化硅固态变压器（SST）+ 表后绿电微网 + 构网型储能（GFM BESS）”架构。",
-      "beneficiaries": "800V HVDC 电源、SiC/GaN 固态变压器、构网型储能变流器（PCS）、虚拟电厂与算电协同调度软件（国电南瑞/中恒/正泰等）。",
-      "beginnerOpportunity": "电气/自动化交叉黄金蓝海！从 Python PyPSA 微网潮流仿真、800V DC 损耗与 GPU 毫秒级脉冲负荷抑制控制切入，竞争者极少、壁垒极高。"
+      "industryImpact": "机器人扩张逻辑将从模型指标竞赛转向车队级 SLA 与安全认证，运维与安全工程团队成为具身规模化的真正瓶颈。"
     },
     {
-      "title": "02. Sim-to-Real 策略修复与符号化 CBF 功能安全（战区 A）",
-      "horizon": "6–24 个月 · 进厂必经之门",
-      "heatScore": 96,
-      "relatedNews": [
-        "arXiv权重空间修复Spot真机+79%",
-        "符号化CBF实机安全合规",
-        "Governed Action框架"
-      ],
-      "coreLogic": "纯仿真策略上真机易因动力学偏移崩盘，而端到端黑盒网络无法过安全认证；「Isaac Lab 3.0 域随机化 + 权重空间快修 + 符号化 CBF 安全过滤器」正成为工业级物理 AI 标准范式。",
-      "beneficiaries": "高保真物理仿真平台（Isaac Sim/MuJoCo）、控制障碍函数与安全验证工具链、物理 AI 中间件厂商。",
-      "beginnerOpportunity": "自动化控制理论（MPC/CBF/系统辨识）与 RL/VLA 结合的最高护城河方向，掌握 CBF 二次规划安全过滤与 Isaac Lab 即可脱颖而出。"
-    },
-    {
-      "title": "03. ISO 10218:2025 强制倒计时与混合关键级 RTOS 隔离（战区 A）",
-      "horizon": "1–18 个月 · 法规强制红线",
-      "heatScore": 94,
-      "relatedNews": [
-        "2027年1月欧盟机械法规强制生效",
-        "ISO 10218:2025并入协作安全",
-        "EN 50742网络安全隔离"
-      ],
-      "coreLogic": "2027 年 1 月欧盟新机械法规正式落地，强制要求机器人同时满足 PL/SIL 功能安全与网络安全隔离，推动“高安全 RTOS/Hypervisor 域（1kHz 刹车/力控）与非安全 AI 域（Linux/VLA）”物理隔离成为出厂硬门槛。",
-      "beneficiaries": "功能安全 RTOS（Zephyr/QNX/VxWorks）、嵌入式 Hypervisor、工业安全 PLC 与功能安全认证咨询机构。",
-      "beginnerOpportunity": "纯 CS 背景极难涉足的硬核底座！学透 Zephyr RTOS / STM32 安全核、Watchdog 故障降级与 ISO 10218 架构，职业生命周期极长。"
-    },
-    {
-      "title": "04. 10 万台级具身量产与 16 个月 ROI 垂直工业现场（战区 C）",
-      "horizon": "3–18 个月 · 算经济账洗牌",
-      "heatScore": 95,
-      "relatedNews": [
-        "2026我国人形出货占全球九成",
-        "F-Prime垂直工业融资$25B+",
-        "OpenAMRobot 2.0全栈开源"
-      ],
-      "coreLogic": "全球机器人 600 亿美元融资中垂直工业占超 250 亿美元，2027 年行业全面转向“16 个月回本”的经济账；双臂移动操作、视触觉灵巧手与既有产线无缝改造将成为盈利主力。",
-      "beneficiaries": "国产伺服/减速器/视触觉传感器、双臂移动操作整机、ROS 2/EtherCAT 工业集成商与特种巡检机器人。",
-      "beginnerOpportunity": "用 OpenAMRobot 2.0（ROS 2 + MoveIt 2）和 `cyclo_lab`（Isaac Lab 3.0）攒出可演示的仿真/实机项目，并在设计中自带安全包线与节拍测算。"
-    }
-  ],
-  "workshops": [
-    {
-      "id": "lab-cbf-safety",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "badge": "战区 A · 实时物理仿真 + 排错靶场",
-      "toolName": "实战 01 · 符号化 CBF 安全过滤器：为什么论文证明“绝对安全”，真机却照样撞墙？",
-      "hook": "连续数学公式碰上 40ms 通信延迟瞬间失效——亲手把它玩撞墙，再亲手写代码救回来。",
-      "estimatedMin": 8,
-      "simType": "cbf",
-      "link": "https://arxiv.org/abs/2612.36621",
-      "story": "某具身仓储机器人在仿真器里跑了 10 万步零碰撞，工程师直接套用了经典的连续时间控制障碍函数（CBF）安全过滤公式 u ≤ α·(x_max − x)。上线第一天，机器人以 1.8 m/s 满速冲向货架，离墙 12 厘米时才开始降速——结果一头撞弯了铝型材护栏！事后查日志，CBF 代码一行没写错，问题出在真实底盘存在 40ms 通信与执行器延迟。",
-      "predictChallenge": {
-        "question": "【先下注再验证】假设墙在 x_max = 1.00 m，机器人正以 u_ai = 2.0 m/s 逼近，你设置了看似稳妥的 CBF 参数 α = 6.0，但系统存在 Δt = 40ms（0.04s）的执行器延迟。你预测机器人最终会怎样？",
-        "options": [
-          "A. 绝对安全停在墙前，因为 CBF 数学定理保证了安全集前向不变",
-          "B. 会在离墙很远（约 0.5m）就提前停死，效率极低",
-          "C. 在 α=6.0 叠加 40ms 延迟下，机器人会冲穿 x=1.00m 红线发生碰撞"
-        ],
-        "answerIndex": 2,
-        "revealTitle": "连续数学 ≠ 离散真机：这就是 Sim-to-Real 的“延迟幽灵”！",
-        "revealPlain": "算一笔大白话账：速度 2.0 m/s 时，40ms 延迟意味着刹车指令还没送到电机，机器人已经惯性多窜出去了 2.0 × 0.04 = 8 厘米！而当 α=6.0 时，离墙 15 厘米 CBF 仍允许 0.9 m/s 的速度——延迟叠加采样步长，瞬间把安全余量吃光直接撞墙。",
-        "mathCorner": "连续时间 CBF 要求 ḣ(x) + α·h(x) ≥ 0（此处 h(x) = x_max − x）。在离散采样周期与通信延迟 Δt 下，必须引入最坏前瞻漂移退缩（Margin Tightening）：h_eff = (x_max − x) − max(0, u_ai)·Δt，再用 u ≤ max(0, α·h_eff) 约束。"
-      },
-      "simConfig": {
-        "defaults": {
-          "u_ai": 1.8,
-          "alpha": 6,
-          "delayMs": 40,
-          "noiseM": 0
-        },
-        "missions": [
-          {
-            "id": "m1",
-            "title": "亲手制造一次“论文安全但真机撞墙”事故",
-            "hint": "保持 u_ai ≥ 1.6、α ≥ 5.0、延迟 ≥ 35ms 运行仿真，目击碰撞红灯。"
-          },
-          {
-            "id": "m2",
-            "title": "高延迟极限调参：不撞墙且逼近目标 ≥ 0.85m",
-            "hint": "设 u_ai ≥ 1.5、延迟 ≥ 30ms，调低 α 找到既不碰撞又能靠近目标的甜点。"
-          },
-          {
-            "id": "m3",
-            "title": "抗传感器噪声鲁棒通关",
-            "hint": "把传感器噪声拉到 ≥ 0.02m，调整 α 使最坏最小安全余量 h_min ≥ 0.03m 且无碰撞。"
-          }
-        ]
-      },
-      "codeChallenge": {
-        "title": "修复上线即撞墙的 CBF 安全过滤器（3 处典型工程 Bug）",
-        "brief": "请修复 `safeCbfControl(x, uAi, xMax, alpha, delaySec)` 函数：\n1) 计算考虑通信延迟后的有效安全余量 `hEff = (xMax - x) - Math.max(0, uAi) * delaySec`；\n2) 计算最大安全前向速度 `uMaxSafe = Math.max(0, alpha * hEff)`（若 `hEff <= 0` 必须立刻刹停到 `0`，绝不能输出正速度）；\n3) 当 `uAi <= uMaxSafe` 时原样放行（尤其注意：负速度倒车退避时绝不能误拦截！）；否则压低为 `uMaxSafe` 并标记 `intervened = true`。",
-        "fnName": "safeCbfControl",
-        "starterCode": "function safeCbfControl(x, uAi, xMax, alpha, delaySec) {\n  // ❌ BUG 1: 忘了扣除延迟期间的最坏前冲距离 Math.max(0, uAi) * delaySec\n  const hEff = xMax - x;\n\n  // ❌ BUG 2: 当 hEff <= 0 时未做 Math.max(0, ...) 保护，且下方把倒车负速度也错误截断了\n  const uMaxSafe = alpha * hEff;\n\n  // ❌ BUG 3: 请修复放行与拦截逻辑，确保负速度退避(uAi < 0)不被误拦截\n  const uSafe = Math.min(Math.max(0, uAi), uMaxSafe);\n  const intervened = uSafe !== uAi;\n\n  return {\n    uSafe: Number(uSafe.toFixed(4)),\n    intervened\n  };\n}",
-        "solutionCode": "function safeCbfControl(x, uAi, xMax, alpha, delaySec) {\n  // 1. 扣除延迟期间的前冲漂移量（仅向前运动才消耗安全余量）\n  const hEff = (xMax - x) - Math.max(0, uAi) * delaySec;\n\n  // 2. 有效余量耗尽时，允许的最大前向速度强制归零\n  const uMaxSafe = Math.max(0, alpha * hEff);\n\n  // 3. 安全指令（含倒车退避 uAi < 0）原样放行，危险前向速度压低至 uMaxSafe\n  const uSafe = uAi <= uMaxSafe ? uAi : uMaxSafe;\n  const intervened = uSafe < uAi - 1e-9;\n\n  return {\n    uSafe: Number(uSafe.toFixed(4)),\n    intervened\n  };\n}",
-        "pythonRef": "def safe_cbf_control(x: float, u_ai: float, x_max: float = 1.0, alpha: float = 2.0, delay_sec: float = 0.04) -> tuple[float, bool]:\n    # 1. 扣除延迟漂移裕度（Sim2Real 离散延迟鲁棒退缩）\n    h_eff = (x_max - x) - max(0.0, u_ai) * delay_sec\n    # 2. 确定性最大安全前向速度\n    u_max_safe = max(0.0, alpha * h_eff)\n    # 3. 放行安全前向与任意后退指令，拦截越界前向指令\n    if u_ai <= u_max_safe:\n        return round(u_ai, 4), False\n    return round(u_max_safe, 4), True",
-        "hints": [
-          "Hint 1（延迟裕度）：把 `const hEff = xMax - x;` 改为 `const hEff = (xMax - x) - Math.max(0, uAi) * delaySec;`。为什么用 `Math.max(0, uAi)`？因为倒车（负速度）是在远离墙面，不会缩小安全距离。",
-          "Hint 2（余量耗尽急停）：把 `const uMaxSafe = alpha * hEff;` 改为 `const uMaxSafe = Math.max(0, alpha * hEff);`，这样即使 `hEff` 变成负数，最大允许前向速度也会稳稳锁死在 `0`。",
-          "Hint 3（放行倒车退避）：不要用 `Math.max(0, uAi)` 去截断用户的倒车速度！直接写 `const uSafe = uAi <= uMaxSafe ? uAi : uMaxSafe;` 即可。"
-        ],
-        "testCases": [
-          {
-            "name": "用例 1 · 远离红线安全放行",
-            "args": [
-              0.2,
-              0.8,
-              1,
-              2,
-              0
-            ],
-            "expected": {
-              "uSafe": 0.8,
-              "intervened": false
-            },
-            "why": "安全余量充足时 CBF 必须零干扰放行 AI 策略"
-          },
-          {
-            "name": "用例 2 · 靠近红线平滑限速",
-            "args": [
-              0.9,
-              0.8,
-              1,
-              2,
-              0
-            ],
-            "expected": {
-              "uSafe": 0.2,
-              "intervened": true
-            },
-            "why": "h=0.1m, α=2.0 -> 最大安全速度应精准压低至 0.2m/s"
-          },
-          {
-            "name": "用例 3 · 50ms 延迟前瞻退缩",
-            "args": [
-              0.8,
-              2,
-              1,
-              2,
-              0.05
-            ],
-            "expected": {
-              "uSafe": 0.2,
-              "intervened": true
-            },
-            "why": "扣除 2.0×0.05=0.10m 延迟漂移后 hEff=0.10m -> uSafe=0.2m/s"
-          },
-          {
-            "name": "用例 4 · 延迟穿透红线强制急停",
-            "args": [
-              0.95,
-              2,
-              1,
-              2,
-              0.05
-            ],
-            "expected": {
-              "uSafe": 0,
-              "intervened": true
-            },
-            "why": "0.05m 余量已被 0.10m 延迟漂移吃穿，必须强制刹停输出 0"
-          },
-          {
-            "name": "用例 5 · 贴墙倒车退避不误拦截",
-            "args": [
-              0.98,
-              -0.5,
-              1,
-              2,
-              0.05
-            ],
-            "expected": {
-              "uSafe": -0.5,
-              "intervened": false
-            },
-            "why": "负速度是在远离危险墙面，绝不能被错误拉回 0 导致卡死！"
-          }
-        ]
-      },
-      "edgeQuizzes": [
-        {
-          "id": "cbf_q1",
-          "question": "产线经理嫌你的机器人靠近料框时太慢影响节拍，要求你把 CBF 参数 α 从 1.5 直接翻倍到 6.0。作为功能安全工程师，你最先必须核查哪项底层硬件指标？",
-          "options": [
-            "A. 视觉大模型的训练数据集大小是否超过 100 万张",
-            "B. 执行器最大刹车减速度 a_max 与控制链路最坏通信延迟 Δt_max",
-            "C. 机箱涂装是否符合工厂安全警示色标准",
-            "D. 只要仿真里没撞墙，直接改成 6.0 部署真机就行"
-          ],
-          "answerIndex": 1,
-          "veteranTip": "α 越大，允许机器人在离障碍物更近的地方保持高速，对“一脚刹停的物理减速度能力 + 端到端最坏延迟（WCET）”要求呈指数级变严。盲目调大 α 是 Sim2Real 撞机头号杀手。"
-        },
-        {
-          "id": "cbf_q2",
-          "question": "如果深度摄像头偶发 ±3cm 的测距噪声，仅靠调整 CBF 参数时，以下哪种做法最符合 ISO 10218 确定性安全思路？",
-          "options": [
-            "A. 把安全红线向内收缩至少 3cm 以上的鲁棒边界（Robust CBF Margin）并叠加冗余激光雷达",
-            "B. 把 100 帧测距结果做滑动平均以彻底消除噪声",
-            "C. 忽略 3cm 误差，因为正负噪声长期平均等于零"
-          ],
-          "answerIndex": 0,
-          "veteranTip": "做 100 帧滑动平均会引入巨大相位延迟（反而更容易撞墙！）；“长期平均为零”在安全工程里毫无意义，一次 3cm 负向误判就足以撞碎工件。必须按最坏误差上界做鲁棒裕度退缩！"
-        }
-      ],
-      "feynmanPrompt": {
-        "prompt": "假设你要给刚进实验室的学弟讲明白：为什么“连续时间 CBF 数学证明安全，但放到真机上照样撞墙”？怎么用 1 条核心修正救回来？请用 2–3 句大白话写下你的复述：",
-        "keywords": [
-          "延迟",
-          "离散",
-          "余量",
-          "刹车",
-          "α",
-          "alpha",
-          "保守",
-          "退缩",
-          "倒车"
-        ],
-        "placeholder": "例：连续公式默认指令零延迟瞬间生效，但真机有几十毫秒通信和刹车延迟，α 太大时还没来得及刹就冲过红线了；所以必须提前扣除延迟漂移余量，并在效率与安全裕度间做权衡……"
-      }
-    },
-    {
-      "id": "lab-mixed-crit",
-      "domainId": "sim2real-safety",
-      "domainLabel": "战区 A · Sim2Real与功能安全",
-      "badge": "战区 A · RTOS 实时示波器 + 状态机排错",
-      "toolName": "实战 02 · 混合关键级隔离（SIL-3 vs QM AI）：为什么急停与视觉大模型绝不能共用 Linux？",
-      "hook": "亲手在共享内核下注入一次 45ms GC 卡顿，目击安全心跳违约，再用硬件隔离 + 故障锁存拯救系统。",
-      "estimatedMin": 8,
-      "simType": "mixed_crit",
-      "link": "https://www.em-technology.co.jp/posts/machine21.html",
-      "story": "一家初创机器人公司为了省一块 MCU 和开发成本，把 PyTorch 视觉抓取进程和 1kHz 安全急停检测线程全部跑在同一块工业 Linux 工控机上。实验室演示时一切丝滑；直到客户现场连续运行 6 小时后，Python 触发了一次 42ms 的垃圾回收 + 显存碎片整理，安全检测线程被内核调度饿死 42ms——工人触发光栅瞬间，机械臂延迟了 42ms 才断电！这就是欧盟机械法规 2027 强制严查“混合关键级隔离”的血泪背景。",
-      "predictChallenge": {
-        "question": "【先下注再验证】假设你把一个偶发 40ms 卡顿的 AI 进程（QM级）与 1kHz 安全监测任务（SIL-3级）放进隔离架构：某瞬间传感器校验和（CRC）闪断了 1 帧（5ms 后恢复正常）。你认为 SIL-3 安全核应该怎么做？",
-        "options": [
-          "A. 既然 5ms 后 CRC 又正常了，自动无缝切回 AI 控制继续干活，避免停线损失",
-          "B. 立即切入安全停机并“故障锁存（Latch）”，哪怕传感器随后恢复正常，也必须等待人工确认并显式复位",
-          "C. 把这帧坏包丢弃，用上一帧的数据继续喂给 AI 推理"
-        ],
-        "answerIndex": 1,
-        "revealTitle": "功能安全第一铁律：故障可闪断，安全态绝不可“自己偷偷恢复”！",
-        "revealPlain": "如果线束松动导致 CRC 间歇性闪断，而你的代码一旦看到下一帧正常就“自动恢复满速运行”，机械臂就会在工人靠近检查时突然暴力抽搐重启！IEC 61508 / ISO 10218 强制要求硬故障必须 Latch（锁存），直到人工排除隐患并按复位键。",
-        "mathCorner": "混合关键级（Mixed-Criticality）核心三大支柱：① FFI（Freedom from Interference，免于干扰）：通过硬件核隔离/Hypervisor 保证 QM 域崩溃不影响 SIL-3 域；② WCET（Worst-Case Execution Time，最坏执行时间确定性）；③ Fail-Safe Latching（故障安全锁存状态机）。"
-      },
-      "simConfig": {
-        "defaults": {
-          "isolated": false,
-          "aiAvgMs": 12,
-          "watchdogMs": 20,
-          "jitterPct": 25
-        },
-        "missions": [
-          {
-            "id": "m1",
-            "title": "目击共享 Linux 的 FFI 崩塌",
-            "hint": "在「❌ 单核共享 Linux」模式下点击「💥 注入 45ms GC 卡顿」，观察红色 WCET 违约计数 > 0。"
-          },
-          {
-            "id": "m2",
-            "title": "切换隔离架构实现零 WCET 违约接管",
-            "hint": "切换到「✅ 混合关键级隔离」，再次注入 45ms GC 卡顿，验证 WCET 违约保持 0 且安全核瞬间接管。"
-          },
-          {
-            "id": "m3",
-            "title": "触发硬故障并验证安全锁存（Latch）",
-            "hint": "点击「📡 注入 CRC 坏包」或「🛑 拍下急停」，观察安全核锁定停机，需点击复位才恢复。"
-          }
-        ]
-      },
-      "codeChallenge": {
-        "title": "修复会“自动瞎重启”且漏检 CRC 的混合关键级仲裁器",
-        "brief": "请修复 `safetyArbiter(aiLatencyMs, aiCmdVel, estopOk, crcOk, prevLatchedFault)`：\n1) 若 `prevLatchedFault` 为真，必须保持锁存停机：`{ owner: \"SIL-3_SAFETY_CORE\", vel: 0, state: \"LATCHED_SAFE_STOP\", latched: true }`；\n2) 若 `!estopOk`，立即硬停并锁存：`state: \"STO_HARD_STOP\", latched: true`；\n3) 若 `!crcOk`，立即停机并锁存：`state: \"CRC_FAULT_STOP\", latched: true`；\n4) 若 `aiLatencyMs > 20.0`，触发看门狗超时降级：`state: \"WATCHDOG_DEGRADED\", latched: false`；\n5) 正常状态下由 `QM_AI_POLICY` 控车，但速度必须限幅在 `[-1.5, 1.5]` 区间内！",
-        "fnName": "safetyArbiter",
-        "starterCode": "function safetyArbiter(aiLatencyMs, aiCmdVel, estopOk, crcOk, prevLatchedFault) {\n  const WATCHDOG_LIMIT_MS = 20.0;\n  const MAX_VEL = 1.5;\n\n  // ❌ BUG 1: 忘了检查 prevLatchedFault（一旦之前触发硬故障，未经人工复位绝不可自动放行！）\n\n  if (!estopOk) {\n    return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'STO_HARD_STOP', latched: true };\n  }\n\n  // ❌ BUG 2: 漏掉了传感器校验和 !crcOk 的拦截与锁存分支（state 应为 'CRC_FAULT_STOP', latched: true）\n\n  if (aiLatencyMs > WATCHDOG_LIMIT_MS) {\n    return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'WATCHDOG_DEGRADED', latched: false };\n  }\n\n  // ❌ BUG 3: 未对负向高速倒车做下界限幅（当前仅 Math.min 限制了正向，漏了 -MAX_VEL）\n  const safeVel = Math.min(aiCmdVel, MAX_VEL);\n  return { owner: 'QM_AI_POLICY', vel: safeVel, state: 'NOMINAL_MONITORED', latched: false };\n}",
-        "solutionCode": "function safetyArbiter(aiLatencyMs, aiCmdVel, estopOk, crcOk, prevLatchedFault) {\n  const WATCHDOG_LIMIT_MS = 20.0;\n  const MAX_VEL = 1.5;\n\n  // 1. 故障锁存优先：未经显式人工复位，严禁自动恢复运动\n  if (prevLatchedFault) {\n    return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'LATCHED_SAFE_STOP', latched: true };\n  }\n  // 2. 硬件急停最高优先级\n  if (!estopOk) {\n    return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'STO_HARD_STOP', latched: true };\n  }\n  // 3. 传感器数据 CRC 损坏拦截并锁存\n  if (!crcOk) {\n    return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'CRC_FAULT_STOP', latched: true };\n  }\n  // 4. QM AI 推理看门狗超时降级\n  if (aiLatencyMs > WATCHDOG_LIMIT_MS) {\n    return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'WATCHDOG_DEGRADED', latched: false };\n  }\n  // 5. 正常受监控放行（双向速度安全包线限幅 [-1.5, 1.5]）\n  const safeVel = Math.max(-MAX_VEL, Math.min(MAX_VEL, aiCmdVel));\n  return { owner: 'QM_AI_POLICY', vel: safeVel, state: 'NOMINAL_MONITORED', latched: false };\n}",
-        "pythonRef": "def safety_arbiter(ai_latency_ms: float, ai_cmd_vel: float, estop_ok: bool = True, crc_ok: bool = True, prev_latched_fault: bool = False) -> dict:\n    WATCHDOG_LIMIT_MS, MAX_VEL = 20.0, 1.5\n    if prev_latched_fault:\n        return {\"owner\": \"SIL-3_SAFETY_CORE\", \"vel\": 0.0, \"state\": \"LATCHED_SAFE_STOP\", \"latched\": True}\n    if not estop_ok:\n        return {\"owner\": \"SIL-3_SAFETY_CORE\", \"vel\": 0.0, \"state\": \"STO_HARD_STOP\", \"latched\": True}\n    if not crc_ok:\n        return {\"owner\": \"SIL-3_SAFETY_CORE\", \"vel\": 0.0, \"state\": \"CRC_FAULT_STOP\", \"latched\": True}\n    if ai_latency_ms > WATCHDOG_LIMIT_MS:\n        return {\"owner\": \"SIL-3_SAFETY_CORE\", \"vel\": 0.0, \"state\": \"WATCHDOG_DEGRADED\", \"latched\": False}\n    safe_vel = max(-MAX_VEL, min(MAX_VEL, ai_cmd_vel))\n    return {\"owner\": \"QM_AI_POLICY\", \"vel\": safe_vel, \"state\": \"NOMINAL_MONITORED\", \"latched\": False}",
-        "hints": [
-          "Hint 1（故障锁存）：在函数最顶部加上 `if (prevLatchedFault) return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'LATCHED_SAFE_STOP', latched: true };`。",
-          "Hint 2（CRC 坏包校验）：在 `!estopOk` 判断之后加上 `if (!crcOk) return { owner: 'SIL-3_SAFETY_CORE', vel: 0, state: 'CRC_FAULT_STOP', latched: true };`。",
-          "Hint 3（双向限幅）：将 `Math.min(aiCmdVel, MAX_VEL)` 改为 `Math.max(-MAX_VEL, Math.min(MAX_VEL, aiCmdVel))`。"
-        ],
-        "testCases": [
-          {
-            "name": "用例 1 · 正常受监控放行",
-            "args": [
-              8.5,
-              1.2,
-              true,
-              true,
-              false
-            ],
-            "expected": {
-              "owner": "QM_AI_POLICY",
-              "vel": 1.2,
-              "state": "NOMINAL_MONITORED",
-              "latched": false
-            },
-            "why": "一切正常时交由 AI 策略并放行 1.2 m/s"
-          },
-          {
-            "name": "用例 2 · AI 反向超速包线限幅",
-            "args": [
-              10,
-              -2.8,
-              true,
-              true,
-              false
-            ],
-            "expected": {
-              "owner": "QM_AI_POLICY",
-              "vel": -1.5,
-              "state": "NOMINAL_MONITORED",
-              "latched": false
-            },
-            "why": "反方向同样不能突破 1.5 m/s 安全速度上限"
-          },
-          {
-            "name": "用例 3 · Watchdog 推理超时接管",
-            "args": [
-              35,
-              1.2,
-              true,
-              true,
-              false
-            ],
-            "expected": {
-              "owner": "SIL-3_SAFETY_CORE",
-              "vel": 0,
-              "state": "WATCHDOG_DEGRADED",
-              "latched": false
-            },
-            "why": "超过 20ms 看门狗红线，SIL-3 核立即剥夺控制权"
-          },
-          {
-            "name": "用例 4 · 传感器 CRC 损坏锁存停机",
-            "args": [
-              9,
-              1,
-              true,
-              false,
-              false
-            ],
-            "expected": {
-              "owner": "SIL-3_SAFETY_CORE",
-              "vel": 0,
-              "state": "CRC_FAULT_STOP",
-              "latched": true
-            },
-            "why": "坏数据包必须触发停机且 latched=true"
-          },
-          {
-            "name": "用例 5 · 故障闪断后严禁偷偷自动恢复",
-            "args": [
-              8,
-              1,
-              true,
-              true,
-              true
-            ],
-            "expected": {
-              "owner": "SIL-3_SAFETY_CORE",
-              "vel": 0,
-              "state": "LATCHED_SAFE_STOP",
-              "latched": true
-            },
-            "why": "即便此刻传感器和延迟都恢复正常，只要 prevLatchedFault=true 就必须保持锁存停机！"
-          }
-        ]
-      },
-      "edgeQuizzes": [
-        {
-          "id": "mc_q1",
-          "question": "有人提议：“我给 Linux 里的安全进程用 `nice -20` 设成最高优先级，再买个 32 核 CPU，不就能和 AI 大模型共存并通过 SIL-3 认证了吗？”最核心的驳斥理由是？",
-          "options": [
-            "A. 32 核 CPU 功耗太高，工业机箱散热压不住",
-            "B. 通用 Linux 内核共享内存总线、页表、中断与驱动锁，无法从硬件/架构上证明“免于干扰（FFI）”与确定性最坏执行时间（WCET）",
-            "C. Linux 的 `nice` 命令不支持设为 -20"
-          ],
-          "answerIndex": 1,
-          "veteranTip": "高优先级不等于免干扰！只要共享同一个通用 OS 内核与非隔离内存/中断路径，AI 进程引发的内核 OOM Killer、DMA 争抢或驱动死锁照样会把安全线程拉下水。必须使用独立安全核（如 Cortex-R52/Zephyr）或经认证的分区 Hypervisor。"
-        },
-        {
-          "id": "mc_q2",
-          "question": "为什么看门狗超时（WATCHDOG_DEGRADED）通常设计为可控减速（SS1）而非立刻粗暴切电源（STO），而硬件急停拍下有时必须瞬间 STO？",
-          "options": [
-            "A. 因为看门狗超时可能是 AI 临时算力尖峰，受控沿轨减速避免重物惯性飞出；而硬件急停代表人员面临即时物理伤害风险",
-            "B. 因为看门狗程序里写不了断电代码",
-            "C. 两者完全没有区别，随便选一个即可"
-          ],
-          "answerIndex": 0,
-          "veteranTip": "机械臂抓着 50kg 工件高速挥动时，如果突然暴力断电（STO），惯性反而可能甩飞工件伤人！理解 STO（安全转矩关闭）与 SS1（安全停车 1：先受控刹停再断力矩）的区别，是工业安全架构师的基本功。"
-        }
-      ],
-      "feynmanPrompt": {
-        "prompt": "请用 2–3 句大白话讲清楚：什么是混合关键级里的“免于干扰（FFI）”，以及为什么硬件故障发生后必须“锁存（Latch）”？",
-        "keywords": [
-          "隔离",
-          "干扰",
-          "FFI",
-          "WCET",
-          "超时",
-          "锁存",
-          "复位",
-          "安全核",
-          "看门狗"
-        ],
-        "placeholder": "例：FFI 就是让不靠谱的 AI 大脑（QM）就算死机卡顿，也绝不会拖垮负责保命的底层安全刹车核（SIL-3）；而故障锁存是为了防止线路闪断后机器人自己突然重启伤人……"
-      }
-    },
-    {
-      "id": "lab-hvdc-microgrid",
-      "domainId": "aidc-power",
-      "domainLabel": "战区 B · 算力电力与微网架构",
-      "badge": "战区 B · 电力电子物理场 + 微网脉冲波形",
-      "toolName": "实战 03 · 800V HVDC 物理降维 & GPU 脉冲负荷微网储能（GFM BESS）削峰沙盒",
-      "hook": "把 1MW 机柜插在 48V 上亲眼看母排烧红冒烟，再亲手平抑 100MW 算力集群的毫秒级电网冲击！",
-      "estimatedMin": 8,
-      "simType": "hvdc_microgrid",
-      "link": "https://www.tdk-electronics.tdk.com/en/3671624/company/tradeshows-events/pcim/ai-data-center-solutions",
-      "story": "2026 年下一代液冷 AI 算力机柜单柜功率飙破 1 兆瓦（1,000 kW）——相当于把一整栋小区楼的用电塞进一个衣柜大小的空间！如果你沿用老数据中心的 48V 直流配电，母排上要跑超过 2 万安培的恐怖电流，光铜排就比机柜本身还重，铜损热得能煎牛排；更要命的是，当十万张 GPU 同时结束一轮 AllReduce 通信、功率在几十毫秒内暴涨 35MW 时，外部大电网根本来不及爬坡，直接频率跌穿跳闸！",
-      "predictChallenge": {
-        "question": "【先下注再验证】同样给 1MW（1000kW）AI 机柜供电、母排等效电阻同为 2mΩ：如果把直流母线从 48V 升级到 800V HVDC（电压提升 16.67 倍），母排铜损（发热白白浪费的功率）会降为原来的几分之一？",
-        "options": [
-          "A. 约 1/16.7（和电压升幅成线性反比）",
-          "B. 约 1/278（按电压升幅的平方断崖式暴降！）",
-          "C. 基本不变，因为总功率都是 1MW"
-        ],
-        "answerIndex": 1,
-        "revealTitle": "第一性物理暴力美学：P_loss = I²R = (P/V)²·R，平方级降维打击！",
-        "revealPlain": "算一笔吓人的账：48V 供 1MW 时，电流 I = 1,000,000 / 48 ≈ 20,833 A，铜损 = 20833² × 0.002 ≈ 868 kW（还没进芯片就先烧掉快 1 个机柜的电！）；换 800V 后电流骤降至 1,250 A，铜损仅 3.125 kW，暴降整整 277.8 倍！",
-        "mathCorner": "母排焦耳热损耗 P_loss = I²·R = (P_rack / V_bus)² · R_bus ∝ 1 / V_bus²。而在微网侧，集群毫秒级功率阶跃 ΔP = P_site × step_ratio 超出电网爬坡上限 P_grid_ramp 的缺口，必须由构网型储能（GFM BESS）以虚拟同步机惯量毫秒级顶上，并校核电池倍率 C-rate = P_bess / E_bess。"
-      },
-      "simConfig": {
-        "defaults": {
-          "busVolt": 48,
-          "rackKw": 1000,
-          "pulseRatio": 35,
-          "bessMw": 15,
-          "gridRampMw": 10
-        },
-        "missions": [
-          {
-            "id": "m1",
-            "title": "亲眼烧红 48V 母排（理解为何必须淘汰 48V）",
-            "hint": "保持 48V 与 1000kW，观察超过 20,000A 电流与 868kW 灾难级铜损警报。"
-          },
-          {
-            "id": "m2",
-            "title": "切至 800V HVDC 验证 278 倍物理减损",
-            "hint": "将直流母线电压调到 800V，见证铜损断崖跌至 3.13kW。"
-          },
-          {
-            "id": "m3",
-            "title": "构网储能精准削峰（不跳闸且不盲目超配）",
-            "hint": "设 GPU 脉冲跳变 45%、电网爬坡 10MW/s，调 BESS 到 35–40MW 后点击「⚡ 触发脉冲冲击」，保持电网频率 ≥ 49.80Hz。"
-          }
-        ]
-      },
-      "codeChallenge": {
-        "title": "修复算错平方铜损与电池 C-rate 的算力电力评估器",
-        "brief": "请修复 `evaluateAidcPower(rackKw, busVolt, busOhm, siteMw, pulseRatio, gridRampMw, bessEnergyMwh)`：\n1) `iAmp = (rackKw * 1000) / busVolt`；\n2) `copperLossKw = (iAmp * iAmp * busOhm) / 1000`（千万别漏平方！）；\n3) `requiredBessMw = Math.max(0, siteMw * pulseRatio - gridRampMw)`（电网自己扛得住时储能需求应为 0，不可为负！）；\n4) 校核储能放电倍率 `cRate = requiredBessMw / bessEnergyMwh`（若 `requiredBessMw === 0` 则 `cRate = 0`），要求 `cRate <= 4.0` 才算 `bessSafe = true`。",
-        "fnName": "evaluateAidcPower",
-        "starterCode": "function evaluateAidcPower(rackKw, busVolt, busOhm, siteMw, pulseRatio, gridRampMw, bessEnergyMwh) {\n  const iAmp = (rackKw * 1000) / busVolt;\n\n  // ❌ BUG 1: 铜损公式忘了电流平方 (写成了 I * R 而不是 I² * R)\n  const copperLossKw = (iAmp * busOhm) / 1000;\n\n  // ❌ BUG 2: 当电网爬坡大于脉冲负荷时，会算出负数储能功率！\n  const requiredBessMw = siteMw * pulseRatio - gridRampMw;\n\n  // ❌ BUG 3: 放电倍率 C-rate = 功率(MW) / 容量(MWh)，下面写反了！\n  const cRate = requiredBessMw === 0 ? 0 : bessEnergyMwh / requiredBessMw;\n  const bessSafe = cRate <= 4.0;\n\n  return {\n    iAmp: Number(iAmp.toFixed(1)),\n    copperLossKw: Number(copperLossKw.toFixed(2)),\n    requiredBessMw: Number(requiredBessMw.toFixed(1)),\n    bessSafe\n  };\n}",
-        "solutionCode": "function evaluateAidcPower(rackKw, busVolt, busOhm, siteMw, pulseRatio, gridRampMw, bessEnergyMwh) {\n  const iAmp = (rackKw * 1000) / busVolt;\n  const copperLossKw = (iAmp * iAmp * busOhm) / 1000;\n  const requiredBessMw = Math.max(0, siteMw * pulseRatio - gridRampMw);\n  const cRate = requiredBessMw === 0 ? 0 : (bessEnergyMwh > 0 ? requiredBessMw / bessEnergyMwh : Infinity);\n  const bessSafe = cRate <= 4.0;\n\n  return {\n    iAmp: Number(iAmp.toFixed(1)),\n    copperLossKw: Number(copperLossKw.toFixed(2)),\n    requiredBessMw: Number(requiredBessMw.toFixed(1)),\n    bessSafe\n  };\n}",
-        "pythonRef": "def evaluate_aidc_power(rack_kw, bus_volt, bus_ohm, site_mw, pulse_ratio, grid_ramp_mw, bess_energy_mwh):\n    i_amp = (rack_kw * 1000.0) / bus_volt\n    copper_loss_kw = (i_amp ** 2 * bus_ohm) / 1000.0\n    required_bess_mw = max(0.0, site_mw * pulse_ratio - grid_ramp_mw)\n    c_rate = 0.0 if required_bess_mw == 0 else (required_bess_mw / bess_energy_mwh if bess_energy_mwh > 0 else float('inf'))\n    return {\n        \"iAmp\": round(i_amp, 1),\n        \"copperLossKw\": round(copper_loss_kw, 2),\n        \"requiredBessMw\": round(required_bess_mw, 1),\n        \"bessSafe\": c_rate <= 4.0,\n    }",
-        "hints": [
-          "Hint 1（焦耳定律）：`copperLossKw` 改为 `(iAmp * iAmp * busOhm) / 1000`。",
-          "Hint 2（非负储能需求）：`requiredBessMw` 用 `Math.max(0, siteMw * pulseRatio - gridRampMw)` 包裹。",
-          "Hint 3（倍率 C-rate）：10MWh 电池输出 40MW 就是 4C（15分钟放完），所以公式是 `requiredBessMw / bessEnergyMwh`（还要防止 `bessEnergyMwh <= 0` 除以 0）。"
-        ],
-        "testCases": [
-          {
-            "name": "用例 1 · 800V 1MW 常规工况",
-            "args": [
-              1000,
-              800,
-              0.002,
-              100,
-              0.35,
-              10,
-              10
-            ],
-            "expected": {
-              "iAmp": 1250,
-              "copperLossKw": 3.13,
-              "requiredBessMw": 25,
-              "bessSafe": true
-            },
-            "why": "I=1250A, 铜损 3.13kW, 储能 25MW / 10MWh = 2.5C ≤ 4C"
-          },
-          {
-            "name": "用例 2 · 48V 1MW 灾难铜损验证",
-            "args": [
-              1000,
-              48,
-              0.002,
-              100,
-              0.35,
-              10,
-              10
-            ],
-            "expected": {
-              "iAmp": 20833.3,
-              "copperLossKw": 868.06,
-              "requiredBessMw": 25,
-              "bessSafe": true
-            },
-            "why": "48V 下铜损暴涨到 868.06kW，是 800V 的 277.8 倍"
-          },
-          {
-            "name": "用例 3 · 小脉冲无需储能（防负数）",
-            "args": [
-              500,
-              400,
-              0.002,
-              50,
-              0.15,
-              10,
-              5
-            ],
-            "expected": {
-              "iAmp": 1250,
-              "copperLossKw": 3.13,
-              "requiredBessMw": 0,
-              "bessSafe": true
-            },
-            "why": "50×0.15=7.5MW < 电网爬坡 10MW，储能需求必须为 0 而非 -2.5"
-          },
-          {
-            "name": "用例 4 · 电池容量过小触发倍率超限",
-            "args": [
-              1000,
-              800,
-              0.002,
-              100,
-              0.5,
-              10,
-              8
-            ],
-            "expected": {
-              "iAmp": 1250,
-              "copperLossKw": 3.13,
-              "requiredBessMw": 40,
-              "bessSafe": false
-            },
-            "why": "40MW / 8MWh = 5.0C > 4.0C，会触发电芯过热保护跳闸！"
-          },
-          {
-            "name": "用例 5 · 刚好卡在 4.0C 临界红线",
-            "args": [
-              1000,
-              800,
-              0.002,
-              100,
-              0.5,
-              10,
-              10
-            ],
-            "expected": {
-              "iAmp": 1250,
-              "copperLossKw": 3.13,
-              "requiredBessMw": 40,
-              "bessSafe": true
-            },
-            "why": "40MW / 10MWh = 4.0C 刚好过线"
-          }
-        ]
-      },
-      "edgeQuizzes": [
-        {
-          "id": "hvdc_q1",
-          "question": "既然电压越高铜损越低，为什么 AI 数据中心目前主推 800V HVDC 而不是直接一步到位把机柜母排升到 10,000V（10kV）？",
-          "options": [
-            "A. 因为 10kV 超过绝缘爬电距离、直流拉弧灭弧成本与 1200V SiC 功率半导体器件耐压甜点区，反而让机柜安全体积与成本爆炸",
-            "B. 因为超过 800V 后焦耳定律 P=I²R 会失效",
-            "C. 因为电力公司禁止数据中心使用高压电"
-          ],
-          "answerIndex": 0,
-          "veteranTip": "工程永远是物理约束的平衡！1200V 碳化硅（SiC）MOSFET 成熟度极高，800V DC 刚好留出 1.5 倍耐压裕度，同时满足机柜内紧凑绝缘间距与电弧防护要求；中压 10kV 则交给固态变压器（SST）在配电室完成隔离降压。"
-        },
-        {
-          "id": "hvdc_q2",
-          "question": "传统“跟网型（Grid-Following）”储能逆变器在面对弱电网 + GPU 瞬间 40MW 脉冲冲击时为何容易脱网，必须改用“构网型（Grid-Forming, GFM）”？",
-          "options": [
-            "A. 跟网型储能容量太小，只能存 1 度电",
-            "B. 跟网型依赖锁相环（PLL）追踪电网电压相位，大冲击下相位剧烈跌落会引发 PLL 失步脱网；构网型自主建立电压/频率源并提供虚拟惯量",
-            "C. 构网型储能不需要电池，只用电容就能供电 10 小时"
-          ],
-          "answerIndex": 1,
-          "veteranTip": "记住这个核心对比：跟网型是“跟着领舞跳”（电网一晃它先摔倒），构网型是“自己当节拍器稳住全场”，这是表后算力微网（BTM Microgrid）最核心的控制壁垒。"
-        }
-      ],
-      "feynmanPrompt": {
-        "prompt": "用 2–3 句大白话讲清：为什么 1MW AI 机柜必须从 48V 升级到 800V HVDC，以及为什么 GPU 训练集群离不开构网型储能（GFM BESS）？",
-        "keywords": [
-          "平方",
-          "铜损",
-          "电流",
-          "278",
-          "800V",
-          "脉冲",
-          "爬坡",
-          "惯量",
-          "构网",
-          "频率"
-        ],
-        "placeholder": "例：功率恒定时电压提高 16.7 倍会让电流降到 1/16.7，而铜损按电流平方暴降 278 倍；同时 GPU 集群毫秒级同步脉冲太快，大电网来不及爬坡，必须靠构网型储能瞬间顶上稳住频率……"
-      }
-    },
-    {
-      "id": "lab-robot-roi",
+      "id": "n14",
+      "title": "ROS 2 工业视觉管线：DDS QoS 与 intra-process 零拷贝怎样支撑多路 2K 相机",
+      "source": "工业功能安全与标准前沿",
+      "category": "开源机器人栈",
       "domainId": "embodied-robotics",
       "domainLabel": "战区 C · 具身机器人与工业现场",
-      "badge": "战区 C · 机械臂空间投影 + ROI 现金流曲线",
-      "toolName": "实战 04 · 双臂手眼标定误差放大器 + 16 个月工业 ROI 生死线沙盒",
-      "hook": "拖动目标物体亲眼看 1.5° 标定误差如何把抓取偏歪 2 厘米，再算透工厂老板拍板采购的 16 个月回本生死线！",
-      "estimatedMin": 8,
-      "simType": "robot_roi",
-      "link": "https://github.com/openAMRobot",
-      "story": "很多实验室算法同学拿到工厂第一笔 POC 订单时，常踩两个致命大坑：技术上以为相机外参标定差 1.5°“差不多得了”，结果在 0.9m 臂展外被杠杆放大成 2.4 厘米偏差，夹爪次次抓歪；商业上算 ROI 时只拿“机器人报价 ÷ 两个工人年薪”，忘算每年维保费和 70% 实际稼动率（OEE），嘴上说 12 个月回本，老板一复核变成 24 个月，当场拒单！",
-      "predictChallenge": {
-        "question": "【先下注再验证】一台 20 万元的双臂机器人替代双班倒人工（年人工成本 18 万），年维保费 2 万，但因为产线换料与调试，实际有效稼动率 OEE = 75%。它的真实回本周期大约是多少个月？",
-        "options": [
-          "A. 约 13.3 个月（20 ÷ 18 × 12），轻松通过 16 个月红线",
-          "B. 约 15.0 个月，刚好压线达标",
-          "C. 约 20.9 个月（真实年净收益仅 18×0.75 − 2 = 11.5 万），严重超期拿不到单！"
-        ],
-        "answerIndex": 2,
-        "revealTitle": "不懂 OEE 和维保折损，你的技术方案在工厂老板眼里就是“亏本买卖”！",
-        "revealPlain": "算清真实工业账：名义人工省 18 万/年，但产线有 25% 时间在换型、缺料或卡顿（OEE=75%），实际创造的有效替代产出只有 18 × 0.75 = 13.5 万；再扣掉 2 万/年维保与耗材，净现金流仅 11.5 万/年！20 ÷ 11.5 × 12 = 20.9 个月，比拍脑袋算的 13.3 个月足足多出 7.6 个月！",
-        "mathCorner": "① 手眼误差杠杆：角度标定误差 Δθ（弧度）在目标距离 d 处产生线性位置偏移 Δe ≈ d · Δθ（1.5° ≈ 0.0262 rad，在 d=0.9m 处偏差达 23.6mm！）；② 真实工业回本周期 Payback(月) = Capex / (Labor_annual × OEE − Maint_annual) × 12。"
-      },
-      "simConfig": {
-        "defaults": {
-          "errDeg": 1.5,
-          "targetDist": 0.72,
-          "targetAngleDeg": 18,
-          "capexWan": 20,
-          "laborWan": 18,
-          "oeePct": 75,
-          "maintWan": 2
-        },
-        "missions": [
-          {
-            "id": "m1",
-            "title": "目击手眼标定误差的杠杆放大",
-            "hint": "将目标距离调至 ≥ 0.75m 且外参角度误差 ≥ 1.5°，看到末端偏差突破 20mm 触发抓取失败。"
-          },
-          {
-            "id": "m2",
-            "title": "踩中工作空间奇异死区或超臂展拦截",
-            "hint": "点击左侧画布把目标拖进内圈死区（<0.20m）或外圈外（>0.85m），观察安全包线拦截。"
-          },
-          {
-            "id": "m3",
-            "title": "高成本方案逆转：把回本压进 ≤ 16 个月",
-            "hint": "在 Capex ≥ 22万 下，优化 OEE（≥ 88%）与双班人工替代，使右侧现金流曲线在 16 个月前冲破 0 轴！"
-          }
-        ]
-      },
-      "codeChallenge": {
-        "title": "修复算反坐标轴、漏检内圈奇异区且虚报 ROI 的工业评估脚本",
-        "brief": "请修复 `evaluateRobotCell(pCam, capexWan, annualLaborWan, annualMaintWan, oee)`：\n1) 按外参矩阵 `T_base_cam = [[0,0,1,0.20],[-1,0,0,0.05],[0,-1,0,0.65],[0,0,0,1]]` 计算基座 3D 坐标：`xb = pCam[2] + 0.20`, `yb = -pCam[0] + 0.05`, `zb = -pCam[1] + 0.65`；\n2) 计算到基座距离 `dist = Math.hypot(xb, yb, zb)`，必须同时满足 `dist >= 0.20 && dist <= 0.85` 才算 `reachPass = true`；\n3) 计算真实年净收益 `netAnnual = annualLaborWan * oee - annualMaintWan`；若 `netAnnual <= 0` 则 `paybackMonths = Infinity` 且 `roiPass = false`，否则 `paybackMonths = Number(((capexWan / netAnnual) * 12).toFixed(1))` 且 `roiPass = paybackMonths <= 16.0`。",
-        "fnName": "evaluateRobotCell",
-        "starterCode": "function evaluateRobotCell(pCam, capexWan, annualLaborWan, annualMaintWan, oee) {\n  // ❌ BUG 1: 忘了相机->基座的旋转矩阵，直接把相机 XYZ 拿来平移了！\n  const xb = pCam[0] + 0.20;\n  const yb = pCam[1] + 0.05;\n  const zb = pCam[2] + 0.65;\n\n  const dist = Math.hypot(xb, yb, zb);\n  // ❌ BUG 2: 只检查了最大臂展 <= 0.85，漏掉了基座内圈奇异自碰撞区 >= 0.20\n  const reachPass = dist <= 0.85;\n\n  // ❌ BUG 3: 漏乘了有效稼动率 oee，也没扣除年维保费 annualMaintWan（且未处理 <= 0）\n  const netAnnual = annualLaborWan;\n  const paybackMonths = Number(((capexWan / netAnnual) * 12).toFixed(1));\n  const roiPass = paybackMonths <= 16.0;\n\n  return {\n    pBase: [Number(xb.toFixed(3)), Number(yb.toFixed(3)), Number(zb.toFixed(3))],\n    reachPass,\n    paybackMonths,\n    roiPass\n  };\n}",
-        "solutionCode": "function evaluateRobotCell(pCam, capexWan, annualLaborWan, annualMaintWan, oee) {\n  const xb = pCam[2] + 0.20;\n  const yb = -pCam[0] + 0.05;\n  const zb = -pCam[1] + 0.65;\n\n  const dist = Math.hypot(xb, yb, zb);\n  const reachPass = dist >= 0.20 && dist <= 0.85;\n\n  const netAnnual = annualLaborWan * oee - annualMaintWan;\n  const paybackMonths = netAnnual <= 0 ? Infinity : Number(((capexWan / netAnnual) * 12).toFixed(1));\n  const roiPass = netAnnual > 0 && paybackMonths <= 16.0;\n\n  return {\n    pBase: [Number(xb.toFixed(3)), Number(yb.toFixed(3)), Number(zb.toFixed(3))],\n    reachPass,\n    paybackMonths,\n    roiPass\n  };\n}",
-        "pythonRef": "import math\n\ndef evaluate_robot_cell(p_cam, capex_wan, annual_labor_wan, annual_maint_wan, oee):\n    xb = p_cam[2] + 0.20\n    yb = -p_cam[0] + 0.05\n    zb = -p_cam[1] + 0.65\n    dist = math.sqrt(xb**2 + yb**2 + zb**2)\n    reach_pass = 0.20 <= dist <= 0.85\n    net_annual = annual_labor_wan * oee - annual_maint_wan\n    if net_annual <= 0:\n        payback_months, roi_pass = float(\"inf\"), False\n    else:\n        payback_months = round((capex_wan / net_annual) * 12.0, 1)\n        roi_pass = payback_months <= 16.0\n    return {\"pBase\": [round(xb, 3), round(yb, 3), round(zb, 3)], \"reachPass\": reach_pass, \"paybackMonths\": payback_months, \"roiPass\": roi_pass}",
-        "hints": [
-          "Hint 1（旋转对齐）：相机的 +Z 光轴对应基座 +X，相机 +X 对应基座 -Y，相机 +Y 对应基座 -Z：`xb = pCam[2] + 0.20; yb = -pCam[0] + 0.05; zb = -pCam[1] + 0.65;`。",
-          "Hint 2（双边界臂展校验）：`const reachPass = dist >= 0.20 && dist <= 0.85;`。",
-          "Hint 3（真实 ROI）：`const netAnnual = annualLaborWan * oee - annualMaintWan;`；当 `netAnnual <= 0` 时返回 `Infinity` 与 `roiPass = false`。"
-        ],
-        "testCases": [
-          {
-            "name": "用例 1 · 典型双班达标工位",
-            "args": [
-              [
-                0.15,
-                -0.08,
-                0.25
-              ],
-              18,
-              18,
-              1.8,
-              0.9
-            ],
-            "expected": {
-              "pBase": [
-                0.45,
-                -0.1,
-                0.73
-              ],
-              "reachPass": false,
-              "paybackMonths": 15,
-              "roiPass": true
-            },
-            "why": "注意：dist=sqrt(0.45²+0.1²+0.73²)=0.863m > 0.85m 刚好超臂展被拦截！ROI=15.0m 达标"
-          },
-          {
-            "name": "用例 2 · 舒适工作空间 + ROI 达标",
-            "args": [
-              [
-                0.1,
-                0.25,
-                0.3
-              ],
-              18,
-              18,
-              1.8,
-              0.9
-            ],
-            "expected": {
-              "pBase": [
-                0.5,
-                -0.05,
-                0.4
-              ],
-              "reachPass": true,
-              "paybackMonths": 15,
-              "roiPass": true
-            },
-            "why": "dist=0.642m 在 [0.20, 0.85] 内且 15 个月回本"
-          },
-          {
-            "name": "用例 3 · 踩中基座内圈奇异死区",
-            "args": [
-              [
-                0.05,
-                0.6,
-                -0.15
-              ],
-              16,
-              16,
-              1.5,
-              0.9
-            ],
-            "expected": {
-              "pBase": [
-                0.05,
-                0,
-                0.05
-              ],
-              "reachPass": false,
-              "paybackMonths": 14.9,
-              "roiPass": true
-            },
-            "why": "dist=0.071m < 0.20m，落入基座自碰撞/奇异死区必须拦截"
-          },
-          {
-            "name": "用例 4 · OEE 暴跌导致回本超期",
-            "args": [
-              [
-                0.1,
-                0.25,
-                0.3
-              ],
-              20,
-              18,
-              2,
-              0.75
-            ],
-            "expected": {
-              "pBase": [
-                0.5,
-                -0.05,
-                0.4
-              ],
-              "reachPass": true,
-              "paybackMonths": 20.9,
-              "roiPass": false
-            },
-            "why": "净收益仅 11.5万/年，回本拉长至 20.9 个月无法拿单"
-          },
-          {
-            "name": "用例 5 · 维保吃光收益（防负数回本！）",
-            "args": [
-              [
-                0.1,
-                0.25,
-                0.3
-              ],
-              18,
-              5,
-              4,
-              0.6
-            ],
-            "expected": {
-              "pBase": [
-                0.5,
-                -0.05,
-                0.4
-              ],
-              "reachPass": true,
-              "paybackMonths": null,
-              "roiPass": false
-            },
-            "why": "5×0.6 - 4 = -1万/年，越用越亏，回本周期必须为 Infinity 而非负月数！"
-          }
-        ]
-      },
-      "edgeQuizzes": [
-        {
-          "id": "roi_q1",
-          "question": "为什么在产线自动化里，“把机器人本体硬件砍价 2 万元”有时反而不如“把产线 OEE（稼动率）从 72% 提升到 90%”更划算？",
-          "options": [
-            "A. 因为 OEE 提升会每年持续放大净现金流分母，不仅大幅缩短回本周期，还减少了工厂停线缺料的隐性损失",
-            "B. 因为机器人硬件价格不计入 Capex",
-            "C. 因为 OEE 越高，机械臂的维保费用就自动归零"
-          ],
-          "answerIndex": 0,
-          "veteranTip": "硬件降价是一次性微调，而稳定可靠的防卡料设计、快换治具与自动异常恢复带来的 OEE 提升，是每年复利放大的现金流引擎。这正是顶级工业集成商靠“稳定性”赚高毛利的秘密。"
-        },
-        {
-          "id": "roi_q2",
-          "question": "为什么 2027 年工业现场落地速度最快的是“轮式底盘 + 升降双臂”而非“高难度动态双足行走人形”？",
-          "options": [
-            "A. 工厂地面普遍平整，轮式底盘能耗低、静态零抖动（保证手眼标定精度）且故障率低，最容易在 16 个月内跑通 ROI",
-            "B. 因为双足人形不能安装任何 3D 深度相机",
-            "C. 因为所有国家法规都禁止双足机器人进入工厂"
-          ],
-          "answerIndex": 0,
-          "veteranTip": "双足站立时的微小姿态晃动会直接叠加到相机外参误差 Δθ 上，放大末端操作失败率并消耗大量电池电量。工业现场不为“炫技”买单，只为“高 OEE + 低误差 + 16 个月回本”买单。"
-        }
+      "readMinutes": 2,
+      "signal": "watch",
+      "signalLabel": "🟡 重点关注",
+      "publishedAt": "2026-12-26",
+      "quickPick": false,
+      "url": "https://discourse.openrobotics.org/t/choosing-ros-2-dds-qos-and-intra-process-zero-copy-pipelines-for-high-throughput-industrial-vision-inspection-nodes/61497",
+      "summary": "Open Robotics 论坛工程师针对多路 2K 相机接入本地 GPU 缺陷检测与 OCR 节点、下游日志与告警消费的场景，讨论 DDS QoS 策略选择（可靠性、历史深度、时限）与 intra-process 零拷贝管线，避免大尺寸图像帧反复拷贝拖垮帧率与延迟抖动。",
+      "englishSummary": "An Open Robotics thread weighs DDS QoS policies against intra-process zero-copy pipelines for multiple 2K cameras feeding a local GPU defect-detection node, to avoid frame copies and latency jitter.",
+      "problemSolved": "解决高吞吐工业视觉节点因图像跨进程拷贝与 QoS 配置不当而丢帧、延迟抖动的工程问题。",
+      "anxietyFilter": "这是调参与架构组合题，不是造轮子题；QoS 与零拷贝的文档和范例都已齐备，照做即可。",
+      "actionMicroTask": "今天用话题频率与延迟记录测一遍视觉链路，确认是否存在跨进程大帧拷贝瓶颈。",
+      "beginnerAnalogy": "零拷贝像把整箱货直接推进车间，而不是每过一道门就搬出来重新装箱。",
+      "beginnerSteps": [
+        "第1步：列出当前视觉话题的发布订阅节点数与单帧消息体积",
+        "第2步：把可合并的节点放进同一进程容器，启用 intra-process 通信",
+        "第3步：对检测话题用 best-effort + 深度 1/2 的 QoS 并复测丢帧率"
       ],
-      "feynmanPrompt": {
-        "prompt": "请用 2–3 句大白话总结：为什么工厂落地不能只看“实验室抓得准”或“裸机便宜”，而必须同时盯紧手眼误差放大、工作空间奇异区和 OEE 净回本周期？",
-        "keywords": [
-          "误差",
-          "杠杆",
-          "奇异",
-          "臂展",
-          "OEE",
-          "维保",
-          "16",
-          "回本",
-          "ROI"
-        ],
-        "placeholder": "例：1.5° 外参误差在远端会被臂展放大成几厘米抓空，且靠近基座的奇异区也必须拦截；算商业账更不能忽略 OEE 折损和维保费，否则看似 13 个月回本的项目实际要亏 20 个月……"
-      }
-    },
-    {
-      "id": "lab-llm-memory",
-      "domainId": "llm-memory",
-      "domainLabel": "AI 底层 · 大模型与显存物理边界",
-      "badge": "AI 底层必修 · VRAM 显存解剖 + 带宽屋顶线",
-      "toolName": "实战 05 · 大模型推理显存解剖台：为什么 14GB 权重的 7B 模型会在 24GB 显卡上直接 OOM？",
-      "hook": "彻底打破“参数 × 2 = 显存”的初学者幻觉——亲手把 24GB 显卡撑爆，再用 GQA + INT4 + FP8 KV 把 14B 塞进去！",
-      "estimatedMin": 8,
-      "simType": "llm_memory",
-      "link": "https://github.com/vllm-project/vllm",
-      "story": "你买了一张 24GB 的 RTX 4090，心想：“7B 模型 FP16 权重只有 7 × 2 = 14GB，还剩 10GB 显存，开 8 个并发跑 16K 长上下文肯定稳稳的！”结果服务一上线，第 1 个请求还没吐完，终端瞬间抛出刺眼的 `CUDA out of memory`！更让你困惑的是：把显卡算力换成翻倍的高端卡，单用户生成速度（tokens/s）却几乎没快多少——因为大模型推理真正的物理天花板，是显存容量与显存带宽墙！",
-      "predictChallenge": {
-        "question": "【先下注再验证】一个标准 7B 模型（32 层、32 个注意力头、每头维度 128），使用传统多头注意力（MHA）+ FP16 精度，当开启 Batch = 4、Context = 16,384（16K）时，光 KV Cache 就会吃掉多少显存？",
-        "options": [
-          "A. 大约 1–2 GB，跟 14GB 模型权重比可以忽略不计",
-          "B. 大约 6 GB，加上 14GB 权重刚好 20GB，24GB 显卡还能轻松扛住",
-          "C. 高达约 34.4 GB（超过权重本身的 2.4 倍！），24GB 显卡当场炸成 CUDA OOM！"
-        ],
-        "answerIndex": 2,
-        "revealTitle": "KV Cache 才是隐藏的显存吞金兽！不懂 GQA / 量化 / 带宽墙，根本做不了大模型部署！",
-        "revealPlain": "算一笔吓一跳的账：每个 Token 在每一层都要存 K 和 V 两份向量（×2），32 层 × 32 头 × 128 维 × 2(K/V) × 2字节(FP16) = 524,288 字节/Token（0.52 MB/Token！）。16K 上下文 × 4 并发 = 65,536 个 Token → 光 KV Cache 就吃掉 34.4 GB！这就是现代开源模型（Llama 3 / Qwen / DeepSeek）全部抛弃 MHA、转向 GQA（8 组 KV 头，直接省 4 倍！）与 MLA 的物理原因。",
-        "mathCorner": "① 权重体积 W_GB = Params_B × (weight_bits / 8)；② KV Cache 体积 = 2 × L × n_kv_heads × d_head × SeqLen × Batch × (kv_bits / 8) / 10⁹；③ Decode 阶段每生成一个 Token 都要把整个权重 + KV Cache 从显存搬运一次到计算单元，因此单路理论最高吞吐受限于“显存带宽屋顶线”：TPS_max ≈ Bandwidth(GB/s) / (W_GB + KV_GB)！"
-      },
-      "simConfig": {
-        "defaults": {
-          "paramsB": 7,
-          "weightBits": 16,
-          "kvBits": 16,
-          "attnMode": "MHA",
-          "seqK": 16,
-          "batch": 4,
-          "gpuKey": "4090"
-        },
-        "missions": [
-          {
-            "id": "m1",
-            "title": "亲手用 KV Cache 炸穿 24GB 显卡",
-            "hint": "选 RTX 4090 (24GB)、7B FP16 + MHA，拉高并发/上下文至总显存冲破 24GB 触发 💥 CUDA OOM。"
-          },
-          {
-            "id": "m2",
-            "title": "极限边缘部署：24GB 显卡塞进 14B + 16K × 2 并发",
-            "hint": "在 RTX 4090 (24GB) 上选择 14B、Seq ≥ 16K、Batch ≥ 2，组合 INT4 + GQA-8/MLA + FP8 KV 使显存安全余量 ≥ 2GB！"
-          },
-          {
-            "id": "m3",
-            "title": "亲眼验证 Decode 带宽屋顶线（INT4 提速 3×+）",
-            "hint": "对比 14B 在 FP16 vs INT4 下的理论单路吐字速度（tok/s），体会为什么量化能成倍提速。"
-          }
-        ]
-      },
-      "codeChallenge": {
-        "title": "修复漏算 V 矩阵、搞混 bit/byte 且漏看带宽瓶颈的 LLM 显存评估器",
-        "brief": "请修复 `estimateLlmInference(paramsB, weightBits, numLayers, numKvHeads, headDim, seqLen, batchSize, kvBits, vramGb, bandwidthGbs)`：\n1) 权重显存（GB）：`weightGb = paramsB * (weightBits / 8)`；\n2) KV Cache 显存（GB，十进制 1e9）：`kvCacheGb = (2 * numLayers * numKvHeads * headDim * seqLen * batchSize * (kvBits / 8)) / 1e9`（千万别忘了乘以 2 代表 K 和 V！）；\n3) 总显存含 1.2GB CUDA 运行时开销：`totalGb = weightGb + kvCacheGb + 1.2`，判定 `oom = totalGb > vramGb`；\n4) 计算单路 Decode 带宽屋顶线速度：`maxTokPerSec = Math.round(bandwidthGbs / (weightGb + kvCacheGb))`。",
-        "fnName": "estimateLlmInference",
-        "starterCode": "function estimateLlmInference(paramsB, weightBits, numLayers, numKvHeads, headDim, seqLen, batchSize, kvBits, vramGb, bandwidthGbs) {\n  // ❌ BUG 1: 误把 bit 除以 16（把 1 byte = 8 bit 记错了！）\n  const weightGb = paramsB * (weightBits / 16);\n\n  // ❌ BUG 2: KV Cache 忘了乘以 2（K 和 V 各存一份！），少算了一半显存！\n  const kvCacheGb = (numLayers * numKvHeads * headDim * seqLen * batchSize * (kvBits / 8)) / 1e9;\n\n  // ❌ BUG 3: 忘了加上 1.2GB CUDA 运行时与激活开销，且屋顶线速度只除了 weightGb 忘了加上 kvCacheGb\n  const totalGb = weightGb + kvCacheGb;\n  const oom = totalGb > vramGb;\n  const maxTokPerSec = Math.round(bandwidthGbs / weightGb);\n\n  return {\n    weightGb: Number(weightGb.toFixed(2)),\n    kvCacheGb: Number(kvCacheGb.toFixed(2)),\n    totalGb: Number(totalGb.toFixed(2)),\n    oom,\n    maxTokPerSec\n  };\n}",
-        "solutionCode": "function estimateLlmInference(paramsB, weightBits, numLayers, numKvHeads, headDim, seqLen, batchSize, kvBits, vramGb, bandwidthGbs) {\n  const weightGb = paramsB * (weightBits / 8);\n  const kvCacheGb = (2 * numLayers * numKvHeads * headDim * seqLen * batchSize * (kvBits / 8)) / 1e9;\n  const totalGb = weightGb + kvCacheGb + 1.2;\n  const oom = totalGb > vramGb;\n  const maxTokPerSec = Math.round(bandwidthGbs / (weightGb + kvCacheGb));\n\n  return {\n    weightGb: Number(weightGb.toFixed(2)),\n    kvCacheGb: Number(kvCacheGb.toFixed(2)),\n    totalGb: Number(totalGb.toFixed(2)),\n    oom,\n    maxTokPerSec\n  };\n}",
-        "pythonRef": "def estimate_llm_inference(params_b, weight_bits, num_layers, num_kv_heads, head_dim, seq_len, batch_size, kv_bits, vram_gb, bandwidth_gbs):\n    weight_gb = params_b * (weight_bits / 8.0)\n    kv_cache_gb = (2 * num_layers * num_kv_heads * head_dim * seq_len * batch_size * (kv_bits / 8.0)) / 1e9\n    total_gb = weight_gb + kv_cache_gb + 1.2\n    oom = total_gb > vram_gb\n    max_tok_per_sec = round(bandwidth_gbs / (weight_gb + kv_cache_gb))\n    return {\n        \"weightGb\": round(weight_gb, 2),\n        \"kvCacheGb\": round(kv_cache_gb, 2),\n        \"totalGb\": round(total_gb, 2),\n        \"oom\": oom,\n        \"maxTokPerSec\": max_tok_per_sec,\n    }",
-        "hints": [
-          "Hint 1（bit 到 byte）：1 字节 = 8 比特，所以 `weightGb = paramsB * (weightBits / 8)`。",
-          "Hint 2（K 与 V 两份张量）：KV Cache 分子最前面必须乘上 `2 *`。",
-          "Hint 3（运行时开销与完整搬运量）：`totalGb = weightGb + kvCacheGb + 1.2`；Decode 每步既要读权重也要读全部 KV Cache，所以 `maxTokPerSec = Math.round(bandwidthGbs / (weightGb + kvCacheGb))`。"
-        ],
-        "testCases": [
-          {
-            "name": "用例 1 · 7B FP16 MHA 4并发16K 炸穿 24GB",
-            "args": [
-              7,
-              16,
-              32,
-              32,
-              128,
-              16384,
-              4,
-              16,
-              24,
-              1008
-            ],
-            "expected": {
-              "weightGb": 14,
-              "kvCacheGb": 34.36,
-              "totalGb": 49.56,
-              "oom": true,
-              "maxTokPerSec": 21
-            },
-            "why": "权重 14GB + KV 34.36GB + 1.2GB = 49.56GB -> 24GB 卡当场 OOM！"
-          },
-          {
-            "name": "用例 2 · 切换 GQA-8 + INT4 瞬间复活",
-            "args": [
-              7,
-              4,
-              32,
-              8,
-              128,
-              16384,
-              4,
-              16,
-              24,
-              1008
-            ],
-            "expected": {
-              "weightGb": 3.5,
-              "kvCacheGb": 8.59,
-              "totalGb": 13.29,
-              "oom": false,
-              "maxTokPerSec": 83
-            },
-            "why": "总显存暴降到 13.29GB，带宽屋顶线速度从 21 飙到 83 tok/s！"
-          },
-          {
-            "name": "用例 3 · 14B INT4 + FP8 KV 塞进 4090",
-            "args": [
-              14,
-              4,
-              40,
-              8,
-              128,
-              16384,
-              2,
-              8,
-              24,
-              1008
-            ],
-            "expected": {
-              "weightGb": 7,
-              "kvCacheGb": 2.68,
-              "totalGb": 10.88,
-              "oom": false,
-              "maxTokPerSec": 104
-            },
-            "why": "FP8 KV 再砍半，14B 也能在 24GB 卡上跑出 104 tok/s 理论上限"
-          },
-          {
-            "name": "用例 4 · 刚好被 1.2GB 运行时开销压爆 OOM",
-            "args": [
-              14,
-              8,
-              40,
-              8,
-              128,
-              32768,
-              2,
-              16,
-              24,
-              1008
-            ],
-            "expected": {
-              "weightGb": 14,
-              "kvCacheGb": 10.74,
-              "totalGb": 25.94,
-              "oom": true,
-              "maxTokPerSec": 41
-            },
-            "why": "24.74GB+1.2GB=25.94GB > 24GB，忽略开销的估算会线上崩溃"
-          },
-          {
-            "name": "用例 5 · A100 80GB (2039 GB/s) 70B INT4",
-            "args": [
-              70,
-              4,
-              80,
-              8,
-              128,
-              8192,
-              1,
-              16,
-              80,
-              2039
-            ],
-            "expected": {
-              "weightGb": 35,
-              "kvCacheGb": 2.68,
-              "totalGb": 38.88,
-              "oom": false,
-              "maxTokPerSec": 54
-            },
-            "why": "70B INT4 权重 35GB，A100 2039GB/s 带宽下理论上限 54 tok/s"
-          }
-        ]
-      },
-      "edgeQuizzes": [
-        {
-          "id": "llm_q1",
-          "question": "为什么在单用户对话（Batch = 1）的 Decode（逐字吐出）阶段，把大模型从 FP16 量化到 INT4（权重体积缩小 4 倍），生成速度往往也能飙升 2.5–3.5 倍？",
-          "options": [
-            "A. 因为 INT4 乘法器在 GPU 上只占 1/4 面积，GPU 算力直接翻了 4 倍",
-            "B. 因为单路 Decode 是“显存带宽受限（Memory-Bandwidth Bound）”，每吐 1 个字都要把整份权重从显存搬进芯片，权重变小 4 倍搬运时间就骤减",
-            "C. 因为 INT4 量化会让模型自动跳过 75% 的 Transformer 层"
-          ],
-          "answerIndex": 1,
-          "veteranTip": "这是区分“调包侠”和“AI 系统工程师”的分水岭！Prefill（读入长提示词）是算力受限（Compute-Bound），而 Decode（逐字生成）是显存带宽受限（Memory-Bound）。搬运数据的字节数直接决定你的吐字速度！"
-        },
-        {
-          "id": "llm_q2",
-          "question": "如果要在机器人板载 Jetson Orin（64GB 统一内存、带宽仅 204 GB/s）上部署 7B 具身视觉-语言-动作（VLA）模型并要求 ≥ 15Hz 控制频率，以下哪条架构决策最关键？",
-          "options": [
-            "A. 把模型量化到 INT4/FP8 并严格限制上下文窗口长度，因为 204GB/s 带宽跑 14GB FP16 权重每步仅搬运就要 ~68ms（最高 14 tok/s）",
-            "B. 把上下文开到 128K 让机器人记住过去一周的所有画面",
-            "C. 只要把 CPU 频率超频到 5GHz 就能突破显存带宽限制"
-          ],
-          "answerIndex": 0,
-          "veteranTip": "看！大模型显存物理公式和具身机器人（战区 A/C）瞬间打通了！Jetson Orin 204 GB/s ÷ 14 GB ≈ 14.5 Hz，还没算视觉编码和动作头就已经撞上内存带宽墙！必须靠 INT4 量化 + 异步分层频率（慢脑 VLA + 快脑 1kHz 控制核）落地。"
-        }
-      ],
-      "feynmanPrompt": {
-        "prompt": "请用 2–3 句大白话讲明白：为什么大模型推理常常不是被算力卡死而是被显存/带宽卡死？GQA 和 INT4 分别救了什么？",
-        "keywords": [
-          "KV",
-          "带宽",
-          "搬运",
-          "GQA",
-          "INT4",
-          "量化",
-          "OOM",
-          "Decode",
-          "权重"
-        ],
-        "placeholder": "例：权重之外还有随并发和上下文线性暴涨的 KV Cache，传统 MHA 极易撑爆显存，GQA 共享 KV 头直接把 KV 压小几倍；而逐字生成阶段瓶颈在于每次都要把权重从显存搬一遍，所以 INT4 压缩体积后不仅省显存还能成倍提速……"
-      }
+      "industryImpact": "当工业视觉与运动控制共用同一套 ROS 2 数据平面，零拷贝与 QoS 配置能力将成为集成商的标准交付项，直接决定产线节拍上限。"
     }
   ]
 }
